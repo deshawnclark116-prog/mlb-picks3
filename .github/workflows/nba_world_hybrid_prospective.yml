@@ -1,0 +1,37 @@
+name: NBA WORLD prospective combined-model freeze and live grading
+on:
+  push:
+    branches: [research/nba-world-cleanroom]
+    paths:
+      - 'nba_world/hybrid_prospective.py'
+      - 'tests/test_nba_world_hybrid_prospective.py'
+      - '.github/workflows/nba_world_hybrid_prospective.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: incumbent
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install 'numpy>=1.26,<2.5' 'scikit-learn>=1.6,<1.9'
+          pip install 'torch>=2.6,<3' --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m unittest discover -s tests -p test_nba_world_hybrid_prospective.py -v
+      - run: python -u -m nba_world.hybrid_prospective --root docs/nba_world/frozen/2026-11-28 --out /tmp/hybrid
+      - run: python -u -m nba_world.multi_grade --root docs/nba_world/frozen/2026-11-28 --incumbent incumbent/docs/nba_v5_lineup_archive/first --out /tmp/first_slate_grade.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-world-prospective-combined-${{ github.run_id }}
+          path: |
+            /tmp/hybrid
+            /tmp/first_slate_grade.json
+          retention-days: 90
