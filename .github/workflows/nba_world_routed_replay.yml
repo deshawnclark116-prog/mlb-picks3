@@ -1,0 +1,39 @@
+name: NBA WORLD fixed market-routed hybrid 2025-26 validation
+on:
+  push:
+    branches: [research/nba-world-cleanroom]
+    paths:
+      - 'nba_world/routed_replay.py'
+      - 'tests/test_nba_world_routed_replay.py'
+      - '.github/workflows/nba_world_routed_replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install 'numpy>=1.26,<2.5' 'scikit-learn>=1.6,<1.9' 'pyarrow>=18,<25'
+          pip install 'torch>=2.6,<3' --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m unittest discover -s tests -p test_nba_world_routed_replay.py -v
+      - run: python -u -m nba_world.fetch_history --years 2023 2024 2025 --out /tmp/nba_world_history
+      - run: |
+          python -u -m nba_world.routed_replay \
+            --games /tmp/nba_world_history/world_games_2023.jsonl.gz \
+            --games /tmp/nba_world_history/world_games_2024.jsonl.gz \
+            --games /tmp/nba_world_history/world_games_2025.jsonl.gz \
+            --games nba/data/nba_v4_games_2025_26.jsonl.gz \
+            --out /tmp/nba_world_routed_replay.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-world-market-routed-2025-26
+          path: /tmp/nba_world_routed_replay.json
