@@ -87,3 +87,6 @@ Grade the first immutable box, direct and later injury-shadow artifacts, verifie
 
 ## Additional chronological season replay
 First-slate multi-grade run 46191584710 successfully verified the immutable artifacts but all 13 games pending. 2024-25 chronological replay compares rebuilt direct distribution and box-only heads plus fixed empirical control. Train before Feb 1 2024, calibrate before Apr 15 2024, test Oct 22 2024-Apr 13 2025. Evaluate full survival grid and common fixed empirical targets, count roster coverage, game-cluster intervals. This season was used in other training runs; the new split is not a globally untouched holdout. No production promotion.
+
+## Spatial shot intelligence
+Independent ESPN shot-location parquet data from SportsDataverse, four seasons. Verify per-player FGA, FGM and made threes against box scores; reject missing coordinates and count disagreements. Training-derived coordinate bins capture historical shot location, efficiency, opponent allowed spatial profiles. No inferred optical tracking or physical distance claims. Train prior to Feb 2025, calibrate Feb-Apr 2025, test 2025-26 season, paired identical rows with/without spatial features. No promotion until repeatable value.
