@@ -1,0 +1,59 @@
+name: NBA WORLD preserve first live forecasts permanently
+on:
+  push:
+    branches: [research/nba-world-cleanroom]
+    paths:
+      - 'nba_world/preserve.py'
+      - '.github/workflows/nba_world_preserve.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: nba-world-first-slate-preserve
+  cancel-in-progress: false
+jobs:
+  preserve:
+    if: github.ref == 'refs/heads/research/nba-world-cleanroom'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/nba-world-cleanroom
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install 'numpy>=1.26,<2.5' 'scikit-learn>=1.6,<1.9'
+          pip install 'torch>=2.6,<3' --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46171567847
+          name: nba-world-prospective-frozen-46171567847
+          path: /tmp/frozen/box
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46172117518
+          name: nba-world-direct-prospective-46172117518
+          path: /tmp/frozen/direct
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46173338702
+          name: nba-world-injury-shadow-46173338702
+          path: /tmp/frozen/injury
+      - run: |
+          python -u -m nba_world.preserve --root /tmp/frozen --dest docs/nba_world/frozen/2026-11-28
+          git add -- docs/nba_world/frozen/2026-11-28
+          if git diff --cached --quiet; then
+            echo "Archive already present and identical"
+          else
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Preserve immutable first-slate NBA WORLD research forecasts'
+            git push origin HEAD:refs/heads/research/nba-world-cleanroom
+          fi

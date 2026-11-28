@@ -107,3 +107,6 @@ Prior OUT context experiment exposed zero opponent-only response. New separate o
 
 ## Shared live grading against incumbent archives
 Multi-arm grader now checks first V5 archive targets for each independently frozen arm using the exact same already-fetched validated final response. Record missing incumbent games and player rows, mismatched game/tipoff/identity, capture-time differences, and a within-30-minute subset separately. No later forecast replacement. V5 archived forecasts are not asserted to match the current production market-specific routing; a production-specific archive is still needed to establish a production head-to-head. Rerun on current main archive at execution, preserving original WORLD artifact hashes.
+
+## Durable pretip archive
+The three original frozen artifacts expire after 90 days. Preserve exact forecast JSON bytes (not model binary) on the isolated research branch under docs/nba_world/frozen/2026-11-28 with deterministic manifest, known hashes, original run and source commits. Existing bytes must never be overwritten. Workflow has contents write only to commit these scoped research files, no force push or main changes. A non-fast-forward failure requires retry, never overwrite. This is a retention mechanism, not new accuracy evidence.
