@@ -10,6 +10,7 @@ from nba_world.data import MARKETS,stamp
 from nba_world.prospective import get
 from nba_world.prospective_grade import final
 from nba_world.evaluate import mean,boot
+from nba_world.paired_prospective import compare as incumbent_compare,metrics as incumbent_metrics
 
 SOURCES={
  "box":("box/nba_world_prospective.json","581047b1558229beb521af2d5a3f62122de5b7c7272e5059f35273679cccb9e6"),
@@ -93,15 +94,17 @@ def fixed_compare(base,challenger):
             top[n][policy]={"n":len(s),"hits":sum(r["hit"] for r in s),"rate":mean([r["hit"] for r in s])}
     return {"same_events":len(rows),"only_base_rows":len(b.keys()-c.keys()),"only_challenger_rows":len(c.keys()-b.keys()),
             "markets":metrics,"top":top}
-def run(root,fetch=get):
+def run(root,fetch=get,incumbent_root=None):
     docs=load(root);ids=sorted(set().union(*(set(v) for v in docs.values())))
     rows={k:[] for k in docs};pending=[];errors={};receipts={};complete=[]
+    cache={}
     for gid in ids:
         games={m:d[gid] for m,d in docs.items() if gid in d}
         if len({stamp(g["tipoff_utc"]) for g in games.values()})!=1:
             errors[gid]="tipoff disagreement";continue
         try:
             body,r=fetch("summary?event="+gid)
+            cache[gid]=(body,r)
             comp=(body.get("header",{}).get("competitions") or [{}])[0]
             if str(comp.get("id"))!=gid:raise ValueError("wrong game identity")
             box=final(body)
@@ -112,16 +115,35 @@ def run(root,fetch=get):
         except Exception as e:errors[gid]=str(e)
     same=sorted(set.intersection(*(set(v) for v in docs.values())))
     paired={m:[r for r in rr if r["game"] in same] for m,rr in rows.items()}
+    incumbent={}
+    if incumbent_root:
+        def cached(endpoint):
+            gid=endpoint.split("=")[-1]
+            if gid not in cache:raise ValueError("missing shared final observation")
+            return cache[gid]
+        for m,doc in docs.items():
+            paired_rows=[];missing=collections.Counter();timing=[];failures={}
+            for gid in complete:
+                if gid not in doc:continue
+                try:
+                    rr,mm,pp,_,tt=incumbent_compare({"games":[doc[gid]]},incumbent_root,fetch=cached)
+                    if pp:raise ValueError("shared final changed unexpectedly")
+                    paired_rows.extend(rr);missing.update(mm);timing.extend(tt)
+                except Exception as exc:failures[gid]=str(exc)
+            incumbent[m]={"all_pretip":incumbent_metrics(paired_rows),
+                "within_30_minutes":incumbent_metrics([r for r in paired_rows if r["matched_time"]]),
+                "missing":dict(missing),"errors":failures,"timing":timing,
+                "warning":"archived V5 first forecasts, not certified current production market-specific route"}
     return {"schema":"NBA_WORLD_PROSPECTIVE_MULTI_GRADE_V1","complete_games":complete,"pending_games":pending,"errors":errors,
         "own_target_descriptive":{m:own_metrics(rr) for m,rr in rows.items()},
         "injury_gate_descriptive":own_metrics(rows["injury"],"injury_rank"),
         "same_box_targets":fixed_compare(paired["box"],paired["direct"]),
         "same_direct_targets":fixed_compare(paired["direct"],paired["box"]),
-        "source_receipts":receipts,"rows":rows,
+        "source_receipts":receipts,"rows":rows,"incumbent_same_targets":incumbent,
         "limits":["own target comparisons are descriptive only","first box and direct forecasts differ in capture time",
          "injury forecast is later than initial direct forecast","no automatic promotion or production changes"]}
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--root",required=True);p.add_argument("--out",required=True);a=p.parse_args()
-    report=run(a.root);Path(a.out).write_text(json.dumps(report,indent=2))
+    p=argparse.ArgumentParser();p.add_argument("--root",required=True);p.add_argument("--out",required=True);p.add_argument("--incumbent");a=p.parse_args()
+    report=run(a.root,incumbent_root=a.incumbent);Path(a.out).write_text(json.dumps(report,indent=2))
     print("MULTI_GRADE",json.dumps({k:v for k,v in report.items() if k not in ("rows","source_receipts")}),flush=True)
 if __name__=="__main__":main()

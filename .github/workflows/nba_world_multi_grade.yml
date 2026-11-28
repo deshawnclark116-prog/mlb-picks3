@@ -16,6 +16,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: incumbent
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -41,7 +45,7 @@ jobs:
           run-id: 46173338702
           name: nba-world-injury-shadow-46173338702
           path: /tmp/frozen/injury
-      - run: python -u -m nba_world.multi_grade --root /tmp/frozen --out /tmp/nba_world_multi_grade.json
+      - run: python -u -m nba_world.multi_grade --root /tmp/frozen --incumbent incumbent/docs/nba_v5_lineup_archive/first --out /tmp/nba_world_multi_grade.json
       - uses: actions/upload-artifact@v4
         with:
           name: nba-world-first-slate-grading-${{ github.run_id }}
