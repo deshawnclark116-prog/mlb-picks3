@@ -90,3 +90,6 @@ First-slate multi-grade run 46191584710 successfully verified the immutable arti
 
 ## Spatial shot intelligence
 Independent ESPN shot-location parquet data from SportsDataverse, four seasons. Verify per-player FGA, FGM and made threes against box scores; reject missing coordinates and count disagreements. Training-derived coordinate bins capture historical shot location, efficiency, opponent allowed spatial profiles. No inferred optical tracking or physical distance claims. Train prior to Feb 2025, calibrate Feb-Apr 2025, test 2025-26 season, paired identical rows with/without spatial features. No promotion until repeatable value.
+
+## Predicted-lineup result and injury context intervention
+Run 46191375739: 102435 first-stage rows, 1202/1420 correctly estimated starter slots and 111/284 exact fives. Matched box and predicted-lineup arms identical Top4 394/568, Top10 921/1420, no promotion. Freeze that representation. Direct checkpoint injury-context diagnostic isolates removal of consistently archived OUT teammates from current roster features. Removed athletes excluded from both arms; compare only unchanged remaining players and fixed archived targets. Distinguish own-team OUT from opponent-only effects; count erroneous OUT observations after the fact. Do not train against November, do not assign manual usage boosts. No production change.
