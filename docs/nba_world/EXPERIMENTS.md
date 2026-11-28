@@ -84,3 +84,6 @@ Run 46174066138: 142 evaluation games, zero confirmed pretip team lineups in fir
 
 ## First live slate paired grading
 Grade the first immutable box, direct and later injury-shadow artifacts, verified by recorded SHA256. Shared reconciled final source per game, quarantine errors rather than invent outcomes, separate own-target and fixed-identical-event comparisons in both directions. No late forecast substitution. All comparisons remain research only.
+
+## Additional chronological season replay
+First-slate multi-grade run 46191584710 successfully verified the immutable artifacts but all 13 games pending. 2024-25 chronological replay compares rebuilt direct distribution and box-only heads plus fixed empirical control. Train before Feb 1 2024, calibrate before Apr 15 2024, test Oct 22 2024-Apr 13 2025. Evaluate full survival grid and common fixed empirical targets, count roster coverage, game-cluster intervals. This season was used in other training runs; the new split is not a globally untouched holdout. No production promotion.
