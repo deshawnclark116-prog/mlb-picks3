@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "c8a5fa9ab2770c7f16778be7d0b37e12",
+  "captured_at_utc": "2026-11-28T22:09:39.614Z",
+  "catalog_generated_at_utc": "2026-11-28T16:57:35Z",
+  "original_code_sha": "a6fcce5fcb5bceaac8bbc4fafbd7719698520e4c",
+  "source_results_sha256": "cb91d133e0110185f6561d9b7ada32ee0a8f30e81589cb3fde44d222e75fa3c0",
+  "source_fixtures_sha256": "09105ec9ecc47ab505bc94810ffefc81a4d7dc497e89698814153b11fa51e1cb",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "COL_1_primera-a",
+    "season": "2026-27",
+    "date": "2026-11-29",
+    "home": "Independiente Medellín",
+    "away": "Once Caldas",
+    "expectedHomeGoals": 1.363,
+    "expectedAwayGoals": 1.0603,
+    "baselineHomeGoals": 1.4565,
+    "baselineAwayGoals": 1.0296,
+    "probabilities": {
+      "home": 0.4372,
+      "draw": 0.2711,
+      "away": 0.2916,
+      "over25": 0.4364,
+      "btts": 0.4864
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 20.3981,
+    "awayWeightedMatches": 22.514,
+    "source": "open-matchday/fixture/COL_1_primera-a",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

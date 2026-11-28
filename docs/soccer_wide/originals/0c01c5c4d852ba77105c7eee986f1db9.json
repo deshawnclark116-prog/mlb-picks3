@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "0c01c5c4d852ba77105c7eee986f1db9",
+  "captured_at_utc": "2026-11-28T22:09:39.614Z",
+  "catalog_generated_at_utc": "2026-11-28T16:57:35Z",
+  "original_code_sha": "a6fcce5fcb5bceaac8bbc4fafbd7719698520e4c",
+  "source_results_sha256": "64dfe00b6bc2aadcac14ac7cc348f64b7cf81a37d1dd0f52715b7249a5f372f9",
+  "source_fixtures_sha256": "d975edc3c949ac192d4637c0ec5565d3ec0a2345f2e99f9b08f48fa8d147380e",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "RSA_1_premiership",
+    "season": "2026-27",
+    "date": "2026-11-29",
+    "home": "AmaZulu",
+    "away": "Milford FC",
+    "expectedHomeGoals": 1.2397,
+    "expectedAwayGoals": 0.8179,
+    "baselineHomeGoals": 1.3503,
+    "baselineAwayGoals": 1.0439,
+    "probabilities": {
+      "home": 0.4612,
+      "draw": 0.2941,
+      "away": 0.2447,
+      "over25": 0.3389,
+      "btts": 0.3969
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 5.578,
+    "awayWeightedMatches": 6.7598,
+    "source": "open-matchday/fixture/RSA_1_premiership",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

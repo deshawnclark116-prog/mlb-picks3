@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "a5b4c083b669dc53ebf054e8bde9176c",
+  "captured_at_utc": "2026-11-28T22:09:39.614Z",
+  "catalog_generated_at_utc": "2026-11-28T16:57:35Z",
+  "original_code_sha": "a6fcce5fcb5bceaac8bbc4fafbd7719698520e4c",
+  "source_results_sha256": "738db703af473d12f40b4462a251b0e8b89cb6bdeaff5071b863092e968826ea",
+  "source_fixtures_sha256": "ce3cb1859f7e38cbf8a14cdb9982a023ff945feb22e01839d67d30b3a393d808",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "TUR_2_1-lig",
+    "season": "2026-27",
+    "date": "2026-11-29",
+    "home": "Boluspor",
+    "away": "Erokspor",
+    "expectedHomeGoals": 1.2946,
+    "expectedAwayGoals": 1.5577,
+    "baselineHomeGoals": 1.4964,
+    "baselineAwayGoals": 1.3359,
+    "probabilities": {
+      "home": 0.3171,
+      "draw": 0.2477,
+      "away": 0.4352,
+      "over25": 0.5429,
+      "btts": 0.5731
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 6.4829,
+    "awayWeightedMatches": 8.1211,
+    "source": "open-matchday/fixture/TUR_2_1-lig",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

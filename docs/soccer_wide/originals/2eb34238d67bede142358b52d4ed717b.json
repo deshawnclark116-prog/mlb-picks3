@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "2eb34238d67bede142358b52d4ed717b",
+  "captured_at_utc": "2026-11-28T22:09:39.614Z",
+  "catalog_generated_at_utc": "2026-11-28T16:57:35Z",
+  "original_code_sha": "a6fcce5fcb5bceaac8bbc4fafbd7719698520e4c",
+  "source_results_sha256": "b3db2b08e6fae1b8c528135677c13d7b81319882858128f99e8c455517d7385f",
+  "source_fixtures_sha256": "ccb6c581c12f8bf7dc751f57d8da86dc4b970e8475c96eff3d73ffe9380f25a0",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "MAR_1_botola-pro",
+    "season": "2026-27",
+    "date": "2026-11-30",
+    "home": "IR Tanger",
+    "away": "Hassania Agadir",
+    "expectedHomeGoals": 1.2063,
+    "expectedAwayGoals": 1.2305,
+    "baselineHomeGoals": 1.1357,
+    "baselineAwayGoals": 1.1661,
+    "probabilities": {
+      "home": 0.3571,
+      "draw": 0.2741,
+      "away": 0.3688,
+      "over25": 0.4399,
+      "btts": 0.496
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 4.8815,
+    "awayWeightedMatches": 6.5117,
+    "source": "open-matchday/fixture/MAR_1_botola-pro",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

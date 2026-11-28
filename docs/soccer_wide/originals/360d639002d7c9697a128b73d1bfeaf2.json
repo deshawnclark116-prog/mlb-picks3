@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "360d639002d7c9697a128b73d1bfeaf2",
+  "captured_at_utc": "2026-11-28T22:09:39.614Z",
+  "catalog_generated_at_utc": "2026-11-28T16:57:35Z",
+  "original_code_sha": "a6fcce5fcb5bceaac8bbc4fafbd7719698520e4c",
+  "source_results_sha256": "81b2e20d23c5003cc1bfdc999cc14404f9499482bc2e7d3fba10ff838065d9c3",
+  "source_fixtures_sha256": "d533313d2368cd11f5d4d7305316dd93e5b43eb11929e8392ea1692447eca09d",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BEL_2_challenger-pro-league",
+    "season": "2026-27",
+    "date": "2026-11-29",
+    "home": "Virton",
+    "away": "Dender",
+    "expectedHomeGoals": 1.653,
+    "expectedAwayGoals": 1.2717,
+    "baselineHomeGoals": 1.729,
+    "baselineAwayGoals": 1.274,
+    "probabilities": {
+      "home": 0.4635,
+      "draw": 0.2417,
+      "away": 0.2948,
+      "over25": 0.5597,
+      "btts": 0.5818
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.3277,
+    "awayWeightedMatches": 7.5123,
+    "source": "open-matchday/fixture/BEL_2_challenger-pro-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,13 +1,13 @@
 {
   "schema": "soccer-wide-firstseen-score-v1",
   "asofDateUTC": "2026-11-28",
-  "listedCompetitions": 75,
-  "sourceVerifiedCompetitions": 75,
-  "upcomingFixtures": 1373,
-  "upcomingQuantitativeForecasts": 1172,
-  "originallyFrozen": 875,
+  "listedCompetitions": 95,
+  "sourceVerifiedCompetitions": 95,
+  "upcomingFixtures": 1701,
+  "upcomingQuantitativeForecasts": 1479,
+  "originallyFrozen": 913,
   "graded": 515,
-  "ungraded": 360,
+  "ungraded": 398,
   "modelGoalMAE": 0.97718,
   "baselineGoalMAE": 0.99835,
   "model3wayBrier": 0.62152,
@@ -560,6 +560,34 @@
       "status": "INSUFFICIENT_HISTORY",
       "reason": "MINIMUM_45_LEAGUE_RESULTS_AND_FOUR_PER_TEAM",
       "pastResults": 240,
+      "upcomingFixtures": 0
+    },
+    {
+      "league": "USA_2_usl-championship",
+      "status": "INSUFFICIENT_HISTORY",
+      "reason": "MINIMUM_45_LEAGUE_RESULTS_AND_FOUR_PER_TEAM",
+      "pastResults": 390,
+      "upcomingFixtures": 0
+    },
+    {
+      "league": "IND_1_super-league",
+      "status": "INSUFFICIENT_HISTORY",
+      "reason": "MINIMUM_45_LEAGUE_RESULTS_AND_FOUR_PER_TEAM",
+      "pastResults": 35,
+      "upcomingFixtures": 21
+    },
+    {
+      "league": "IRE_1_premier-division",
+      "status": "INSUFFICIENT_HISTORY",
+      "reason": "MINIMUM_45_LEAGUE_RESULTS_AND_FOUR_PER_TEAM",
+      "pastResults": 108,
+      "upcomingFixtures": 0
+    },
+    {
+      "league": "ISL_1_besta-deild-karla",
+      "status": "INSUFFICIENT_HISTORY",
+      "reason": "MINIMUM_45_LEAGUE_RESULTS_AND_FOUR_PER_TEAM",
+      "pastResults": 106,
       "upcomingFixtures": 0
     }
   ]

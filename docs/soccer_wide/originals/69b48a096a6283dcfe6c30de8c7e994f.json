@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "69b48a096a6283dcfe6c30de8c7e994f",
+  "captured_at_utc": "2026-11-28T22:09:39.614Z",
+  "catalog_generated_at_utc": "2026-11-28T16:57:35Z",
+  "original_code_sha": "a6fcce5fcb5bceaac8bbc4fafbd7719698520e4c",
+  "source_results_sha256": "0e4321d2284757f0e81a52df94ae2220922eb4469125756169d5addb2b29da22",
+  "source_fixtures_sha256": "8df38ccafccce99675752fea70301445bfb594277b9c3271ee773c4834e2649e",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "CHI_1_primera-division",
+    "season": "2026-27",
+    "date": "2026-11-29",
+    "home": "Ñublense",
+    "away": "Cobresal",
+    "expectedHomeGoals": 1.6848,
+    "expectedAwayGoals": 1.2414,
+    "baselineHomeGoals": 1.6332,
+    "baselineAwayGoals": 1.1784,
+    "probabilities": {
+      "home": 0.4779,
+      "draw": 0.2399,
+      "away": 0.2822,
+      "over25": 0.5601,
+      "btts": 0.5791
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 13.9583,
+    "awayWeightedMatches": 13.9181,
+    "source": "open-matchday/fixture/CHI_1_primera-division",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

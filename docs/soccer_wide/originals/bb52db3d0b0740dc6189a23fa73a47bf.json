@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "bb52db3d0b0740dc6189a23fa73a47bf",
+  "captured_at_utc": "2026-11-28T22:09:39.614Z",
+  "catalog_generated_at_utc": "2026-11-28T16:57:35Z",
+  "original_code_sha": "a6fcce5fcb5bceaac8bbc4fafbd7719698520e4c",
+  "source_results_sha256": "28a1d5a6a7d82bae94288bfb226250fb78ebfcc39c93b7b8431e735337d0fd0b",
+  "source_fixtures_sha256": "03018184f3d0927e6ba74568df86adfd5cb27d74a2519454b414bdfb0c0f433a",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "THA_1_thai-league-1",
+    "season": "2026-27",
+    "date": "2026-11-29",
+    "home": "Ayutthaya Utd",
+    "away": "Rayong FC",
+    "expectedHomeGoals": 1.6642,
+    "expectedAwayGoals": 1.4369,
+    "baselineHomeGoals": 1.4954,
+    "baselineAwayGoals": 1.4343,
+    "probabilities": {
+      "home": 0.4307,
+      "draw": 0.2368,
+      "away": 0.3324,
+      "over25": 0.5991,
+      "btts": 0.618
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 6.2293,
+    "awayWeightedMatches": 6.4971,
+    "source": "open-matchday/fixture/THA_1_thai-league-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

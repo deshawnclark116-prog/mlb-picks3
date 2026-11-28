@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "e4532e7c845607be99525bb1065c04c8",
+  "captured_at_utc": "2026-11-28T22:09:39.614Z",
+  "catalog_generated_at_utc": "2026-11-28T16:57:35Z",
+  "original_code_sha": "a6fcce5fcb5bceaac8bbc4fafbd7719698520e4c",
+  "source_results_sha256": "28a1d5a6a7d82bae94288bfb226250fb78ebfcc39c93b7b8431e735337d0fd0b",
+  "source_fixtures_sha256": "03018184f3d0927e6ba74568df86adfd5cb27d74a2519454b414bdfb0c0f433a",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "THA_1_thai-league-1",
+    "season": "2026-27",
+    "date": "2026-11-29",
+    "home": "Sukhothai",
+    "away": "Bangkok Utd",
+    "expectedHomeGoals": 1.3578,
+    "expectedAwayGoals": 1.4956,
+    "baselineHomeGoals": 1.4954,
+    "baselineAwayGoals": 1.4343,
+    "probabilities": {
+      "home": 0.3443,
+      "draw": 0.2494,
+      "away": 0.4063,
+      "over25": 0.5432,
+      "btts": 0.5763
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 6.2007,
+    "awayWeightedMatches": 6.4994,
+    "source": "open-matchday/fixture/THA_1_thai-league-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

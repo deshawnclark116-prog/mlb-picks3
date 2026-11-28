@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "f867de66a72f4216f3f010f66c88f1f0",
+  "captured_at_utc": "2026-11-28T22:09:39.614Z",
+  "catalog_generated_at_utc": "2026-11-28T16:57:35Z",
+  "original_code_sha": "a6fcce5fcb5bceaac8bbc4fafbd7719698520e4c",
+  "source_results_sha256": "738db703af473d12f40b4462a251b0e8b89cb6bdeaff5071b863092e968826ea",
+  "source_fixtures_sha256": "ce3cb1859f7e38cbf8a14cdb9982a023ff945feb22e01839d67d30b3a393d808",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "TUR_2_1-lig",
+    "season": "2026-27",
+    "date": "2026-11-29",
+    "home": "Pendikspor",
+    "away": "Igdir FK",
+    "expectedHomeGoals": 1.3261,
+    "expectedAwayGoals": 1.3635,
+    "baselineHomeGoals": 1.4964,
+    "baselineAwayGoals": 1.3359,
+    "probabilities": {
+      "home": 0.362,
+      "draw": 0.2587,
+      "away": 0.3793,
+      "over25": 0.5038,
+      "btts": 0.5466
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 7.9152,
+    "awayWeightedMatches": 7.9057,
+    "source": "open-matchday/fixture/TUR_2_1-lig",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

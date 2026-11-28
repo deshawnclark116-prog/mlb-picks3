@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9745e069b3f8a67301b240f97f388a67",
+  "captured_at_utc": "2026-11-28T22:09:39.614Z",
+  "catalog_generated_at_utc": "2026-11-28T16:57:35Z",
+  "original_code_sha": "a6fcce5fcb5bceaac8bbc4fafbd7719698520e4c",
+  "source_results_sha256": "dfd6152c8017799e6aa7b65ad3ea296dc98bf3d92b26d5e4d2070c9d29a1efbf",
+  "source_fixtures_sha256": "b72b414ed5304fd3bc6165f398d5d5ae64eb9a990ddc5ec23fd47e652ff7fc33",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "HUN_1_nb-i",
+    "season": "2026-27",
+    "date": "2026-11-29",
+    "home": "Ferencvaros",
+    "away": "Zalaegerszegi",
+    "expectedHomeGoals": 1.829,
+    "expectedAwayGoals": 1.0696,
+    "baselineHomeGoals": 1.5614,
+    "baselineAwayGoals": 1.3103,
+    "probabilities": {
+      "home": 0.5515,
+      "draw": 0.2286,
+      "away": 0.22,
+      "over25": 0.5537,
+      "btts": 0.5514
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.484,
+    "awayWeightedMatches": 9.789,
+    "source": "open-matchday/fixture/HUN_1_nb-i",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

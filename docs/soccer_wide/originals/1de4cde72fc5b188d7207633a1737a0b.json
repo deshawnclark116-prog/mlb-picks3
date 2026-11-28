@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "1de4cde72fc5b188d7207633a1737a0b",
+  "captured_at_utc": "2026-11-28T22:09:39.614Z",
+  "catalog_generated_at_utc": "2026-11-28T16:57:35Z",
+  "original_code_sha": "a6fcce5fcb5bceaac8bbc4fafbd7719698520e4c",
+  "source_results_sha256": "1235621b73bf67c29d6cd134532df02817e84d9fdca682e0f62ca2bcede37a7a",
+  "source_fixtures_sha256": "795eeee8ac62b66040f0af5917426298e005acac6aa0bca6cdf2baeff332bb1d",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "IDN_1_liga-1",
+    "season": "2026-27",
+    "date": "2026-11-29",
+    "home": "Arema FC",
+    "away": "Persebaya",
+    "expectedHomeGoals": 1.5967,
+    "expectedAwayGoals": 1.0521,
+    "baselineHomeGoals": 1.6148,
+    "baselineAwayGoals": 1.135,
+    "probabilities": {
+      "home": 0.5001,
+      "draw": 0.2498,
+      "away": 0.2501,
+      "over25": 0.4937,
+      "btts": 0.519
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.816,
+    "awayWeightedMatches": 6.415,
+    "source": "open-matchday/fixture/IDN_1_liga-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

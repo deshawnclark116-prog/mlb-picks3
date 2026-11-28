@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "b2a9bd559818254933f6302ba57229f5",
+  "captured_at_utc": "2026-11-28T22:09:39.614Z",
+  "catalog_generated_at_utc": "2026-11-28T16:57:35Z",
+  "original_code_sha": "a6fcce5fcb5bceaac8bbc4fafbd7719698520e4c",
+  "source_results_sha256": "fa7f96ad5564a762d0b63e3ca3cde6e856d75a7b42815c18af6c4c33811f90cb",
+  "source_fixtures_sha256": "6667c211f948fad5155bb34f4eb03efaab5d13fb44f74e567c081f2ca5297fe1",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_2_liga-portugal-2",
+    "season": "2026-27",
+    "date": "2026-11-30",
+    "home": "Academica",
+    "away": "Torreense",
+    "expectedHomeGoals": 1.2758,
+    "expectedAwayGoals": 1.1507,
+    "baselineHomeGoals": 1.3493,
+    "baselineAwayGoals": 1.2063,
+    "probabilities": {
+      "home": 0.3931,
+      "draw": 0.2742,
+      "away": 0.3327,
+      "over25": 0.4372,
+      "btts": 0.4927
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.3815,
+    "awayWeightedMatches": 7.1117,
+    "source": "open-matchday/fixture/POR_2_liga-portugal-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}
