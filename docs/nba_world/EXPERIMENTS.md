@@ -81,3 +81,6 @@ Independent source parser validates exact pretip five positional starters by ros
 
 ## Lineup conditional result
 Run 46174066138: 142 evaluation games, zero confirmed pretip team lineups in first archives. With no confirmed lineup, augmented model Top4 404/568, Top10 928/1420 versus box 397/568 and 922/1420. This does NOT establish confirmed-lineup benefit. Diagnostic oracle uses actual starters on 262/284 teams: minutes MAE 4.8516 -> 4.4992, Top4 412/568, Top10 964/1420; unavailable future information, not deployable evidence. Source probe 46174066163 matched two games, four teams, zero confirmed, no retrieval errors. Predicted-lineup experiment freezes stage one on 2022-25 data and trains stage two using genuinely predicted starting fives from 2025-26 as-of features. No outcome starter labels in forecast state.
+
+## First live slate paired grading
+Grade the first immutable box, direct and later injury-shadow artifacts, verified by recorded SHA256. Shared reconciled final source per game, quarantine errors rather than invent outcomes, separate own-target and fixed-identical-event comparisons in both directions. No late forecast substitution. All comparisons remain research only.

@@ -1,0 +1,49 @@
+name: NBA WORLD first-slate immutable three-arm grading
+on:
+  push:
+    branches: [research/nba-world-cleanroom]
+    paths:
+      - 'nba_world/multi_grade.py'
+      - '.github/workflows/nba_world_multi_grade.yml'
+      - 'tests/test_nba_world_multi_grade.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install 'numpy>=1.26,<2.5' 'scikit-learn>=1.6,<1.9'
+          pip install 'torch>=2.6,<3' --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m unittest discover -s tests -p test_nba_world_multi_grade.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46171567847
+          name: nba-world-prospective-frozen-46171567847
+          path: /tmp/frozen/box
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46172117518
+          name: nba-world-direct-prospective-46172117518
+          path: /tmp/frozen/direct
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46173338702
+          name: nba-world-injury-shadow-46173338702
+          path: /tmp/frozen/injury
+      - run: python -u -m nba_world.multi_grade --root /tmp/frozen --out /tmp/nba_world_multi_grade.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-world-first-slate-grading-${{ github.run_id }}
+          path: /tmp/nba_world_multi_grade.json
+          retention-days: 90
