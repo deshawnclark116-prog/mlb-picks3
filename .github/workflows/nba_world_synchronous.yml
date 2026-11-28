@@ -1,0 +1,64 @@
+name: NBA WORLD synchronized four-arm prospective research
+on:
+  push:
+    branches: [research/nba-world-cleanroom]
+    paths:
+      - 'nba_world/synchronous.py'
+      - '.github/workflows/nba_world_synchronous.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: nba-world-synchronous-cohort
+  cancel-in-progress: false
+jobs:
+  forecast:
+    if: github.ref == 'refs/heads/research/nba-world-cleanroom'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/nba-world-cleanroom
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install 'numpy>=1.26,<2.5' 'scikit-learn>=1.6,<1.9' 'pyarrow>=18,<25'
+          pip install 'torch>=2.6,<3' --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46172117518
+          name: nba-world-direct-prospective-46172117518
+          path: /tmp/checkpoint
+      - run: python -u -m nba_world.fetch_history --years 2023 2024 2025 --out /tmp/nba_world_history
+      - run: |
+          python -u -m nba_world.synchronous \
+            --games /tmp/nba_world_history/world_games_2023.jsonl.gz \
+            --games /tmp/nba_world_history/world_games_2024.jsonl.gz \
+            --games /tmp/nba_world_history/world_games_2025.jsonl.gz \
+            --games nba/data/nba_v4_games_2025_26.jsonl.gz \
+            --games nba/data/nba_v4_games_2026_27.jsonl \
+            --checkpoint /tmp/checkpoint/nba_world_direct.joblib \
+            --box-checkpoint /tmp/nba_world_box.joblib \
+            --out /tmp/synchronous \
+            --ledger docs/nba_world/frozen
+          git add -- docs/nba_world/frozen/cohort_v1
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Archive first synchronized four-arm research cohort'
+            git push origin HEAD:refs/heads/research/nba-world-cleanroom
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-world-synchronized-${{ github.run_id }}
+          path: |
+            /tmp/synchronous
+            /tmp/nba_world_box.joblib
+          retention-days: 90
