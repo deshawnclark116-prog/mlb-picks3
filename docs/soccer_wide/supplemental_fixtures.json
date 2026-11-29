@@ -1,14 +1,14 @@
 {
   "schema": "supplemental-soccer-partial-fixtures-v1",
-  "generated_at_utc": "2026-11-28T20:30:31.334Z",
+  "generated_at_utc": "2026-11-29T20:50:47.762Z",
   "coverage": "FIVE_EXPLICIT_MISSING_LEAGUES_PARTIAL_NEXT_EVENT_ONLY",
   "competitions": [
     {
       "league": "NIC_1_primera",
       "name": "Nicaraguan Primera División",
       "providerLeagueId": "4806",
-      "status": "OK_NEXT_FIXTURE",
-      "count": 1
+      "status": "NO_NEXT_FIXTURE",
+      "count": 0
     },
     {
       "league": "COL_1_primera-a",
@@ -21,15 +21,15 @@
       "league": "CRI_1_primera",
       "name": "Costa Rican Primera División",
       "providerLeagueId": "4815",
-      "status": "OK_NEXT_FIXTURE",
-      "count": 1
+      "status": "NO_NEXT_FIXTURE",
+      "count": 0
     },
     {
       "league": "KOR_2_k-league",
       "name": "South Korean K2 League",
       "providerLeagueId": "4822",
-      "status": "OK_NEXT_FIXTURE",
-      "count": 1
+      "status": "NO_NEXT_FIXTURE",
+      "count": 0
     },
     {
       "league": "AUS_2_championship",
@@ -41,56 +41,17 @@
   ],
   "fixtures": [
     {
-      "id": "tsdb:2633542",
-      "league": "NIC_1_primera",
-      "season": "2026",
-      "date": "2026-11-28",
-      "home": "UNAN Managua",
-      "away": "Walter Ferretti",
-      "kickoffUtc": "2026-11-28T23:00:00Z",
-      "source": "THESPORTSDB_PUBLIC_NEXT_EVENT",
-      "providerStatus": "NS",
-      "coverage": "PARTIAL_NEXT_EVENT_ONLY",
-      "sourceCapturedAtUtc": "2026-11-28T20:30:31.334Z"
-    },
-    {
-      "id": "tsdb:2630936",
+      "id": "tsdb:2630937",
       "league": "COL_1_primera-a",
       "season": "2026",
       "date": "2026-11-29",
-      "home": "Independiente Santa Fe",
-      "away": "Atlético Nacional",
-      "kickoffUtc": "2026-11-29T00:30:00Z",
+      "home": "Independiente Medellín",
+      "away": "Once Caldas",
+      "kickoffUtc": "2026-11-29T23:30:00Z",
       "source": "THESPORTSDB_PUBLIC_NEXT_EVENT",
       "providerStatus": "NS",
       "coverage": "PARTIAL_NEXT_EVENT_ONLY",
-      "sourceCapturedAtUtc": "2026-11-28T20:30:31.334Z"
-    },
-    {
-      "id": "tsdb:2488699",
-      "league": "CRI_1_primera",
-      "season": "2026",
-      "date": "2026-11-29",
-      "home": "Deportivo Saprissa",
-      "away": "Inter de San Carlos",
-      "kickoffUtc": "2026-11-29T01:00:00Z",
-      "source": "THESPORTSDB_PUBLIC_NEXT_EVENT",
-      "providerStatus": "NS",
-      "coverage": "PARTIAL_NEXT_EVENT_ONLY",
-      "sourceCapturedAtUtc": "2026-11-28T20:30:31.334Z"
-    },
-    {
-      "id": "tsdb:2422303",
-      "league": "KOR_2_k-league",
-      "season": "2026",
-      "date": "2026-11-29",
-      "home": "Chungnam Asan",
-      "away": "Busan IPark",
-      "kickoffUtc": "2026-11-29T05:00:00Z",
-      "source": "THESPORTSDB_PUBLIC_NEXT_EVENT",
-      "providerStatus": "NS",
-      "coverage": "PARTIAL_NEXT_EVENT_ONLY",
-      "sourceCapturedAtUtc": "2026-11-28T20:30:31.334Z"
+      "sourceCapturedAtUtc": "2026-11-29T20:50:47.762Z"
     }
   ],
   "guardrails": {
