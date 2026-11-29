@@ -1,5 +1,5 @@
 {
-  "confirmed_teams": 0,
+  "confirmed_teams": 2,
   "dates_requested": [
     "20261128"
   ],
@@ -9,12 +9,14 @@
     "20261128"
   ],
   "http_errors_by_date": {},
-  "not_posted_teams": 6,
-  "observed_at_utc": "2026-11-29T00:35:35.324021+00:00",
+  "not_posted_teams": 4,
+  "observed_at_utc": "2026-11-29T00:43:41.211534+00:00",
   "post_tip_inferences": 0,
   "provider": "NBA_OFFICIAL_DAILY_LINEUPS",
   "reasons": {
-    "POSITIONAL_STARTERS_NOT_CONFIRMED": 6
+    "MATCHED_FIVE_CONFIRMED_POSITIONAL_STARTERS": 2,
+    "NBA_STARTER_UNMATCHED_OR_AMBIGUOUS_ESPN_ROSTER": 2,
+    "POSITIONAL_STARTERS_NOT_CONFIRMED": 2
   },
   "source_url": "https://stats.nba.com/js/data/leaders/00_daily_lineups_20261128.json"
 }
