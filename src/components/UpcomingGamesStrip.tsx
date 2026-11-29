@@ -40,31 +40,32 @@ export default function UpcomingGamesStrip({sport}:{sport:ScheduleSport}){
 
   return <section data-testid={'upcoming-games-'+sport.toLowerCase()}
     aria-label={sport+' independent upcoming schedule'}
-    className="shrink-0 border-b border-[#303030] bg-[#111] text-xs text-stone-200">
-    <div className="flex items-center gap-2 px-3 py-2">
-      <button type="button" aria-expanded={expanded}
-        onClick={()=>setExpanded(v=>!v)}
-        className="flex min-w-0 flex-1 items-center gap-2 text-left">
-        <span aria-hidden="true" className="text-[#00FF41]">{expanded?'▾':'▸'}</span>
-        <span className="min-w-0 truncate font-semibold">
-          {sport} UPCOMING GAMES
-        </span>
-        <span className="shrink-0 text-[11px] text-gray-400">
-          {loading?'Checking…':error?'Source unavailable':
-           data?.status==='PARTIAL_SOURCE'?
-             String(data.fixture_count)+' · partial':
-             String(data?.fixture_count??0)+' verified'}
-        </span>
-      </button>
-      <button type="button" title="Refresh upcoming sports schedule"
-        aria-label={'Refresh '+sport+' upcoming fixtures'}
-        onClick={()=>setRefresh(v=>v+1)}
-        className="shrink-0 rounded-lg border border-[#404040] px-2 py-1 text-gray-200">
-        <span aria-hidden="true">↻</span>
-      </button>
-    </div>
-    {expanded&&<div className="max-h-56 overflow-y-auto border-t border-[#303030] px-3 py-2 space-y-2"
-      data-testid={'upcoming-games-list-'+sport.toLowerCase()}>
+    className="shrink-0 border-b border-white/10 bg-[#0C1114] text-xs text-stone-200">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="flex items-center gap-2 py-2.5">
+        <button type="button" aria-expanded={expanded}
+          onClick={()=>setExpanded(v=>!v)}
+          className="flex min-w-0 flex-1 items-center gap-2 text-left cursor-pointer hover:text-white transition-colors">
+          <span aria-hidden="true" className="text-[#00FF41] font-mono">{expanded?'▾':'▸'}</span>
+          <span className="min-w-0 truncate font-bold text-xs uppercase tracking-wide">
+            {sport} UPCOMING GAMES
+          </span>
+          <span className="shrink-0 text-[11px] font-mono text-gray-400 bg-white/5 px-2 py-0.5 rounded border border-white/10">
+            {loading?'Checking…':error?'Source unavailable':
+             data?.status==='PARTIAL_SOURCE'?
+               String(data.fixture_count)+' · partial':
+               String(data?.fixture_count??0)+' verified'}
+          </span>
+        </button>
+        <button type="button" title="Refresh upcoming sports schedule"
+          aria-label={'Refresh '+sport+' upcoming fixtures'}
+          onClick={()=>setRefresh(v=>v+1)}
+          className="shrink-0 rounded-lg border border-white/10 bg-[#162024] hover:bg-[#1E2B31] px-2 py-1 text-gray-300 hover:text-white cursor-pointer transition-colors shadow-sm">
+          <span aria-hidden="true">↻</span>
+        </button>
+      </div>
+      {expanded&&<div className="max-h-56 overflow-y-auto border-t border-white/10 py-3 space-y-2"
+        data-testid={'upcoming-games-list-'+sport.toLowerCase()}>
       {error&&<p role="status" className="text-amber-200">{error}</p>}
       {loading&&<p className="text-gray-400">Checking independently scheduled games…</p>}
       {data&&<>
@@ -96,5 +97,6 @@ export default function UpcomingGamesStrip({sport}:{sport:ScheduleSport}){
         </p>}
       </>}
     </div>}
+    </div>
   </section>;
 }

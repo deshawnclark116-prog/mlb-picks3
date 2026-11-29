@@ -1,0 +1,125 @@
+name: NFL independent direct live pregame model and published forecasts
+on:
+  pull_request:
+    paths:
+      - nfl/**
+      - tests/test_nfl_independent.py
+      - tests/nflIndependent.test.ts
+      - server/nflIndependent.ts
+      - src/components/NflIndependentPanel.tsx
+      - src/components/NflTodayScreen.tsx
+      - server.ts
+      - .github/workflows/nfl_independent_live.yml
+  push:
+    branches: [main]
+    paths:
+      - nfl/**
+      - tests/test_nfl_independent.py
+      - tests/nflIndependent.test.ts
+      - server/nflIndependent.ts
+      - src/components/NflIndependentPanel.tsx
+      - src/components/NflTodayScreen.tsx
+      - server.ts
+      - .github/workflows/nfl_independent_live.yml
+  workflow_dispatch: {}
+  schedule:
+    # Run pregame updates Thu/Sun/Mon mornings & pre-kickoff windows
+    - cron: '15 16,17,20,23 * * 0,1,4'
+permissions:
+  contents: write
+concurrency:
+  group: nfl-independent-pregame-direct-live
+  cancel-in-progress: false
+jobs:
+  nfl-independent-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run NFL anti-leakage, injury blocking, and calibration unit tests
+        run: |
+          PYTHONPATH=. python -m unittest discover -s tests -p 'test_nfl_independent*.py' -v
+      - name: Generate pregame independent NFL projections
+        run: |
+          PYTHONPATH=. python -u -m nfl.nfl_independent_model \
+            --data-dir "$RUNNER_TEMP/nfl_data" \
+            --confidence-file docs/nfl_independent_live/calibration.json \
+            --out "$RUNNER_TEMP/nfl-independent-live.json" \
+            --archive "$RUNNER_TEMP/nfl-independent-first"
+      - name: Validate published NFL independent schema and constraints
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime
+          d = json.load(open(os.path.join(os.environ['RUNNER_TEMP'], 'nfl-independent-live.json')))
+          assert d['research_only'] is True and d['official_bets'] == 0
+          assert d['model_2025_validation_arm'] == 'direct_l1_gbdt'
+          assert d['model_version'] == 'nfl-independent-direct-l1-gbdt-v1'
+          assert d['prospective_calibration_verified'] is False
+          assert d['individual_starter_certified'] is False
+          assert d['no_sportsbook_probability'] is True
+          assert d['v2_stat_means_not_used_in_independent_model'] is True
+          assert d['games_forecast'] == len(d['games'])
+          for g in d['games']:
+              assert datetime.fromisoformat(g['forecast_at_utc']) < datetime.fromisoformat(g['kickoff_utc'])
+              assert g['rows_count'] == sum(len(p['predictions']) for p in g['players'])
+              for p in g['players']:
+                  assert p['active_or_starter_certified'] is False
+                  assert set(p['predictions']) == set(p['projection_accuracy_confidence'])
+          print('NFL_INDEPENDENT_VERIFIED', d['games_forecast'], d['players_forecast'], d['rows_forecast'])
+          PY
+      - name: Publish live forecasts and archive immutable first-seen per-game snapshots
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          mkdir -p docs/nfl_independent_live/first
+          cp "$RUNNER_TEMP/nfl-independent-live.json" docs/nfl_independent_live/latest.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d = json.loads(Path('docs/nfl_independent_live/latest.json').read_text())
+          for g in d['games']:
+              f = Path('docs/nfl_independent_live/first') / (g['game_id'] + '.json')
+              if f.exists():
+                  continue
+              snap = {**d, 'games': [g], 'games_forecast': 1, 'players_forecast': g['players_forecast'], 'rows_forecast': g['rows_count'], 'first_pre_kickoff_numerical_forecast': True}
+              f.write_text(json.dumps(snap, separators=(',', ':'), sort_keys=True) + '\n')
+          PY
+          git config user.name 'nfl-independent-research[bot]'
+          git config user.email 'nfl-independent-research[bot]@users.noreply.github.com'
+          git add -- docs/nfl_independent_live
+          if git diff --cached --quiet; then
+            echo 'No updated independent NFL forecast'
+            exit 0
+          fi
+          git commit -m 'NFL independent direct L1 GBDT: pregame player projections [skip ci]'
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort || true
+          done
+          exit 1
+
+  production-typescript-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build, lint, and run NFL independent TS tests
+        run: |
+          npm run build
+          npm run lint
+          node --import tsx --test tests/nflIndependent.test.ts

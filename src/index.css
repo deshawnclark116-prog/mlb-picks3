@@ -10,10 +10,10 @@
 html, body, #root {
   margin: 0;
   padding: 0;
-  height: 100%;
+  min-height: 100%;
   width: 100%;
-  overflow: hidden;
-  background-color: #050505;
+  background-color: #070B0E;
+  color: #F1F5F9;
 }
 /* On mobile WebViews the NFL projections are a nested scroll region inside
  * the fixed-size app frame. Keep scroll ownership in that region rather than

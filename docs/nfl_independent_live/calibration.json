@@ -1,0 +1,202 @@
+{
+  "schema": "NFL_INDEPENDENT_PREDICTION_ACCURACY_VALIDATION_2025_V1",
+  "model_head": "nfl-independent-direct-l1-gbdt-v1",
+  "trained_through": "2024-season",
+  "validation_from": "2025-09-01",
+  "validation_through": "2026-01-10",
+  "fixed_error_window": {
+    "rushing_yards": 10.0,
+    "receiving_yards": 10.0,
+    "receptions": 1.0,
+    "passing_yards": 25.0
+  },
+  "prediction_bin_boundaries": {
+    "rushing_yards": [
+      15.0,
+      35.0,
+      60.0
+    ],
+    "receiving_yards": [
+      15.0,
+      35.0,
+      55.0
+    ],
+    "receptions": [
+      1.5,
+      3.0,
+      5.0
+    ],
+    "passing_yards": [
+      180.0,
+      225.0,
+      260.0
+    ]
+  },
+  "conditional_on_actually_playing": true,
+  "not_an_over_under_probability": true,
+  "not_a_bookmaker_line": true,
+  "prospectively_calibrated_2026": false,
+  "eligible_for_official_bets": false,
+  "markets": {
+    "rushing_yards": {
+      "training_player_games": 9830,
+      "validation_player_games": 1696,
+      "validation_within_window": 751,
+      "played_player_overall_accuracy_rate": 0.442807,
+      "validation_mae": 18.6749,
+      "baseline_recent3_mae": 21.2345,
+      "validation_overproject_rate": 0.2376,
+      "baseline_overproject_rate": 0.3691,
+      "confidence_by_projected_median_bin": {
+        "0": {
+          "n": 647,
+          "within_window_count": 425,
+          "original_predicted_median_bin_n": 647,
+          "calibration_pool": "ORIGINAL_PREDICTION_RANGE",
+          "conditional_accuracy_estimate": 0.633321
+        },
+        "1": {
+          "n": 488,
+          "within_window_count": 181,
+          "original_predicted_median_bin_n": 488,
+          "calibration_pool": "ORIGINAL_PREDICTION_RANGE",
+          "conditional_accuracy_estimate": 0.381029
+        },
+        "2": {
+          "n": 342,
+          "within_window_count": 88,
+          "original_predicted_median_bin_n": 342,
+          "calibration_pool": "ORIGINAL_PREDICTION_RANGE",
+          "conditional_accuracy_estimate": 0.292475
+        },
+        "3": {
+          "n": 219,
+          "within_window_count": 57,
+          "original_predicted_median_bin_n": 219,
+          "calibration_pool": "ORIGINAL_PREDICTION_RANGE",
+          "conditional_accuracy_estimate": 0.309112
+        }
+      }
+    },
+    "receiving_yards": {
+      "training_player_games": 23827,
+      "validation_player_games": 4132,
+      "validation_within_window": 1828,
+      "played_player_overall_accuracy_rate": 0.442401,
+      "validation_mae": 17.4157,
+      "baseline_recent3_mae": 19.8773,
+      "validation_overproject_rate": 0.2488,
+      "baseline_overproject_rate": 0.3606,
+      "confidence_by_projected_median_bin": {
+        "0": {
+          "n": 1838,
+          "within_window_count": 1160,
+          "original_predicted_median_bin_n": 1838,
+          "calibration_pool": "ORIGINAL_PREDICTION_RANGE",
+          "conditional_accuracy_estimate": 0.623249
+        },
+        "1": {
+          "n": 1294,
+          "within_window_count": 437,
+          "original_predicted_median_bin_n": 1294,
+          "calibration_pool": "ORIGINAL_PREDICTION_RANGE",
+          "conditional_accuracy_estimate": 0.343808
+        },
+        "2": {
+          "n": 654,
+          "within_window_count": 171,
+          "original_predicted_median_bin_n": 654,
+          "calibration_pool": "ORIGINAL_PREDICTION_RANGE",
+          "conditional_accuracy_estimate": 0.281188
+        },
+        "3": {
+          "n": 346,
+          "within_window_count": 60,
+          "original_predicted_median_bin_n": 346,
+          "calibration_pool": "ORIGINAL_PREDICTION_RANGE",
+          "conditional_accuracy_estimate": 0.223925
+        }
+      }
+    },
+    "receptions": {
+      "training_player_games": 23827,
+      "validation_player_games": 4132,
+      "validation_within_window": 1920,
+      "played_player_overall_accuracy_rate": 0.464666,
+      "validation_mae": 1.335,
+      "baseline_recent3_mae": 1.4783,
+      "validation_overproject_rate": 0.2803,
+      "baseline_overproject_rate": 0.3645,
+      "confidence_by_projected_median_bin": {
+        "0": {
+          "n": 1442,
+          "within_window_count": 844,
+          "original_predicted_median_bin_n": 1442,
+          "calibration_pool": "ORIGINAL_PREDICTION_RANGE",
+          "conditional_accuracy_estimate": 0.578957
+        },
+        "1": {
+          "n": 1495,
+          "within_window_count": 671,
+          "original_predicted_median_bin_n": 1495,
+          "calibration_pool": "ORIGINAL_PREDICTION_RANGE",
+          "conditional_accuracy_estimate": 0.449634
+        },
+        "2": {
+          "n": 977,
+          "within_window_count": 341,
+          "original_predicted_median_bin_n": 977,
+          "calibration_pool": "ORIGINAL_PREDICTION_RANGE",
+          "conditional_accuracy_estimate": 0.35778
+        },
+        "3": {
+          "n": 218,
+          "within_window_count": 64,
+          "original_predicted_median_bin_n": 218,
+          "calibration_pool": "ORIGINAL_PREDICTION_RANGE",
+          "conditional_accuracy_estimate": 0.339508
+        }
+      }
+    },
+    "passing_yards": {
+      "training_player_games": 3303,
+      "validation_player_games": 594,
+      "validation_within_window": 167,
+      "played_player_overall_accuracy_rate": 0.281145,
+      "validation_mae": 61.5439,
+      "baseline_recent3_mae": 73.6338,
+      "validation_overproject_rate": 0.4192,
+      "baseline_overproject_rate": 0.4495,
+      "confidence_by_projected_median_bin": {
+        "0": {
+          "n": 93,
+          "within_window_count": 26,
+          "original_predicted_median_bin_n": 93,
+          "calibration_pool": "ORIGINAL_PREDICTION_RANGE",
+          "conditional_accuracy_estimate": 0.280298
+        },
+        "1": {
+          "n": 236,
+          "within_window_count": 66,
+          "original_predicted_median_bin_n": 236,
+          "calibration_pool": "ORIGINAL_PREDICTION_RANGE",
+          "conditional_accuracy_estimate": 0.280037
+        },
+        "2": {
+          "n": 224,
+          "within_window_count": 59,
+          "original_predicted_median_bin_n": 224,
+          "calibration_pool": "ORIGINAL_PREDICTION_RANGE",
+          "conditional_accuracy_estimate": 0.268064
+        },
+        "3": {
+          "n": 41,
+          "within_window_count": 16,
+          "original_predicted_median_bin_n": 41,
+          "calibration_pool": "ORIGINAL_PREDICTION_RANGE",
+          "conditional_accuracy_estimate": 0.318112
+        }
+      }
+    }
+  }
+}

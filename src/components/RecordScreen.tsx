@@ -65,31 +65,37 @@ export default function RecordScreen({
   });
 
   return (
-    <div id="record-screen-wrapper" className="flex flex-col h-full bg-[#0D0D0D] text-[#E0E0E0] overflow-hidden">
+    <div id="record-screen-wrapper" className="flex flex-col min-h-full bg-[#0B0E10] text-[#E0E0E0]">
       {/* Header Segment */}
-      <div id="record-header" className="pt-8 px-6 pb-4 bg-[#0A0A0A] border-b border-[#1A1A1A]">
-        <div className="flex items-center justify-between">
+      <div id="record-header" className="py-4 px-4 sm:px-6 md:px-8 bg-[#0D1216] border-b border-white/10">
+        <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-black tracking-tighter text-white uppercase font-sans">
-              Neural <span className="text-[#00FF41]">Record</span>
-            </h1>
-            <p className="text-[9px] text-gray-500 uppercase tracking-widest mt-0.5 font-mono">
-              Overnight Settled Prop Slates
+            <div className="flex items-center gap-2.5">
+              <h1 className="text-2xl font-black tracking-tight text-white uppercase font-sans">
+                Model <span className="text-[#00FF41]">Record</span>
+              </h1>
+              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                VERIFIED SETTLEMENTS
+              </span>
+            </div>
+            <p className="text-[10px] text-gray-400 uppercase tracking-widest mt-1 font-mono">
+              Overnight Settled Prop Slates & Accuracy Ledgers
             </p>
           </div>
           <button 
             id="record-refresh-btn"
             onClick={handleManualRefresh}
             disabled={loading || isRefreshing}
-            className="p-1.5 rounded-lg bg-[#141414] hover:bg-[#1A1A1A] border border-[#222] text-gray-400 hover:text-[#00FF41] cursor-pointer transition-colors"
+            className="p-2 rounded-xl bg-[#161D20] hover:bg-[#1E262A] border border-white/10 text-gray-400 hover:text-[#00FF41] cursor-pointer transition-colors shadow-sm"
+            title="Refresh record"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${(loading || isRefreshing) ? "animate-spin text-[#00FF41]" : ""}`} />
+            <RefreshCw className={`w-4 h-4 ${(loading || isRefreshing) ? "animate-spin text-[#00FF41]" : ""}`} />
           </button>
         </div>
       </div>
 
       {/* Main content scroll context */}
-      <div id="record-scroll-area" className="flex-1 overflow-y-auto px-4 py-4 space-y-4 pb-28 no-scrollbar">
+      <div id="record-scroll-area" className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 md:px-8 py-6 space-y-6 pb-24">
         
         {loading && !recordData ? (
           <div id="record-loading-box" className="flex flex-col items-center justify-center py-20 space-y-3">
@@ -111,48 +117,43 @@ export default function RecordScreen({
             </button>
           </div>
         ) : (
-          <div id="record-dashboard-canvas" className="space-y-4">
+          <div id="record-dashboard-canvas" className="space-y-6">
             
-            {/* Top Scoreboard: overall record & hit rate */}
-            <motion.div 
-              id="overall-scoreboard-banner"
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="relative p-5 rounded-3xl bg-radial from-[#141414] to-[#0D0D0D] bg-[#141414] border border-[#1F1F1F] shadow-xl overflow-hidden flex items-center justify-between"
-            >
-              <div className="space-y-1 z-10">
-                <span className="text-[9px] uppercase font-mono tracking-widest text-[#555] font-black">Consolidated Standing</span>
-                <div className="flex items-baseline gap-2">
-                  <span className="text-4xl font-mono font-black text-white leading-none tracking-tight">
-                    {summary.hits}W
-                  </span>
-                  <span className="text-xl font-mono text-gray-600 font-bold">-</span>
-                  <span className="text-4xl font-mono font-black text-red-500 leading-none tracking-tight">
-                    {summary.misses}L
+            {/* Top Dashboard: Scoreboard & Breakdown Pods */}
+            <div id="breakdowns-grid" className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              
+              {/* Overall Scoreboard Banner */}
+              <motion.div 
+                id="overall-scoreboard-banner"
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="relative p-5 rounded-2xl bg-[#161D20] border border-white/10 shadow-lg overflow-hidden flex flex-col justify-between"
+              >
+                <div className="space-y-1.5 z-10">
+                  <span className="text-[10px] uppercase font-mono tracking-widest text-gray-400 font-bold">Consolidated Standing</span>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-4xl font-mono font-black text-white leading-none tracking-tight">
+                      {summary.hits}W
+                    </span>
+                    <span className="text-xl font-mono text-gray-600 font-bold">-</span>
+                    <span className="text-4xl font-mono font-black text-rose-500 leading-none tracking-tight">
+                      {summary.misses}L
+                    </span>
+                  </div>
+                  <p className="text-[11px] font-mono text-gray-400">
+                    Total Slates Polled: <strong className="text-white font-bold">{summary.total}</strong>
+                  </p>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between z-10">
+                  <span className="text-[10px] uppercase font-mono tracking-widest text-gray-400 font-bold">Hit Rate</span>
+                  <span className="text-3xl font-mono font-black text-[#00FF41] leading-none drop-shadow-[0_0_12px_rgba(0,255,65,0.15)]">
+                    {formatPercent(summary.hit_rate / 100)}
                   </span>
                 </div>
-                <p className="text-[10px] font-mono text-gray-400">
-                  Total Slates Polled: <strong className="text-white font-bold">{summary.total}</strong>
-                </p>
-              </div>
 
-              {/* Huge dynamic accuracy rate display */}
-              <div className="text-right z-10 flex flex-col items-end">
-                <span className="text-[9px] uppercase font-mono tracking-widest text-[#555] font-black">Hit Rate</span>
-                <span className="text-4xl font-mono font-black text-[#00FF41] leading-none drop-shadow-[0_0_12px_rgba(0,255,65,0.15)]">
-                  {formatPercent(summary.hit_rate / 100)}
-                </span>
-                <span className="text-[9px] font-mono font-bold text-gray-500 mt-1 uppercase tracking-tight">
-                  verified win fraction
-                </span>
-              </div>
-
-              {/* Styled background abstract decorative element */}
-              <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-[#00FF41]/4 to-transparent pointer-events-none" />
-            </motion.div>
-
-            {/* Side-by-side Breakdowns */}
-            <div id="breakdowns-grid" className="grid grid-cols-2 gap-4">
+                <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-[#00FF41]/5 to-transparent pointer-events-none" />
+              </motion.div>
               
               {/* Card 1: By Prop Type */}
               <motion.div 
@@ -160,37 +161,37 @@ export default function RecordScreen({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.22, delay: 0.05 }}
-                className="p-4 rounded-3xl bg-[#141414] border border-[#1F1F1F] flex flex-col justify-between"
+                className="p-5 rounded-2xl bg-[#161D20] border border-white/10 shadow-lg flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center gap-1.5 mb-2.5">
-                    <TrendingUp className="w-3.5 h-3.5 text-[#00FF41]" />
-                    <span className="text-[9.5px] uppercase font-mono tracking-wider text-white font-black">By Prop Tag</span>
+                  <div className="flex items-center gap-2 mb-3">
+                    <TrendingUp className="w-4 h-4 text-[#00FF41]" />
+                    <span className="text-[10px] uppercase font-mono tracking-wider text-white font-bold">By Prop Tag</span>
                   </div>
                   
                   {Object.keys(byProp).length === 0 ? (
-                    <p className="text-[10px] font-semibold text-gray-500 mt-2 font-mono uppercase tracking-wide">None Computed</p>
+                    <p className="text-xs font-semibold text-gray-500 mt-2 font-mono uppercase tracking-wide">None Computed</p>
                   ) : (
-                    <div className="space-y-2 mt-1">
+                    <div className="space-y-2.5 mt-1">
                       {Object.entries(byProp).map(([propKey, value]) => (
-                        <div key={propKey} className="border-b border-[#1F1F1F]/60 pb-1.5 last:border-0 last:pb-0">
-                          <div className="flex justify-between items-center text-[10px]">
-                            <span className="text-gray-400 truncate max-w-[95px]" title={formatPropName(propKey)}>
+                        <div key={propKey} className="border-b border-white/5 pb-2 last:border-0 last:pb-0">
+                          <div className="flex justify-between items-center text-xs">
+                            <span className="text-gray-300 font-medium truncate max-w-[130px]" title={formatPropName(propKey)}>
                               {formatPropName(propKey)}
                             </span>
-                            <span className="font-mono text-gray-400">
+                            <span className="font-mono text-gray-400 font-semibold">
                               {value.hits}/{value.total}
                             </span>
                           </div>
                           {/* Mini micro visual loader bar */}
                           <div className="flex items-center justify-between gap-2 mt-1">
-                            <div className="flex-1 h-1 bg-[#1A1A1A] rounded-full overflow-hidden">
+                            <div className="flex-1 h-1.5 bg-[#0F1416] rounded-full overflow-hidden">
                               <div 
                                 className="h-full bg-[#00FF41] rounded-full" 
                                 style={{ width: `${Math.min(100, Math.max(0, value.hit_rate))}%` }} 
                               />
                             </div>
-                            <span className="text-[9px] font-mono font-bold text-[#00FF41] shrink-0">
+                            <span className="text-[10px] font-mono font-bold text-[#00FF41] shrink-0">
                               {formatPercent(value.hit_rate / 100)}
                             </span>
                           </div>
@@ -207,39 +208,39 @@ export default function RecordScreen({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.22, delay: 0.1 }}
-                className="p-4 rounded-3xl bg-[#141414] border border-[#1F1F1F] flex flex-col justify-between"
+                className="p-5 rounded-2xl bg-[#161D20] border border-white/10 shadow-lg flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center gap-1.5 mb-2.5">
-                    <Award className="w-3.5 h-3.5 text-[#00FF41]" />
-                    <span className="text-[9.5px] uppercase font-mono tracking-wider text-white font-black">Confidence</span>
+                  <div className="flex items-center gap-2 mb-3">
+                    <Award className="w-4 h-4 text-[#00FF41]" />
+                    <span className="text-[10px] uppercase font-mono tracking-wider text-white font-bold">Confidence Tier</span>
                   </div>
                   
                   {Object.keys(byConfidence).length === 0 ? (
-                    <p className="text-[10px] font-semibold text-gray-500 mt-2 font-mono uppercase tracking-wide">None Computed</p>
+                    <p className="text-xs font-semibold text-gray-500 mt-2 font-mono uppercase tracking-wide">None Computed</p>
                   ) : (
-                    <div className="space-y-2 mt-1">
+                    <div className="space-y-2.5 mt-1">
                       {Object.entries(byConfidence).map(([confKey, value]) => {
                         const scoreColor = confKey === "HIGH" ? "text-emerald-400" : confKey === "MEDIUM" ? "text-amber-400" : "text-sky-400";
                         return (
-                          <div key={confKey} className="border-b border-[#1F1F1F]/60 pb-1.5 last:border-0 last:pb-0">
-                            <div className="flex justify-between items-center text-[10px]">
-                              <span className={`font-bold ${scoreColor} font-mono text-[9px]`}>
+                          <div key={confKey} className="border-b border-white/5 pb-2 last:border-0 last:pb-0">
+                            <div className="flex justify-between items-center text-xs">
+                              <span className={`font-bold ${scoreColor} font-mono text-[10px]`}>
                                 {confKey}
                               </span>
-                              <span className="font-mono text-gray-400">
+                              <span className="font-mono text-gray-400 font-semibold">
                                 {value.hits}/{value.total}
                               </span>
                             </div>
                             {/* Mini micro visual loader bar */}
                             <div className="flex items-center justify-between gap-2 mt-1">
-                              <div className="flex-1 h-1 bg-[#1A1A1A] rounded-full overflow-hidden">
+                              <div className="flex-1 h-1.5 bg-[#0F1416] rounded-full overflow-hidden">
                                 <div 
                                   className="h-full bg-[#00FF41] rounded-full" 
                                   style={{ width: `${Math.min(100, Math.max(0, value.hit_rate))}%` }} 
                                 />
                               </div>
-                              <span className="text-[9px] font-mono font-bold text-[#00FF41] shrink-0">
+                              <span className="text-[10px] font-mono font-bold text-[#00FF41] shrink-0">
                                 {formatPercent(value.hit_rate / 100)}
                               </span>
                             </div>
@@ -254,7 +255,7 @@ export default function RecordScreen({
             </div>
 
             {/* Individual Records Scroll List Header */}
-            <div id="results-sections-ledger" className="space-y-3 pt-2">
+            <div id="results-sections-ledger" className="space-y-4 pt-2">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-xs font-bold text-white uppercase tracking-wider font-mono">Individual Graded Slates</h3>
@@ -316,7 +317,7 @@ export default function RecordScreen({
                   <p className="text-xs text-gray-400 font-mono">No matching graded records found</p>
                 </div>
               ) : (
-                <div id="individual-results-ledger" className="space-y-2.5">
+                <div id="individual-results-ledger" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   <AnimatePresence mode="popLayout">
                     {filteredResults.map((res, index) => {
                       const isHit = res.result === "hit";
@@ -332,55 +333,55 @@ export default function RecordScreen({
                           initial={{ opacity: 0, y: 8 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ duration: 0.18, delay: Math.min(index * 0.02, 0.2) }}
-                          className={`p-4 rounded-3xl border bg-[#141414] shadow flex flex-col gap-3 transition-all ${
+                          className={`p-5 rounded-2xl border bg-[#161D20] shadow-md flex flex-col justify-between gap-4 transition-all hover:border-white/20 ${
                             isHit 
-                              ? "border-[#00FF41]/20 shadow-[#00FF41]/2" 
-                              : "border-red-500/10"
+                              ? "border-emerald-500/30 hover:border-emerald-500/50" 
+                              : "border-rose-500/25 hover:border-rose-500/40"
                           }`}
                         >
-                          <div className="flex justify-between items-start">
-                            <div>
-                              <h4 className="text-sm font-bold text-white tracking-tight">{res.player}</h4>
-                              <p className="text-[10px] text-gray-400 mt-0.5">
-                                {formatPropName(res.prop_type)} • <span className="text-white font-semibold italic">{res.pick}</span>
+                          <div className="flex justify-between items-start gap-2">
+                            <div className="min-w-0">
+                              <h4 className="text-base font-bold text-white tracking-tight truncate">{res.player}</h4>
+                              <p className="text-[11px] text-gray-400 mt-0.5">
+                                {formatPropName(res.prop_type)} • <span className="text-white font-semibold">{res.pick}</span>
                               </p>
                             </div>
 
                             {/* Status Chip */}
-                            <span className={`text-[9px] font-bold font-mono px-2 py-0.5 rounded uppercase tracking-wider ${
+                            <span className={`text-[10px] font-bold font-mono px-2.5 py-1 rounded-md uppercase tracking-wider shrink-0 ${
                               isHit 
-                                ? "bg-[#00FF41]/10 text-[#00FF41] border border-[#00FF41]/20" 
-                                : "bg-red-500/10 text-red-400 border border-red-500/20"
+                                ? "bg-emerald-500/15 text-[#00FF41] border border-emerald-500/30" 
+                                : "bg-rose-500/15 text-rose-400 border border-rose-500/30"
                             }`}>
                               {res.result.toUpperCase()}
                             </span>
                           </div>
 
-                          <div className="grid grid-cols-3 gap-2 border-t border-[#1F1F1F]/70 pt-2.5 text-center">
+                          <div className="grid grid-cols-3 gap-2 bg-[#0F1416] p-3 rounded-xl border border-white/5 text-center">
                             <div>
-                              <span className="text-[8px] uppercase font-mono text-gray-500 block">Projected</span>
-                              <span className="text-xs font-mono font-medium text-white">
+                              <span className="text-[9px] uppercase font-mono text-gray-400 font-bold block">Projected</span>
+                              <span className="text-lg font-mono font-black text-white">
                                 {res.projected !== undefined && res.projected !== null ? res.projected.toFixed(2) : "N/A"}
                               </span>
                             </div>
                             <div>
-                              <span className="text-[8px] uppercase font-mono text-gray-500 block">Actual</span>
-                              <span className={`text-xs font-mono font-bold ${isHit ? 'text-[#00FF41]' : 'text-red-400'}`}>
+                              <span className="text-[9px] uppercase font-mono text-gray-400 font-bold block">Actual</span>
+                              <span className={`text-lg font-mono font-black ${isHit ? 'text-[#00FF41]' : 'text-rose-400'}`}>
                                 {res.actual !== undefined && res.actual !== null ? res.actual.toFixed(2) : "N/A"}
                               </span>
                             </div>
                             <div>
-                              <span className="text-[8px] uppercase font-mono text-gray-500 block">Value Edge</span>
-                              <span className="text-xs font-mono font-semibold text-[#00FF41]">
+                              <span className="text-[9px] uppercase font-mono text-gray-400 font-bold block">Edge</span>
+                              <span className="text-base font-mono font-black text-[#00FF41]">
                                 {res.value_edge !== undefined && res.value_edge !== null ? `+${edgeValue.toFixed(1)}%` : "N/A"}
                               </span>
                             </div>
                           </div>
 
-                          <div className="flex items-center justify-between text-[8px] font-mono text-gray-500 border-t border-[#1F1F1F]/40 pt-2">
+                          <div className="flex items-center justify-between text-[10px] font-mono text-gray-400 border-t border-white/5 pt-2">
                             <span>{res.date}</span>
-                            <span className="flex items-center gap-1">
-                              Confidence: <span className={`font-semibold uppercase ${scoreColor}`}>{res.confidence}</span>
+                            <span className="flex items-center gap-1.5">
+                              Confidence: <span className={`font-bold uppercase ${scoreColor}`}>{res.confidence}</span>
                             </span>
                           </div>
                         </motion.div>

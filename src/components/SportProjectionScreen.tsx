@@ -25,9 +25,9 @@ const pct = (v: unknown) => typeof v === "number" && Number.isFinite(v) ? (v * 1
 const title = (s: string) => s.replaceAll("_", " ").replace(/\b\w/g, c => c.toUpperCase());
 
 function NumberCell({ label, value }: { label: string; value: string }) {
-  return <div className="min-w-0 rounded-lg border border-[#262626] bg-[#101010] p-2">
-    <div className="text-[9px] uppercase text-gray-500">{label}</div>
-    <div className="text-sm font-bold text-stone-100 break-words">{value}</div>
+  return <div className="min-w-0 rounded-xl border border-white/10 bg-[#12181A] p-2.5">
+    <div className="text-[10px] font-bold uppercase tracking-wider text-gray-400 font-mono">{label}</div>
+    <div className="text-sm font-black text-white font-mono break-words mt-0.5">{value}</div>
   </div>;
 }
 
@@ -39,30 +39,33 @@ function CfbModelRows({ doc, query, market, limit }: {
     && (market === "ALL" || r.market === market)
   ).sort((a,b) => a.kickoff_utc.localeCompare(b.kickoff_utc)), [doc,query,market]);
   return <>
-    <div className="text-[11px] text-gray-400 py-2">{rows.length} original pregame statistical estimates, {doc.monte_carlo_count} with separate simulated distributions</div>
+    <div className="text-xs font-medium text-gray-400 py-2">{rows.length} original pregame statistical estimates, {doc.monte_carlo_count} with separate simulated distributions</div>
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
     {rows.slice(0, limit).map(r => {
       const mc = r.monte_carlo;
       const value = mc?.mean ?? r.baseline.mean;
-      return <article key={r.game_id + "|" + r.player_id + "|" + r.market} className="rounded-2xl border border-[#292929] bg-[#171717] p-4 space-y-3">
-        <div className="flex justify-between gap-2">
-          <div><div className="font-bold text-stone-100">{r.player}</div>
-            <div className="text-[11px] text-gray-400">{r.team} vs {r.opponent}</div>
-            <div className="text-[11px] text-gray-500">{title(r.market)} · {r.kickoff_utc.slice(0,10)}</div>
+      return <article key={r.game_id + "|" + r.player_id + "|" + r.market} className="rounded-2xl border border-white/10 bg-[#161D20] p-4.5 space-y-3.5 shadow-md">
+        <div className="flex justify-between items-start gap-2">
+          <div>
+            <div className="text-lg font-black text-white tracking-tight">{r.player}</div>
+            <div className="text-xs text-gray-400 font-medium">{r.team} vs {r.opponent}</div>
+            <div className="text-xs text-gray-400 font-mono mt-0.5">{title(r.market)} · {r.kickoff_utc.slice(0,10)}</div>
           </div>
-          <div className="text-[10px] text-amber-300 text-right shrink-0">{mc ? "UNCALIBRATED MC" : "3-GAME BASELINE"}</div>
+          <div className="text-xs font-mono font-bold text-amber-300 text-right shrink-0 rounded-md bg-amber-400/10 border border-amber-400/20 px-2 py-1">{mc ? "UNCALIBRATED MC" : "3-GAME BASELINE"}</div>
         </div>
-        <div className="bg-[#0D0D0D] rounded-xl p-3 text-center">
-          <div className="text-[10px] tracking-widest text-gray-400 uppercase">Estimated {title(r.market)}</div>
-          <div className="text-3xl font-black text-[#00FF41]">{n(value)} <span className="text-sm font-medium text-gray-400">{r.unit}</span></div>
+        <div className="bg-gradient-to-br from-[#102419] to-[#0c1811] rounded-2xl border border-[#79FF48]/30 p-4 text-center shadow-sm">
+          <div className="text-xs tracking-wider text-emerald-400 uppercase font-mono font-bold">Estimated {title(r.market)}</div>
+          <div className="text-3xl sm:text-4xl font-black text-[#00FF41] font-mono tabular-nums tracking-tight mt-1">{n(value)} <span className="text-base font-bold text-gray-400">{r.unit}</span></div>
         </div>
         <div className="grid grid-cols-3 gap-2">
           <NumberCell label="Prior 3 Avg" value={n(r.baseline.mean)} />
           <NumberCell label={mc ? "MC Median" : "Prior Median"} value={n(mc?.median ?? r.baseline.median)} />
           <NumberCell label={mc ? "MC P10–P90" : "Prior Games"} value={mc ? n(mc.p10) + "–" + n(mc.p90) : r.baseline.last_three.map(n).join(", ")} />
         </div>
-        <div className="text-[10px] text-gray-500">Prior actual totals: {r.baseline.last_three.map(n).join(" · ")}{mc ? " · " + mc.n_simulations.toLocaleString() + " simulated outcomes" : ""}</div>
+        <div className="text-xs text-gray-400">Prior actual totals: <span className="text-gray-200 font-mono font-semibold">{r.baseline.last_three.map(n).join(" · ")}</span>{mc ? " · " + mc.n_simulations.toLocaleString() + " simulated outcomes" : ""}</div>
       </article>;
     })}
+    </div>
     {rows.length === 0 && <div className="text-sm text-amber-300">No qualifying player-stat estimates match your filters.</div>}
     {rows.length > limit && <div className="text-xs text-gray-500">Showing first {limit} of {rows.length} rows. Narrow your search to find a player.</div>}
   </>;
@@ -78,15 +81,16 @@ function NhlModelRows({ doc, query, horizon, date, limit }: {
     (!query || (String(get(r,"player")) + " " + String(get(r,"team")) + " " + String(get(r,"opponent"))).toLowerCase().includes(query))
   ), [doc,horizon,date,query,fields]);
   return <>
-    <div className="text-[11px] text-gray-400 py-2">{rows.length} historically recorded {horizon} player-shot projections</div>
-    {rows.slice(0,limit).map((r,i) => <article key={String(get(r,"game_id")) + "|" + String(get(r,"player_id")) + "|" + horizon + "|" + i} className="rounded-2xl border border-[#292929] bg-[#171717] p-4 space-y-3">
+    <div className="text-xs font-medium text-gray-400 py-2">{rows.length} historically recorded {horizon} player-shot projections</div>
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    {rows.slice(0,limit).map((r,i) => <article key={String(get(r,"game_id")) + "|" + String(get(r,"player_id")) + "|" + horizon + "|" + i} className="rounded-2xl border border-white/10 bg-[#161D20] p-4.5 space-y-3.5 shadow-md">
       <div>
-        <div className="font-bold text-stone-100">{String(get(r,"player"))}</div>
-        <div className="text-[11px] text-gray-400">{String(get(r,"team"))} vs {String(get(r,"opponent"))} · {String(get(r,"game_date"))} · {horizon}</div>
+        <div className="text-lg font-black text-white tracking-tight">{String(get(r,"player"))}</div>
+        <div className="text-xs text-gray-400 font-mono mt-0.5">{String(get(r,"team"))} vs {String(get(r,"opponent"))} · {String(get(r,"game_date"))} · {horizon}</div>
       </div>
-      <div className="rounded-xl bg-[#0D0D0D] p-3 text-center">
-        <div className="text-[10px] tracking-widest text-gray-400 uppercase">Model-expected shots on goal</div>
-        <div className="text-3xl font-black text-[#00FF41]">{n(get(r,"mean"))}</div>
+      <div className="bg-gradient-to-br from-[#102419] to-[#0c1811] rounded-2xl border border-[#79FF48]/30 p-4 text-center shadow-sm">
+        <div className="text-xs tracking-wider text-emerald-400 uppercase font-mono font-bold">Model-expected shots on goal</div>
+        <div className="text-3xl sm:text-4xl font-black text-[#00FF41] font-mono tabular-nums tracking-tight mt-1">{n(get(r,"mean"))}</div>
       </div>
       <div className="grid grid-cols-3 gap-2">
         <NumberCell label="Median" value={n(get(r,"median"))} />
@@ -99,8 +103,9 @@ function NhlModelRows({ doc, query, horizon, date, limit }: {
         <NumberCell label="P(5+)" value={pct(get(r,"p_ge5"))} />
         <NumberCell label="P(0)" value={pct(get(r,"p0"))} />
       </div>
-      <div className="text-[10px] text-gray-500">Historical frozen B2 research snapshot. Threshold probabilities derived later from frozen distribution, not original pregame book picks. Roster and lines unverified.</div>
+      <div className="text-xs text-gray-400 leading-relaxed">Historical frozen B2 research snapshot. Threshold probabilities derived later from frozen distribution, not original pregame book picks. Roster and lines unverified.</div>
     </article>)}
+    </div>
     {!rows.length && <div className="text-sm text-amber-300">No verified projections match this date, horizon and search.</div>}
     {rows.length > limit && <div className="text-xs text-gray-500">Showing first {limit} of {rows.length} rows. Use filters for more.</div>}
   </>;

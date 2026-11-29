@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronDown, RefreshCw, Image } from 'lucide-react';
 import NflShareModal from './NflShareModal';
 import ExistingNflProjectionSlate from './ExistingNflProjectionSlate';
+import NflIndependentPanel from './NflIndependentPanel';
 import {wholeStatProjection} from '../lib/wholeStatProjection';
 import {exactNflCountEvent} from '../nfl/exactCount';
 import { usePhase1 } from '../nfl/usePhase1';
@@ -94,7 +95,7 @@ export function SystemPickCard({pick,view,horizon,execution}:{pick:SystemPick;vi
     </details>
   </article>;
 }
-type Mode='SYSTEM PICKS'|'BETTABLE NOW'|'MODEL BOARD';
+type Mode='SYSTEM PICKS'|'BETTABLE NOW'|'MODEL BOARD'|'INDEPENDENT';
 interface BoardProps {view:Phase1View|null;loading:boolean;error:string|null;retrievedAt:string|null;refresh:()=>Promise<void>;
   role?:NflRoleResearch|null;roleError?:string|null;roleLoading?:boolean;
   flexQuarantine?:Pick<NflFlexQuarantine,'excludedOfficialFlexGames'|'excludedWrongCutoffRows'>}
@@ -145,13 +146,22 @@ export function NflPhase1Board({view,loading,error,retrievedAt,refresh,role=null
       </div>
     </header>
     <div className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-y-contain px-3 pb-28 [-webkit-overflow-scrolling:touch]" id="nfl-scroll-area" role="region" aria-label="Scrollable NFL model projections" tabIndex={0}>
-      <div className="mt-3 grid grid-cols-3 gap-1" aria-label="NFL board mode">{(['SYSTEM PICKS','BETTABLE NOW','MODEL BOARD'] as Mode[]).map(m=><button key={m} onClick={()=>setMode(m)} aria-pressed={mode===m} className={`${touch} !px-1 text-[10px] font-bold whitespace-nowrap ${mode===m?'!border-[#00FF41]/50 !bg-[#00FF41]/10 text-[#00FF41]':'text-gray-400'}`}>{m}</button>)}</div>
+      <div className="mt-3 grid grid-cols-3 gap-1" aria-label="NFL board mode">{(['SYSTEM PICKS','BETTABLE NOW','MODEL BOARD'] as const).map(m=><button key={m} onClick={()=>setMode(m)} aria-pressed={mode===m} className={`${touch} !px-1 text-[10px] font-bold whitespace-nowrap ${mode===m?'!border-[#00FF41]/50 !bg-[#00FF41]/10 text-[#00FF41]':'text-gray-400'}`}>{m}</button>)}</div>
+      <button type="button" data-testid="nfl-independent-model-tab"
+        aria-pressed={mode==='INDEPENDENT'} onClick={()=>setMode(m=>m==='INDEPENDENT'?'SYSTEM PICKS':'INDEPENDENT')}
+        className={`mt-2 min-h-11 w-full rounded-xl border px-3 text-xs font-black ${
+          mode==='INDEPENDENT'?'border-[#79FF48] bg-[#79FF48]/15 text-[#79FF48]':
+          'border-[#79FF48]/35 bg-[#122419] text-[#79FF48]'
+        }`}>
+        NEW AI MODEL · Independent NFL projections
+      </button>
       {showFilters&&<div data-testid="nfl-filter-panel" className="mt-2 rounded-xl border border-[#252525] bg-[#111719] p-2">
       <div className="mt-2 flex gap-2" aria-label="Forecast horizon">{HORIZONS.map(h=><button key={h} disabled={!view?.rows[h].length} aria-pressed={selected===h} onClick={()=>setHorizon(h)} className={`${touch} min-w-20 px-5 font-bold disabled:opacity-30 ${selected===h?'text-[#00FF41]':'text-gray-400'}`}>{h}</button>)}</div>
       <div className="mt-2 flex gap-1 overflow-x-auto" aria-label="Outcome family">{(['ALL','PASS','RUSH','REC','TD'] as Family[]).map(f=><button key={f} aria-pressed={family===f} onClick={()=>setFamily(f)} className={`${touch} shrink-0 ${family===f?'!border-[#00FF41]/40 text-[#00FF41]':'text-gray-400'}`}>{f}</button>)}</div>
       <div className="mt-2 flex min-w-0 gap-2"><input type="search" aria-label="Search player or team" placeholder="Search player or team" value={search} onChange={e=>setSearch(e.target.value)} className={`${touch} min-w-0 w-full text-gray-200`}/>
         {mode==='MODEL BOARD' && <select aria-label="Filter NFL outcome" value={outcome} onChange={e=>setOutcome(e.target.value)} className={`${touch} min-w-0 w-1/2 text-gray-300`}><option value="">All outcomes</option>{Object.entries(OUTCOMES).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select>}</div>
       </div>}
+      {mode==='INDEPENDENT' ? <NflIndependentPanel search={search}/> : <>
       {view && roleLoading && !role && <p role="status" className="mt-2 text-xs text-gray-400">Checking updated quarterback roles…</p>}
       {view && roleError && <p role="status" data-testid="nfl-role-feed-unavailable" className="mt-2 rounded-xl border border-amber-900 p-3 text-xs text-amber-300">Updated QB role assessment unavailable. Original frozen predictions remain research-only and have not been certified for betting.</p>}
       {visibleConflicts.length>0 && <section data-testid="nfl-starter-role-corrections" aria-label="NFL role-adjusted predictions" className="mt-3 rounded-xl border border-amber-800/70 bg-[#231B13] p-3">
@@ -225,6 +235,7 @@ export function NflPhase1Board({view,loading,error,retrievedAt,refresh,role=null
         <p>R11: {view?.artifact.status.r11 || 'Unavailable'}</p><p>Last forecast retrieval: {formatET(retrievedAt)}</p><p>Last shadow publication/run: {formatET(view?.artifact.status.last_shadow_run_utc)}</p><p className="break-all">Model version: {view?.artifact.status.model_versions.join(', ') || 'Unavailable'}</p>
         {view?.excludedGames ? <p>{view.excludedGames} past-date games excluded.</p>:null}<p>Nonparticipation counts as zero. T24 and T90 remain separate. System targets use existing simulated distributions; sportsbooks only supply optional execution markets.</p>
       </div></details>
+      </>}
     </div>
     {share && <NflShareModal {...share} onClose={()=>setShare(null)}/>}
   </div>;

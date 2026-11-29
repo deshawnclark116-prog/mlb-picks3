@@ -15,17 +15,11 @@ type CurrentPlayer=EspnOriginal&{
 type Board={schema:string;generatedAtUtc:string;officialPicks:number;items:EspnOriginal[]};
 type TeamEligibility={roster:Set<string>;unavailable:Set<string>;injuryFeedVerified:boolean}|null;
 const REQUEST_TIMEOUT_MS=4500;
+const BOARD_TIMEOUT_MS=10000;
 const MAX_CONCURRENCY=12;
 const BASE='https://site.api.espn.com/apis/site/v2/sports/soccer/';
-async function getJson(url:string):Promise<unknown>{
- const controller=new AbortController();
- const timer=setTimeout(()=>controller.abort(),REQUEST_TIMEOUT_MS);
- try{
-  const r=await fetch(url,{signal:controller.signal,headers:{Accept:'application/json'}});
-  if(!r.ok)throw Error('SOCCER_AVAILABILITY_HTTP_'+r.status);
-  return await r.json() as unknown;
- }finally{clearTimeout(timer);}
-}
+export const SOCCER_BOARD_PUBLISHED_URL=
+ 'https://raw.githubusercontent.com/deshawnclark116-prog/mlb-picks3/main/docs/soccer_player_espn/board.json';
 async function batch<T>(items:T[],fn:(item:T)=>Promise<void>){
  let index=0;
  await Promise.all(Array.from({length:Math.min(MAX_CONCURRENCY,items.length)},async()=>{
@@ -34,19 +28,55 @@ async function batch<T>(items:T[],fn:(item:T)=>Promise<void>){
 }
 const validId=(s:string)=>/^\d{1,15}$/.test(s);
 const validLeague=(s:string)=>['eng.1','esp.1','ita.1','ger.1','fra.1'].includes(s);
+function isValidFreshBoard(raw:unknown,now:number):raw is Board{
+ const b=raw as Board|null|undefined;
+ if(!b||typeof b!=='object'||Array.isArray(b))return false;
+ if(b.schema!=='soccer-espn-rolling-player-board-v1'||b.officialPicks!==0||
+   !Array.isArray(b.items)||typeof b.generatedAtUtc!=='string')return false;
+ const generated=Date.parse(b.generatedAtUtc);
+ return Number.isFinite(generated)&&generated<=now+300_000&&now-generated<=72*3600000;
+}
 /** One in-flight refresh per process. Failed validation never falls back
  * to the unfiltered historical snapshot.
  */
-export function soccerEspnPlayerBoardHandler(clock:()=>Date=()=>new Date()){
+export function soccerEspnPlayerBoardHandler(
+ clock:()=>Date=()=>new Date(),
+ fetcher:typeof fetch=fetch,
+ boardFile:string=resolve(process.cwd(),'docs/soccer_player_espn/board.json')
+){
  let cached:{at:number;value:unknown}|null=null;
  let active:Promise<unknown>|null=null;
+ async function getJson(url:string,timeoutMs=REQUEST_TIMEOUT_MS):Promise<unknown>{
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),timeoutMs);
+  try{
+   const r=await fetcher(url,{signal:controller.signal,cache:'no-store',headers:{Accept:'application/json'}});
+   if(!r.ok)throw Error('SOCCER_AVAILABILITY_HTTP_'+r.status);
+   return await r.json() as unknown;
+  }finally{clearTimeout(timer);}
+ }
+ async function loadSourceBoard(now:number):Promise<Board>{
+  let local:Board|null=null;
+  try{
+   const parsed=JSON.parse(readFileSync(boardFile,'utf8')) as unknown;
+   if(isValidFreshBoard(parsed,now))local=parsed;
+  }catch{}
+  // Refresh from the public GitHub release when a long-running preview has a
+  // missing, stale, or >12h-old local checkout of docs/soccer_player_espn/board.json.
+  if(local&&now-Date.parse(local.generatedAtUtc)<=12*3600000)return local;
+  try{
+   const remote=await getJson(SOCCER_BOARD_PUBLISHED_URL+'?t='+now,BOARD_TIMEOUT_MS);
+   if(isValidFreshBoard(remote,now)){
+    if(!local||Date.parse(remote.generatedAtUtc)>=Date.parse(local.generatedAtUtc))
+     return remote;
+   }
+  }catch{}
+  if(local)return local;
+  throw Error('SOCCER_BOARD_STALE');
+ }
  async function rebuild():Promise<unknown>{
   const now=clock().getTime();
-  const raw=JSON.parse(readFileSync(resolve(process.cwd(),
-   'docs/soccer_player_espn/board.json'),'utf8')) as Board;
-  if(raw.schema!=='soccer-espn-rolling-player-board-v1'||raw.officialPicks!==0||
-    !Array.isArray(raw.items)||!Number.isFinite(Date.parse(raw.generatedAtUtc))||
-    now-Date.parse(raw.generatedAtUtc)>72*3600000)throw Error('SOCCER_BOARD_STALE');
+  const raw=await loadSourceBoard(now);
   const upcoming=raw.items.filter(x=>x&&validLeague(x.league)&&
    validId(x.teamId)&&validId(x.playerId)&&validId(x.gameId)&&
    Date.parse(x.kickoffUtc)>now&&Date.parse(x.kickoffUtc)-now<=7*86400000);
@@ -130,7 +160,7 @@ export function soccerEspnPlayerBoardHandler(clock:()=>Date=()=>new Date()){
  return async(_req:Request,res:Response)=>{
   res.setHeader('Cache-Control','no-store');
   const ms=clock().getTime();
-  if(cached&&ms-cached.at<5*60000)return res.json(cached.value);
+  if(cached&&ms>=cached.at&&ms-cached.at<5*60000)return res.json(cached.value);
   if(!active)active=rebuild();
   try{
    const value=await active;

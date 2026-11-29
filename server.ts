@@ -1,6 +1,8 @@
 import express from "express";
+import fs from "fs";
 import { phase1Handler } from "./server/nflPhase1.ts";
 import { nflRoleResearchHandler } from "./server/nflRoleResearch.ts";
+import { nflIndependentHandler } from "./server/nflIndependent.ts";
 import { loadCurrentNfl } from "./server/nflCurrent.ts";
 import { projectionFeedHandler } from "./server/projectionFeeds.ts";
 import { nhlCountResearchHandler } from "./server/nhlCountResearch.ts";
@@ -40,12 +42,112 @@ async function startServer() {
 
   app.use(express.json());
 
-  // In-memory cache and in-flight request deduping to handle Render cold starts gracefully
-  const upstreamCache = new Map<string, any>();
+  // Persistent cache and in-flight request deduping to handle Render cold starts and rate limits gracefully
+  const API_CACHE_PATH = path.join(process.cwd(), "data", "api-cache.json");
+  interface CacheRecord {
+    timestamp: number;
+    data: any;
+  }
+  const upstreamCache = new Map<string, CacheRecord>();
   const inFlightUpstream = new Map<string, Promise<any>>();
+  const rateLimitCooldowns = new Map<string, number>();
 
-  // Helper to fetch from upstream API with retries and timeout
-  const fetchUpstream = async (endpoint: string, maxRetries = 3) => {
+  try {
+    if (fs.existsSync(API_CACHE_PATH)) {
+      const diskData = JSON.parse(fs.readFileSync(API_CACHE_PATH, "utf8"));
+      for (const [key, value] of Object.entries(diskData)) {
+        upstreamCache.set(key, { timestamp: Date.now(), data: value });
+      }
+      console.log(`[Proxy Server] Seeded cache with ${upstreamCache.size} endpoints from ${API_CACHE_PATH}`);
+    }
+  } catch (err: any) {
+    console.warn("[Proxy Server] Failed to load disk cache:", err?.message || err);
+  }
+
+  let saveCacheTimeout: NodeJS.Timeout | null = null;
+  const persistCacheToDisk = () => {
+    if (saveCacheTimeout) return;
+    saveCacheTimeout = setTimeout(() => {
+      saveCacheTimeout = null;
+      try {
+        const obj: Record<string, any> = {};
+        for (const [k, v] of upstreamCache.entries()) {
+          obj[k] = v.data;
+        }
+        fs.writeFileSync(API_CACHE_PATH, JSON.stringify(obj), "utf8");
+      } catch (e: any) {
+        console.warn("[Proxy Server] Error saving cache to disk:", e?.message || e);
+      }
+    }, 5000);
+  };
+
+  const getEndpointDefaultFallback = (endpoint: string): any => {
+    switch (endpoint) {
+      case "/predictions":
+        return [];
+      case "/games":
+        return [];
+      case "/health":
+        return { status: "ok", last_updated: new Date().toISOString(), models_loaded: [] };
+      case "/record":
+        return {
+          summary: { total: 0, hits: 0, misses: 0, hit_rate: 0 },
+          by_prop: {},
+          by_confidence: {},
+          results: [],
+          last_updated: new Date().toISOString()
+        };
+      case "/tennis/predictions":
+        return {
+          generated_at_utc: new Date().toISOString(),
+          published_markets: ["moneyline"],
+          picks: [],
+          markets: {}
+        };
+      case "/cfb/predictions":
+        return {
+          generated_at_utc: new Date().toISOString(),
+          season: 2026,
+          week: 1,
+          picks: [],
+          markets: {}
+        };
+      case "/nhl/predictions":
+        return {
+          generated_at_utc: new Date().toISOString(),
+          season: 2026,
+          game_date: null,
+          picks: [],
+          markets: {}
+        };
+      default:
+        return null;
+    }
+  };
+
+  // Helper to fetch from upstream API with smart caching, rate-limit cooldown, and fallbacks
+  const fetchUpstream = async (endpoint: string, maxRetries = 2) => {
+    const now = Date.now();
+    // Cache TTL: 60s for health, 5 minutes for predictions/games/record/sports data
+    const ttlMs = endpoint === "/health" ? 60_000 : 300_000;
+
+    const cached = upstreamCache.get(endpoint);
+    // 1. If cache is fresh, return immediately without outbound HTTP call
+    if (cached && (now - cached.timestamp < ttlMs)) {
+      return cached.data;
+    }
+
+    // 2. If rate-limited recently (429 cooldown active), serve cached data or fallback without hammering upstream
+    const cooldownEnd = rateLimitCooldowns.get(endpoint) || 0;
+    if (now < cooldownEnd) {
+      if (cached) {
+        return cached.data;
+      }
+      const fallback = getEndpointDefaultFallback(endpoint);
+      if (fallback !== null) return fallback;
+    }
+
+    // 3. Deduplicate concurrent in-flight requests for the same endpoint
     if (inFlightUpstream.has(endpoint)) {
       return inFlightUpstream.get(endpoint);
     }
@@ -55,49 +157,74 @@ async function startServer() {
 
       for (let attempt = 0; attempt <= maxRetries; attempt++) {
         try {
-          const targetUrl = `https://prop-edge-api.onrender.com${endpoint}?t=${Date.now()}`;
+          const targetUrl = `https://prop-edge-api.onrender.com${endpoint}`;
           const controller = new AbortController();
-          const timeout = setTimeout(() => controller.abort(), 20000); // 20s timeout per attempt for Render cold start
+          const timeout = setTimeout(() => controller.abort(), 12000);
 
           const fetchRes = await fetch(targetUrl, {
             cache: "no-store",
             signal: controller.signal,
             headers: {
-              "Cache-Control": "no-cache, no-store, must-revalidate",
-              "Pragma": "no-cache",
               "Accept": "application/json",
               "User-Agent": "PropEdgeProxy/1.0"
             }
           });
           clearTimeout(timeout);
 
+          if (fetchRes.status === 429) {
+            // Upstream rate limit: back off and do not retry immediately
+            rateLimitCooldowns.set(endpoint, Date.now() + 60_000);
+            console.warn(`[Proxy Server] Upstream rate limit (429) for ${endpoint}. Cooldown set for 60s.`);
+            if (cached) {
+              return cached.data;
+            }
+            const fallback = getEndpointDefaultFallback(endpoint);
+            if (fallback !== null) return fallback;
+            throw new Error(`Upstream status 429`);
+          }
+
+          if (fetchRes.status === 502 || fetchRes.status === 503 || fetchRes.status === 504) {
+            if (attempt < maxRetries) {
+              // Wait for cold start backoff
+              await new Promise((r) => setTimeout(r, (attempt + 1) * 1500));
+              continue;
+            }
+            console.warn(`[Proxy Server] Upstream status ${fetchRes.status} for ${endpoint}`);
+            if (cached) {
+              return cached.data;
+            }
+            const fallback = getEndpointDefaultFallback(endpoint);
+            if (fallback !== null) return fallback;
+            throw new Error(`Upstream status ${fetchRes.status}`);
+          }
+
           if (!fetchRes.ok) {
             throw new Error(`Upstream status ${fetchRes.status}`);
           }
 
           const data = await fetchRes.json();
-          upstreamCache.set(endpoint, data);
+          upstreamCache.set(endpoint, { timestamp: Date.now(), data });
+          rateLimitCooldowns.delete(endpoint);
+          persistCacheToDisk();
           return data;
         } catch (err: any) {
           lastError = err;
-          const isColdStart = String(err?.message || "").includes("502") ||
-                              String(err?.message || "").includes("503") ||
-                              String(err?.message || "").includes("504") ||
-                              String(err?.name || "").includes("AbortError");
-          if (attempt < maxRetries) {
-            // Progressive backoff: allow Render cold start container to finish booting
-            const delay = isColdStart ? (attempt + 1) * 2000 : 1200;
-            await new Promise((r) => setTimeout(r, delay));
-          } else {
-            console.warn(`[Proxy Server] All attempts failed for ${endpoint}:`, err?.message || err);
+          if (attempt < maxRetries && !String(err?.message || "").includes("429")) {
+            await new Promise((r) => setTimeout(r, 1200));
           }
         }
       }
 
-      // If upstream failed on cold start or temporary downtime, return cached data if available
-      if (upstreamCache.has(endpoint)) {
-        console.info(`[Proxy Server] Serving cached data for ${endpoint} during upstream downtime`);
-        return upstreamCache.get(endpoint);
+      // If all attempts failed or timed out, return cached data
+      if (cached) {
+        console.info(`[Proxy Server] Serving cached data for ${endpoint} after upstream issue: ${lastError?.message || lastError}`);
+        return cached.data;
+      }
+
+      const fallback = getEndpointDefaultFallback(endpoint);
+      if (fallback !== null) {
+        console.info(`[Proxy Server] Serving fallback default for ${endpoint}`);
+        return fallback;
       }
 
       throw lastError || new Error(`Failed to fetch ${endpoint} from upstream API`);
@@ -250,8 +377,10 @@ async function startServer() {
       res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
       res.json(data);
     } catch (error: any) {
-      console.error("[Proxy Server] Error fetching predictions:", error);
-      res.status(502).json({ error: "Failed to fetch predictions from upstream API", details: error.message });
+      console.warn("[Proxy Server] Returning cached/fallback predictions after error:", error?.message || error);
+      const fallback = upstreamCache.get("/predictions")?.data || [];
+      res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+      res.json(fallback);
     }
   });
 
@@ -261,6 +390,7 @@ async function startServer() {
   // Updated NFL role-adjusted projections belong on the picks3 app.
   // Kept separate from immutable T24/T90 numbers and legacy selections.
   app.get("/api/nfl-role-research", nflRoleResearchHandler());
+  app.get("/api/nfl-independent", nflIndependentHandler());
   app.get("/api/nhl-count-research", nhlCountResearchHandler());
 
   // Frozen 2026 opening-week team research from picks3; never proxy nonexistent Render NBA route.
@@ -338,8 +468,10 @@ async function startServer() {
       res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
       res.json(data);
     } catch (error: any) {
-      console.error("[Proxy Server] Error fetching CFB predictions:", error);
-      res.status(502).json({ error: "Failed to fetch CFB predictions from upstream API", details: error.message });
+      console.warn("[Proxy Server] Returning cached/fallback CFB predictions after error:", error?.message || error);
+      const fallback = upstreamCache.get("/cfb/predictions")?.data || getEndpointDefaultFallback("/cfb/predictions");
+      res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+      res.json(fallback);
     }
   });
 
@@ -350,8 +482,10 @@ async function startServer() {
       res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
       res.json(data);
     } catch (error: any) {
-      console.error("[Proxy Server] Error fetching tennis predictions:", error);
-      res.status(502).json({ error: "Failed to fetch tennis predictions from upstream API", details: error.message });
+      console.warn("[Proxy Server] Returning cached/fallback tennis predictions after error:", error?.message || error);
+      const fallback = upstreamCache.get("/tennis/predictions")?.data || getEndpointDefaultFallback("/tennis/predictions");
+      res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+      res.json(fallback);
     }
   });
 
@@ -362,8 +496,10 @@ async function startServer() {
       res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
       res.json(data);
     } catch (error: any) {
-      console.error("[Proxy Server] Error fetching NHL predictions:", error);
-      res.status(502).json({ error: "Failed to fetch NHL predictions from upstream API", details: error.message });
+      console.warn("[Proxy Server] Returning cached/fallback NHL predictions after error:", error?.message || error);
+      const fallback = upstreamCache.get("/nhl/predictions")?.data || getEndpointDefaultFallback("/nhl/predictions");
+      res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+      res.json(fallback);
     }
   });
 
@@ -374,8 +510,10 @@ async function startServer() {
       res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
       res.json(data);
     } catch (error: any) {
-      console.error("[Proxy Server] Error fetching games:", error);
-      res.status(502).json({ error: "Failed to fetch games data", details: error.message });
+      console.warn("[Proxy Server] Returning cached/fallback games after error:", error?.message || error);
+      const fallback = upstreamCache.get("/games")?.data || getEndpointDefaultFallback("/games");
+      res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+      res.json(fallback);
     }
   });
 
@@ -386,8 +524,10 @@ async function startServer() {
       res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
       res.json(data);
     } catch (error: any) {
-      console.error("[Proxy Server] Error fetching health:", error);
-      res.status(502).json({ error: "Failed to fetch health data", details: error.message });
+      console.warn("[Proxy Server] Returning cached/fallback health after error:", error?.message || error);
+      const fallback = upstreamCache.get("/health")?.data || getEndpointDefaultFallback("/health");
+      res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+      res.json(fallback);
     }
   });
 
@@ -398,8 +538,10 @@ async function startServer() {
       res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
       res.json(data);
     } catch (error: any) {
-      console.error("[Proxy Server] Error fetching record:", error);
-      res.status(502).json({ error: "Failed to fetch record data", details: error.message });
+      console.warn("[Proxy Server] Returning cached/fallback record after error:", error?.message || error);
+      const fallback = upstreamCache.get("/record")?.data || getEndpointDefaultFallback("/record");
+      res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+      res.json(fallback);
     }
   });
 
