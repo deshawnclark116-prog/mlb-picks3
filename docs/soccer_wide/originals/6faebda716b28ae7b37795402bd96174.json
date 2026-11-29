@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "6faebda716b28ae7b37795402bd96174",
+  "captured_at_utc": "2026-11-29T11:57:14.470Z",
+  "catalog_generated_at_utc": "2026-11-29T06:34:09Z",
+  "original_code_sha": "291f8df84a1eab06cd738092f1e29ac3302a7183",
+  "source_results_sha256": "e9a4efead8a08401e47ef0d76fa75d46d0dc6bee44a89d652b362cc9e0a59d88",
+  "source_fixtures_sha256": "7aedd207b35a346ab240102f68af9d765fd60153acf40f233e00acc48a08dd87",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-01",
+    "home": "Coventry",
+    "away": "Ipswich",
+    "expectedHomeGoals": 1.7809,
+    "expectedAwayGoals": 1.3427,
+    "baselineHomeGoals": 1.5878,
+    "baselineAwayGoals": 1.1878,
+    "probabilities": {
+      "home": 0.4782,
+      "draw": 0.2316,
+      "away": 0.2903,
+      "over25": 0.6039,
+      "btts": 0.6144
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.5917,
+    "awayWeightedMatches": 9.3779,
+    "source": "open-matchday/fixture/ENG_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

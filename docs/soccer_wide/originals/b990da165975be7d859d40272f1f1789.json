@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "b990da165975be7d859d40272f1f1789",
+  "captured_at_utc": "2026-11-29T11:57:14.470Z",
+  "catalog_generated_at_utc": "2026-11-29T06:34:09Z",
+  "original_code_sha": "291f8df84a1eab06cd738092f1e29ac3302a7183",
+  "source_results_sha256": "fd3fb141443e5646bf25409c4a2bfb5864f491bcfdc766d9904e26409a534b83",
+  "source_fixtures_sha256": "add51d6befa609fd36de6f9eb1c7212c57f4800893ac5d1ce457c28db896cae1",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_6_national-league-north",
+    "season": "2026-27",
+    "date": "2026-12-01",
+    "home": "Southport",
+    "away": "Macclesfield",
+    "expectedHomeGoals": 1.5576,
+    "expectedAwayGoals": 1.49,
+    "baselineHomeGoals": 1.6372,
+    "baselineAwayGoals": 1.3931,
+    "probabilities": {
+      "home": 0.3944,
+      "draw": 0.2407,
+      "away": 0.3649,
+      "over25": 0.5874,
+      "btts": 0.6115
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 6.7415,
+    "awayWeightedMatches": 7.4899,
+    "source": "open-matchday/fixture/ENG_6_national-league-north",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "c9ba414bc60f85c0dba782e563c59f7e",
+  "captured_at_utc": "2026-11-29T11:57:14.470Z",
+  "catalog_generated_at_utc": "2026-11-29T06:34:09Z",
+  "original_code_sha": "291f8df84a1eab06cd738092f1e29ac3302a7183",
+  "source_results_sha256": "c8c657c31bdf5f92a1cf246e6b4e5dacb1fe11fa5bd0ebfbb199316af76b4168",
+  "source_fixtures_sha256": "847a677a6c7a334dba1465d97afafa880ac53a97b80cebcc8bfe75c428e0e4a2",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BUL_1_efbet-liga",
+    "season": "2026-27",
+    "date": "2026-12-01",
+    "home": "Dunav Ruse",
+    "away": "CSKA Sofia",
+    "expectedHomeGoals": 1.2853,
+    "expectedAwayGoals": 1.1743,
+    "baselineHomeGoals": 1.4796,
+    "baselineAwayGoals": 1.0965,
+    "probabilities": {
+      "home": 0.3906,
+      "draw": 0.2721,
+      "away": 0.3373,
+      "over25": 0.4458,
+      "btts": 0.4999
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.7837,
+    "awayWeightedMatches": 10.3266,
+    "source": "open-matchday/fixture/BUL_1_efbet-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

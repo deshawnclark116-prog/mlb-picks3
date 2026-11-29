@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "36c37122684c1ed0b0e8c5ca983c7b50",
+  "captured_at_utc": "2026-11-29T11:57:14.470Z",
+  "catalog_generated_at_utc": "2026-11-29T06:34:09Z",
+  "original_code_sha": "291f8df84a1eab06cd738092f1e29ac3302a7183",
+  "source_results_sha256": "f30eab837ac987031f050a070b600ad5393bf8b6135cdc9be526003b4b59f727",
+  "source_fixtures_sha256": "577dc072ee432ad0f893eabf6c3f42bf187d03e39d67180216a1eb931436d9d1",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SCO_2_championship",
+    "season": "2026-27",
+    "date": "2026-12-01",
+    "home": "Dunfermline Athletic",
+    "away": "Arbroath",
+    "expectedHomeGoals": 1.5398,
+    "expectedAwayGoals": 0.8198,
+    "baselineHomeGoals": 1.3414,
+    "baselineAwayGoals": 1.0839,
+    "probabilities": {
+      "home": 0.5433,
+      "draw": 0.257,
+      "away": 0.1996,
+      "over25": 0.4197,
+      "btts": 0.4395
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.8516,
+    "awayWeightedMatches": 10.0267,
+    "source": "open-matchday/fixture/SCO_2_championship",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

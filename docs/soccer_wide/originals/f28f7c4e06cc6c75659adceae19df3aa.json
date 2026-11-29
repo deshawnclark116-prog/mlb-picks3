@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "f28f7c4e06cc6c75659adceae19df3aa",
+  "captured_at_utc": "2026-11-29T11:57:14.470Z",
+  "catalog_generated_at_utc": "2026-11-29T06:34:09Z",
+  "original_code_sha": "291f8df84a1eab06cd738092f1e29ac3302a7183",
+  "source_results_sha256": "0e571a5a2ed0fed66c00c79753a9a42be2be7b0fdd4a916e6c864293e38a4cc7",
+  "source_fixtures_sha256": "7a95d1fe9e3a53d2dede9fc1d363e75d1f613f9cb623028f54c8e6e4df8f0ba0",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "MKD_1_1-mfl",
+    "season": "2026-27",
+    "date": "2026-12-01",
+    "home": "FK Skopje",
+    "away": "Shkendija Haracine",
+    "expectedHomeGoals": 1.2766,
+    "expectedAwayGoals": 1.1194,
+    "baselineHomeGoals": 1.4185,
+    "baselineAwayGoals": 1.1021,
+    "probabilities": {
+      "home": 0.4002,
+      "draw": 0.2758,
+      "away": 0.324,
+      "over25": 0.4293,
+      "btts": 0.4856
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.6382,
+    "awayWeightedMatches": 9.8451,
+    "source": "open-matchday/fixture/MKD_1_1-mfl",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

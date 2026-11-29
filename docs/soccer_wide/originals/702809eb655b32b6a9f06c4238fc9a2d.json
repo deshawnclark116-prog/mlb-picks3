@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "702809eb655b32b6a9f06c4238fc9a2d",
+  "captured_at_utc": "2026-11-29T11:57:14.470Z",
+  "catalog_generated_at_utc": "2026-11-29T06:34:09Z",
+  "original_code_sha": "291f8df84a1eab06cd738092f1e29ac3302a7183",
+  "source_results_sha256": "b4df91f4add2bb6c6c787f3a87d464d3000b90c3910d5eb30d2ae634be93e58c",
+  "source_fixtures_sha256": "fc17de2cd69c44be006fb1720c5932f616bde78010ba7946e92daf16c6f54cc3",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_3_league-one",
+    "season": "2026-27",
+    "date": "2026-12-01",
+    "home": "Huddersfield Town",
+    "away": "Stevenage",
+    "expectedHomeGoals": 1.479,
+    "expectedAwayGoals": 1.2137,
+    "baselineHomeGoals": 1.4958,
+    "baselineAwayGoals": 1.2698,
+    "probabilities": {
+      "home": 0.4331,
+      "draw": 0.2559,
+      "away": 0.311,
+      "over25": 0.5046,
+      "btts": 0.5427
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 12.4304,
+    "awayWeightedMatches": 10.5602,
+    "source": "open-matchday/fixture/ENG_3_league-one",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}
