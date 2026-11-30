@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "d1c6b62e88eeeac04a5106e7abd163d7",
+  "captured_at_utc": "2026-11-30T13:40:34.672Z",
+  "catalog_generated_at_utc": "2026-11-30T09:13:37Z",
+  "original_code_sha": "95bf95cf7dd5f7ba0cd13ddc5a904eff2b97efd2",
+  "source_results_sha256": "c1e073f28be553cd91c4ce81592e1dfa1ba517bd27cbbd82683c6b7d714620e9",
+  "source_fixtures_sha256": "fa3cd5ce3660289f9ae10ee68dad98992360ca3d577164c295a54b097ba0f710",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BOL_1_division-profesional",
+    "season": "2026-27",
+    "date": "2026-12-01",
+    "home": "Real Oruro",
+    "away": "Academia del Balompie",
+    "expectedHomeGoals": 1.9139,
+    "expectedAwayGoals": 1.3872,
+    "baselineHomeGoals": 1.799,
+    "baselineAwayGoals": 1.2488,
+    "probabilities": {
+      "home": 0.4987,
+      "draw": 0.2223,
+      "away": 0.279,
+      "over25": 0.6408,
+      "btts": 0.6396
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 17.4692,
+    "awayWeightedMatches": 8.9319,
+    "source": "open-matchday/fixture/BOL_1_division-profesional",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

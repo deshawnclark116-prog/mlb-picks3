@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "ba77e353702f4daa91f0bc9189af1b53",
+  "captured_at_utc": "2026-11-30T13:40:34.672Z",
+  "catalog_generated_at_utc": "2026-11-30T09:13:37Z",
+  "original_code_sha": "95bf95cf7dd5f7ba0cd13ddc5a904eff2b97efd2",
+  "source_results_sha256": "dff3647977c0788d15b1c2bcfdadd27381f329b10624a23344a8c07932dc2cc0",
+  "source_fixtures_sha256": "eef70150220ded49dcae172235e0039f958d75e7e96ebfa59f7a4be289cdec95",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "CZE_1_chance-liga",
+    "season": "2026-27",
+    "date": "2026-12-02",
+    "home": "Liberec",
+    "away": "Ostrava",
+    "expectedHomeGoals": 1.5836,
+    "expectedAwayGoals": 1.1667,
+    "baselineHomeGoals": 1.4511,
+    "baselineAwayGoals": 1.2827,
+    "probabilities": {
+      "home": 0.4701,
+      "draw": 0.2491,
+      "away": 0.2808,
+      "over25": 0.5186,
+      "btts": 0.5473
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.2397,
+    "awayWeightedMatches": 10.6107,
+    "source": "open-matchday/fixture/CZE_1_chance-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "85041bc95f4a3c2e59c5056525431d12",
+  "captured_at_utc": "2026-11-30T13:40:34.672Z",
+  "catalog_generated_at_utc": "2026-11-30T09:13:37Z",
+  "original_code_sha": "95bf95cf7dd5f7ba0cd13ddc5a904eff2b97efd2",
+  "source_results_sha256": "5d8a8782cb596003679dd7314f69fab83241a499b36cd00c9ad3c021b3dec611",
+  "source_fixtures_sha256": "e6c8704d9da3363183dec9e14088ebe90af7f8392e8bfeef3180594e5977bc30",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "COL_1_primera-a",
+    "season": "2026-27",
+    "date": "2026-12-02",
+    "home": "América de Cali",
+    "away": "Millonarios",
+    "expectedHomeGoals": 1.5223,
+    "expectedAwayGoals": 0.9696,
+    "baselineHomeGoals": 1.4462,
+    "baselineAwayGoals": 1.0206,
+    "probabilities": {
+      "home": 0.5011,
+      "draw": 0.2581,
+      "away": 0.2408,
+      "over25": 0.4541,
+      "btts": 0.4853
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 22.556,
+    "awayWeightedMatches": 21.2115,
+    "source": "open-matchday/fixture/COL_1_primera-a",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,17 +1,17 @@
 {
   "schema": "soccer-wide-firstseen-score-v1",
-  "asofDateUTC": "2026-11-29",
-  "listedCompetitions": 95,
-  "sourceVerifiedCompetitions": 95,
-  "upcomingFixtures": 1650,
-  "upcomingQuantitativeForecasts": 1428,
-  "originallyFrozen": 949,
-  "graded": 712,
-  "ungraded": 237,
-  "modelGoalMAE": 0.99203,
-  "baselineGoalMAE": 1.01351,
-  "model3wayBrier": 0.62327,
-  "baseline3wayBrier": 0.64371,
+  "asofDateUTC": "2026-11-30",
+  "listedCompetitions": 99,
+  "sourceVerifiedCompetitions": 99,
+  "upcomingFixtures": 1703,
+  "upcomingQuantitativeForecasts": 1432,
+  "originallyFrozen": 986,
+  "graded": 871,
+  "ungraded": 115,
+  "modelGoalMAE": 0.99171,
+  "baselineGoalMAE": 1.01217,
+  "model3wayBrier": 0.62855,
+  "baseline3wayBrier": 0.64687,
   "byLeague": {
     "ENG_4_league-two": {
       "n": 26,
@@ -35,11 +35,11 @@
       "baseline3wayBrier": 0.64181
     },
     "GER_3_3-liga": {
-      "n": 16,
-      "modelGoalMAE": 1.00927,
-      "baselineGoalMAE": 1.03972,
-      "model3wayBrier": 0.54197,
-      "baseline3wayBrier": 0.56974
+      "n": 19,
+      "modelGoalMAE": 0.98014,
+      "baselineGoalMAE": 1.0095,
+      "model3wayBrier": 0.57076,
+      "baseline3wayBrier": 0.59795
     },
     "ENG_3_league-one": {
       "n": 27,
@@ -56,60 +56,95 @@
       "baseline3wayBrier": 0.69819
     },
     "NED_2_eerste-divisie": {
-      "n": 7,
-      "modelGoalMAE": 1.40416,
-      "baselineGoalMAE": 1.35849,
-      "model3wayBrier": 0.57455,
-      "baseline3wayBrier": 0.55181
+      "n": 8,
+      "modelGoalMAE": 1.32214,
+      "baselineGoalMAE": 1.27303,
+      "model3wayBrier": 0.60413,
+      "baseline3wayBrier": 0.57402
     },
     "USA_1_mls": {
-      "n": 12,
-      "modelGoalMAE": 0.97567,
-      "baselineGoalMAE": 0.94283,
-      "model3wayBrier": 0.54893,
-      "baseline3wayBrier": 0.51129
+      "n": 14,
+      "modelGoalMAE": 0.95249,
+      "baselineGoalMAE": 0.93025,
+      "model3wayBrier": 0.56793,
+      "baseline3wayBrier": 0.53336
+    },
+    "SWE_1_allsvenskan": {
+      "n": 16,
+      "modelGoalMAE": 0.89575,
+      "baselineGoalMAE": 0.88527,
+      "model3wayBrier": 0.67761,
+      "baseline3wayBrier": 0.6334
+    },
+    "POR_1_primeira-liga": {
+      "n": 7,
+      "modelGoalMAE": 0.82221,
+      "baselineGoalMAE": 0.87013,
+      "model3wayBrier": 0.62383,
+      "baseline3wayBrier": 0.66155
     },
     "GER_1_bundesliga": {
-      "n": 14,
-      "modelGoalMAE": 1.43475,
-      "baselineGoalMAE": 1.45302,
-      "model3wayBrier": 0.6138,
-      "baseline3wayBrier": 0.62851
+      "n": 17,
+      "modelGoalMAE": 1.39248,
+      "baselineGoalMAE": 1.40502,
+      "model3wayBrier": 0.66842,
+      "baseline3wayBrier": 0.67743
+    },
+    "ARG_1_liga-profesional": {
+      "n": 11,
+      "modelGoalMAE": 0.7465,
+      "baselineGoalMAE": 0.7718,
+      "model3wayBrier": 0.5804,
+      "baseline3wayBrier": 0.62526
     },
     "BEL_1_pro-league": {
-      "n": 13,
-      "modelGoalMAE": 1.0006,
-      "baselineGoalMAE": 1.02727,
-      "model3wayBrier": 0.6948,
-      "baseline3wayBrier": 0.71154
+      "n": 17,
+      "modelGoalMAE": 1.01289,
+      "baselineGoalMAE": 1.02321,
+      "model3wayBrier": 0.68511,
+      "baseline3wayBrier": 0.6916
     },
     "POL_3_division-2": {
-      "n": 12,
-      "modelGoalMAE": 1.15988,
-      "baselineGoalMAE": 1.21199,
-      "model3wayBrier": 0.63658,
-      "baseline3wayBrier": 0.65598
+      "n": 14,
+      "modelGoalMAE": 1.11688,
+      "baselineGoalMAE": 1.17963,
+      "model3wayBrier": 0.63069,
+      "baseline3wayBrier": 0.66115
     },
     "ENG_2_championship": {
-      "n": 35,
-      "modelGoalMAE": 0.86679,
-      "baselineGoalMAE": 0.89922,
-      "model3wayBrier": 0.62989,
-      "baseline3wayBrier": 0.65069
+      "n": 36,
+      "modelGoalMAE": 0.87499,
+      "baselineGoalMAE": 0.91085,
+      "model3wayBrier": 0.62151,
+      "baseline3wayBrier": 0.64486
+    },
+    "SUI_1_super-league": {
+      "n": 12,
+      "modelGoalMAE": 0.61827,
+      "baselineGoalMAE": 0.70414,
+      "model3wayBrier": 0.68873,
+      "baseline3wayBrier": 0.69846
     },
     "ITA_1_serie-a": {
-      "n": 14,
-      "modelGoalMAE": 1.34509,
-      "baselineGoalMAE": 1.45009,
-      "model3wayBrier": 0.55036,
-      "baseline3wayBrier": 0.62689
+      "n": 18,
+      "modelGoalMAE": 1.36383,
+      "baselineGoalMAE": 1.45601,
+      "model3wayBrier": 0.55298,
+      "baseline3wayBrier": 0.61929
     },
     "TUR_1_super-lig": {
-      "n": 13,
-      "modelGoalMAE": 0.87185,
-      "baselineGoalMAE": 0.88508,
-      "model3wayBrier": 0.54097,
-      "baseline3wayBrier": 0.59618
+      "n": 16,
+      "modelGoalMAE": 0.969,
+      "baselineGoalMAE": 0.99936,
+      "model3wayBrier": 0.54023,
+      "baseline3wayBrier": 0.60513
+    },
+    "GRE_2_super-league-2": {
+      "n": 4,
+      "modelGoalMAE": 1.04933,
+      "baselineGoalMAE": 1.02983,
+      "model3wayBrier": 0.62192,
+      "baseline3wayBrier": 0.62787
     },
     "ENG_5_national-league": {
       "n": 34,
@@ -119,32 +154,32 @@
       "baseline3wayBrier": 0.59699
     },
     "FRA_1_ligue-1": {
-      "n": 14,
-      "modelGoalMAE": 0.9754,
-      "baselineGoalMAE": 0.99207,
-      "model3wayBrier": 0.65894,
-      "baseline3wayBrier": 0.66707
+      "n": 17,
+      "modelGoalMAE": 0.99449,
+      "baselineGoalMAE": 1.01447,
+      "model3wayBrier": 0.65364,
+      "baseline3wayBrier": 0.6631
     },
     "SCO_1_premiership": {
-      "n": 12,
-      "modelGoalMAE": 1.40845,
-      "baselineGoalMAE": 1.42054,
-      "model3wayBrier": 0.57492,
-      "baseline3wayBrier": 0.5858
+      "n": 13,
+      "modelGoalMAE": 1.37685,
+      "baselineGoalMAE": 1.38693,
+      "model3wayBrier": 0.57536,
+      "baseline3wayBrier": 0.58488
     },
     "SVK_1_nike-liga": {
-      "n": 10,
-      "modelGoalMAE": 0.95048,
-      "baselineGoalMAE": 1.02019,
-      "model3wayBrier": 0.59571,
-      "baseline3wayBrier": 0.66933
+      "n": 12,
+      "modelGoalMAE": 1.00878,
+      "baselineGoalMAE": 1.06384,
+      "model3wayBrier": 0.61465,
+      "baseline3wayBrier": 0.67748
     },
     "ESP_2_segunda-division": {
-      "n": 16,
-      "modelGoalMAE": 1.04084,
-      "baselineGoalMAE": 1.07352,
-      "model3wayBrier": 0.5691,
-      "baseline3wayBrier": 0.60911
+      "n": 20,
+      "modelGoalMAE": 1.03133,
+      "baselineGoalMAE": 1.0691,
+      "model3wayBrier": 0.56725,
+      "baseline3wayBrier": 0.61303
     },
     "ENG_6_national-league-south": {
       "n": 34,
@@ -154,11 +189,32 @@
       "baseline3wayBrier": 0.66776
     },
     "ENG_1_premier-league": {
+      "n": 20,
+      "modelGoalMAE": 1.07178,
+      "baselineGoalMAE": 1.07624,
+      "model3wayBrier": 0.66311,
+      "baseline3wayBrier": 0.67354
+    },
+    "ESP_1_la-liga": {
+      "n": 18,
+      "modelGoalMAE": 0.99168,
+      "baselineGoalMAE": 1.02023,
+      "model3wayBrier": 0.65227,
+      "baseline3wayBrier": 0.6811
+    },
+    "AUT_1_bundesliga": {
+      "n": 12,
+      "modelGoalMAE": 0.99977,
+      "baselineGoalMAE": 1.00567,
+      "model3wayBrier": 0.66249,
+      "baseline3wayBrier": 0.68459
+    },
+    "NOR_1_eliteserien": {
       "n": 14,
-      "modelGoalMAE": 1.18713,
-      "baselineGoalMAE": 1.18634,
-      "model3wayBrier": 0.60011,
-      "baseline3wayBrier": 0.61022
+      "modelGoalMAE": 1.1389,
+      "baselineGoalMAE": 1.11774,
+      "model3wayBrier": 0.64637,
+      "baseline3wayBrier": 0.6528
     },
     "WAL_2_cymru-north": {
       "n": 15,
@@ -168,60 +224,53 @@
       "baseline3wayBrier": 0.75071
     },
     "MEX_1_liga-mx": {
-      "n": 13,
-      "modelGoalMAE": 1.0475,
-      "baselineGoalMAE": 0.99579,
-      "model3wayBrier": 0.66868,
-      "baseline3wayBrier": 0.65968
-    },
-    "ESP_1_la-liga": {
-      "n": 14,
-      "modelGoalMAE": 0.94998,
-      "baselineGoalMAE": 0.9688,
-      "model3wayBrier": 0.63529,
-      "baseline3wayBrier": 0.65651
+      "n": 15,
+      "modelGoalMAE": 1.01191,
+      "baselineGoalMAE": 0.97118,
+      "model3wayBrier": 0.68475,
+      "baseline3wayBrier": 0.67284
     },
     "UKR_1_premier-league": {
-      "n": 11,
-      "modelGoalMAE": 0.90016,
-      "baselineGoalMAE": 0.89359,
-      "model3wayBrier": 0.64872,
-      "baseline3wayBrier": 0.66909
+      "n": 14,
+      "modelGoalMAE": 0.87337,
+      "baselineGoalMAE": 0.86003,
+      "model3wayBrier": 0.66317,
+      "baseline3wayBrier": 0.6717
     },
     "MEX_2_liga-expansion": {
-      "n": 1,
-      "modelGoalMAE": 1.38235,
-      "baselineGoalMAE": 1.2365,
-      "model3wayBrier": 0.48596,
-      "baseline3wayBrier": 0.37897
+      "n": 2,
+      "modelGoalMAE": 1.08173,
+      "baselineGoalMAE": 0.98135,
+      "model3wayBrier": 0.44945,
+      "baseline3wayBrier": 0.37541
     },
     "NED_1_eredivisie": {
-      "n": 13,
-      "modelGoalMAE": 1.03958,
-      "baselineGoalMAE": 1.1162,
-      "model3wayBrier": 0.57297,
-      "baseline3wayBrier": 0.62294
+      "n": 18,
+      "modelGoalMAE": 1.02784,
+      "baselineGoalMAE": 1.09248,
+      "model3wayBrier": 0.59339,
+      "baseline3wayBrier": 0.6371
     },
     "ITA_2_serie-b": {
-      "n": 24,
-      "modelGoalMAE": 0.96205,
-      "baselineGoalMAE": 0.96246,
-      "model3wayBrier": 0.62892,
-      "baseline3wayBrier": 0.62625
+      "n": 28,
+      "modelGoalMAE": 0.96149,
+      "baselineGoalMAE": 0.96614,
+      "model3wayBrier": 0.63195,
+      "baseline3wayBrier": 0.62341
     },
     "BRA_1_serie-a": {
-      "n": 13,
-      "modelGoalMAE": 0.93963,
-      "baselineGoalMAE": 0.93337,
-      "model3wayBrier": 0.67352,
-      "baseline3wayBrier": 0.66884
+      "n": 20,
+      "modelGoalMAE": 0.93962,
+      "baselineGoalMAE": 0.94041,
+      "model3wayBrier": 0.65756,
+      "baseline3wayBrier": 0.66129
     },
     "GER_2_2-bundesliga": {
-      "n": 13,
-      "modelGoalMAE": 0.96716,
-      "baselineGoalMAE": 0.99383,
-      "model3wayBrier": 0.54917,
-      "baseline3wayBrier": 0.56913
+      "n": 16,
+      "modelGoalMAE": 0.90869,
+      "baselineGoalMAE": 0.9412,
+      "model3wayBrier": 0.5741,
+      "baseline3wayBrier": 0.5982
     },
     "SCO_4_league-two": {
       "n": 2,
@@ -238,32 +287,39 @@
       "baseline3wayBrier": 0.54685
     },
     "CZE_1_chance-liga": {
-      "n": 12,
-      "modelGoalMAE": 0.91233,
-      "baselineGoalMAE": 0.90158,
-      "model3wayBrier": 0.60407,
-      "baseline3wayBrier": 0.63873
+      "n": 16,
+      "modelGoalMAE": 0.98509,
+      "baselineGoalMAE": 0.98363,
+      "model3wayBrier": 0.60176,
+      "baseline3wayBrier": 0.63972
     },
     "POL_2_division-1": {
-      "n": 13,
-      "modelGoalMAE": 0.84154,
-      "baselineGoalMAE": 0.85243,
-      "model3wayBrier": 0.6323,
-      "baseline3wayBrier": 0.64097
+      "n": 15,
+      "modelGoalMAE": 0.82946,
+      "baselineGoalMAE": 0.83825,
+      "model3wayBrier": 0.63741,
+      "baseline3wayBrier": 0.63726
+    },
+    "CRO_1_hnl": {
+      "n": 10,
+      "modelGoalMAE": 0.8669,
+      "baselineGoalMAE": 0.93011,
+      "model3wayBrier": 0.48204,
+      "baseline3wayBrier": 0.54105
     },
     "RUS_1_premier-liga": {
-      "n": 10,
-      "modelGoalMAE": 0.93347,
-      "baselineGoalMAE": 0.89265,
-      "model3wayBrier": 0.68846,
-      "baseline3wayBrier": 0.66091
+      "n": 14,
+      "modelGoalMAE": 0.86274,
+      "baselineGoalMAE": 0.82243,
+      "model3wayBrier": 0.70502,
+      "baseline3wayBrier": 0.67542
     },
     "POL_1_ekstraklasa": {
-      "n": 12,
-      "modelGoalMAE": 0.92658,
-      "baselineGoalMAE": 0.90947,
-      "model3wayBrier": 0.61468,
-      "baseline3wayBrier": 0.62008
+      "n": 15,
+      "modelGoalMAE": 0.93938,
+      "baselineGoalMAE": 0.91472,
+      "model3wayBrier": 0.61176,
+      "baseline3wayBrier": 0.60538
     },
     "ARG_2_primera-nacional": {
       "n": 8,
@@ -272,61 +328,47 @@
       "model3wayBrier": 0.69817,
       "baseline3wayBrier": 0.72563
     },
-    "AUT_1_bundesliga": {
-      "n": 9,
-      "modelGoalMAE": 0.99463,
-      "baselineGoalMAE": 1.02622,
-      "model3wayBrier": 0.5917,
-      "baseline3wayBrier": 0.62311
-    },
     "DEN_1_superliga": {
-      "n": 6,
-      "modelGoalMAE": 1.14612,
-      "baselineGoalMAE": 1.1667,
-      "model3wayBrier": 0.67178,
-      "baseline3wayBrier": 0.68627
+      "n": 10,
+      "modelGoalMAE": 1.25735,
+      "baselineGoalMAE": 1.2645,
+      "model3wayBrier": 0.68688,
+      "baseline3wayBrier": 0.69076
     },
-    "ARG_1_liga-profesional": {
-      "n": 8,
-      "modelGoalMAE": 0.75761,
-      "baselineGoalMAE": 0.79184,
-      "model3wayBrier": 0.56023,
-      "baseline3wayBrier": 0.60575
-    },
-    "ROU_1_liga-1": {
-      "n": 11,
-      "modelGoalMAE": 1.21439,
-      "baselineGoalMAE": 1.25534,
-      "model3wayBrier": 0.69204,
-      "baseline3wayBrier": 0.71711
-    },
-    "JPN_1_j1-league": {
-      "n": 19,
-      "modelGoalMAE": 0.83749,
-      "baselineGoalMAE": 0.86944,
-      "model3wayBrier": 0.64782,
-      "baseline3wayBrier": 0.66364
+    "IDN_1_liga-1": {
+      "n": 3,
+      "modelGoalMAE": 0.7641,
+      "baselineGoalMAE": 0.75337,
+      "model3wayBrier": 0.41506,
+      "baseline3wayBrier": 0.3979
     },
     "SVN_1_prva-liga": {
-      "n": 8,
-      "modelGoalMAE": 1.01561,
-      "baselineGoalMAE": 1.08056,
-      "model3wayBrier": 0.55144,
-      "baseline3wayBrier": 0.63619
+      "n": 10,
+      "modelGoalMAE": 0.90602,
+      "baselineGoalMAE": 0.9706,
+      "model3wayBrier": 0.59901,
+      "baseline3wayBrier": 0.67018
     },
-    "CRO_1_hnl": {
-      "n": 8,
-      "modelGoalMAE": 0.75522,
-      "baselineGoalMAE": 0.78764,
-      "model3wayBrier": 0.4919,
-      "baseline3wayBrier": 0.52651
+    "ROU_1_liga-1": {
+      "n": 13,
+      "modelGoalMAE": 1.26203,
+      "baselineGoalMAE": 1.31068,
+      "model3wayBrier": 0.65062,
+      "baseline3wayBrier": 0.67952
+    },
+    "JPN_1_j1-league": {
+      "n": 24,
+      "modelGoalMAE": 0.83044,
+      "baselineGoalMAE": 0.86123,
+      "model3wayBrier": 0.64021,
+      "baseline3wayBrier": 0.65328
     },
     "CYP_1_first-division": {
-      "n": 12,
-      "modelGoalMAE": 0.72025,
-      "baselineGoalMAE": 0.72343,
-      "model3wayBrier": 0.60125,
-      "baseline3wayBrier": 0.65617
+      "n": 13,
+      "modelGoalMAE": 0.73391,
+      "baselineGoalMAE": 0.73918,
+      "model3wayBrier": 0.60501,
+      "baseline3wayBrier": 0.65925
     },
     "WAL_3_cymru-south": {
       "n": 12,
@@ -335,12 +377,19 @@
       "model3wayBrier": 0.62723,
       "baseline3wayBrier": 0.65517
     },
-    "SWE_1_allsvenskan": {
-      "n": 8,
-      "modelGoalMAE": 0.92433,
-      "baselineGoalMAE": 0.92681,
-      "model3wayBrier": 0.64109,
-      "baseline3wayBrier": 0.62579
+    "HUN_1_nb-i": {
+      "n": 2,
+      "modelGoalMAE": 1.28812,
+      "baselineGoalMAE": 1.25,
+      "model3wayBrier": 0.56715,
+      "baseline3wayBrier": 0.67113
+    },
+    "BEL_2_challenger-pro-league": {
+      "n": 2,
+      "modelGoalMAE": 1.49333,
+      "baselineGoalMAE": 1.5,
+      "model3wayBrier": 0.59718,
+      "baseline3wayBrier": 0.60332
     },
     "FRA_2_ligue-2": {
       "n": 4,
@@ -349,26 +398,12 @@
       "model3wayBrier": 0.64941,
       "baseline3wayBrier": 0.60197
     },
-    "POR_1_primeira-liga": {
-      "n": 5,
-      "modelGoalMAE": 0.68383,
-      "baselineGoalMAE": 0.7106,
-      "model3wayBrier": 0.66004,
-      "baseline3wayBrier": 0.67745
-    },
-    "SUI_1_super-league": {
-      "n": 9,
-      "modelGoalMAE": 0.55633,
-      "baselineGoalMAE": 0.67103,
-      "model3wayBrier": 0.68254,
-      "baseline3wayBrier": 0.70193
-    },
     "GRE_1_super-league": {
-      "n": 10,
-      "modelGoalMAE": 1.09289,
-      "baselineGoalMAE": 1.11152,
-      "model3wayBrier": 0.59374,
-      "baseline3wayBrier": 0.62574
+      "n": 14,
+      "modelGoalMAE": 1.1539,
+      "baselineGoalMAE": 1.19939,
+      "model3wayBrier": 0.57949,
+      "baseline3wayBrier": 0.62797
     },
     "IRE_3_national-league": {
       "n": 3,
@@ -384,12 +419,40 @@
       "model3wayBrier": 0.51761,
       "baseline3wayBrier": 0.6453
     },
-    "NOR_1_eliteserien": {
-      "n": 9,
-      "modelGoalMAE": 1.11594,
-      "baselineGoalMAE": 1.08466,
-      "model3wayBrier": 0.70479,
-      "baseline3wayBrier": 0.70164
+    "THA_1_thai-league-1": {
+      "n": 3,
+      "modelGoalMAE": 0.77213,
+      "baselineGoalMAE": 0.82162,
+      "model3wayBrier": 0.85752,
+      "baseline3wayBrier": 0.85269
+    },
+    "MAR_1_botola-pro": {
+      "n": 1,
+      "modelGoalMAE": 1.1127,
+      "baselineGoalMAE": 1.01535,
+      "model3wayBrier": 0.76176,
+      "baseline3wayBrier": 0.6359
+    },
+    "BUL_1_efbet-liga": {
+      "n": 1,
+      "modelGoalMAE": 0.34945,
+      "baselineGoalMAE": 0.32115,
+      "model3wayBrier": 0.4716,
+      "baseline3wayBrier": 0.44906
+    },
+    "CHI_1_primera-division": {
+      "n": 6,
+      "modelGoalMAE": 0.68007,
+      "baselineGoalMAE": 0.73533,
+      "model3wayBrier": 0.51829,
+      "baseline3wayBrier": 0.55296
+    },
+    "KOR_1_k-league-1": {
+      "n": 2,
+      "modelGoalMAE": 1.1444,
+      "baselineGoalMAE": 1.0509,
+      "model3wayBrier": 0.73176,
+      "baseline3wayBrier": 0.64728
     },
     "SCO_3_league-one": {
       "n": 3,
@@ -397,6 +460,34 @@
       "baselineGoalMAE": 1.0518,
       "model3wayBrier": 0.52549,
       "baseline3wayBrier": 0.57336
+    },
+    "TUR_2_1-lig": {
+      "n": 4,
+      "modelGoalMAE": 1.09712,
+      "baselineGoalMAE": 1.08398,
+      "model3wayBrier": 0.65709,
+      "baseline3wayBrier": 0.64077
+    },
+    "POR_2_liga-portugal-2": {
+      "n": 2,
+      "modelGoalMAE": 1.44853,
+      "baselineGoalMAE": 1.5,
+      "model3wayBrier": 0.82033,
+      "baseline3wayBrier": 0.81085
+    },
+    "RSA_1_premiership": {
+      "n": 2,
+      "modelGoalMAE": 1.02763,
+      "baselineGoalMAE": 0.9471,
+      "model3wayBrier": 0.82108,
+      "baseline3wayBrier": 0.78742
+    },
+    "COL_1_primera-a": {
+      "n": 2,
+      "modelGoalMAE": 0.5062,
+      "baselineGoalMAE": 0.49305,
+      "model3wayBrier": 0.6612,
+      "baseline3wayBrier": 0.62825
     }
   },
   "no_market_or_profitability_promotion": true,
@@ -482,7 +573,7 @@
       "league": "SCO_CUP_league-cup",
       "status": "NON_REGULATION_SCORE",
       "reason": "CUP_OR_UEFA_REGULATION_SCORE_UNVERIFIED",
-      "pastResults": 14,
+      "pastResults": 94,
       "upcomingFixtures": 1
     },
     {
@@ -503,8 +594,8 @@
       "league": "SWE_1_allsvenskan",
       "status": "INSUFFICIENT_HISTORY",
       "reason": "MINIMUM_45_LEAGUE_RESULTS_AND_FOUR_PER_TEAM",
-      "pastResults": 107,
-      "upcomingFixtures": 0
+      "pastResults": 105,
+      "upcomingFixtures": 2
     },
     {
       "league": "IRE_2_first-division",
@@ -525,7 +616,7 @@
       "status": "NON_REGULATION_SCORE",
       "reason": "CUP_OR_UEFA_REGULATION_SCORE_UNVERIFIED",
       "pastResults": 51,
-      "upcomingFixtures": 2
+      "upcomingFixtures": 1
     },
     {
       "league": "FIN_1_veikkausliiga",
@@ -552,21 +643,21 @@
       "league": "ARG_1_liga-profesional",
       "status": "INSUFFICIENT_HISTORY",
       "reason": "MINIMUM_45_LEAGUE_RESULTS_AND_FOUR_PER_TEAM",
-      "pastResults": 498,
+      "pastResults": 501,
       "upcomingFixtures": 0
     },
     {
-      "league": "ARG_2_primera-nacional",
+      "league": "MEX_1_liga-mx",
       "status": "INSUFFICIENT_HISTORY",
       "reason": "MINIMUM_45_LEAGUE_RESULTS_AND_FOUR_PER_TEAM",
-      "pastResults": 662,
+      "pastResults": 159,
       "upcomingFixtures": 0
     },
     {
       "league": "MEX_2_liga-expansion",
       "status": "INSUFFICIENT_HISTORY",
       "reason": "MINIMUM_45_LEAGUE_RESULTS_AND_FOUR_PER_TEAM",
-      "pastResults": 133,
+      "pastResults": 134,
       "upcomingFixtures": 0
     },
     {
@@ -574,7 +665,7 @@
       "status": "INSUFFICIENT_HISTORY",
       "reason": "MINIMUM_45_LEAGUE_RESULTS_AND_FOUR_PER_TEAM",
       "pastResults": 30,
-      "upcomingFixtures": 15
+      "upcomingFixtures": 16
     },
     {
       "league": "CHN_1_super-league",
@@ -594,7 +685,7 @@
       "league": "IND_1_super-league",
       "status": "INSUFFICIENT_HISTORY",
       "reason": "MINIMUM_45_LEAGUE_RESULTS_AND_FOUR_PER_TEAM",
-      "pastResults": 36,
+      "pastResults": 38,
       "upcomingFixtures": 21
     },
     {
@@ -609,6 +700,27 @@
       "status": "INSUFFICIENT_HISTORY",
       "reason": "MINIMUM_45_LEAGUE_RESULTS_AND_FOUR_PER_TEAM",
       "pastResults": 106,
+      "upcomingFixtures": 0
+    },
+    {
+      "league": "ENG_U21_premier-league-2",
+      "status": "NON_REGULATION_SCORE",
+      "reason": "CUP_OR_UEFA_REGULATION_SCORE_UNVERIFIED",
+      "pastResults": 103,
+      "upcomingFixtures": 28
+    },
+    {
+      "league": "ENG_U21_professional-development-league",
+      "status": "NON_REGULATION_SCORE",
+      "reason": "CUP_OR_UEFA_REGULATION_SCORE_UNVERIFIED",
+      "pastResults": 79,
+      "upcomingFixtures": 16
+    },
+    {
+      "league": "USA_3_usl-league-two",
+      "status": "INSUFFICIENT_HISTORY",
+      "reason": "MINIMUM_45_LEAGUE_RESULTS_AND_FOUR_PER_TEAM",
+      "pastResults": 141,
       "upcomingFixtures": 0
     }
   ]

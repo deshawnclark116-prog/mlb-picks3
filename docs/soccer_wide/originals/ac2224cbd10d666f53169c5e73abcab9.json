@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "ac2224cbd10d666f53169c5e73abcab9",
+  "captured_at_utc": "2026-11-30T13:40:34.672Z",
+  "catalog_generated_at_utc": "2026-11-30T09:13:37Z",
+  "original_code_sha": "95bf95cf7dd5f7ba0cd13ddc5a904eff2b97efd2",
+  "source_results_sha256": "0b23aec7700214e252ee7313671e3ece5eaba34796fa102ac456816e936dac3d",
+  "source_fixtures_sha256": "3360625f7e5e483510f3b2d27aa33712c10232f4f51052654aaa98f800a67dca",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POL_3_division-2",
+    "season": "2026-27",
+    "date": "2026-12-02",
+    "home": "Legia II",
+    "away": "Sandecja Nowy S.",
+    "expectedHomeGoals": 1.5023,
+    "expectedAwayGoals": 1.2211,
+    "baselineHomeGoals": 1.534,
+    "baselineAwayGoals": 1.335,
+    "probabilities": {
+      "home": 0.4374,
+      "draw": 0.254,
+      "away": 0.3087,
+      "over25": 0.5121,
+      "btts": 0.5481
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.8908,
+    "awayWeightedMatches": 9.7419,
+    "source": "open-matchday/fixture/POL_3_division-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

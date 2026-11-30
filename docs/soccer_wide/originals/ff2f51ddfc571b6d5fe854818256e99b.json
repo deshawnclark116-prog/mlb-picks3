@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "ff2f51ddfc571b6d5fe854818256e99b",
+  "captured_at_utc": "2026-11-30T13:40:34.672Z",
+  "catalog_generated_at_utc": "2026-11-30T09:13:37Z",
+  "original_code_sha": "95bf95cf7dd5f7ba0cd13ddc5a904eff2b97efd2",
+  "source_results_sha256": "102e9181bfe5c4bd82063f20e7d9517f81f303d1078140a3c86db7065f4ef1da",
+  "source_fixtures_sha256": "406b86d909d11d6ee4bf70aa08f7dc51c7a9515157e4040e13e4bb5db603abef",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "CYP_1_first-division",
+    "season": "2026-27",
+    "date": "2026-12-02",
+    "home": "Ol. Nicosia",
+    "away": "Anorthosis",
+    "expectedHomeGoals": 1.56,
+    "expectedAwayGoals": 1.2107,
+    "baselineHomeGoals": 1.5222,
+    "baselineAwayGoals": 1.2663,
+    "probabilities": {
+      "home": 0.4542,
+      "draw": 0.2499,
+      "away": 0.2958,
+      "over25": 0.5235,
+      "btts": 0.5545
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.5998,
+    "awayWeightedMatches": 9.324,
+    "source": "open-matchday/fixture/CYP_1_first-division",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "036cce7c54630066fc897ec9a769cb02",
+  "captured_at_utc": "2026-11-30T13:40:34.672Z",
+  "catalog_generated_at_utc": "2026-11-30T09:13:37Z",
+  "original_code_sha": "95bf95cf7dd5f7ba0cd13ddc5a904eff2b97efd2",
+  "source_results_sha256": "efe1d4e11fa33b1725ef8fd0af81f23a7c73f79a9486e04dbdf9b76754217d72",
+  "source_fixtures_sha256": "6d0e87d45cf95bea65506161c7036277562fa8ed213b447a39fe45c12d58411c",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_1_la-liga",
+    "season": "2026-27",
+    "date": "2026-12-02",
+    "home": "FC Barcelona",
+    "away": "Atlético de Madrid",
+    "expectedHomeGoals": 1.7406,
+    "expectedAwayGoals": 1.5276,
+    "baselineHomeGoals": 1.5436,
+    "baselineAwayGoals": 1.3712,
+    "probabilities": {
+      "home": 0.4299,
+      "draw": 0.2302,
+      "away": 0.3399,
+      "over25": 0.6341,
+      "btts": 0.6456
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.8583,
+    "awayWeightedMatches": 12.7837,
+    "source": "open-matchday/fixture/ESP_1_la-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

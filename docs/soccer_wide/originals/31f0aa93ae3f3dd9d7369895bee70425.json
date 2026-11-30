@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "31f0aa93ae3f3dd9d7369895bee70425",
+  "captured_at_utc": "2026-11-30T13:40:34.672Z",
+  "catalog_generated_at_utc": "2026-11-30T09:13:37Z",
+  "original_code_sha": "95bf95cf7dd5f7ba0cd13ddc5a904eff2b97efd2",
+  "source_results_sha256": "c1e073f28be553cd91c4ce81592e1dfa1ba517bd27cbbd82683c6b7d714620e9",
+  "source_fixtures_sha256": "fa3cd5ce3660289f9ae10ee68dad98992360ca3d577164c295a54b097ba0f710",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BOL_1_division-profesional",
+    "season": "2026-27",
+    "date": "2026-12-01",
+    "home": "Real Tomayapo",
+    "away": "Guabirá",
+    "expectedHomeGoals": 1.7247,
+    "expectedAwayGoals": 1.3032,
+    "baselineHomeGoals": 1.799,
+    "baselineAwayGoals": 1.2488,
+    "probabilities": {
+      "home": 0.4737,
+      "draw": 0.236,
+      "away": 0.2903,
+      "over25": 0.583,
+      "btts": 0.5985
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 15.6703,
+    "awayWeightedMatches": 15.0051,
+    "source": "open-matchday/fixture/BOL_1_division-profesional",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

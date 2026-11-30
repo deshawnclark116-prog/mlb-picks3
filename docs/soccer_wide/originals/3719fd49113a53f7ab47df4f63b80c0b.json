@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "3719fd49113a53f7ab47df4f63b80c0b",
+  "captured_at_utc": "2026-11-30T13:40:34.672Z",
+  "catalog_generated_at_utc": "2026-11-30T09:13:37Z",
+  "original_code_sha": "95bf95cf7dd5f7ba0cd13ddc5a904eff2b97efd2",
+  "source_results_sha256": "cc6d5ddc4175bc9a82de3120f3777a1c08a56b8e1c15561d18b10068275a3e6c",
+  "source_fixtures_sha256": "3a5b84d759f44f76ca9e4540fc69430e7e12c52177feeba5a00590a641b88164",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_2_liga-portugal-2",
+    "season": "2026-27",
+    "date": "2026-12-02",
+    "home": "Benfica B",
+    "away": "AFS",
+    "expectedHomeGoals": 1.3998,
+    "expectedAwayGoals": 1.1734,
+    "baselineHomeGoals": 1.3766,
+    "baselineAwayGoals": 1.2122,
+    "probabilities": {
+      "home": 0.4214,
+      "draw": 0.2635,
+      "away": 0.3151,
+      "over25": 0.4748,
+      "btts": 0.5203
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.0605,
+    "awayWeightedMatches": 7.1015,
+    "source": "open-matchday/fixture/POR_2_liga-portugal-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "44d7c1aebdd4fc5d2477d7a5861fce2c",
+  "captured_at_utc": "2026-11-30T13:40:34.672Z",
+  "catalog_generated_at_utc": "2026-11-30T09:13:37Z",
+  "original_code_sha": "95bf95cf7dd5f7ba0cd13ddc5a904eff2b97efd2",
+  "source_results_sha256": "3f8914939714edd21300fc9363ae19b0ecffba6601404be4acf8b1db6447d6d0",
+  "source_fixtures_sha256": "ba15333568f3c3d711051c34cb9e79b2f4019c1b976722b3194ade8dcec0f6ab",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "UKR_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-02",
+    "home": "Dyn. Kyiv",
+    "away": "Livyi Bereg",
+    "expectedHomeGoals": 1.3243,
+    "expectedAwayGoals": 1.0058,
+    "baselineHomeGoals": 1.3021,
+    "baselineAwayGoals": 1.0637,
+    "probabilities": {
+      "home": 0.4394,
+      "draw": 0.277,
+      "away": 0.2836,
+      "over25": 0.412,
+      "btts": 0.4656
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.0488,
+    "awayWeightedMatches": 10.6346,
+    "source": "open-matchday/fixture/UKR_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

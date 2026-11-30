@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "ecee5937511c89019bb22a16b763a931",
+  "captured_at_utc": "2026-11-30T13:40:34.672Z",
+  "catalog_generated_at_utc": "2026-11-30T09:13:37Z",
+  "original_code_sha": "95bf95cf7dd5f7ba0cd13ddc5a904eff2b97efd2",
+  "source_results_sha256": "77783eb0f775b782b2c1b6095d87ce6a204194f92d7f800491c629b03350d0fd",
+  "source_fixtures_sha256": "387df5ea035f6d26fed343e8834346a889e9a7957fe589a92ba881f1c22ab8fd",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-02",
+    "home": "Liverpool",
+    "away": "Sunderland",
+    "expectedHomeGoals": 1.6243,
+    "expectedAwayGoals": 1.1168,
+    "baselineHomeGoals": 1.5557,
+    "baselineAwayGoals": 1.223,
+    "probabilities": {
+      "home": 0.4917,
+      "draw": 0.2466,
+      "away": 0.2618,
+      "over25": 0.5164,
+      "btts": 0.5401
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.5584,
+    "awayWeightedMatches": 9.2579,
+    "source": "open-matchday/fixture/ENG_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}
