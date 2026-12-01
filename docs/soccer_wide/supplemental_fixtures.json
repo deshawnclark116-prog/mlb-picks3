@@ -1,6 +1,6 @@
 {
   "schema": "supplemental-soccer-partial-fixtures-v1",
-  "generated_at_utc": "2026-11-29T20:50:47.762Z",
+  "generated_at_utc": "2026-12-01T03:00:58.386Z",
   "coverage": "FIVE_EXPLICIT_MISSING_LEAGUES_PARTIAL_NEXT_EVENT_ONLY",
   "competitions": [
     {
@@ -35,23 +35,36 @@
       "league": "AUS_2_championship",
       "name": "Australian Championship",
       "providerLeagueId": "5710",
-      "status": "NO_NEXT_FIXTURE",
-      "count": 0
+      "status": "OK_NEXT_FIXTURE",
+      "count": 1
     }
   ],
   "fixtures": [
     {
-      "id": "tsdb:2630937",
+      "id": "tsdb:2630938",
       "league": "COL_1_primera-a",
       "season": "2026",
-      "date": "2026-11-29",
-      "home": "Independiente Medellín",
-      "away": "Once Caldas",
-      "kickoffUtc": "2026-11-29T23:30:00Z",
+      "date": "2026-12-01",
+      "home": "Atlético Bucaramanga",
+      "away": "Deportivo Cali",
+      "kickoffUtc": "2026-12-01T23:20:00Z",
       "source": "THESPORTSDB_PUBLIC_NEXT_EVENT",
       "providerStatus": "NS",
       "coverage": "PARTIAL_NEXT_EVENT_ONLY",
-      "sourceCapturedAtUtc": "2026-11-29T20:50:47.762Z"
+      "sourceCapturedAtUtc": "2026-12-01T03:00:58.386Z"
+    },
+    {
+      "id": "tsdb:2634337",
+      "league": "AUS_2_championship",
+      "season": "2026",
+      "date": "2026-12-05",
+      "home": "Broadmeadow Magic",
+      "away": "South Melbourne",
+      "kickoffUtc": "2026-12-05T04:00:00Z",
+      "source": "THESPORTSDB_PUBLIC_NEXT_EVENT",
+      "providerStatus": "NS",
+      "coverage": "PARTIAL_NEXT_EVENT_ONLY",
+      "sourceCapturedAtUtc": "2026-12-01T03:00:58.386Z"
     }
   ],
   "guardrails": {
