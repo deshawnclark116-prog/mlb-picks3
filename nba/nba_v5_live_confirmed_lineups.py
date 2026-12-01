@@ -20,7 +20,7 @@ import urllib.request
 from pathlib import Path
 
 from nba.nba_v5_hoopr_tracking import ESPN_ABBR
-from nba.nba_v5_pregame_certified import SCHEMA
+from nba.nba_v5_pregame_certified import SCHEMA, SOURCE_OK, source_members
 
 SCOREBOARD = "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json"
 BOX_URL = "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_{game_id}.json"
@@ -55,6 +55,11 @@ def fetch_json(url,timeout=14):
 def roster_by_name(game,team_id):
     roster={}
     collisions=set()
+    for pid,player in source_members(game,team_id).items():
+        name=norm(player)
+        if name in roster and roster[name]!=pid:
+            collisions.add(name)
+        roster[name]=pid
     for row in game.get("rows",[]):
         if str(row.get("team_id"))!=str(team_id):
             continue

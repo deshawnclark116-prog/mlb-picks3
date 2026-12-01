@@ -79,6 +79,24 @@ class DailyFeedTests(unittest.TestCase):
         self.assertEqual(audit["expected_teams"], 1)
         self.assertEqual(audit["confirmed_teams"], 1)  # away still confirmed
 
+    def test_recently_added_starter_in_pretip_source_roster_is_matched(self):
+        data = raw()
+        sl = slate()
+        game = sl["games"][0]
+        game["rows"] = [r for r in game["rows"] if r["player"] != "Echo Five"]
+        game["source_roster_snapshot_asof_utc"] = "2026-11-06T22:00:00+00:00"
+        game["source_roster"] = {"30": [{"player_id": "777", "player": "Echo Five",
+                                         "prior_box_games": 4,
+                                         "membership_source": "ESPN_CURRENT_ROSTER"}]}
+        doc, audit = capture(sl, {"20261106": data}, NOW)
+        home = doc["games"][0]["teams"][0]
+        self.assertEqual(home["lineup_state"], "CONFIRMED")
+        self.assertIn("777", home["starters"])
+        # a source player with no real NBA box history is never matched
+        game["source_roster"]["30"][0]["prior_box_games"] = 0
+        doc, _ = capture(sl, {"20261106": data}, NOW)
+        self.assertEqual(doc["games"][0]["teams"][0]["lineup_state"], "NOT_POSTED")
+
     def test_inactive_player_in_expected_five_gives_no_expected_tier(self):
         data = raw()
         players = data["games"][0]["homeTeam"]["players"]
