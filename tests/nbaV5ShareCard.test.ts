@@ -106,6 +106,14 @@ test('V5 top-ten and featured selection exclude nonstarters and unverified playe
  assert.deepEqual(card.picks.map(p=>p.player_id),['starter']);
  assert.deepEqual(nbaV5GameCardData(game,featured).picks.map(p=>p.player_id),['starter']);
 });
+test('expected starter with no injury flag is featured; unverified player still is not',()=>{
+ const exp=mk('exp','points',.70,7.2,7,{starter_evidence:'EXPECTED_STARTER'});
+ const unv=mk('unv','points',.90,7.2,7,{starter_evidence:'NOT_VERIFIED'});
+ const game={...base,rows:[exp,unv]};
+ const ranked=v3ProjectionPicks(game as any);
+ assert.deepEqual(v5VerifiedStarterFeaturedPicks(game as any,ranked).map(x=>x.row.player_id),['exp']);
+ assert.deepEqual(nbaV5GameCardData(game,ranked).picks.map(p=>p.player_id),['exp']);
+});
 test('unconfirmed V5 lineup fails closed instead of offering a fabricated top ten',()=>{
  const rows=[mk('missing','points',.97,15,15,{starter_evidence:'NOT_VERIFIED'}),
              mk('bench','assists',.96,2.6,2,{starter_evidence:'CONFIRMED_NONSTARTER'})];
