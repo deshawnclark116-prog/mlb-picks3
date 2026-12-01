@@ -15,7 +15,7 @@ type Forecast={
  mean:number;median:number;p10:number;p25:number;p75:number;p90:number;
  p_active:number;exp_opp:number;role_share:number;unc_reasons:string[];
  reported_status:string;
- starter_evidence?:'CONFIRMED_STARTER'|'CONFIRMED_NONSTARTER'|'NOT_VERIFIED';
+ starter_evidence?:'CONFIRMED_STARTER'|'EXPECTED_STARTER'|'CONFIRMED_NONSTARTER'|'NOT_VERIFIED';
  starter_source?:string|null;
  lineup_label?:string;mean_early?:number;p_active_early?:number;
  p_start?:number|null;p_close?:number|null;minutes_mean?:number;minutes_p10?:number;minutes_p90?:number;
@@ -131,7 +131,7 @@ export const topProbabilityPicks=(picks:ProjectionItem[],count=4):ProjectionItem
  */
 export function v5VerifiedStarterFeaturedPicks(g:Game,ranked:ProjectionItem[]):ProjectionItem[]{
  return g.forecast_kind==='V5_LATEST'
-  ?ranked.filter(it=>it.row.starter_evidence==='CONFIRMED_STARTER')
+  ?ranked.filter(it=>it.row.starter_evidence==='CONFIRMED_STARTER'||it.row.starter_evidence==='EXPECTED_STARTER')
   :ranked;
 }
 function V3Card({item}:{item:ProjectionItem}){
@@ -142,6 +142,7 @@ function V3Card({item}:{item:ProjectionItem}){
     <p className="text-[11px] text-gray-400">{NAME[row.market]}</p></div>
    <span className="text-[10px] border border-[#487b54] rounded-lg p-2 font-bold text-[#00FF41]">MODEL PROJECTION</span>
    {row.starter_evidence==='CONFIRMED_STARTER'&&<span data-testid="nba-v5-verified-starter" className="text-[10px] border border-[#487b54] rounded-lg p-2 font-bold text-white">STARTER VERIFIED</span>}
+   {row.starter_evidence==='EXPECTED_STARTER'&&<span data-testid="nba-v5-expected-starter" className="text-[10px] border border-[#6b6b3a] rounded-lg p-2 font-bold text-[#e5e07a]">STARTER EXPECTED</span>}
   </div>
   <p data-testid="nba-v3-selected-target" className="text-base font-bold">
    {item.whole} {NAME[row.market]}

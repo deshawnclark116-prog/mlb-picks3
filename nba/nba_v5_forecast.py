@@ -348,6 +348,9 @@ def main() -> int:
         confirmed_starters = {str(pid) for rec in certified_by_team.values()
                               if rec and rec["lineup_state"] == "CONFIRMED"
                               for pid in rec["starters"]}
+        expected_starters = {str(pid) for rec in certified_by_team.values()
+                             if rec and rec["lineup_state"] != "CONFIRMED"
+                             for pid in rec.get("expected_starters", [])}
         certified_inactive = {str(pid) for rec in certified_by_team.values()
                               if rec and rec["lineup_state"] == "CONFIRMED"
                               for pid in rec["inactive"]}
@@ -550,6 +553,8 @@ def main() -> int:
                                "minutes_mean": round(float(mins.mean()), 2), "role_share": round(float(mins.mean()) / 240.0, 6),
                                "minutes_p10": quant(mins, 0.10), "minutes_p90": quant(mins, 0.90),
                                "starter_evidence": ("CONFIRMED_STARTER" if str(pid) in confirmed_starters
+                                   else "EXPECTED_STARTER" if (str(pid) in expected_starters
+                                        and nr.get("reported_status") in ("UNKNOWN_NOT_ACTIVE_CERTIFIED", "AVAILABLE"))
                                    else "CONFIRMED_NONSTARTER" if (certified_by_team.get(str(ti.team_id)) or {}).get("lineup_state") == "CONFIRMED"
                                    else "NOT_VERIFIED"),
                                "starter_source": ((certified_by_team.get(str(ti.team_id)) or {}).get("source_provider")

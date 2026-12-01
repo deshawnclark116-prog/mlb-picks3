@@ -94,6 +94,7 @@ def load(path, now, slate):
                 raise ValueError("unknown pregame lineup state")
             starters = _ids(team.get("starters", []), roster, "starters")
             inactive = _ids(team.get("inactive", []), roster, "inactive")
+            expected = _ids(team.get("expected_starters", []), roster, "expected_starters")
             if set(starters) & set(inactive):
                 raise ValueError("starter also listed inactive")
             if state == "CONFIRMED" and len(starters) != 5:
@@ -123,6 +124,7 @@ def load(path, now, slate):
                     raise ValueError("minutes restriction needs independent source URL")
                 limits[pid] = max_min
             found[key] = {"lineup_state": state, "starters": starters,
+                          "expected_starters": expected if state != "CONFIRMED" else [],
                           "inactive": inactive, "minute_limits": limits,
                           "published_at_utc": published.isoformat(),
                           "captured_at_utc": captured.isoformat(),

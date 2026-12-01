@@ -88,6 +88,38 @@ def _starters(game, daily_team, team_id):
     return selected, "MATCHED_FIVE_CONFIRMED_POSITIONAL_STARTERS"
 
 
+def _expected_starters(game, daily_team, team_id):
+    """Five positional starters NBA lists as Expected (or Confirmed) and Active.
+
+    Used only as a labelled EXPECTED_STARTER tier until the official lineup is
+    confirmed (about 30 minutes before tip). Never treated as confirmed.
+    """
+    if not isinstance(daily_team, dict):
+        return []
+    roster = daily_team.get("players")
+    if not isinstance(roster, list) or len(roster) > 30:
+        return []
+    marked = [p for p in roster if isinstance(p, dict)
+              and str(p.get("position", "")).upper() in POSITIONS]
+    if (len(marked) != 5 or
+        {str(p.get("position", "")).upper() for p in marked} != POSITIONS):
+        return []
+    if any(str(p.get("lineupStatus", "")).lower() not in ("expected", "confirmed") or
+           str(p.get("rosterStatus", "")).lower() != "active" for p in marked):
+        return []
+    names = roster_by_name(game, team_id)
+    selected = []
+    for player in marked:
+        display = (player.get("playerName") or
+                   " ".join((str(player.get("firstName") or ""),
+                             str(player.get("lastName") or ""))).strip())
+        player_id = names.get(norm(display))
+        if not player_id or player_id in selected:
+            return []
+        selected.append(player_id)
+    return selected
+
+
 def capture(v3, feeds_by_date, now):
     """Convert independently fetched official daily snapshots into V5 evidence.
 
@@ -121,9 +153,12 @@ def capture(v3, feeds_by_date, now):
             picked, reason = (_starters(game, matched.get(side + "Team"), team_id)
                               if matched else ([], "PREGAME_MATCHUP_NOT_UNIQUE_OR_POSTED"))
             counts[reason] = counts.get(reason, 0) + 1
+            expected = ([] if len(picked) == 5 or not matched else
+                        _expected_starters(game, matched.get(side + "Team"), team_id))
             teams.append({"team_id": team_id,
                           "lineup_state": "CONFIRMED" if len(picked) == 5 else "NOT_POSTED",
                           "starters": picked if len(picked) == 5 else [],
+                          "expected_starters": expected,
                           "inactive": [], "minute_limits": []})
         games.append({"game_id": str(game["game_id"]),
                       "tipoff_utc": tip.isoformat(), "teams": teams})
@@ -141,6 +176,8 @@ def capture(v3, feeds_by_date, now):
                                     for g in games for t in g["teams"]),
              "not_posted_teams": sum(t["lineup_state"] == "NOT_POSTED"
                                      for g in games for t in g["teams"]),
+             "expected_teams": sum(bool(t.get("expected_starters"))
+                                   for g in games for t in g["teams"]),
              "reasons": counts, "feed_timestamp_timezone_not_assumed": True,
              "post_tip_inferences": 0}
     return doc, audit

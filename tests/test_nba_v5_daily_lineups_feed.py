@@ -67,6 +67,27 @@ class DailyFeedTests(unittest.TestCase):
         self.assertEqual(audit["confirmed_teams"], 1)
         self.assertEqual(doc["games"][0]["teams"][0]["starters"], [])
 
+    def test_expected_lineup_is_labelled_expected_never_confirmed(self):
+        data = raw()
+        for player in data["games"][0]["homeTeam"]["players"]:
+            player["lineupStatus"] = "Expected"
+        doc, audit = evidence(data)
+        home = doc["games"][0]["teams"][0]
+        self.assertEqual(home["lineup_state"], "NOT_POSTED")
+        self.assertEqual(home["starters"], [])
+        self.assertEqual(len(home["expected_starters"]), 5)
+        self.assertEqual(audit["expected_teams"], 1)
+        self.assertEqual(audit["confirmed_teams"], 1)  # away still confirmed
+
+    def test_inactive_player_in_expected_five_gives_no_expected_tier(self):
+        data = raw()
+        players = data["games"][0]["homeTeam"]["players"]
+        for player in players:
+            player["lineupStatus"] = "Expected"
+        players[0]["rosterStatus"] = "Inactive"
+        doc, _ = evidence(data)
+        self.assertEqual(doc["games"][0]["teams"][0]["expected_starters"], [])
+
     def test_fifth_position_missing_or_duplicate_fails(self):
         data = raw()
         data["games"][0]["homeTeam"]["players"][4]["position"] = ""
