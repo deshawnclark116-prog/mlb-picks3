@@ -4,6 +4,7 @@ import NbaV5ShareModal from './NbaV5ShareModal';
 import {wholeStatProjection} from '../lib/wholeStatProjection';
 
 type Market='points'|'rebounds'|'assists'|'three_pointers_made'|'steals'|'blocks'|'turnovers';
+const FEATURED_MARKETS:Market[]=['points','rebounds','assists','three_pointers_made'];
 const MARKETS:Market[]=['points','rebounds','assists','three_pointers_made','steals','blocks','turnovers'];
 const NAME:Record<Market,string>={points:'POINTS',rebounds:'REBOUNDS',
  assists:'ASSISTS',three_pointers_made:'THREES',steals:'STEALS',blocks:'BLOCKS',turnovers:'TURNOVERS'};
@@ -106,8 +107,8 @@ export function v3ProjectionPicks(g:Game):ProjectionItem[]{
  const seen=new Set<string>();
  const out:ProjectionItem[]=[];
  for(const r of g.rows){
-  // The full MODEL BOARD retains turnovers; they are not featured picks.
-  if(r.market==='turnovers'||r.reported_status==='OUT'||!(r.p_active>=.75))continue;
+  // The full MODEL BOARD retains every market; featured picks are points, rebounds, assists and threes only.
+  if(!FEATURED_MARKETS.includes(r.market)||r.reported_status==='OUT'||!(r.p_active>=.75))continue;
   const it=projectionItem(r);
   if(!it||it.prob===null)continue;
   // A projection of "0 threes" or "1 point" is not a meaningful pick; same floor as the model's lattice.
@@ -189,7 +190,7 @@ export default function NbaV3ResearchPanel({search='',mode='PICKS'}:{
  const [market,setMarket]=useState<'ALL'|Market>('ALL');
  // If MODEL BOARD had a turnovers filter, reset the effective filter on
  // returning to SYSTEM PICKS rather than showing an apparently empty game.
- const activeMarket=mode==='PICKS'&&market==='turnovers'?'ALL':market;
+ const activeMarket=mode==='PICKS'&&market!=='ALL'&&!FEATURED_MARKETS.includes(market)?'ALL':market;
  const refresh=useCallback(async()=>{
   setLoading(true);
   try{
@@ -266,7 +267,7 @@ export default function NbaV3ResearchPanel({search='',mode='PICKS'}:{
       </button>)}
     </div>
     {showFilters&&<div className="grid grid-cols-4 gap-1" aria-label="NBA V3 market filter">
-    {(['ALL',...(mode==='PICKS'?MARKETS.filter(m=>m!=='turnovers'):MARKETS)] as const).map(m=><button type="button" key={m}
+    {(['ALL',...(mode==='PICKS'?FEATURED_MARKETS:MARKETS)] as const).map(m=><button type="button" key={m}
       onClick={()=>setMarket(m)} aria-pressed={market===m}
       className={'min-h-10 rounded-md border px-1 text-[10px] font-bold '+
         (market===m?'border-[#00FF41] text-[#00FF41]':'border-[#333] text-gray-400')}>

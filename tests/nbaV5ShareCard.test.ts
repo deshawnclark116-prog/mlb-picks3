@@ -21,9 +21,9 @@ const base={
  tipoff_utc:tip,forecast_at_utc:at,forecast_kind:'V5_LATEST',rows_count:0,
  rows:[] as any[]
 };
-const candidates=['steals','three_pointers_made','blocks','assists','rebounds','points'];
+const candidates=['three_pointers_made','points','rebounds','assists','three_pointers_made','points'];
 const values:Record<string,[number,number]>={
- steals:[1.2,1],three_pointers_made:[1.3,1],blocks:[1.4,1],
+ three_pointers_made:[1.3,1],
  assists:[2.2,2],rebounds:[3.2,3],points:[7.2,7]
 };
 const rows=Array.from({length:12},(_,i)=>{
@@ -43,7 +43,7 @@ test('V5 image has exactly first ten of canonical NBA ranking, no category quota
  assert.equal(card.picks.length,10);
  assert.deepEqual(card.picks.map(x=>x.player_id),ranked.slice(0,10).map(x=>x.row.player_id));
  assert.deepEqual(card.picks.map(x=>x.rank),[1,2,3,4,5,6,7,8,9,10]);
- assert.equal(card.picks[0].market,'steals');
+ assert.equal(card.picks[0].market,'three_pointers_made');
  assert.equal(card.picks[6].player,'Player 0');
  assert.equal(card.model,'V5');
  assert.equal(card.probabilityCalibrated,false);
@@ -53,7 +53,7 @@ test('V5 image has exactly first ten of canonical NBA ranking, no category quota
 });
 
 test('card probability is original DNP-inclusive chance, never the conditional reach or another threshold',()=>{
- const source=mk('1','steals',.60,1.2,1);
+ const source=mk('1','three_pointers_made',.60,1.2,1);
  const game={...base,rows:[source]};
  const ranked=v3ProjectionPicks(game as any);
  const card=nbaV5GameCardData(game,ranked);
@@ -65,9 +65,9 @@ test('card probability is original DNP-inclusive chance, never the conditional r
 });
 
 test('only actual pretip V5 gets an image; absent, OUT, turnover and uncalibrated source chance never added',()=>{
- const choices=[mk('ok','steals',.85,1.2,1),
+ const choices=[mk('ok','three_pointers_made',.85,1.2,1),
   mk('turn','turnovers',.94,2.1,2),
-  mk('out','blocks',.90,1.3,1,{reported_status:'OUT'}),
+  mk('out','rebounds',.90,3.3,3,{reported_status:'OUT'}),
   mk('missing','points',.70,7.2,7,{reach_probabilities:undefined})];
  const game={...base,rows:choices};
  const ranked=v3ProjectionPicks(game as any);
@@ -80,20 +80,20 @@ test('only actual pretip V5 gets an image; absent, OUT, turnover and uncalibrate
 });
 
 test('same athlete can appear twice for distinct eligible market projections, but not twice for one event',()=>{
- const a=mk('x','steals',.80,1.3,1,{player:'Same Athlete'});
- const b=mk('x','blocks',.79,1.2,1,{player:'Same Athlete'});
+ const a=mk('x','three_pointers_made',.80,1.3,1,{player:'Same Athlete'});
+ const b=mk('x','points',.79,7.2,7,{player:'Same Athlete'});
  const game={...base,rows:[a,b]};
  const ranked=v3ProjectionPicks(game as any);
  const result=nbaV5GameCardData(game,ranked);
  assert.equal(result.picks.length,2);
- assert.deepEqual(result.picks.map(x=>x.market),['steals','blocks']);
+ assert.deepEqual(result.picks.map(x=>x.market),['three_pointers_made','points']);
  assert.throws(()=>nbaV5GameCardData(game,[ranked[0],ranked[0]]),/DUPLICATE_PLAYER_MARKET/);
 });
 
 test('V5 top-ten and featured selection exclude nonstarters and unverified players, even with highest probability',()=>{
  const bench=mk('bench','three_pointers_made',.95,1.5,1,
    {player:'Bub Carrington',starter_evidence:'CONFIRMED_NONSTARTER'});
- const missing=mk('unverified','steals',.92,1.4,1,
+ const missing=mk('unverified','rebounds',.92,3.4,3,
    {starter_evidence:'NOT_VERIFIED'});
  const starter=mk('starter','assists',.68,2.4,2,
    {starter_evidence:'CONFIRMED_STARTER'});
@@ -108,7 +108,7 @@ test('V5 top-ten and featured selection exclude nonstarters and unverified playe
 });
 test('unconfirmed V5 lineup fails closed instead of offering a fabricated top ten',()=>{
  const rows=[mk('missing','points',.97,15,15,{starter_evidence:'NOT_VERIFIED'}),
-             mk('bench','blocks',.96,1.6,2,{starter_evidence:'CONFIRMED_NONSTARTER'})];
+             mk('bench','assists',.96,2.6,2,{starter_evidence:'CONFIRMED_NONSTARTER'})];
  const game={...base,rows};
  const ranked=v3ProjectionPicks(game as any);
  assert.equal(v5VerifiedStarterFeaturedPicks(game as any,ranked).length,0);

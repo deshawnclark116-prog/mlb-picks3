@@ -39,23 +39,27 @@ test('duplicate player and stat is refused',()=>{
  assert.throws(()=>v3ProjectionPicks(game([row({mean:4.1}),row({mean:4.1})]) as any),/DUPLICATE/);
 });
 
-test('system picks omit turnovers but full model row still exists',()=>{
+test('system picks are points, rebounds, assists and threes only; full model rows still exist',()=>{
  const g=game([
   row({player_id:'t',market:'turnovers',mean:2.1}),  // 80% but unavailable on user's sportsbook
-  row({player_id:'s',market:'steals',mean:1.2}),    // 90%
-  row({player_id:'b',market:'blocks',mean:0.4}),    // below floor
+  row({player_id:'s',market:'three_pointers_made',mean:1.2}), // 90%
+  row({player_id:'x',market:'steals',mean:1.2}),    // not a featured stat
+  row({player_id:'y',market:'blocks',mean:1.2}),    // not a featured stat
+  row({player_id:'b',market:'three_pointers_made',mean:0.4}), // below floor
   row({player_id:'p',market:'points',mean:6.2})     // 40%
  ]);
  const picks=v3ProjectionPicks(g as any);
- assert.deepEqual(picks.map(p=>p.row.market),['steals','points']);
- assert.ok(g.rows.some(r=>r.market==='turnovers')); // still researchable
+ assert.deepEqual(picks.map(p=>p.row.market),['three_pointers_made','points']);
+ assert.ok(g.rows.some(r=>r.market==='turnovers'&&true)); // still researchable
+ assert.ok(g.rows.some(r=>r.market==='steals')&&g.rows.some(r=>r.market==='blocks'));
 });
 
 test('top cards are exactly the 4 highest probability projections, not 4 distinct stat types',()=>{
  const g=game([
-  row({player_id:'a',market:'steals',mean:1.2}),    // 90%
-  row({player_id:'b',market:'steals',mean:1.1}),    // 90%
-  row({player_id:'c',market:'blocks',mean:1.3}),    // 90%
+  row({player_id:'a',market:'three_pointers_made',mean:1.2}), // 90%
+  row({player_id:'b',market:'three_pointers_made',mean:1.1}), // 90%
+  row({player_id:'c',market:'three_pointers_made',mean:1.3}), // 90%
+  row({player_id:'h',market:'steals',mean:1.2}),    // 90% but not a featured stat
   row({player_id:'d',market:'turnovers',mean:2.1}), // 80%, no pick
   row({player_id:'e',market:'points',mean:6.2}),    // 40%
   row({player_id:'f',market:'assists',mean:3.2}),   // 70%
