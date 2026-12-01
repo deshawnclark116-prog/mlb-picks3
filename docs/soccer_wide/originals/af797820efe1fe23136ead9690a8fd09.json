@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "af797820efe1fe23136ead9690a8fd09",
+  "captured_at_utc": "2026-12-01T05:48:15.149Z",
+  "catalog_generated_at_utc": "2026-11-30T09:13:37Z",
+  "original_code_sha": "20151e076f401b8ce3221c8987a0aeafdaa112a4",
+  "source_results_sha256": "c1e073f28be553cd91c4ce81592e1dfa1ba517bd27cbbd82683c6b7d714620e9",
+  "source_fixtures_sha256": "fa3cd5ce3660289f9ae10ee68dad98992360ca3d577164c295a54b097ba0f710",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BOL_1_division-profesional",
+    "season": "2026-27",
+    "date": "2026-12-03",
+    "home": "Oriente Petrolero",
+    "away": "Bolívar",
+    "expectedHomeGoals": 1.6324,
+    "expectedAwayGoals": 1.2256,
+    "baselineHomeGoals": 1.7987,
+    "baselineAwayGoals": 1.2487,
+    "probabilities": {
+      "home": 0.4688,
+      "draw": 0.2441,
+      "away": 0.2871,
+      "over25": 0.5443,
+      "btts": 0.5684
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 18.279,
+    "awayWeightedMatches": 15.5052,
+    "source": "open-matchday/fixture/BOL_1_division-profesional",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

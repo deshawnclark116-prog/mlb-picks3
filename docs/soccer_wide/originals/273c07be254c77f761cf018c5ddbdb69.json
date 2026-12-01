@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "273c07be254c77f761cf018c5ddbdb69",
+  "captured_at_utc": "2026-12-01T05:48:15.149Z",
+  "catalog_generated_at_utc": "2026-11-30T09:13:37Z",
+  "original_code_sha": "20151e076f401b8ce3221c8987a0aeafdaa112a4",
+  "source_results_sha256": "a5e21f592b27404a3c4b8c517cf609f9c855665feac85b8a8bd06beff1e3a520",
+  "source_fixtures_sha256": "39581e83eeac30a95d11d8e83ed52b92aaff2a73679f4fd7ac61c5942e0408e0",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BRA_1_serie-a",
+    "season": "2026-27",
+    "date": "2026-12-03",
+    "home": "Remo",
+    "away": "Corinthians",
+    "expectedHomeGoals": 1.4915,
+    "expectedAwayGoals": 1.1301,
+    "baselineHomeGoals": 1.5263,
+    "baselineAwayGoals": 1.1394,
+    "probabilities": {
+      "home": 0.4551,
+      "draw": 0.2576,
+      "away": 0.2873,
+      "over25": 0.487,
+      "btts": 0.5247
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 19.0873,
+    "awayWeightedMatches": 19.3369,
+    "source": "open-matchday/fixture/BRA_1_serie-a",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

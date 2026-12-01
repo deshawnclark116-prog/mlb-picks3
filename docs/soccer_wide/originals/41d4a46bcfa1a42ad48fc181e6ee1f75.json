@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "41d4a46bcfa1a42ad48fc181e6ee1f75",
+  "captured_at_utc": "2026-12-01T05:48:15.149Z",
+  "catalog_generated_at_utc": "2026-11-30T09:13:37Z",
+  "original_code_sha": "20151e076f401b8ce3221c8987a0aeafdaa112a4",
+  "source_results_sha256": "8beaef8887770fa0b4992864491bd9af9e940baecbefbfa1228769bca78526e3",
+  "source_fixtures_sha256": "9129a280931b417a75b65230155a478d605378be71de30d9dca5256f9512d3b1",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "HUN_1_nb-i",
+    "season": "2026-27",
+    "date": "2026-12-03",
+    "home": "Ferencvaros",
+    "away": "Honved",
+    "expectedHomeGoals": 1.6826,
+    "expectedAwayGoals": 1.254,
+    "baselineHomeGoals": 1.6003,
+    "baselineAwayGoals": 1.3398,
+    "probabilities": {
+      "home": 0.4745,
+      "draw": 0.2398,
+      "away": 0.2856,
+      "over25": 0.5625,
+      "btts": 0.5818
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.2737,
+    "awayWeightedMatches": 10.3388,
+    "source": "open-matchday/fixture/HUN_1_nb-i",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

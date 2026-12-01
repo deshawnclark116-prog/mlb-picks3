@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "25f41157bdb8389ee21ab5b0f0a3c5e1",
+  "captured_at_utc": "2026-12-01T05:48:15.149Z",
+  "catalog_generated_at_utc": "2026-11-30T09:13:37Z",
+  "original_code_sha": "20151e076f401b8ce3221c8987a0aeafdaa112a4",
+  "source_results_sha256": "102e9181bfe5c4bd82063f20e7d9517f81f303d1078140a3c86db7065f4ef1da",
+  "source_fixtures_sha256": "406b86d909d11d6ee4bf70aa08f7dc51c7a9515157e4040e13e4bb5db603abef",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "CYP_1_first-division",
+    "season": "2026-27",
+    "date": "2026-12-03",
+    "home": "Omonia",
+    "away": "Pafos",
+    "expectedHomeGoals": 1.3665,
+    "expectedAwayGoals": 1.2463,
+    "baselineHomeGoals": 1.5221,
+    "baselineAwayGoals": 1.2662,
+    "probabilities": {
+      "home": 0.3968,
+      "draw": 0.2626,
+      "away": 0.3406,
+      "over25": 0.4848,
+      "btts": 0.5308
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.3191,
+    "awayWeightedMatches": 9.5176,
+    "source": "open-matchday/fixture/CYP_1_first-division",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

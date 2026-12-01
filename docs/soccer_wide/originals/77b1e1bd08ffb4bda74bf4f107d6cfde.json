@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "77b1e1bd08ffb4bda74bf4f107d6cfde",
+  "captured_at_utc": "2026-12-01T05:48:15.149Z",
+  "catalog_generated_at_utc": "2026-11-30T09:13:37Z",
+  "original_code_sha": "20151e076f401b8ce3221c8987a0aeafdaa112a4",
+  "source_results_sha256": "a5e21f592b27404a3c4b8c517cf609f9c855665feac85b8a8bd06beff1e3a520",
+  "source_fixtures_sha256": "39581e83eeac30a95d11d8e83ed52b92aaff2a73679f4fd7ac61c5942e0408e0",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BRA_1_serie-a",
+    "season": "2026-27",
+    "date": "2026-12-03",
+    "home": "Palmeiras",
+    "away": "Coritiba",
+    "expectedHomeGoals": 1.7476,
+    "expectedAwayGoals": 0.9276,
+    "baselineHomeGoals": 1.5263,
+    "baselineAwayGoals": 1.1394,
+    "probabilities": {
+      "home": 0.5671,
+      "draw": 0.2349,
+      "away": 0.1981,
+      "over25": 0.5003,
+      "btts": 0.4992
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 19.2799,
+    "awayWeightedMatches": 18.4005,
+    "source": "open-matchday/fixture/BRA_1_serie-a",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}
