@@ -29,6 +29,36 @@ def _utc(x):
     return value.astimezone(dt.timezone.utc)
 
 
+SOURCE_OK=("ESPN_CURRENT_ROSTER","NBA_OFFICIAL_DAILY_PREGAME_TEAM_LIST")
+
+
+def source_members(game,team_id):
+    """{player_id: name} for current-roster players the forecast recovers beyond V3's rows.
+
+    Same rules as the V5 forecast: pretip snapshot, accepted membership source, real NBA box history.
+    """
+    tid=str(team_id)
+    captured=game.get("source_roster_snapshot_asof_utc")
+    entries=(game.get("source_roster") or {}).get(tid) or []
+    if not captured or not isinstance(entries,list):
+        return {}
+    try:
+        if _utc(captured)>=_utc(game["tipoff_utc"]):
+            return {}
+    except (KeyError,ValueError,TypeError):
+        return {}
+    out={}
+    for item in entries:
+        pid=str(item.get("player_id",""))
+        try:
+            ok=int(item.get("prior_box_games",0))>=1
+        except (ValueError,TypeError):
+            ok=False
+        if pid.isdigit() and ok and item.get("membership_source") in SOURCE_OK and item.get("player"):
+            out[pid]=str(item["player"])
+    return out
+
+
 def _ids(items, roster, label):
     if not isinstance(items, list):
         raise ValueError(label + " must be a list")
@@ -87,6 +117,8 @@ def load(path, now, slate):
                 raise ValueError("duplicate team in pregame evidence")
             roster = {str(row["player_id"]): row for row in g["rows"]
                       if str(row.get("team_id")) == tid}
+            for pid in source_members(g, tid):
+                roster.setdefault(pid, {"player_id": pid, "team_id": tid})
             if not roster:
                 raise ValueError("pregame team has no known roster")
             state = team.get("lineup_state")
