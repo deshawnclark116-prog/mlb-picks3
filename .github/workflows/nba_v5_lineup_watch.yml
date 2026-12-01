@@ -1,0 +1,40 @@
+name: NBA V5 lineup watch (checks 28 minutes before each tip)
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_run:
+    workflows:
+      - "NBA V3 latest run (re-simulate with current injuries)"
+    types: [completed]
+  workflow_dispatch: {}
+  pull_request:
+    paths:
+      - "nba/nba_v5_lineup_watch.py"
+      - "tests/test_nba_v5_lineup_watch.py"
+      - ".github/workflows/nba_v5_lineup_watch.yml"
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: nba-v5-lineup-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        if: github.event_name == 'pull_request'
+        run: python -m unittest discover -s tests -p "test_nba_v5_lineup_watch.py" -v
+      - name: Wait for each tip-28 minute mark and dispatch the lineup poll
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test -s docs/nba_v3_latest/latest.json
+          PYTHONPATH=. python -u -m nba.nba_v5_lineup_watch --v3 docs/nba_v3_latest/latest.json
