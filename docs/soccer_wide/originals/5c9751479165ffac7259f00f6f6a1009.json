@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "5c9751479165ffac7259f00f6f6a1009",
+  "captured_at_utc": "2026-12-02T13:08:05.971Z",
+  "catalog_generated_at_utc": "2026-12-01T19:26:21Z",
+  "original_code_sha": "ec0e4adf0b914bcf3e86415d031e7ac2993f1ca2",
+  "source_results_sha256": "40dae5197c1df558a0c0377375f6feb5831babfc144215238eb7b7348525dde7",
+  "source_fixtures_sha256": "98613bd4df9360709718a14f4b2bf8907b922bda7bd7884b3a4a959303464928",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "NED_2_eerste-divisie",
+    "season": "2026-27",
+    "date": "2026-12-04",
+    "home": "MVV Maastricht",
+    "away": "FC Dordrecht",
+    "expectedHomeGoals": 1.9884,
+    "expectedAwayGoals": 1.521,
+    "baselineHomeGoals": 1.9221,
+    "baselineAwayGoals": 1.5543,
+    "probabilities": {
+      "home": 0.4867,
+      "draw": 0.2167,
+      "away": 0.2966,
+      "over25": 0.6809,
+      "btts": 0.6745
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 13.6191,
+    "awayWeightedMatches": 11.94,
+    "source": "open-matchday/fixture/NED_2_eerste-divisie",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

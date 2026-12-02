@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "cfc4e026f465ebb7f2bbff87f942100d",
+  "captured_at_utc": "2026-12-02T13:08:05.971Z",
+  "catalog_generated_at_utc": "2026-12-01T19:26:21Z",
+  "original_code_sha": "ec0e4adf0b914bcf3e86415d031e7ac2993f1ca2",
+  "source_results_sha256": "00346cc347e2cb8818b2acaca785f361294cdec1b97d1f548a3fd1d3d0c26f26",
+  "source_fixtures_sha256": "40bd54f58ea5e8952af736c40b8a2a1b208b1a76eb862a7a25eb7e86bdc245b8",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BEL_2_challenger-pro-league",
+    "season": "2026-27",
+    "date": "2026-12-04",
+    "home": "RFC Liege",
+    "away": "Sporting Lokeren",
+    "expectedHomeGoals": 1.8558,
+    "expectedAwayGoals": 1.4731,
+    "baselineHomeGoals": 1.8195,
+    "baselineAwayGoals": 1.2938,
+    "probabilities": {
+      "home": 0.4674,
+      "draw": 0.225,
+      "away": 0.3076,
+      "over25": 0.6463,
+      "btts": 0.6503
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.4012,
+    "awayWeightedMatches": 7.4644,
+    "source": "open-matchday/fixture/BEL_2_challenger-pro-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

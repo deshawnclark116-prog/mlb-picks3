@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "4e3cf7a71b553a2e8b232430cd7f2321",
+  "captured_at_utc": "2026-12-02T13:08:05.971Z",
+  "catalog_generated_at_utc": "2026-12-01T19:26:21Z",
+  "original_code_sha": "ec0e4adf0b914bcf3e86415d031e7ac2993f1ca2",
+  "source_results_sha256": "623aee1494e2f6cc36f15f11901fe6678c04462eacd6e1bca819072fd90ab5e1",
+  "source_fixtures_sha256": "3db551a81158de93a8c0d9424d41f7fe07dc87a12bea55eded121d92c76181fe",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_5_national-league",
+    "season": "2026-27",
+    "date": "2026-12-04",
+    "home": "Wealdstone",
+    "away": "Woking",
+    "expectedHomeGoals": 1.7744,
+    "expectedAwayGoals": 1.5805,
+    "baselineHomeGoals": 1.7271,
+    "baselineAwayGoals": 1.3854,
+    "probabilities": {
+      "home": 0.427,
+      "draw": 0.2271,
+      "away": 0.346,
+      "over25": 0.6515,
+      "btts": 0.6595
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 13.4462,
+    "awayWeightedMatches": 13.3737,
+    "source": "open-matchday/fixture/ENG_5_national-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

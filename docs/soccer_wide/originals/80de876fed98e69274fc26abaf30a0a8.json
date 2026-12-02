@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "80de876fed98e69274fc26abaf30a0a8",
+  "captured_at_utc": "2026-12-02T13:08:05.971Z",
+  "catalog_generated_at_utc": "2026-12-01T19:26:21Z",
+  "original_code_sha": "ec0e4adf0b914bcf3e86415d031e7ac2993f1ca2",
+  "source_results_sha256": "c1e073f28be553cd91c4ce81592e1dfa1ba517bd27cbbd82683c6b7d714620e9",
+  "source_fixtures_sha256": "286c8138c24aac856abbd83d9e367e3f0ba6f578983fc374cc2ca0a61993bdea",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BOL_1_division-profesional",
+    "season": "2026-27",
+    "date": "2026-12-04",
+    "home": "Aurora",
+    "away": "Independiente Petrolero",
+    "expectedHomeGoals": 1.7701,
+    "expectedAwayGoals": 1.2304,
+    "baselineHomeGoals": 1.7986,
+    "baselineAwayGoals": 1.2486,
+    "probabilities": {
+      "home": 0.5006,
+      "draw": 0.2336,
+      "away": 0.2659,
+      "over25": 0.5769,
+      "btts": 0.5873
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 15.7249,
+    "awayWeightedMatches": 15.8127,
+    "source": "open-matchday/fixture/BOL_1_division-profesional",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9905da9f00f19e722dd36fc113c30061",
+  "captured_at_utc": "2026-12-02T13:08:05.971Z",
+  "catalog_generated_at_utc": "2026-12-01T19:26:21Z",
+  "original_code_sha": "ec0e4adf0b914bcf3e86415d031e7ac2993f1ca2",
+  "source_results_sha256": "e0eb8919504b6d2421d6d262ac2ac7d7c9d131156ea59ad30a4ed43aa9864d3d",
+  "source_fixtures_sha256": "92f78b398ca97d265f152e3bad248e5f445d680722077739c1a5206bd7bdb5a6",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "FRA_2_ligue-2",
+    "season": "2026-27",
+    "date": "2026-12-04",
+    "home": "Grenoble Foot 38",
+    "away": "EN Avant Guingamp",
+    "expectedHomeGoals": 1.3728,
+    "expectedAwayGoals": 1.2696,
+    "baselineHomeGoals": 1.4219,
+    "baselineAwayGoals": 1.2709,
+    "probabilities": {
+      "home": 0.3935,
+      "draw": 0.261,
+      "away": 0.3455,
+      "over25": 0.4921,
+      "btts": 0.5368
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.9599,
+    "awayWeightedMatches": 8.6585,
+    "source": "open-matchday/fixture/FRA_2_ligue-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}
