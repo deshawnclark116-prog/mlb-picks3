@@ -123,9 +123,9 @@ def main():
         print("POOL_TRAIN",m,len(y),len(px),flush=True)
         rows=[r for r in known if r["market"]==m]
         if not rows:continue
-        a=np.stack([r["player_x"] for r in rows]);b=np.stack([r["pool_x"] for r in rows]);k=np.array([r["k"] for r in rows])
+        player_x=np.stack([r["player_x"] for r in rows]);b=np.stack([r["pool_x"] for r in rows]);k=np.array([r["k"] for r in rows])
         worlds=np.sort(np.maximum(0.,np.column_stack([p.predict(b) for p in pools])),axis=1)
-        p=integrate(cond,a,worlds,k);d=direct.predict_proba(np.c_[a,k])[:,1]
+        p=integrate(cond,player_x,worlds,k);d=direct.predict_proba(np.c_[player_x,k])[:,1]
         for r,v,w in zip(rows,p,d):
             r["pool"]=float(v*r["pactive"]);r["direct_pool"]=float(w*r["pactive"]);r["blend_pool"]=(r["p"]+r["pool"])/2
     out={"status":"DIAGNOSTIC_ONLY","promotion_allowed":False,"training_cutoff":CUT.isoformat(),
