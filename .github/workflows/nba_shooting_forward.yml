@@ -1,0 +1,67 @@
+name: NBA research first-seen shooting candidate
+on:
+  push:
+    branches: ['research/nba-top4-independent-20261202']
+    paths: ['nba/nba_shooting_forward.py','.github/workflows/nba_shooting_forward.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nba-independent-top4-state-writer
+  cancel-in-progress: false
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scikit-learn scipy
+      - name: Read actual current public forecast and completed boxes from main
+        run: |
+          git fetch --no-tags --depth 1 origin main
+          echo "SOURCE_MAIN_SHA=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
+          git checkout FETCH_HEAD -- docs/nba_v5_latest/latest.json nba/data/nba_v4_games_2026_27.jsonl
+      - run: python -u -m nba.nba_shooting_forward
+      - name: Freeze research only, before tip
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth 1 origin nba-independent-top4-state
+          git worktree add --detach /tmp/nba-research-state FETCH_HEAD
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          from datetime import datetime,timezone,timedelta
+          now=datetime.now(timezone.utc)
+          root=Path('/tmp/nba-research-state/nba_research_forward/originals')
+          root.mkdir(parents=True,exist_ok=True)
+          count=0
+          for r in json.load(open('nba_shooting_forward_receipts.json')):
+              if datetime.fromisoformat(r['tipoff_utc'])<=now+timedelta(minutes=3):continue
+              assert r['game_id'].isdigit()
+              r['persisted_utc']=now.isoformat()
+              r['receipt_sha256']=hashlib.sha256(json.dumps(r,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+              path=root/(r['game_id']+'.json')
+              if path.exists():continue
+              with path.open('x') as f:json.dump(r,f,indent=2,sort_keys=True)
+              count+=1
+          print('FROZEN_NEW_NBA_RESEARCH_GAMES',count)
+          PY
+          cd /tmp/nba-research-state
+          git add nba_research_forward
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "NBA shooting research first-seen original cards [skip ci]"
+          git push origin HEAD:refs/heads/nba-independent-top4-state
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nba-shooting-forward-receipts
+          path: nba_shooting_forward_receipts.json
+          if-no-files-found: warn
