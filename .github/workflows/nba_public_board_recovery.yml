@@ -1,0 +1,31 @@
+name: NBA read-only published board history audit
+on:
+  push:
+    branches: ['research/nba-top4-independent-20261202']
+    paths: ['nba/nba_public_board_recovery.py','.github/workflows/nba_public_board_recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scikit-learn
+      - run: python -m nba.nba_public_board_recovery --self-test
+      - run: python -u -m nba.nba_public_board_recovery
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nba-public-board-recovery-report
+          path: nba_public_board_recovery_report.json
+          if-no-files-found: warn
