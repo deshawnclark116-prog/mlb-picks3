@@ -1,0 +1,36 @@
+name: NBA independent top4 first-seen grading
+on:
+  push:
+    branches: ['research/nba-top4-independent-20261202']
+    paths: ['nba/nba_shooting_forward_grade.py','.github/workflows/nba_shooting_forward_grade.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nba-independent-top4-state-writer
+  cancel-in-progress: false
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy
+      - name: Grade frozen cards only on completed boxes
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth 1 origin main
+          git checkout FETCH_HEAD -- nba/data/nba_v4_games_2026_27.jsonl
+          git fetch --no-tags --depth 1 origin nba-independent-top4-state
+          git worktree add --detach /tmp/nba-grade-state FETCH_HEAD
+          python -m nba.nba_shooting_forward_grade --state /tmp/nba-grade-state --games nba/data/nba_v4_games_2026_27.jsonl
+          cd /tmp/nba-grade-state
+          git add nba_research_forward
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "NBA first-seen research official grades [skip ci]"
+          git push origin HEAD:refs/heads/nba-independent-top4-state
