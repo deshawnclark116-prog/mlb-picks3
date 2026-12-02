@@ -66,9 +66,9 @@ def self_test():
     assert starters_for(g)=={"1":["7"]}
     print("PASS: pool integration, fixed target monotonicity, archived starter deduplication")
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("--root",default=".");ap.add_argument("--out",default="nba_team_pool_report.json");ap.add_argument("--self-test",action="store_true");a=ap.parse_args();self_test()
-    if a.self_test:return
-    root=Path(a.root)
+    ap=argparse.ArgumentParser();ap.add_argument("--root",default=".");ap.add_argument("--out",default="nba_team_pool_report.json");ap.add_argument("--self-test",action="store_true");args=ap.parse_args();self_test()
+    if args.self_test:return
+    root=Path(args.root)
     raw=load([root/"nba/data/nba_v4_games_2025_26.jsonl.gz",root/"nba/data/nba_v4_games_2026_27.jsonl"])
     tests,coverage=raw_test_games(root);byid={g["id"]:g for g in tests}
     for f in sorted((root/"docs/nba_v5_archive/last").glob("*.json*")):
@@ -141,5 +141,5 @@ def main():
             "same_market":{m:{"old":score([r for r in known if r["market"]==m]),"new":score([r for r in known if r["market"]==m],k)} for m in SPECIAL},
             "fixed_old_card_probabilities":score(old,k),"delta_hit_rate_ci95":bootstrap(pairs),
             "market_top4":{m:score([r for r in new if r["market"]==m],k) for m in MARKETS}}
-    Path(a.out).write_text(json.dumps(out,indent=2));print("POOL_RESULT",json.dumps(out),flush=True)
+    Path(args.out).write_text(json.dumps(out,indent=2));print("POOL_RESULT",json.dumps(out),flush=True)
 if __name__=="__main__":main()
