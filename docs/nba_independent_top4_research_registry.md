@@ -1,0 +1,55 @@
+# Independent NBA top-four research — December 2, 2026
+
+Production V5 unchanged. All research predictions retain the original rounded
+model targets, four featured markets, active gate, and historical starter
+evidence. No sportsbook data. Reconstructed card evaluation, not proof of a
+published card or future performance. No automatic promotion.
+
+## Completed diagnostics
+- Exact current-rule audit: 63 games, 179/252 hits (71.03%), Brier .206356.
+  123 of 186 graded last archives had no qualifying starter card; no expected
+  starters in this historical sample. Existing archive stops at T-15 minutes.
+- Archive-trained logistic/tree/empirical/ensemble rerankers: rejected.
+- Raw distribution: 177/252; fixed blend 179/252, Brier .203737. Not promoted.
+- Minutes mixture: 431 paired players, MAE 4.3048 to 3.9097 (9.18% improvement),
+  81.2% nominal 80% interval coverage; top-four 173/252. Preserve minutes
+  component for research; reject full replacement.
+- Shooting: 203 of 369 eligible three-point rows modeled with complete
+  archived five-man lineups. Factorized 3PA/3PM Brier .222616 to .209265;
+  fixed blend 182/252, Brier .201508; hit CI crosses zero.
+- Rebound/assist pool: 427/767 eligible specialized rows. Direct opportunity
+  181/252, Brier .200963; pool alone 179/252. No promotion.
+- Teammate identities: standalone 178/252, blend 180/252; aggregate composition
+  has better same-row Brier than the identity-specific head (.230945 vs .231630).
+  No demonstrated incremental advantage of the added teammate identities.
+- Published-board recovery: 100 commits, 23 cards (67/92), 19 overlap existing,
+  four newly recovered. No under-15-minute cards recovered. Commit times are
+  a publication proxy, not browser exposure evidence.
+- Final composition: run the fixed shooting blend with direct rebound/assist
+  probabilities and untouched points; second arm shrinks rebound/assist toward
+  incumbent. Already consulted outcomes: no further tuning or promotion.
+
+## Freeze and prospective validation
+- Five initial shooting receipts on separate nba-independent-top4-state branch.
+  Primary candidate remains the predeclared shooting blend; independent grading
+  run completed with five pending games and no outcomes yet.
+- Branch-push workflows exist; recurring capture/grade scheduling is not
+  verified. No production schedule changes.
+- For a future promotion, require at least 100 complete paired game cards on
+  at least 30 distinct game dates; paired day-block 95% hit-rate improvement
+  interval strictly above zero, Brier/logloss nonregression on identical event
+  rows, and acceptable DNP-inclusive coverage. Report expected versus confirmed
+  starters, playing-time performance, per-market scores and all-four-hit counts.
+  Use a predeclared candidate and adjust for multiple comparisons if expanded.
+- Do not interpret repeated historical comparisons as independent evidence.
+  The historical all-played sample cannot validate DNP forecasts. Pre-October
+  training uses actual historical starter roles, not current final lineups;
+  reconstructed box histories are not timestamped source snapshots.
+- Reopen architecture research for genuinely new source data or fresh
+  prospective evidence, not additional optimization against the 63 cards.
+
+## Reproduction
+- Audit 46991757082; raw 46992104827; minutes 46992642244;
+  shots 46993153654; recovery 46993405797; pool corrected 46994853417;
+  teammate identity 46995090929; first-seen capture 46994963369;
+  first-seen grader 46995177822.
