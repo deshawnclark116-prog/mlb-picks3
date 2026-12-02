@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_01_15PM.pdf",
-  "published_at_utc": "2026-12-02T18:15:00+00:00",
-  "captured_at_utc": "2026-12-02T18:28:15.285948+00:00",
-  "source_sha256": "05dae0f519542054658b36259658274f0e17ba04f04c4428e12effe5f45d9b10",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_05_30PM.pdf",
+  "published_at_utc": "2026-12-02T22:30:00+00:00",
+  "captured_at_utc": "2026-12-02T22:44:48.690165+00:00",
+  "source_sha256": "7948367ff43047ee923418cb35547b5971244ed0ec4352deecffafd1e1b73cbf",
   "reports": [
     {
       "matchup": "DEN@PHI",
@@ -83,7 +83,7 @@
       "team_abbr": "PHI",
       "player": "James, LeBron",
       "normalized_player": "lebron james",
-      "status": "DOUBTFUL",
+      "status": "OUT",
       "reason": ""
     },
     {
@@ -451,15 +451,15 @@
       "team_abbr": "LAL",
       "player": "Thybulle, Matisse",
       "normalized_player": "matisse thybulle",
-      "status": "QUESTIONABLE",
-      "reason": "Injury/Illness - Back Spasm"
+      "status": "AVAILABLE",
+      "reason": "Injury/Illness - Left Finger Splint"
     },
     {
       "matchup": "LAL@NOP",
       "team_abbr": "NOP",
       "player": "Dia, Malik",
       "normalized_player": "malik dia",
-      "status": "DOUBTFUL",
+      "status": "OUT",
       "reason": "G League - Two-Way"
     },
     {
@@ -467,7 +467,7 @@
       "team_abbr": "NOP",
       "player": "Jones, Herbert",
       "normalized_player": "herbert jones",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Right Knee Tendinitis"
     },
     {
@@ -475,7 +475,7 @@
       "team_abbr": "NOP",
       "player": "Mathurin, Bennedict",
       "normalized_player": "bennedict mathurin",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Left Plantar Fasciitis"
     },
     {
@@ -483,7 +483,7 @@
       "team_abbr": "NOP",
       "player": "Missi, Yves",
       "normalized_player": "yves missi",
-      "status": "QUESTIONABLE",
+      "status": "PROBABLE",
       "reason": "Injury/Illness - Left Knee Soreness"
     },
     {
@@ -515,8 +515,32 @@
       "team_abbr": "NOP",
       "player": "Reese, Julian",
       "normalized_player": "julian reese",
-      "status": "DOUBTFUL",
+      "status": "OUT",
       "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "NYK@MIL",
+      "team_abbr": "NYK",
+      "player": "Clarkson, Jordan",
+      "normalized_player": "jordan clarkson",
+      "status": "OUT",
+      "reason": "Injury/Illness - Right Plantar Fasciitis"
+    },
+    {
+      "matchup": "NYK@MIL",
+      "team_abbr": "NYK",
+      "player": "Drummond, Andre",
+      "normalized_player": "andre drummond",
+      "status": "OUT",
+      "reason": "Injury/Illness - Concussion"
+    },
+    {
+      "matchup": "NYK@MIL",
+      "team_abbr": "NYK",
+      "player": "Hart, Josh",
+      "normalized_player": "josh hart",
+      "status": "PROBABLE",
+      "reason": "Injury/Illness - Left Calf Tightness"
     },
     {
       "matchup": "NYK@MIL",
@@ -524,7 +548,7 @@
       "player": "Jakucionis, Kasparas",
       "normalized_player": "kasparas jakucionis",
       "status": "OUT",
-      "reason": "G League - On Assignment"
+      "reason": "Coach's Decision"
     },
     {
       "matchup": "NYK@MIL",
@@ -740,10 +764,210 @@
       "player": "Simmons, Ben",
       "normalized_player": "ben simmons",
       "status": "OUT",
+      "reason": "Injury/Illness - Right Achilles Tendon"
+    },
+    {
+      "matchup": "SAC@PHX",
+      "team_abbr": "PHX",
+      "player": "Green, Jalen",
+      "normalized_player": "jalen green",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Illness"
+    },
+    {
+      "matchup": "SAC@PHX",
+      "team_abbr": "PHX",
+      "player": "Williams, Mark",
+      "normalized_player": "mark williams",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Shoulder Surgery"
+    },
+    {
+      "matchup": "MIN@LAC",
+      "team_abbr": "MIN",
+      "player": "Ball, LaMelo",
+      "normalized_player": "lamelo ball",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Ankle Sprain"
+    },
+    {
+      "matchup": "MIN@LAC",
+      "team_abbr": "MIN",
+      "player": "Clark, Jaylen",
+      "normalized_player": "jaylen clark",
+      "status": "OUT",
+      "reason": "Injury/Illness - Right Hamstring Strain"
+    },
+    {
+      "matchup": "MIN@LAC",
+      "team_abbr": "MIN",
+      "player": "DiVincenzo, Donte",
+      "normalized_player": "donte divincenzo",
+      "status": "OUT",
+      "reason": ""
+    },
+    {
+      "matchup": "MIN@LAC",
+      "team_abbr": "MIN",
+      "player": "Edwards, Anthony",
+      "normalized_player": "anthony edwards",
+      "status": "OUT",
+      "reason": ""
+    },
+    {
+      "matchup": "MIN@LAC",
+      "team_abbr": "MIN",
+      "player": "Gobert, Rudy",
+      "normalized_player": "rudy gobert",
+      "status": "QUESTIONABLE",
+      "reason": ""
+    },
+    {
+      "matchup": "MIN@LAC",
+      "team_abbr": "LAC",
+      "player": "Beal, Bradley",
+      "normalized_player": "bradley beal",
+      "status": "OUT",
+      "reason": ""
+    },
+    {
+      "matchup": "MIN@LAC",
+      "team_abbr": "LAC",
+      "player": "Hachimura, Rui",
+      "normalized_player": "rui hachimura",
+      "status": "QUESTIONABLE",
+      "reason": ""
+    },
+    {
+      "matchup": "MIN@LAC",
+      "team_abbr": "LAC",
+      "player": "Ingram, Brandon",
+      "normalized_player": "brandon ingram",
+      "status": "OUT",
+      "reason": ""
+    },
+    {
+      "matchup": "MIN@LAC",
+      "team_abbr": "LAC",
+      "player": "Miller, Jordan",
+      "normalized_player": "jordan miller",
+      "status": "OUT",
+      "reason": ""
+    },
+    {
+      "matchup": "MIN@LAC",
+      "team_abbr": "LAC",
+      "player": "Niederhauser, Yanic Konan",
+      "normalized_player": "yanic konan niederhauser",
+      "status": "OUT",
+      "reason": ""
+    },
+    {
+      "matchup": "WAS@MIA",
+      "team_abbr": "WAS",
+      "player": "Beekman, Reece",
+      "normalized_player": "reece beekman",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "WAS@MIA",
+      "team_abbr": "WAS",
+      "player": "Champagnie, Justin",
+      "normalized_player": "justin champagnie",
+      "status": "OUT",
+      "reason": "Injury/Illness - Right Foot Surgery"
+    },
+    {
+      "matchup": "WAS@MIA",
+      "team_abbr": "WAS",
+      "player": "Okpara, Felix",
+      "normalized_player": "felix okpara",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "WAS@MIA",
+      "team_abbr": "WAS",
+      "player": "Vukcevic, Tristan",
+      "normalized_player": "tristan vukcevic",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Hip Impingement"
+    },
+    {
+      "matchup": "WAS@MIA",
+      "team_abbr": "WAS",
+      "player": "Watkins, Jamir",
+      "normalized_player": "jamir watkins",
+      "status": "OUT",
+      "reason": ""
+    },
+    {
+      "matchup": "WAS@MIA",
+      "team_abbr": "MIA",
+      "player": "Antetokounmpo, Giannis",
+      "normalized_player": "giannis antetokounmpo",
+      "status": "AVAILABLE",
+      "reason": ""
+    },
+    {
+      "matchup": "WAS@MIA",
+      "team_abbr": "MIA",
+      "player": "Johnson, Keshad",
+      "normalized_player": "keshad johnson",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "WAS@MIA",
+      "team_abbr": "MIA",
+      "player": "Larsson, Pelle",
+      "normalized_player": "pelle larsson",
+      "status": "AVAILABLE",
+      "reason": "Injury/Illness - Left Hip Inflammation"
+    },
+    {
+      "matchup": "CLE@CHI",
+      "team_abbr": "CHI",
+      "player": "Awaka, Tobe",
+      "normalized_player": "tobe awaka",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "CLE@CHI",
+      "team_abbr": "CHI",
+      "player": "Miller, Leonard",
+      "normalized_player": "leonard miller",
+      "status": "PROBABLE",
+      "reason": ""
+    },
+    {
+      "matchup": "CLE@CHI",
+      "team_abbr": "CHI",
+      "player": "Powell, Norman",
+      "normalized_player": "norman powell",
+      "status": "OUT",
+      "reason": "Injury/Illness - Right Hamstring Strain"
+    },
+    {
+      "matchup": "CLE@CHI",
+      "team_abbr": "CHI",
+      "player": "Sellers, Jaylin",
+      "normalized_player": "jaylin sellers",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "CLE@CHI",
+      "team_abbr": "CHI",
+      "player": "Wilson, Caleb",
+      "normalized_player": "caleb wilson",
+      "status": "OUT",
       "reason": ""
     }
   ],
-  "rows": 92,
+  "rows": 120,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
