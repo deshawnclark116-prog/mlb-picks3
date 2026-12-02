@@ -1,6 +1,6 @@
 {
   "schema": "supplemental-soccer-partial-fixtures-v1",
-  "generated_at_utc": "2026-12-01T03:00:58.386Z",
+  "generated_at_utc": "2026-12-02T11:13:25.699Z",
   "coverage": "FIVE_EXPLICIT_MISSING_LEAGUES_PARTIAL_NEXT_EVENT_ONLY",
   "competitions": [
     {
@@ -21,8 +21,8 @@
       "league": "CRI_1_primera",
       "name": "Costa Rican Primera División",
       "providerLeagueId": "4815",
-      "status": "NO_NEXT_FIXTURE",
-      "count": 0
+      "status": "OK_NEXT_FIXTURE",
+      "count": 1
     },
     {
       "league": "KOR_2_k-league",
@@ -41,17 +41,30 @@
   ],
   "fixtures": [
     {
-      "id": "tsdb:2630938",
+      "id": "tsdb:2630940",
       "league": "COL_1_primera-a",
       "season": "2026",
-      "date": "2026-12-01",
-      "home": "Atlético Bucaramanga",
-      "away": "Deportivo Cali",
-      "kickoffUtc": "2026-12-01T23:20:00Z",
+      "date": "2026-12-02",
+      "home": "Once Caldas",
+      "away": "Independiente Medellín",
+      "kickoffUtc": "2026-12-02T23:20:00Z",
       "source": "THESPORTSDB_PUBLIC_NEXT_EVENT",
       "providerStatus": "NS",
       "coverage": "PARTIAL_NEXT_EVENT_ONLY",
-      "sourceCapturedAtUtc": "2026-12-01T03:00:58.386Z"
+      "sourceCapturedAtUtc": "2026-12-02T11:13:25.699Z"
+    },
+    {
+      "id": "tsdb:2635172",
+      "league": "CRI_1_primera",
+      "season": "2026",
+      "date": "2026-12-10",
+      "home": "Alajuelense",
+      "away": "Deportivo Saprissa",
+      "kickoffUtc": "2026-12-10T02:00:00Z",
+      "source": "THESPORTSDB_PUBLIC_NEXT_EVENT",
+      "providerStatus": "NS",
+      "coverage": "PARTIAL_NEXT_EVENT_ONLY",
+      "sourceCapturedAtUtc": "2026-12-02T11:13:25.699Z"
     },
     {
       "id": "tsdb:2634337",
@@ -64,7 +77,7 @@
       "source": "THESPORTSDB_PUBLIC_NEXT_EVENT",
       "providerStatus": "NS",
       "coverage": "PARTIAL_NEXT_EVENT_ONLY",
-      "sourceCapturedAtUtc": "2026-12-01T03:00:58.386Z"
+      "sourceCapturedAtUtc": "2026-12-02T11:13:25.699Z"
     }
   ],
   "guardrails": {
