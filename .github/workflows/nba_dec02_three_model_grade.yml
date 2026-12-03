@@ -1,0 +1,100 @@
+name: NBA December 2 frozen three-model scorecard
+on:
+  push:
+    branches: ['research/nba-top4-independent-20261202']
+    paths: ['.github/workflows/nba_dec02_three_model_grade.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nba-independent-top4-state-writer
+  cancel-in-progress: false
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read frozen receipts and actual final boxes
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth 1 origin main
+          git checkout FETCH_HEAD -- nba/data/nba_v4_games_2026_27.jsonl
+          git fetch --no-tags --depth 1 origin nba-independent-top4-state
+          git worktree add --detach /tmp/nba-score-state FETCH_HEAD
+          python -m nba.nba_v4_dataset --start 2026-12-02 --end 2026-12-02 --out /tmp/dec02-final-boxes.jsonl
+      - name: Grade unchanged targets and separate fallbacks
+        run: |
+          python -u - <<'PY'
+          import json,math,collections,datetime as dt
+          from pathlib import Path
+          state=Path('/tmp/nba-score-state/nba_research_forward')
+          files=['2026-12-02.json','2026-12-02-refresh.json','2026-12-02-9pm-confirmed.json']
+          batches=[json.loads((state/'combined_replay'/p).read_text()) for p in files]
+          raw={}
+          for f in [Path('nba/data/nba_v4_games_2026_27.jsonl'),Path('/tmp/dec02-final-boxes.jsonl')]:
+              if f.exists():
+                  for l in f.read_text().splitlines():
+                      g=json.loads(l);raw[str(g['game_id'])]=g
+          names={'points':'pts','rebounds':'reb','assists':'ast','three_pointers_made':'tpm'}
+          models=['incumbent','blend','combined']
+          def stamp(x):return dt.datetime.fromisoformat(x.replace('Z','+00:00'))
+          def grade(g,source):
+              gid=g['game_id'];a=raw.get(gid)
+              out={'game_id':gid,'file':source,'tipoff_utc':g['tipoff_utc'],'generated_utc':g['generated_utc'],'source_forecast_utc':g['source_forecast_utc'],'classification':g['classification'],'eligible':g.get('specialists_eligible',all(len(v)==5 for v in g['starters'].values()) and len(g['starters'])==2),'confirmed':all(r['confirmed_starter'] for r in g['cards']['combined'])}
+              if not a:return {**out,'status':'MISSING_FINAL_BOX'}
+              players={(str(p['id']),str(p['team'])):p for p in a['players']}
+              teams={str(a['home']['id']),str(a['away']['id'])}
+              if teams!=set(g['starters']):raise ValueError('team mismatch '+gid)
+              rowmap={(str(r['player_id']),r['market'],r['target']):r for r in g['rows']}
+              def row(r):
+                  team=str(r['team_id']);pid=str(r['player_id'])
+                  if team not in teams:raise ValueError('foreign team')
+                  p=players.get((pid,team))
+                  if not p and any(t[0]==pid for t in players):raise ValueError('player-team mismatch '+gid+' '+pid)
+                  actual=p[names[r['market']]] if p else None
+                  return {**{k:r[k] for k in ['player','player_id','market','target','team_id','incumbent','blend','combined','confirmed_starter']},'actual':actual,'played':p is not None,'y':int(actual is not None and actual>=r['target'])}
+              rows={k:row(r) for k,r in rowmap.items()}
+              cards={}
+              for m in models:
+                  cards[m]=[rows[(str(p['player_id']),p['market'],p['target'])] for p in g['cards'][m]]
+              return {**out,'status':'FINAL','home':a['home'],'away':a['away'],'cards':cards,'rows':list(rows.values())}
+          all_versions=[grade(g,files[i]) for i,b in enumerate(batches) for g in b]
+          # Select latest generated pretip snapshot for each game, regardless of outcome.
+          selected={}
+          for g in all_versions:
+              if stamp(g['generated_utc'])>=stamp(g['tipoff_utc']):continue
+              k=g['game_id']
+              if k not in selected or stamp(g['generated_utc'])>stamp(selected[k]['generated_utc']):selected[k]=g
+          def metrics(rows,m):
+              n=len(rows)
+              if not n:return {'n':0}
+              y=[r['y'] for r in rows];p=[max(1e-12,min(1-1e-12,r[m])) for r in rows]
+              return {'n':n,'hits':sum(y),'hit_rate':sum(y)/n,'dnp':sum(not r['played'] for r in rows),'brier':sum((a-b)**2 for a,b in zip(p,y))/n,'logloss':-sum(b*math.log(a)+(1-b)*math.log(1-a) for a,b in zip(p,y))/n}
+          def summarize(gs):
+              final=[g for g in gs if g['status']=='FINAL']
+              out={'games':len(final),'missing':[g['game_id'] for g in gs if g['status']!='FINAL'],'models':{}}
+              for m in models:
+                  rows=[r for g in final for r in g['cards'][m]]
+                  out['models'][m]={'top4':metrics(rows,m),'perfect_cards':sum(sum(r['y'] for r in g['cards'][m])==4 for g in final),'same_rows':metrics([r for g in final for r in g['rows']],m),'markets':{k:metrics([r for r in rows if r['market']==k],m) for k in names}}
+              return out
+          slate=sorted(selected.values(),key=lambda g:(g['tipoff_utc'],g['game_id']))
+          cohorts={'all_pretip':summarize(slate),'full_specialists':summarize([g for g in slate if g['eligible']]),'confirmed_full':summarize([g for g in slate if g['eligible'] and g['confirmed']]),'expected_full':summarize([g for g in slate if g['eligible'] and not g['confirmed']]),'fallback':summarize([g for g in slate if not g['eligible']])}
+          result={'schema':'DEC02_THREE_MODEL_GRADE_V1','generated_utc':dt.datetime.now(dt.timezone.utc).isoformat(),'selection_rule':'latest generated pretip shared snapshot, independent of results','cohorts':cohorts,'games':slate,'all_versions':all_versions,'raw_final_game_ids':[k for k,v in raw.items() if v['date'].startswith('2026-12-03')]}
+          dest=state/'combined_replay'/'2026-12-02-three-model-grade.json'
+          dest.write_text(json.dumps(result,indent=2,allow_nan=False))
+          print('COHORTS',json.dumps(cohorts),flush=True)
+          for g in slate:
+              print('GAME',g['game_id'],g['status'],{m:sum(r['y'] for r in g.get('cards',{}).get(m,[])) for m in models},flush=True)
+          PY
+      - name: Save research scorecard only
+        run: |
+          cd /tmp/nba-score-state
+          git add nba_research_forward/combined_replay/2026-12-02-three-model-grade.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Grade three frozen December 2 research boards [skip ci]"
+          git push origin HEAD:refs/heads/nba-independent-top4-state
