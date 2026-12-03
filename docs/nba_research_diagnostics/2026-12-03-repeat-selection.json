@@ -1,0 +1,3864 @@
+{
+  "model_effect": "NONE",
+  "coverage": {
+    "archives": 201,
+    "graded_pretip": 193,
+    "no_eligible": 123,
+    "short_card": 123,
+    "missing_grade": 8
+  },
+  "cards": 70,
+  "dates": 22,
+  "unique_players": 106,
+  "unique_exact": 174,
+  "metrics": {
+    "all": {
+      "n": 280,
+      "hits": 196,
+      "mean_p": 0.6887510714285714,
+      "hit_rate": 0.7,
+      "brier": 0.20968257296428572
+    },
+    "first_exact": {
+      "n": 174,
+      "hits": 120,
+      "mean_p": 0.6760729885057472,
+      "hit_rate": 0.6896551724137931,
+      "brier": 0.215401885
+    },
+    "repeat_exact": {
+      "n": 106,
+      "hits": 76,
+      "mean_p": 0.7095622641509434,
+      "hit_rate": 0.7169811320754716,
+      "brier": 0.2002942683018868
+    },
+    "repeat_player": {
+      "n": 151,
+      "hits": 110,
+      "mean_p": 0.6964701986754966,
+      "hit_rate": 0.7284768211920529,
+      "brier": 0.19684282476821194
+    },
+    "after_pick_hit": {
+      "n": 78,
+      "hits": 58,
+      "mean_p": 0.7196576923076923,
+      "hit_rate": 0.7435897435897436,
+      "brier": 0.19455645705128205
+    },
+    "after_pick_miss": {
+      "n": 28,
+      "hits": 18,
+      "mean_p": 0.6814392857142857,
+      "hit_rate": 0.6428571428571429,
+      "brier": 0.21627817107142858
+    },
+    "after_2_pick_misses": {
+      "n": 2,
+      "hits": 1,
+      "mean_p": 0.62315,
+      "hit_rate": 0.5,
+      "brier": 0.227180125
+    },
+    "after_3_pick_misses": {
+      "n": 0
+    },
+    "raw_after_3_misses": {
+      "n": 4,
+      "hits": 3,
+      "mean_p": 0.61885,
+      "hit_rate": 0.75,
+      "brier": 0.187557565
+    },
+    "raw_after_4_misses": {
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.6172,
+      "hit_rate": 1,
+      "brier": 0.14653584000000003
+    },
+    "next_played_after_pick_miss": {
+      "n": 11,
+      "hits": 8,
+      "mean_p": 0.6972545454545455,
+      "hit_rate": 0.7272727272727273,
+      "brier": 0.18635347272727273
+    }
+  },
+  "opportunities": {
+    "after_previous_pick_hit": {
+      "eligible": 50,
+      "selected": 41,
+      "rate": 0.82
+    },
+    "after_previous_pick_miss": {
+      "eligible": 20,
+      "selected": 11,
+      "rate": 0.55
+    }
+  },
+  "repeat_after_miss_details": [
+    {
+      "id": "4701230",
+      "player": "Jalen Johnson",
+      "market": "three_pointers_made",
+      "k": 1,
+      "p": 0.7204,
+      "y": 0,
+      "played": true,
+      "actual": 0,
+      "confirmed": true,
+      "game": "401909952",
+      "day": "2026-11-09",
+      "rank": 4,
+      "selected": true,
+      "prior_picks": 1,
+      "prior_player_games": 1,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 1,
+      "raw_prior_games": 8,
+      "last_pick": {
+        "day": "2026-11-07",
+        "game": "401909939",
+        "y": 0,
+        "p": 0.7365,
+        "actual": 0
+      },
+      "previous_played_game": "401909939"
+    },
+    {
+      "id": "3907497",
+      "player": "Dejounte Murray",
+      "market": "three_pointers_made",
+      "k": 1,
+      "p": 0.6913,
+      "y": 1,
+      "played": true,
+      "actual": 2,
+      "confirmed": true,
+      "game": "401909959",
+      "day": "2026-11-09",
+      "rank": 2,
+      "selected": true,
+      "prior_picks": 1,
+      "prior_player_games": 1,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 1,
+      "raw_prior_games": 7,
+      "last_pick": {
+        "day": "2026-11-08",
+        "game": "401909950",
+        "y": 0,
+        "p": 0.6483,
+        "actual": 0
+      },
+      "previous_played_game": "401909950"
+    },
+    {
+      "id": "3934672",
+      "player": "Jalen Brunson",
+      "market": "three_pointers_made",
+      "k": 2,
+      "p": 0.6508,
+      "y": 1,
+      "played": true,
+      "actual": 3,
+      "confirmed": true,
+      "game": "401909967",
+      "day": "2026-11-11",
+      "rank": 2,
+      "selected": true,
+      "prior_picks": 1,
+      "prior_player_games": 1,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 1,
+      "raw_prior_games": 10,
+      "last_pick": {
+        "day": "2026-11-10",
+        "game": "401909960",
+        "y": 0,
+        "p": 0.6497,
+        "actual": 1
+      },
+      "previous_played_game": "401909960"
+    },
+    {
+      "id": "3147657",
+      "player": "Mikal Bridges",
+      "market": "three_pointers_made",
+      "k": 1,
+      "p": 0.6265,
+      "y": 0,
+      "played": true,
+      "actual": 0,
+      "confirmed": true,
+      "game": "401909967",
+      "day": "2026-11-11",
+      "rank": 4,
+      "selected": true,
+      "prior_picks": 1,
+      "prior_player_games": 1,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 1,
+      "raw_prior_games": 10,
+      "last_pick": {
+        "day": "2026-11-10",
+        "game": "401909960",
+        "y": 0,
+        "p": 0.6273,
+        "actual": 0
+      },
+      "previous_played_game": "401909960"
+    },
+    {
+      "id": "5037871",
+      "player": "Dylan Harper",
+      "market": "three_pointers_made",
+      "k": 1,
+      "p": 0.6979,
+      "y": 1,
+      "played": true,
+      "actual": 2,
+      "confirmed": true,
+      "game": "401909969",
+      "day": "2026-11-11",
+      "rank": 3,
+      "selected": true,
+      "prior_picks": 1,
+      "prior_player_games": 1,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 1,
+      "raw_prior_games": 11,
+      "last_pick": {
+        "day": "2026-11-09",
+        "game": "401909958",
+        "y": 0,
+        "p": 0.7833,
+        "actual": 0
+      },
+      "previous_played_game": "401909958"
+    },
+    {
+      "id": "3936299",
+      "player": "Jamal Murray",
+      "market": "rebounds",
+      "k": 4,
+      "p": 0.639,
+      "y": 1,
+      "played": true,
+      "actual": 4,
+      "confirmed": true,
+      "game": "401909970",
+      "day": "2026-11-11",
+      "rank": 3,
+      "selected": true,
+      "prior_picks": 1,
+      "prior_player_games": 1,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 1,
+      "raw_prior_games": 9,
+      "last_pick": {
+        "day": "2026-11-09",
+        "game": "401909957",
+        "y": 0,
+        "p": 0.6817,
+        "actual": 2
+      },
+      "previous_played_game": "401909957"
+    },
+    {
+      "id": "4397136",
+      "player": "Saddiq Bey",
+      "market": "three_pointers_made",
+      "k": 2,
+      "p": 0.692,
+      "y": 1,
+      "played": true,
+      "actual": 6,
+      "confirmed": true,
+      "game": "401909300",
+      "day": "2026-11-13",
+      "rank": 2,
+      "selected": true,
+      "prior_picks": 1,
+      "prior_player_games": 1,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 0,
+      "raw_prior_games": 12,
+      "last_pick": {
+        "day": "2026-11-09",
+        "game": "401909959",
+        "y": 0,
+        "p": 0.7143,
+        "actual": 1
+      },
+      "previous_played_game": "401909972"
+    },
+    {
+      "id": "5144091",
+      "player": "Jeremiah Fears",
+      "market": "three_pointers_made",
+      "k": 1,
+      "p": 0.738,
+      "y": 1,
+      "played": true,
+      "actual": 1,
+      "confirmed": true,
+      "game": "401909980",
+      "day": "2026-11-14",
+      "rank": 1,
+      "selected": true,
+      "prior_picks": 4,
+      "prior_player_games": 4,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 1,
+      "raw_prior_games": 13,
+      "last_pick": {
+        "day": "2026-11-13",
+        "game": "401909300",
+        "y": 0,
+        "p": 0.741,
+        "actual": 0
+      },
+      "previous_played_game": "401909300"
+    },
+    {
+      "id": "4431671",
+      "player": "Jaden McDaniels",
+      "market": "three_pointers_made",
+      "k": 1,
+      "p": 0.7189,
+      "y": 1,
+      "played": true,
+      "actual": 2,
+      "confirmed": true,
+      "game": "401909984",
+      "day": "2026-11-14",
+      "rank": 3,
+      "selected": true,
+      "prior_picks": 1,
+      "prior_player_games": 1,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 1,
+      "raw_prior_games": 12,
+      "last_pick": {
+        "day": "2026-11-12",
+        "game": "401909978",
+        "y": 0,
+        "p": 0.7955,
+        "actual": 0
+      },
+      "previous_played_game": "401909978"
+    },
+    {
+      "id": "4701230",
+      "player": "Jalen Johnson",
+      "market": "three_pointers_made",
+      "k": 1,
+      "p": 0.5836,
+      "y": 0,
+      "played": true,
+      "actual": 0,
+      "confirmed": true,
+      "game": "401909992",
+      "day": "2026-11-15",
+      "rank": 3,
+      "selected": true,
+      "prior_picks": 2,
+      "prior_player_games": 2,
+      "prior_pick_miss_streak": 2,
+      "raw_miss_streak": 3,
+      "raw_prior_games": 10,
+      "last_pick": {
+        "day": "2026-11-09",
+        "game": "401909952",
+        "y": 0,
+        "p": 0.7204,
+        "actual": 0
+      },
+      "previous_played_game": "401909299"
+    },
+    {
+      "id": "3064290",
+      "player": "Aaron Gordon",
+      "market": "three_pointers_made",
+      "k": 1,
+      "p": 0.6953,
+      "y": 0,
+      "played": true,
+      "actual": 0,
+      "confirmed": true,
+      "game": "401910015",
+      "day": "2026-11-18",
+      "rank": 3,
+      "selected": true,
+      "prior_picks": 1,
+      "prior_player_games": 3,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 0,
+      "raw_prior_games": 12,
+      "last_pick": {
+        "day": "2026-11-09",
+        "game": "401909957",
+        "y": 0,
+        "p": 0.6524,
+        "actual": 0
+      },
+      "previous_played_game": "401910001"
+    },
+    {
+      "id": "4433247",
+      "player": "Jonathan Kuminga",
+      "market": "three_pointers_made",
+      "k": 1,
+      "p": 0.7036,
+      "y": 1,
+      "played": true,
+      "actual": 2,
+      "confirmed": true,
+      "game": "401910021",
+      "day": "2026-11-19",
+      "rank": 3,
+      "selected": true,
+      "prior_picks": 2,
+      "prior_player_games": 2,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 0,
+      "raw_prior_games": 14,
+      "last_pick": {
+        "day": "2026-11-14",
+        "game": "401909984",
+        "y": 0,
+        "p": 0.745,
+        "actual": 0
+      },
+      "previous_played_game": "401909999"
+    },
+    {
+      "id": "4431671",
+      "player": "Jaden McDaniels",
+      "market": "assists",
+      "k": 3,
+      "p": 0.7874,
+      "y": 1,
+      "played": true,
+      "actual": 4,
+      "confirmed": true,
+      "game": "401910026",
+      "day": "2026-11-21",
+      "rank": 1,
+      "selected": true,
+      "prior_picks": 3,
+      "prior_player_games": 3,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 1,
+      "raw_prior_games": 16,
+      "last_pick": {
+        "day": "2026-11-19",
+        "game": "401910021",
+        "y": 0,
+        "p": 0.8211,
+        "actual": 1
+      },
+      "previous_played_game": "401910021"
+    },
+    {
+      "id": "4397002",
+      "player": "Ayo Dosunmu",
+      "market": "three_pointers_made",
+      "k": 2,
+      "p": 0.6605,
+      "y": 0,
+      "played": true,
+      "actual": 1,
+      "confirmed": true,
+      "game": "401910026",
+      "day": "2026-11-21",
+      "rank": 4,
+      "selected": true,
+      "prior_picks": 1,
+      "prior_player_games": 1,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 0,
+      "raw_prior_games": 16,
+      "last_pick": {
+        "day": "2026-11-14",
+        "game": "401909984",
+        "y": 0,
+        "p": 0.6118,
+        "actual": 0
+      },
+      "previous_played_game": "401910021"
+    },
+    {
+      "id": "4433136",
+      "player": "Walker Kessler",
+      "market": "assists",
+      "k": 2,
+      "p": 0.6118,
+      "y": 0,
+      "played": true,
+      "actual": 0,
+      "confirmed": true,
+      "game": "401910044",
+      "day": "2026-11-23",
+      "rank": 4,
+      "selected": true,
+      "prior_picks": 1,
+      "prior_player_games": 1,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 0,
+      "raw_prior_games": 16,
+      "last_pick": {
+        "day": "2026-11-18",
+        "game": "401910017",
+        "y": 0,
+        "p": 0.6446,
+        "actual": 1
+      },
+      "previous_played_game": "401909313"
+    },
+    {
+      "id": "3147657",
+      "player": "Mikal Bridges",
+      "market": "three_pointers_made",
+      "k": 1,
+      "p": 0.6627,
+      "y": 1,
+      "played": true,
+      "actual": 2,
+      "confirmed": true,
+      "game": "401909326",
+      "day": "2026-11-27",
+      "rank": 3,
+      "selected": true,
+      "prior_picks": 2,
+      "prior_player_games": 2,
+      "prior_pick_miss_streak": 2,
+      "raw_miss_streak": 0,
+      "raw_prior_games": 18,
+      "last_pick": {
+        "day": "2026-11-11",
+        "game": "401909967",
+        "y": 0,
+        "p": 0.6265,
+        "actual": 0
+      },
+      "previous_played_game": "401909319"
+    },
+    {
+      "id": "3138196",
+      "player": "Cameron Johnson",
+      "market": "three_pointers_made",
+      "k": 2,
+      "p": 0.6744,
+      "y": 1,
+      "played": true,
+      "actual": 2,
+      "confirmed": true,
+      "game": "401909334",
+      "day": "2026-11-27",
+      "rank": 4,
+      "selected": true,
+      "prior_picks": 2,
+      "prior_player_games": 3,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 0,
+      "raw_prior_games": 13,
+      "last_pick": {
+        "day": "2026-11-14",
+        "game": "401909980",
+        "y": 0,
+        "p": 0.7122,
+        "actual": 1
+      },
+      "previous_played_game": "401909316"
+    },
+    {
+      "id": "3133603",
+      "player": "Kelly Oubre Jr.",
+      "market": "three_pointers_made",
+      "k": 1,
+      "p": 0.7064,
+      "y": 1,
+      "played": true,
+      "actual": 2,
+      "confirmed": true,
+      "game": "401910048",
+      "day": "2026-11-28",
+      "rank": 1,
+      "selected": true,
+      "prior_picks": 1,
+      "prior_player_games": 1,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 1,
+      "raw_prior_games": 17,
+      "last_pick": {
+        "day": "2026-11-22",
+        "game": "401910034",
+        "y": 0,
+        "p": 0.7397,
+        "actual": 0
+      },
+      "previous_played_game": "401909328"
+    },
+    {
+      "id": "4431678",
+      "player": "Tyrese Maxey",
+      "market": "three_pointers_made",
+      "k": 2,
+      "p": 0.7323,
+      "y": 1,
+      "played": true,
+      "actual": 2,
+      "confirmed": true,
+      "game": "401910050",
+      "day": "2026-11-28",
+      "rank": 3,
+      "selected": true,
+      "prior_picks": 1,
+      "prior_player_games": 1,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 1,
+      "raw_prior_games": 19,
+      "last_pick": {
+        "day": "2026-11-12",
+        "game": "401909976",
+        "y": 0,
+        "p": 0.7475,
+        "actual": 1
+      },
+      "previous_played_game": "401909328"
+    },
+    {
+      "id": "4431678",
+      "player": "Tyrese Maxey",
+      "market": "rebounds",
+      "k": 3,
+      "p": 0.6643,
+      "y": 0,
+      "played": true,
+      "actual": 2,
+      "confirmed": true,
+      "game": "401910050",
+      "day": "2026-11-28",
+      "rank": 4,
+      "selected": true,
+      "prior_picks": 1,
+      "prior_player_games": 1,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 1,
+      "raw_prior_games": 19,
+      "last_pick": {
+        "day": "2026-11-12",
+        "game": "401909976",
+        "y": 0,
+        "p": 0.703,
+        "actual": 2
+      },
+      "previous_played_game": "401909328"
+    },
+    {
+      "id": "4592691",
+      "player": "Jake LaRavia",
+      "market": "assists",
+      "k": 2,
+      "p": 0.6288,
+      "y": 1,
+      "played": true,
+      "actual": 2,
+      "confirmed": true,
+      "game": "401910064",
+      "day": "2026-11-30",
+      "rank": 3,
+      "selected": true,
+      "prior_picks": 2,
+      "prior_player_games": 2,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 0,
+      "raw_prior_games": 19,
+      "last_pick": {
+        "day": "2026-11-23",
+        "game": "401910044",
+        "y": 0,
+        "p": 0.6972,
+        "actual": 1
+      },
+      "previous_played_game": "401910051"
+    },
+    {
+      "id": "4066457",
+      "player": "Austin Reaves",
+      "market": "three_pointers_made",
+      "k": 2,
+      "p": 0.6284,
+      "y": 1,
+      "played": true,
+      "actual": 3,
+      "confirmed": true,
+      "game": "401910064",
+      "day": "2026-11-30",
+      "rank": 4,
+      "selected": true,
+      "prior_picks": 1,
+      "prior_player_games": 1,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 0,
+      "raw_prior_games": 14,
+      "last_pick": {
+        "day": "2026-11-11",
+        "game": "401909971",
+        "y": 0,
+        "p": 0.6016,
+        "actual": 1
+      },
+      "previous_played_game": "401910051"
+    },
+    {
+      "id": "4576087",
+      "player": "Peyton Watson",
+      "market": "three_pointers_made",
+      "k": 1,
+      "p": 0.7843,
+      "y": 1,
+      "played": true,
+      "actual": 1,
+      "confirmed": true,
+      "game": "401910068",
+      "day": "2026-12-01",
+      "rank": 2,
+      "selected": true,
+      "prior_picks": 2,
+      "prior_player_games": 2,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 0,
+      "raw_prior_games": 16,
+      "last_pick": {
+        "day": "2026-11-13",
+        "game": "401909298",
+        "y": 0,
+        "p": 0.747,
+        "actual": 0
+      },
+      "previous_played_game": "401910054"
+    },
+    {
+      "id": "4396907",
+      "player": "Darius Garland",
+      "market": "three_pointers_made",
+      "k": 2,
+      "p": 0.7378,
+      "y": 1,
+      "played": true,
+      "actual": 5,
+      "confirmed": true,
+      "game": "401910073",
+      "day": "2026-12-01",
+      "rank": 2,
+      "selected": true,
+      "prior_picks": 3,
+      "prior_player_games": 3,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 1,
+      "raw_prior_games": 19,
+      "last_pick": {
+        "day": "2026-11-29",
+        "game": "401910059",
+        "y": 0,
+        "p": 0.8083,
+        "actual": 1
+      },
+      "previous_played_game": "401910059"
+    },
+    {
+      "id": "4066436",
+      "player": "De'Anthony Melton",
+      "market": "rebounds",
+      "k": 4,
+      "p": 0.6334,
+      "y": 0,
+      "played": true,
+      "actual": 1,
+      "confirmed": true,
+      "game": "401910075",
+      "day": "2026-12-01",
+      "rank": 3,
+      "selected": true,
+      "prior_picks": 1,
+      "prior_player_games": 3,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 0,
+      "raw_prior_games": 20,
+      "last_pick": {
+        "day": "2026-11-19",
+        "game": "401910019",
+        "y": 0,
+        "p": 0.6319,
+        "actual": 1
+      },
+      "previous_played_game": "401910059"
+    },
+    {
+      "id": "5175737",
+      "player": "Yaxel Lendeborg",
+      "market": "assists",
+      "k": 3,
+      "p": 0.6334,
+      "y": 1,
+      "played": true,
+      "actual": 3,
+      "confirmed": true,
+      "game": "401910075",
+      "day": "2026-12-01",
+      "rank": 4,
+      "selected": true,
+      "prior_picks": 1,
+      "prior_player_games": 6,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 0,
+      "raw_prior_games": 20,
+      "last_pick": {
+        "day": "2026-11-25",
+        "game": "401909324",
+        "y": 0,
+        "p": 0.6525,
+        "actual": 2
+      },
+      "previous_played_game": "401910059"
+    },
+    {
+      "id": "3157465",
+      "player": "Duncan Robinson",
+      "market": "assists",
+      "k": 2,
+      "p": 0.7153,
+      "y": 0,
+      "played": true,
+      "actual": 1,
+      "confirmed": true,
+      "game": "401910076",
+      "day": "2026-12-02",
+      "rank": 1,
+      "selected": true,
+      "prior_picks": 2,
+      "prior_player_games": 2,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 0,
+      "raw_prior_games": 13,
+      "last_pick": {
+        "day": "2026-11-12",
+        "game": "401909977",
+        "y": 0,
+        "p": 0.8719,
+        "actual": 1
+      },
+      "previous_played_game": "401910062"
+    },
+    {
+      "id": "4065733",
+      "player": "Ty Jerome",
+      "market": "three_pointers_made",
+      "k": 2,
+      "p": 0.6618,
+      "y": 0,
+      "played": true,
+      "actual": 1,
+      "confirmed": true,
+      "game": "401910076",
+      "day": "2026-12-02",
+      "rank": 4,
+      "selected": true,
+      "prior_picks": 1,
+      "prior_player_games": 1,
+      "prior_pick_miss_streak": 1,
+      "raw_miss_streak": 2,
+      "raw_prior_games": 17,
+      "last_pick": {
+        "day": "2026-12-01",
+        "game": "401910069",
+        "y": 0,
+        "p": 0.6732,
+        "actual": 0
+      },
+      "previous_played_game": "401910069"
+    }
+  ],
+  "raw_after_3_details": [
+    {
+      "id": "4684272",
+      "player": "Ja'Kobe Walter",
+      "market": "three_pointers_made",
+      "k": 2,
+      "p": 0.6385,
+      "y": 1,
+      "played": true,
+      "actual": 2,
+      "confirmed": true,
+      "game": "401909955",
+      "day": "2026-11-09",
+      "rank": 2,
+      "selected": true,
+      "prior_picks": 0,
+      "prior_player_games": 0,
+      "prior_pick_miss_streak": 0,
+      "raw_miss_streak": 3,
+      "raw_prior_games": 9,
+      "last_pick": null,
+      "previous_played_game": "401909292"
+    },
+    {
+      "id": "4701230",
+      "player": "Jalen Johnson",
+      "market": "three_pointers_made",
+      "k": 1,
+      "p": 0.5836,
+      "y": 0,
+      "played": true,
+      "actual": 0,
+      "confirmed": true,
+      "game": "401909992",
+      "day": "2026-11-15",
+      "rank": 3,
+      "selected": true,
+      "prior_picks": 2,
+      "prior_player_games": 2,
+      "prior_pick_miss_streak": 2,
+      "raw_miss_streak": 3,
+      "raw_prior_games": 10,
+      "last_pick": {
+        "day": "2026-11-09",
+        "game": "401909952",
+        "y": 0,
+        "p": 0.7204,
+        "actual": 0
+      },
+      "previous_played_game": "401909299"
+    },
+    {
+      "id": "4066436",
+      "player": "De'Anthony Melton",
+      "market": "rebounds",
+      "k": 3,
+      "p": 0.6361,
+      "y": 1,
+      "played": true,
+      "actual": 3,
+      "confirmed": true,
+      "game": "401910035",
+      "day": "2026-11-22",
+      "rank": 3,
+      "selected": true,
+      "prior_picks": 0,
+      "prior_player_games": 1,
+      "prior_pick_miss_streak": 0,
+      "raw_miss_streak": 3,
+      "raw_prior_games": 16,
+      "last_pick": null,
+      "previous_played_game": "401910019"
+    },
+    {
+      "id": "3064560",
+      "player": "Luke Kornet",
+      "market": "rebounds",
+      "k": 4,
+      "p": 0.6172,
+      "y": 1,
+      "played": true,
+      "actual": 11,
+      "confirmed": true,
+      "game": "401910045",
+      "day": "2026-11-23",
+      "rank": 4,
+      "selected": true,
+      "prior_picks": 0,
+      "prior_player_games": 0,
+      "prior_pick_miss_streak": 0,
+      "raw_miss_streak": 4,
+      "raw_prior_games": 17,
+      "last_pick": null,
+      "previous_played_game": "401910027"
+    }
+  ],
+  "repeated_combinations": [
+    {
+      "player": "Mikal Bridges",
+      "market": "three_pointers_made",
+      "target": 1,
+      "n": 4,
+      "hits": 2,
+      "mean_p": 0.6386,
+      "hit_rate": 0.5,
+      "brier": 0.25772381,
+      "sequence": [
+        {
+          "day": "2026-11-10",
+          "game": "401909960",
+          "y": 0,
+          "p": 0.6273,
+          "actual": 0
+        },
+        {
+          "day": "2026-11-11",
+          "game": "401909967",
+          "y": 0,
+          "p": 0.6265,
+          "actual": 0
+        },
+        {
+          "day": "2026-11-27",
+          "game": "401909326",
+          "y": 1,
+          "p": 0.6627,
+          "actual": 2
+        },
+        {
+          "day": "2026-12-01",
+          "game": "401910071",
+          "y": 1,
+          "p": 0.6379,
+          "actual": 2
+        }
+      ],
+      "repeat_after_miss": 2
+    },
+    {
+      "player": "Jalen Johnson",
+      "market": "three_pointers_made",
+      "target": 1,
+      "n": 3,
+      "hits": 0,
+      "mean_p": 0.6801666666666667,
+      "hit_rate": 0,
+      "brier": 0.4673324566666667,
+      "sequence": [
+        {
+          "day": "2026-11-07",
+          "game": "401909939",
+          "y": 0,
+          "p": 0.7365,
+          "actual": 0
+        },
+        {
+          "day": "2026-11-09",
+          "game": "401909952",
+          "y": 0,
+          "p": 0.7204,
+          "actual": 0
+        },
+        {
+          "day": "2026-11-15",
+          "game": "401909992",
+          "y": 0,
+          "p": 0.5836,
+          "actual": 0
+        }
+      ],
+      "repeat_after_miss": 2
+    },
+    {
+      "player": "Jeremiah Fears",
+      "market": "three_pointers_made",
+      "target": 1,
+      "n": 8,
+      "hits": 6,
+      "mean_p": 0.7169625000000001,
+      "hit_rate": 0.75,
+      "brier": 0.19653196875,
+      "sequence": [
+        {
+          "day": "2026-11-08",
+          "game": "401909950",
+          "y": 1,
+          "p": 0.678,
+          "actual": 3
+        },
+        {
+          "day": "2026-11-09",
+          "game": "401909959",
+          "y": 1,
+          "p": 0.6532,
+          "actual": 1
+        },
+        {
+          "day": "2026-11-11",
+          "game": "401909972",
+          "y": 1,
+          "p": 0.7072,
+          "actual": 2
+        },
+        {
+          "day": "2026-11-13",
+          "game": "401909300",
+          "y": 0,
+          "p": 0.741,
+          "actual": 0
+        },
+        {
+          "day": "2026-11-14",
+          "game": "401909980",
+          "y": 1,
+          "p": 0.738,
+          "actual": 1
+        },
+        {
+          "day": "2026-11-20",
+          "game": "401909310",
+          "y": 1,
+          "p": 0.7513,
+          "actual": 3
+        },
+        {
+          "day": "2026-11-21",
+          "game": "401910027",
+          "y": 1,
+          "p": 0.7467,
+          "actual": 2
+        },
+        {
+          "day": "2026-11-27",
+          "game": "401909335",
+          "y": 0,
+          "p": 0.7203,
+          "actual": 0
+        }
+      ],
+      "repeat_after_miss": 1
+    },
+    {
+      "player": "Jaden McDaniels",
+      "market": "assists",
+      "target": 3,
+      "n": 5,
+      "hits": 3,
+      "mean_p": 0.77578,
+      "hit_rate": 0.6,
+      "brier": 0.28181034600000004,
+      "sequence": [
+        {
+          "day": "2026-11-12",
+          "game": "401909978",
+          "y": 1,
+          "p": 0.7674,
+          "actual": 3
+        },
+        {
+          "day": "2026-11-14",
+          "game": "401909984",
+          "y": 1,
+          "p": 0.747,
+          "actual": 6
+        },
+        {
+          "day": "2026-11-19",
+          "game": "401910021",
+          "y": 0,
+          "p": 0.8211,
+          "actual": 1
+        },
+        {
+          "day": "2026-11-21",
+          "game": "401910026",
+          "y": 1,
+          "p": 0.7874,
+          "actual": 4
+        },
+        {
+          "day": "2026-12-01",
+          "game": "401910074",
+          "y": 0,
+          "p": 0.756,
+          "actual": 2
+        }
+      ],
+      "repeat_after_miss": 1
+    },
+    {
+      "player": "Jonathan Kuminga",
+      "market": "three_pointers_made",
+      "target": 1,
+      "n": 5,
+      "hits": 4,
+      "mean_p": 0.73452,
+      "hit_rate": 0.8,
+      "brier": 0.168962408,
+      "sequence": [
+        {
+          "day": "2026-11-12",
+          "game": "401909978",
+          "y": 1,
+          "p": 0.7152,
+          "actual": 1
+        },
+        {
+          "day": "2026-11-14",
+          "game": "401909984",
+          "y": 0,
+          "p": 0.745,
+          "actual": 0
+        },
+        {
+          "day": "2026-11-19",
+          "game": "401910021",
+          "y": 1,
+          "p": 0.7036,
+          "actual": 2
+        },
+        {
+          "day": "2026-11-21",
+          "game": "401910026",
+          "y": 1,
+          "p": 0.7448,
+          "actual": 2
+        },
+        {
+          "day": "2026-12-01",
+          "game": "401910074",
+          "y": 1,
+          "p": 0.764,
+          "actual": 2
+        }
+      ],
+      "repeat_after_miss": 1
+    },
+    {
+      "player": "Tyrese Maxey",
+      "market": "three_pointers_made",
+      "target": 2,
+      "n": 4,
+      "hits": 2,
+      "mean_p": 0.7067,
+      "hit_rate": 0.5,
+      "brier": 0.298708215,
+      "sequence": [
+        {
+          "day": "2026-11-12",
+          "game": "401909976",
+          "y": 0,
+          "p": 0.7475,
+          "actual": 1
+        },
+        {
+          "day": "2026-11-28",
+          "game": "401910050",
+          "y": 1,
+          "p": 0.7323,
+          "actual": 2
+        },
+        {
+          "day": "2026-12-01",
+          "game": "401910069",
+          "y": 1,
+          "p": 0.6714,
+          "actual": 2
+        },
+        {
+          "day": "2026-12-02",
+          "game": "401910077",
+          "y": 0,
+          "p": 0.6756,
+          "actual": 1
+        }
+      ],
+      "repeat_after_miss": 1
+    },
+    {
+      "player": "Jaden McDaniels",
+      "market": "three_pointers_made",
+      "target": 1,
+      "n": 4,
+      "hits": 3,
+      "mean_p": 0.743375,
+      "hit_rate": 0.75,
+      "brier": 0.2145683775,
+      "sequence": [
+        {
+          "day": "2026-11-12",
+          "game": "401909978",
+          "y": 0,
+          "p": 0.7955,
+          "actual": 0
+        },
+        {
+          "day": "2026-11-14",
+          "game": "401909984",
+          "y": 1,
+          "p": 0.7189,
+          "actual": 2
+        },
+        {
+          "day": "2026-11-19",
+          "game": "401910021",
+          "y": 1,
+          "p": 0.7209,
+          "actual": 4
+        },
+        {
+          "day": "2026-11-21",
+          "game": "401910026",
+          "y": 1,
+          "p": 0.7382,
+          "actual": 1
+        }
+      ],
+      "repeat_after_miss": 1
+    },
+    {
+      "player": "Darius Garland",
+      "market": "three_pointers_made",
+      "target": 2,
+      "n": 4,
+      "hits": 3,
+      "mean_p": 0.782575,
+      "hit_rate": 0.75,
+      "brier": 0.2023356375,
+      "sequence": [
+        {
+          "day": "2026-11-21",
+          "game": "401910025",
+          "y": 1,
+          "p": 0.7721,
+          "actual": 2
+        },
+        {
+          "day": "2026-11-27",
+          "game": "401909335",
+          "y": 1,
+          "p": 0.8121,
+          "actual": 3
+        },
+        {
+          "day": "2026-11-29",
+          "game": "401910059",
+          "y": 0,
+          "p": 0.8083,
+          "actual": 1
+        },
+        {
+          "day": "2026-12-01",
+          "game": "401910073",
+          "y": 1,
+          "p": 0.7378,
+          "actual": 5
+        }
+      ],
+      "repeat_after_miss": 1
+    },
+    {
+      "player": "Dejounte Murray",
+      "market": "three_pointers_made",
+      "target": 1,
+      "n": 3,
+      "hits": 2,
+      "mean_p": 0.6536333333333333,
+      "hit_rate": 0.6666666666666666,
+      "brier": 0.21966742333333333,
+      "sequence": [
+        {
+          "day": "2026-11-08",
+          "game": "401909950",
+          "y": 0,
+          "p": 0.6483,
+          "actual": 0
+        },
+        {
+          "day": "2026-11-09",
+          "game": "401909959",
+          "y": 1,
+          "p": 0.6913,
+          "actual": 2
+        },
+        {
+          "day": "2026-11-11",
+          "game": "401909972",
+          "y": 1,
+          "p": 0.6213,
+          "actual": 1
+        }
+      ],
+      "repeat_after_miss": 1
+    },
+    {
+      "player": "Jake LaRavia",
+      "market": "assists",
+      "target": 2,
+      "n": 3,
+      "hits": 2,
+      "mean_p": 0.6475000000000001,
+      "hit_rate": 0.6666666666666666,
+      "brier": 0.25698317666666665,
+      "sequence": [
+        {
+          "day": "2026-11-11",
+          "game": "401909971",
+          "y": 1,
+          "p": 0.6165,
+          "actual": 6
+        },
+        {
+          "day": "2026-11-23",
+          "game": "401910044",
+          "y": 0,
+          "p": 0.6972,
+          "actual": 1
+        },
+        {
+          "day": "2026-11-30",
+          "game": "401910064",
+          "y": 1,
+          "p": 0.6288,
+          "actual": 2
+        }
+      ],
+      "repeat_after_miss": 1
+    },
+    {
+      "player": "Peyton Watson",
+      "market": "three_pointers_made",
+      "target": 1,
+      "n": 3,
+      "hits": 2,
+      "mean_p": 0.7349,
+      "hit_rate": 0.6666666666666666,
+      "brier": 0.23706768333333333,
+      "sequence": [
+        {
+          "day": "2026-11-09",
+          "game": "401909953",
+          "y": 1,
+          "p": 0.6734,
+          "actual": 2
+        },
+        {
+          "day": "2026-11-13",
+          "game": "401909298",
+          "y": 0,
+          "p": 0.747,
+          "actual": 0
+        },
+        {
+          "day": "2026-12-01",
+          "game": "401910068",
+          "y": 1,
+          "p": 0.7843,
+          "actual": 1
+        }
+      ],
+      "repeat_after_miss": 1
+    },
+    {
+      "player": "Duncan Robinson",
+      "market": "assists",
+      "target": 2,
+      "n": 3,
+      "hits": 1,
+      "mean_p": 0.8238666666666666,
+      "hit_rate": 0.3333333333333333,
+      "brier": 0.42840902000000003,
+      "sequence": [
+        {
+          "day": "2026-11-09",
+          "game": "401909954",
+          "y": 1,
+          "p": 0.8844,
+          "actual": 2
+        },
+        {
+          "day": "2026-11-12",
+          "game": "401909977",
+          "y": 0,
+          "p": 0.8719,
+          "actual": 1
+        },
+        {
+          "day": "2026-12-02",
+          "game": "401910076",
+          "y": 0,
+          "p": 0.7153,
+          "actual": 1
+        }
+      ],
+      "repeat_after_miss": 1
+    },
+    {
+      "player": "Cameron Johnson",
+      "market": "three_pointers_made",
+      "target": 2,
+      "n": 3,
+      "hits": 2,
+      "mean_p": 0.6898666666666667,
+      "hit_rate": 0.6666666666666666,
+      "brier": 0.2379110666666667,
+      "sequence": [
+        {
+          "day": "2026-11-11",
+          "game": "401909970",
+          "y": 1,
+          "p": 0.683,
+          "actual": 4
+        },
+        {
+          "day": "2026-11-14",
+          "game": "401909980",
+          "y": 0,
+          "p": 0.7122,
+          "actual": 1
+        },
+        {
+          "day": "2026-11-27",
+          "game": "401909334",
+          "y": 1,
+          "p": 0.6744,
+          "actual": 2
+        }
+      ],
+      "repeat_after_miss": 1
+    },
+    {
+      "player": "Dylan Harper",
+      "market": "three_pointers_made",
+      "target": 1,
+      "n": 3,
+      "hits": 2,
+      "mean_p": 0.7414333333333333,
+      "hit_rate": 0.6666666666666666,
+      "brier": 0.25694030333333334,
+      "sequence": [
+        {
+          "day": "2026-11-09",
+          "game": "401909958",
+          "y": 0,
+          "p": 0.7833,
+          "actual": 0
+        },
+        {
+          "day": "2026-11-11",
+          "game": "401909969",
+          "y": 1,
+          "p": 0.6979,
+          "actual": 2
+        },
+        {
+          "day": "2026-11-15",
+          "game": "401909988",
+          "y": 1,
+          "p": 0.7431,
+          "actual": 2
+        }
+      ],
+      "repeat_after_miss": 1
+    },
+    {
+      "player": "Walker Kessler",
+      "market": "assists",
+      "target": 2,
+      "n": 2,
+      "hits": 0,
+      "mean_p": 0.6282,
+      "hit_rate": 0,
+      "brier": 0.3949042,
+      "sequence": [
+        {
+          "day": "2026-11-18",
+          "game": "401910017",
+          "y": 0,
+          "p": 0.6446,
+          "actual": 1
+        },
+        {
+          "day": "2026-11-23",
+          "game": "401910044",
+          "y": 0,
+          "p": 0.6118,
+          "actual": 0
+        }
+      ],
+      "repeat_after_miss": 1
+    },
+    {
+      "player": "Jamal Murray",
+      "market": "rebounds",
+      "target": 4,
+      "n": 2,
+      "hits": 1,
+      "mean_p": 0.66035,
+      "hit_rate": 0.5,
+      "brier": 0.29751794499999995,
+      "sequence": [
+        {
+          "day": "2026-11-09",
+          "game": "401909957",
+          "y": 0,
+          "p": 0.6817,
+          "actual": 2
+        },
+        {
+          "day": "2026-11-11",
+          "game": "401909970",
+          "y": 1,
+          "p": 0.639,
+          "actual": 4
+        }
+      ],
+      "repeat_after_miss": 1
+    },
+    {
+      "player": "Aaron Gordon",
+      "market": "three_pointers_made",
+      "target": 1,
+      "n": 2,
+      "hits": 0,
+      "mean_p": 0.6738500000000001,
+      "hit_rate": 0,
+      "brier": 0.454533925,
+      "sequence": [
+        {
+          "day": "2026-11-09",
+          "game": "401909957",
+          "y": 0,
+          "p": 0.6524,
+          "actual": 0
+        },
+        {
+          "day": "2026-11-18",
+          "game": "401910015",
+          "y": 0,
+          "p": 0.6953,
+          "actual": 0
+        }
+      ],
+      "repeat_after_miss": 1
+    },
+    {
+      "player": "Saddiq Bey",
+      "market": "three_pointers_made",
+      "target": 2,
+      "n": 2,
+      "hits": 1,
+      "mean_p": 0.7031499999999999,
+      "hit_rate": 0.5,
+      "brier": 0.30254424500000004,
+      "sequence": [
+        {
+          "day": "2026-11-09",
+          "game": "401909959",
+          "y": 0,
+          "p": 0.7143,
+          "actual": 1
+        },
+        {
+          "day": "2026-11-13",
+          "game": "401909300",
+          "y": 1,
+          "p": 0.692,
+          "actual": 6
+        }
+      ],
+      "repeat_after_miss": 1
+    },
+    {
+      "player": "Jalen Brunson",
+      "market": "three_pointers_made",
+      "target": 2,
+      "n": 2,
+      "hits": 1,
+      "mean_p": 0.65025,
+      "hit_rate": 0.5,
+      "brier": 0.272025365,
+      "sequence": [
+        {
+          "day": "2026-11-10",
+          "game": "401909960",
+          "y": 0,
+          "p": 0.6497,
+          "actual": 1
+        },
+        {
+          "day": "2026-11-11",
+          "game": "401909967",
+          "y": 1,
+          "p": 0.6508,
+          "actual": 3
+        }
+      ],
+      "repeat_after_miss": 1
+    },
+    {
+      "player": "Austin Reaves",
+      "market": "three_pointers_made",
+      "target": 2,
+      "n": 2,
+      "hits": 1,
+      "mean_p": 0.615,
+      "hit_rate": 0.5,
+      "brier": 0.25000456000000004,
+      "sequence": [
+        {
+          "day": "2026-11-11",
+          "game": "401909971",
+          "y": 0,
+          "p": 0.6016,
+          "actual": 1
+        },
+        {
+          "day": "2026-11-30",
+          "game": "401910064",
+          "y": 1,
+          "p": 0.6284,
+          "actual": 3
+        }
+      ],
+      "repeat_after_miss": 1
+    },
+    {
+      "player": "Tyrese Maxey",
+      "market": "rebounds",
+      "target": 3,
+      "n": 2,
+      "hits": 0,
+      "mean_p": 0.68365,
+      "hit_rate": 0,
+      "brier": 0.46775174499999994,
+      "sequence": [
+        {
+          "day": "2026-11-12",
+          "game": "401909976",
+          "y": 0,
+          "p": 0.703,
+          "actual": 2
+        },
+        {
+          "day": "2026-11-28",
+          "game": "401910050",
+          "y": 0,
+          "p": 0.6643,
+          "actual": 2
+        }
+      ],
+      "repeat_after_miss": 1
+    },
+    {
+      "player": "Ayo Dosunmu",
+      "market": "three_pointers_made",
+      "target": 2,
+      "n": 2,
+      "hits": 0,
+      "mean_p": 0.63615,
+      "hit_rate": 0,
+      "brier": 0.40527974499999997,
+      "sequence": [
+        {
+          "day": "2026-11-14",
+          "game": "401909984",
+          "y": 0,
+          "p": 0.6118,
+          "actual": 0
+        },
+        {
+          "day": "2026-11-21",
+          "game": "401910026",
+          "y": 0,
+          "p": 0.6605,
+          "actual": 1
+        }
+      ],
+      "repeat_after_miss": 1
+    },
+    {
+      "player": "De'Anthony Melton",
+      "market": "rebounds",
+      "target": 4,
+      "n": 2,
+      "hits": 0,
+      "mean_p": 0.6326499999999999,
+      "hit_rate": 0,
+      "brier": 0.400246585,
+      "sequence": [
+        {
+          "day": "2026-11-19",
+          "game": "401910019",
+          "y": 0,
+          "p": 0.6319,
+          "actual": 1
+        },
+        {
+          "day": "2026-12-01",
+          "game": "401910075",
+          "y": 0,
+          "p": 0.6334,
+          "actual": 1
+        }
+      ],
+      "repeat_after_miss": 1
+    },
+    {
+      "player": "Yaxel Lendeborg",
+      "market": "assists",
+      "target": 3,
+      "n": 2,
+      "hits": 1,
+      "mean_p": 0.6429499999999999,
+      "hit_rate": 0.5,
+      "brier": 0.280075905,
+      "sequence": [
+        {
+          "day": "2026-11-25",
+          "game": "401909324",
+          "y": 0,
+          "p": 0.6525,
+          "actual": 2
+        },
+        {
+          "day": "2026-12-01",
+          "game": "401910075",
+          "y": 1,
+          "p": 0.6334,
+          "actual": 3
+        }
+      ],
+      "repeat_after_miss": 1
+    },
+    {
+      "player": "Kelly Oubre Jr.",
+      "market": "three_pointers_made",
+      "target": 1,
+      "n": 2,
+      "hits": 1,
+      "mean_p": 0.72305,
+      "hit_rate": 0.5,
+      "brier": 0.316678525,
+      "sequence": [
+        {
+          "day": "2026-11-22",
+          "game": "401910034",
+          "y": 0,
+          "p": 0.7397,
+          "actual": 0
+        },
+        {
+          "day": "2026-11-28",
+          "game": "401910048",
+          "y": 1,
+          "p": 0.7064,
+          "actual": 2
+        }
+      ],
+      "repeat_after_miss": 1
+    },
+    {
+      "player": "Ty Jerome",
+      "market": "three_pointers_made",
+      "target": 2,
+      "n": 2,
+      "hits": 0,
+      "mean_p": 0.6675,
+      "hit_rate": 0,
+      "brier": 0.44558874000000004,
+      "sequence": [
+        {
+          "day": "2026-12-01",
+          "game": "401910069",
+          "y": 0,
+          "p": 0.6732,
+          "actual": 0
+        },
+        {
+          "day": "2026-12-02",
+          "game": "401910076",
+          "y": 0,
+          "p": 0.6618,
+          "actual": 1
+        }
+      ],
+      "repeat_after_miss": 1
+    },
+    {
+      "player": "Nikola Jokic",
+      "market": "three_pointers_made",
+      "target": 1,
+      "n": 5,
+      "hits": 5,
+      "mean_p": 0.75582,
+      "hit_rate": 1,
+      "brier": 0.064406366,
+      "sequence": [
+        {
+          "day": "2026-11-11",
+          "game": "401909970",
+          "y": 1,
+          "p": 0.637,
+          "actual": 1
+        },
+        {
+          "day": "2026-11-18",
+          "game": "401910015",
+          "y": 1,
+          "p": 0.7319,
+          "actual": 3
+        },
+        {
+          "day": "2026-11-22",
+          "game": "401910032",
+          "y": 1,
+          "p": 0.7731,
+          "actual": 1
+        },
+        {
+          "day": "2026-11-27",
+          "game": "401909334",
+          "y": 1,
+          "p": 0.7956,
+          "actual": 2
+        },
+        {
+          "day": "2026-12-02",
+          "game": "401910077",
+          "y": 1,
+          "p": 0.8415,
+          "actual": 1
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Yaxel Lendeborg",
+      "market": "rebounds",
+      "target": 7,
+      "n": 4,
+      "hits": 4,
+      "mean_p": 0.690975,
+      "hit_rate": 1,
+      "brier": 0.09589768250000003,
+      "sequence": [
+        {
+          "day": "2026-11-19",
+          "game": "401910019",
+          "y": 1,
+          "p": 0.6958,
+          "actual": 8
+        },
+        {
+          "day": "2026-11-22",
+          "game": "401910035",
+          "y": 1,
+          "p": 0.6628,
+          "actual": 8
+        },
+        {
+          "day": "2026-11-29",
+          "game": "401910059",
+          "y": 1,
+          "p": 0.6866,
+          "actual": 8
+        },
+        {
+          "day": "2026-12-01",
+          "game": "401910075",
+          "y": 1,
+          "p": 0.7187,
+          "actual": 8
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Franz Wagner",
+      "market": "three_pointers_made",
+      "target": 1,
+      "n": 4,
+      "hits": 3,
+      "mean_p": 0.6595,
+      "hit_rate": 0.75,
+      "brier": 0.21084859000000003,
+      "sequence": [
+        {
+          "day": "2026-11-10",
+          "game": "401909964",
+          "y": 1,
+          "p": 0.6231,
+          "actual": 1
+        },
+        {
+          "day": "2026-11-11",
+          "game": "401909973",
+          "y": 1,
+          "p": 0.6383,
+          "actual": 3
+        },
+        {
+          "day": "2026-11-13",
+          "game": "401909297",
+          "y": 1,
+          "p": 0.6885,
+          "actual": 3
+        },
+        {
+          "day": "2026-11-22",
+          "game": "401910031",
+          "y": 0,
+          "p": 0.6881,
+          "actual": 0
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Josh Giddey",
+      "market": "three_pointers_made",
+      "target": 1,
+      "n": 4,
+      "hits": 3,
+      "mean_p": 0.74485,
+      "hit_rate": 0.75,
+      "brier": 0.14146502500000002,
+      "sequence": [
+        {
+          "day": "2026-11-11",
+          "game": "401909969",
+          "y": 1,
+          "p": 0.7839,
+          "actual": 1
+        },
+        {
+          "day": "2026-11-13",
+          "game": "401909299",
+          "y": 1,
+          "p": 0.7938,
+          "actual": 3
+        },
+        {
+          "day": "2026-11-22",
+          "game": "401910032",
+          "y": 1,
+          "p": 0.7559,
+          "actual": 2
+        },
+        {
+          "day": "2026-12-01",
+          "game": "401910071",
+          "y": 0,
+          "p": 0.6458,
+          "actual": 0
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Pelle Larsson",
+      "market": "three_pointers_made",
+      "target": 1,
+      "n": 3,
+      "hits": 3,
+      "mean_p": 0.7342,
+      "hit_rate": 1,
+      "brier": 0.07967324666666667,
+      "sequence": [
+        {
+          "day": "2026-11-08",
+          "game": "401909951",
+          "y": 1,
+          "p": 0.6067,
+          "actual": 3
+        },
+        {
+          "day": "2026-11-27",
+          "game": "401909326",
+          "y": 1,
+          "p": 0.7613,
+          "actual": 1
+        },
+        {
+          "day": "2026-12-01",
+          "game": "401910070",
+          "y": 1,
+          "p": 0.8346,
+          "actual": 1
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Davion Mitchell",
+      "market": "three_pointers_made",
+      "target": 2,
+      "n": 3,
+      "hits": 2,
+      "mean_p": 0.6779666666666667,
+      "hit_rate": 0.6666666666666666,
+      "brier": 0.21702201000000002,
+      "sequence": [
+        {
+          "day": "2026-11-13",
+          "game": "401909298",
+          "y": 1,
+          "p": 0.6871,
+          "actual": 3
+        },
+        {
+          "day": "2026-11-14",
+          "game": "401909982",
+          "y": 1,
+          "p": 0.6769,
+          "actual": 3
+        },
+        {
+          "day": "2026-11-27",
+          "game": "401909326",
+          "y": 0,
+          "p": 0.6699,
+          "actual": 1
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Aaron Gordon",
+      "market": "assists",
+      "target": 2,
+      "n": 3,
+      "hits": 2,
+      "mean_p": 0.6790666666666667,
+      "hit_rate": 0.6666666666666666,
+      "brier": 0.23431344666666667,
+      "sequence": [
+        {
+          "day": "2026-11-09",
+          "game": "401909957",
+          "y": 1,
+          "p": 0.6547,
+          "actual": 2
+        },
+        {
+          "day": "2026-11-11",
+          "game": "401909970",
+          "y": 1,
+          "p": 0.686,
+          "actual": 2
+        },
+        {
+          "day": "2026-11-14",
+          "game": "401909980",
+          "y": 0,
+          "p": 0.6965,
+          "actual": 1
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Devin Booker",
+      "market": "three_pointers_made",
+      "target": 2,
+      "n": 3,
+      "hits": 3,
+      "mean_p": 0.6789333333333334,
+      "hit_rate": 1,
+      "brier": 0.10442706666666665,
+      "sequence": [
+        {
+          "day": "2026-11-09",
+          "game": "401909958",
+          "y": 1,
+          "p": 0.726,
+          "actual": 3
+        },
+        {
+          "day": "2026-11-18",
+          "game": "401910018",
+          "y": 1,
+          "p": 0.6366,
+          "actual": 2
+        },
+        {
+          "day": "2026-11-27",
+          "game": "401909332",
+          "y": 1,
+          "p": 0.6742,
+          "actual": 5
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Anthony Black",
+      "market": "three_pointers_made",
+      "target": 1,
+      "n": 3,
+      "hits": 3,
+      "mean_p": 0.6976666666666667,
+      "hit_rate": 1,
+      "brier": 0.09196310666666664,
+      "sequence": [
+        {
+          "day": "2026-11-10",
+          "game": "401909964",
+          "y": 1,
+          "p": 0.6764,
+          "actual": 2
+        },
+        {
+          "day": "2026-11-11",
+          "game": "401909973",
+          "y": 1,
+          "p": 0.686,
+          "actual": 3
+        },
+        {
+          "day": "2026-11-13",
+          "game": "401909297",
+          "y": 1,
+          "p": 0.7306,
+          "actual": 1
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Darryn Peterson",
+      "market": "three_pointers_made",
+      "target": 2,
+      "n": 3,
+      "hits": 2,
+      "mean_p": 0.6753333333333333,
+      "hit_rate": 0.6666666666666666,
+      "brier": 0.20869446,
+      "sequence": [
+        {
+          "day": "2026-11-11",
+          "game": "401909973",
+          "y": 1,
+          "p": 0.6495,
+          "actual": 2
+        },
+        {
+          "day": "2026-11-13",
+          "game": "401909301",
+          "y": 1,
+          "p": 0.7233,
+          "actual": 4
+        },
+        {
+          "day": "2026-11-22",
+          "game": "401910033",
+          "y": 0,
+          "p": 0.6532,
+          "actual": 0
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Davion Mitchell",
+      "market": "assists",
+      "target": 8,
+      "n": 3,
+      "hits": 3,
+      "mean_p": 0.6651,
+      "hit_rate": 1,
+      "brier": 0.11232739666666665,
+      "sequence": [
+        {
+          "day": "2026-11-13",
+          "game": "401909298",
+          "y": 1,
+          "p": 0.6739,
+          "actual": 17
+        },
+        {
+          "day": "2026-11-14",
+          "game": "401909982",
+          "y": 1,
+          "p": 0.6467,
+          "actual": 9
+        },
+        {
+          "day": "2026-12-01",
+          "game": "401910070",
+          "y": 1,
+          "p": 0.6747,
+          "actual": 9
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Miles Bridges",
+      "market": "three_pointers_made",
+      "target": 1,
+      "n": 3,
+      "hits": 3,
+      "mean_p": 0.7412666666666667,
+      "hit_rate": 1,
+      "brier": 0.06748164666666664,
+      "sequence": [
+        {
+          "day": "2026-11-18",
+          "game": "401910018",
+          "y": 1,
+          "p": 0.7154,
+          "actual": 1
+        },
+        {
+          "day": "2026-11-27",
+          "game": "401909332",
+          "y": 1,
+          "p": 0.7367,
+          "actual": 1
+        },
+        {
+          "day": "2026-12-01",
+          "game": "401910073",
+          "y": 1,
+          "p": 0.7717,
+          "actual": 2
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Brandin Podziemski",
+      "market": "three_pointers_made",
+      "target": 2,
+      "n": 3,
+      "hits": 3,
+      "mean_p": 0.7431333333333333,
+      "hit_rate": 1,
+      "brier": 0.06639041999999999,
+      "sequence": [
+        {
+          "day": "2026-11-22",
+          "game": "401910035",
+          "y": 1,
+          "p": 0.7175,
+          "actual": 4
+        },
+        {
+          "day": "2026-11-25",
+          "game": "401909324",
+          "y": 1,
+          "p": 0.7449,
+          "actual": 3
+        },
+        {
+          "day": "2026-11-27",
+          "game": "401909336",
+          "y": 1,
+          "p": 0.767,
+          "actual": 3
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Draymond Green",
+      "market": "rebounds",
+      "target": 4,
+      "n": 3,
+      "hits": 3,
+      "mean_p": 0.6656333333333333,
+      "hit_rate": 1,
+      "brier": 0.11260804333333332,
+      "sequence": [
+        {
+          "day": "2026-11-22",
+          "game": "401910035",
+          "y": 1,
+          "p": 0.6299,
+          "actual": 6
+        },
+        {
+          "day": "2026-11-25",
+          "game": "401909324",
+          "y": 1,
+          "p": 0.6676,
+          "actual": 4
+        },
+        {
+          "day": "2026-11-27",
+          "game": "401909336",
+          "y": 1,
+          "p": 0.6994,
+          "actual": 5
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "VJ Edgecombe",
+      "market": "three_pointers_made",
+      "target": 1,
+      "n": 3,
+      "hits": 3,
+      "mean_p": 0.8324666666666667,
+      "hit_rate": 1,
+      "brier": 0.028181153333333337,
+      "sequence": [
+        {
+          "day": "2026-11-28",
+          "game": "401910050",
+          "y": 1,
+          "p": 0.8176,
+          "actual": 1
+        },
+        {
+          "day": "2026-12-01",
+          "game": "401910069",
+          "y": 1,
+          "p": 0.8377,
+          "actual": 1
+        },
+        {
+          "day": "2026-12-02",
+          "game": "401910077",
+          "y": 1,
+          "p": 0.8421,
+          "actual": 5
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Rui Hachimura",
+      "market": "three_pointers_made",
+      "target": 2,
+      "n": 2,
+      "hits": 2,
+      "mean_p": 0.70465,
+      "hit_rate": 1,
+      "brier": 0.087479685,
+      "sequence": [
+        {
+          "day": "2026-11-29",
+          "game": "401910059",
+          "y": 1,
+          "p": 0.6889,
+          "actual": 3
+        },
+        {
+          "day": "2026-12-01",
+          "game": "401910073",
+          "y": 1,
+          "p": 0.7204,
+          "actual": 3
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Pelle Larsson",
+      "market": "rebounds",
+      "target": 3,
+      "n": 2,
+      "hits": 1,
+      "mean_p": 0.6711,
+      "hit_rate": 0.5,
+      "brier": 0.3066881,
+      "sequence": [
+        {
+          "day": "2026-11-08",
+          "game": "401909951",
+          "y": 1,
+          "p": 0.6444,
+          "actual": 3
+        },
+        {
+          "day": "2026-12-01",
+          "game": "401910070",
+          "y": 0,
+          "p": 0.6978,
+          "actual": 1
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Onyeka Okongwu",
+      "market": "three_pointers_made",
+      "target": 1,
+      "n": 2,
+      "hits": 2,
+      "mean_p": 0.7643,
+      "hit_rate": 1,
+      "brier": 0.05560633000000001,
+      "sequence": [
+        {
+          "day": "2026-11-09",
+          "game": "401909952",
+          "y": 1,
+          "p": 0.7571,
+          "actual": 2
+        },
+        {
+          "day": "2026-11-13",
+          "game": "401909299",
+          "y": 1,
+          "p": 0.7715,
+          "actual": 2
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Ausar Thompson",
+      "market": "assists",
+      "target": 4,
+      "n": 2,
+      "hits": 2,
+      "mean_p": 0.6025,
+      "hit_rate": 1,
+      "brier": 0.15802224999999998,
+      "sequence": [
+        {
+          "day": "2026-11-09",
+          "game": "401909954",
+          "y": 1,
+          "p": 0.6065,
+          "actual": 4
+        },
+        {
+          "day": "2026-11-12",
+          "game": "401909977",
+          "y": 1,
+          "p": 0.5985,
+          "actual": 11
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Christian Braun",
+      "market": "three_pointers_made",
+      "target": 1,
+      "n": 2,
+      "hits": 2,
+      "mean_p": 0.7324999999999999,
+      "hit_rate": 1,
+      "brier": 0.07179650000000001,
+      "sequence": [
+        {
+          "day": "2026-11-18",
+          "game": "401910015",
+          "y": 1,
+          "p": 0.717,
+          "actual": 1
+        },
+        {
+          "day": "2026-11-22",
+          "game": "401910032",
+          "y": 1,
+          "p": 0.748,
+          "actual": 3
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Dylan Harper",
+      "market": "rebounds",
+      "target": 5,
+      "n": 2,
+      "hits": 2,
+      "mean_p": 0.6352,
+      "hit_rate": 1,
+      "brier": 0.13317508,
+      "sequence": [
+        {
+          "day": "2026-11-09",
+          "game": "401909958",
+          "y": 1,
+          "p": 0.645,
+          "actual": 5
+        },
+        {
+          "day": "2026-11-15",
+          "game": "401909988",
+          "y": 1,
+          "p": 0.6254,
+          "actual": 9
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Saddiq Bey",
+      "market": "rebounds",
+      "target": 5,
+      "n": 2,
+      "hits": 2,
+      "mean_p": 0.7215,
+      "hit_rate": 1,
+      "brier": 0.07757008999999998,
+      "sequence": [
+        {
+          "day": "2026-11-20",
+          "game": "401909310",
+          "y": 1,
+          "p": 0.7187,
+          "actual": 6
+        },
+        {
+          "day": "2026-11-21",
+          "game": "401910027",
+          "y": 1,
+          "p": 0.7243,
+          "actual": 5
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Herbert Jones",
+      "market": "assists",
+      "target": 2,
+      "n": 2,
+      "hits": 2,
+      "mean_p": 0.6588,
+      "hit_rate": 1,
+      "brier": 0.1174034,
+      "sequence": [
+        {
+          "day": "2026-11-21",
+          "game": "401910027",
+          "y": 1,
+          "p": 0.6274,
+          "actual": 2
+        },
+        {
+          "day": "2026-11-27",
+          "game": "401909335",
+          "y": 1,
+          "p": 0.6902,
+          "actual": 3
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Matas Buzelis",
+      "market": "three_pointers_made",
+      "target": 2,
+      "n": 2,
+      "hits": 2,
+      "mean_p": 0.6676,
+      "hit_rate": 1,
+      "brier": 0.11048976000000002,
+      "sequence": [
+        {
+          "day": "2026-11-28",
+          "game": "401910048",
+          "y": 1,
+          "p": 0.6676,
+          "actual": 2
+        },
+        {
+          "day": "2026-12-01",
+          "game": "401910071",
+          "y": 1,
+          "p": 0.6676,
+          "actual": 3
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Matisse Thybulle",
+      "market": "three_pointers_made",
+      "target": 1,
+      "n": 2,
+      "hits": 2,
+      "mean_p": 0.7544500000000001,
+      "hit_rate": 1,
+      "brier": 0.060635205,
+      "sequence": [
+        {
+          "day": "2026-11-11",
+          "game": "401909971",
+          "y": 1,
+          "p": 0.7729,
+          "actual": 2
+        },
+        {
+          "day": "2026-11-30",
+          "game": "401910064",
+          "y": 1,
+          "p": 0.736,
+          "actual": 2
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Luka Doncic",
+      "market": "three_pointers_made",
+      "target": 5,
+      "n": 2,
+      "hits": 1,
+      "mean_p": 0.6479999999999999,
+      "hit_rate": 0.5,
+      "brier": 0.29292836,
+      "sequence": [
+        {
+          "day": "2026-11-11",
+          "game": "401909971",
+          "y": 1,
+          "p": 0.6274,
+          "actual": 5
+        },
+        {
+          "day": "2026-11-18",
+          "game": "401910017",
+          "y": 0,
+          "p": 0.6686,
+          "actual": 2
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Darryn Peterson",
+      "market": "assists",
+      "target": 4,
+      "n": 2,
+      "hits": 1,
+      "mean_p": 0.68605,
+      "hit_rate": 0.5,
+      "brier": 0.343806205,
+      "sequence": [
+        {
+          "day": "2026-11-11",
+          "game": "401909973",
+          "y": 1,
+          "p": 0.63,
+          "actual": 5
+        },
+        {
+          "day": "2026-11-13",
+          "game": "401909301",
+          "y": 0,
+          "p": 0.7421,
+          "actual": 2
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Devin Vassell",
+      "market": "rebounds",
+      "target": 4,
+      "n": 2,
+      "hits": 1,
+      "mean_p": 0.64865,
+      "hit_rate": 0.5,
+      "brier": 0.255530745,
+      "sequence": [
+        {
+          "day": "2026-11-23",
+          "game": "401910045",
+          "y": 1,
+          "p": 0.6655,
+          "actual": 6
+        },
+        {
+          "day": "2026-11-25",
+          "game": "401909325",
+          "y": 0,
+          "p": 0.6318,
+          "actual": 3
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Dillon Brooks",
+      "market": "rebounds",
+      "target": 3,
+      "n": 2,
+      "hits": 2,
+      "mean_p": 0.7108000000000001,
+      "hit_rate": 1,
+      "brier": 0.08391552999999997,
+      "sequence": [
+        {
+          "day": "2026-11-18",
+          "game": "401910018",
+          "y": 1,
+          "p": 0.6941,
+          "actual": 3
+        },
+        {
+          "day": "2026-12-01",
+          "game": "401910073",
+          "y": 1,
+          "p": 0.7275,
+          "actual": 4
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "De'Anthony Melton",
+      "market": "assists",
+      "target": 3,
+      "n": 2,
+      "hits": 2,
+      "mean_p": 0.6307499999999999,
+      "hit_rate": 1,
+      "brier": 0.13640562500000003,
+      "sequence": [
+        {
+          "day": "2026-11-19",
+          "game": "401910019",
+          "y": 1,
+          "p": 0.623,
+          "actual": 5
+        },
+        {
+          "day": "2026-11-25",
+          "game": "401909324",
+          "y": 1,
+          "p": 0.6385,
+          "actual": 7
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Pascal Siakam",
+      "market": "three_pointers_made",
+      "target": 1,
+      "n": 2,
+      "hits": 2,
+      "mean_p": 0.7172499999999999,
+      "hit_rate": 1,
+      "brier": 0.079956265,
+      "sequence": [
+        {
+          "day": "2026-11-22",
+          "game": "401910034",
+          "y": 1,
+          "p": 0.7143,
+          "actual": 3
+        },
+        {
+          "day": "2026-12-01",
+          "game": "401910068",
+          "y": 1,
+          "p": 0.7202,
+          "actual": 3
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Yaxel Lendeborg",
+      "market": "three_pointers_made",
+      "target": 1,
+      "n": 2,
+      "hits": 2,
+      "mean_p": 0.7449,
+      "hit_rate": 1,
+      "brier": 0.0651905,
+      "sequence": [
+        {
+          "day": "2026-11-27",
+          "game": "401909336",
+          "y": 1,
+          "p": 0.7342,
+          "actual": 1
+        },
+        {
+          "day": "2026-11-29",
+          "game": "401910059",
+          "y": 1,
+          "p": 0.7556,
+          "actual": 3
+        }
+      ],
+      "repeat_after_miss": 0
+    },
+    {
+      "player": "Cedric Coward",
+      "market": "assists",
+      "target": 3,
+      "n": 2,
+      "hits": 2,
+      "mean_p": 0.68545,
+      "hit_rate": 1,
+      "brier": 0.09902360499999999,
+      "sequence": [
+        {
+          "day": "2026-12-01",
+          "game": "401910069",
+          "y": 1,
+          "p": 0.6945,
+          "actual": 4
+        },
+        {
+          "day": "2026-12-02",
+          "game": "401910076",
+          "y": 1,
+          "p": 0.6764,
+          "actual": 3
+        }
+      ],
+      "repeat_after_miss": 0
+    }
+  ],
+  "most_selected_players": [
+    {
+      "player": "Jaden McDaniels",
+      "games": 5,
+      "n": 10,
+      "hits": 7,
+      "mean_p": 0.7553799999999999,
+      "hit_rate": 0.7,
+      "brier": 0.23564872
+    },
+    {
+      "player": "Yaxel Lendeborg",
+      "games": 7,
+      "n": 9,
+      "hits": 7,
+      "mean_p": 0.6856111111111111,
+      "hit_rate": 0.7777777777777778,
+      "brier": 0.16357315
+    },
+    {
+      "player": "Jeremiah Fears",
+      "games": 8,
+      "n": 8,
+      "hits": 6,
+      "mean_p": 0.7169625000000001,
+      "hit_rate": 0.75,
+      "brier": 0.19653196875
+    },
+    {
+      "player": "Saddiq Bey",
+      "games": 5,
+      "n": 8,
+      "hits": 6,
+      "mean_p": 0.68835,
+      "hit_rate": 0.75,
+      "brier": 0.1939674725
+    },
+    {
+      "player": "Davion Mitchell",
+      "games": 4,
+      "n": 6,
+      "hits": 5,
+      "mean_p": 0.6715333333333333,
+      "hit_rate": 0.8333333333333334,
+      "brier": 0.16467470333333334
+    },
+    {
+      "player": "Darryn Peterson",
+      "games": 3,
+      "n": 6,
+      "hits": 4,
+      "mean_p": 0.6747666666666666,
+      "hit_rate": 0.6666666666666666,
+      "brier": 0.23930767333333333
+    },
+    {
+      "player": "Tyrese Maxey",
+      "games": 4,
+      "n": 6,
+      "hits": 2,
+      "mean_p": 0.6990166666666666,
+      "hit_rate": 0.3333333333333333,
+      "brier": 0.3550560583333333
+    },
+    {
+      "player": "Jonathan Kuminga",
+      "games": 5,
+      "n": 6,
+      "hits": 5,
+      "mean_p": 0.72045,
+      "hit_rate": 0.8333333333333334,
+      "brier": 0.16120700833333335
+    },
+    {
+      "player": "Pelle Larsson",
+      "games": 3,
+      "n": 5,
+      "hits": 4,
+      "mean_p": 0.70896,
+      "hit_rate": 0.8,
+      "brier": 0.170479188
+    },
+    {
+      "player": "Duncan Robinson",
+      "games": 3,
+      "n": 5,
+      "hits": 1,
+      "mean_p": 0.73546,
+      "hit_rate": 0.2,
+      "brier": 0.404290822
+    },
+    {
+      "player": "Christian Braun",
+      "games": 5,
+      "n": 5,
+      "hits": 5,
+      "mean_p": 0.71612,
+      "hit_rate": 1,
+      "brier": 0.081041652
+    },
+    {
+      "player": "Aaron Gordon",
+      "games": 4,
+      "n": 5,
+      "hits": 2,
+      "mean_p": 0.67698,
+      "hit_rate": 0.4,
+      "brier": 0.322401638
+    },
+    {
+      "player": "Cameron Johnson",
+      "games": 4,
+      "n": 5,
+      "hits": 4,
+      "mean_p": 0.68438,
+      "hit_rate": 0.8,
+      "brier": 0.18495725000000002
+    },
+    {
+      "player": "Nikola Jokic",
+      "games": 5,
+      "n": 5,
+      "hits": 5,
+      "mean_p": 0.75582,
+      "hit_rate": 1,
+      "brier": 0.064406366
+    },
+    {
+      "player": "Dylan Harper",
+      "games": 3,
+      "n": 5,
+      "hits": 4,
+      "mean_p": 0.69894,
+      "hit_rate": 0.8,
+      "brier": 0.207434214
+    },
+    {
+      "player": "Brandin Podziemski",
+      "games": 5,
+      "n": 5,
+      "hits": 4,
+      "mean_p": 0.70106,
+      "hit_rate": 0.8,
+      "brier": 0.147746558
+    },
+    {
+      "player": "Mikal Bridges",
+      "games": 4,
+      "n": 5,
+      "hits": 3,
+      "mean_p": 0.64174,
+      "hit_rate": 0.6,
+      "brier": 0.23008074599999997
+    },
+    {
+      "player": "Franz Wagner",
+      "games": 4,
+      "n": 5,
+      "hits": 4,
+      "mean_p": 0.64252,
+      "hit_rate": 0.8,
+      "brier": 0.20487190400000002
+    },
+    {
+      "player": "De'Anthony Melton",
+      "games": 4,
+      "n": 5,
+      "hits": 3,
+      "mean_p": 0.63258,
+      "hit_rate": 0.6,
+      "brier": 0.241145526
+    },
+    {
+      "player": "Darius Garland",
+      "games": 4,
+      "n": 4,
+      "hits": 3,
+      "mean_p": 0.782575,
+      "hit_rate": 0.75,
+      "brier": 0.2023356375
+    },
+    {
+      "player": "Luka Doncic",
+      "games": 3,
+      "n": 4,
+      "hits": 2,
+      "mean_p": 0.6424,
+      "hit_rate": 0.5,
+      "brier": 0.287251945
+    },
+    {
+      "player": "Peyton Watson",
+      "games": 3,
+      "n": 4,
+      "hits": 3,
+      "mean_p": 0.725675,
+      "hit_rate": 0.75,
+      "brier": 0.2006017625
+    },
+    {
+      "player": "Devin Booker",
+      "games": 3,
+      "n": 4,
+      "hits": 3,
+      "mean_p": 0.66995,
+      "hit_rate": 0.75,
+      "brier": 0.18168255
+    },
+    {
+      "player": "Miles Bridges",
+      "games": 3,
+      "n": 4,
+      "hits": 3,
+      "mean_p": 0.732975,
+      "hit_rate": 0.75,
+      "brier": 0.17596263749999996
+    },
+    {
+      "player": "Herbert Jones",
+      "games": 4,
+      "n": 4,
+      "hits": 2,
+      "mean_p": 0.64695,
+      "hit_rate": 0.5,
+      "brier": 0.260418205
+    },
+    {
+      "player": "Josh Giddey",
+      "games": 4,
+      "n": 4,
+      "hits": 3,
+      "mean_p": 0.74485,
+      "hit_rate": 0.75,
+      "brier": 0.14146502500000002
+    },
+    {
+      "player": "Matas Buzelis",
+      "games": 3,
+      "n": 4,
+      "hits": 4,
+      "mean_p": 0.6784749999999999,
+      "hit_rate": 1,
+      "brier": 0.10353314250000002
+    },
+    {
+      "player": "Pascal Siakam",
+      "games": 3,
+      "n": 4,
+      "hits": 2,
+      "mean_p": 0.6779,
+      "hit_rate": 0.5,
+      "brier": 0.24435204500000002
+    },
+    {
+      "player": "Jalen Johnson",
+      "games": 3,
+      "n": 3,
+      "hits": 0,
+      "mean_p": 0.6801666666666667,
+      "hit_rate": 0,
+      "brier": 0.4673324566666667
+    },
+    {
+      "player": "Onyeka Okongwu",
+      "games": 3,
+      "n": 3,
+      "hits": 3,
+      "mean_p": 0.7152333333333333,
+      "hit_rate": 1,
+      "brier": 0.08594169000000002
+    },
+    {
+      "player": "Dejounte Murray",
+      "games": 3,
+      "n": 3,
+      "hits": 2,
+      "mean_p": 0.6536333333333333,
+      "hit_rate": 0.6666666666666666,
+      "brier": 0.21966742333333333
+    },
+    {
+      "player": "Rui Hachimura",
+      "games": 3,
+      "n": 3,
+      "hits": 3,
+      "mean_p": 0.6796333333333333,
+      "hit_rate": 1,
+      "brier": 0.10405184333333332
+    },
+    {
+      "player": "Bam Adebayo",
+      "games": 2,
+      "n": 3,
+      "hits": 2,
+      "mean_p": 0.6676000000000001,
+      "hit_rate": 0.6666666666666666,
+      "brier": 0.19789863333333335
+    },
+    {
+      "player": "Aaron Wiggins",
+      "games": 2,
+      "n": 3,
+      "hits": 2,
+      "mean_p": 0.7463,
+      "hit_rate": 0.6666666666666666,
+      "brier": 0.21097602999999995
+    },
+    {
+      "player": "Jake LaRavia",
+      "games": 3,
+      "n": 3,
+      "hits": 2,
+      "mean_p": 0.6475000000000001,
+      "hit_rate": 0.6666666666666666,
+      "brier": 0.25698317666666665
+    },
+    {
+      "player": "Daniss Jenkins",
+      "games": 2,
+      "n": 3,
+      "hits": 3,
+      "mean_p": 0.5765666666666667,
+      "hit_rate": 1,
+      "brier": 0.18073286333333333
+    },
+    {
+      "player": "Ja'Kobe Walter",
+      "games": 1,
+      "n": 3,
+      "hits": 2,
+      "mean_p": 0.636,
+      "hit_rate": 0.6666666666666666,
+      "brier": 0.26053507333333337
+    },
+    {
+      "player": "Stephon Castle",
+      "games": 2,
+      "n": 3,
+      "hits": 3,
+      "mean_p": 0.6401666666666667,
+      "hit_rate": 1,
+      "brier": 0.12961329666666666
+    },
+    {
+      "player": "Draymond Green",
+      "games": 3,
+      "n": 3,
+      "hits": 3,
+      "mean_p": 0.6656333333333333,
+      "hit_rate": 1,
+      "brier": 0.11260804333333332
+    },
+    {
+      "player": "Anthony Black",
+      "games": 3,
+      "n": 3,
+      "hits": 3,
+      "mean_p": 0.6976666666666667,
+      "hit_rate": 1,
+      "brier": 0.09196310666666664
+    },
+    {
+      "player": "Austin Reaves",
+      "games": 2,
+      "n": 3,
+      "hits": 2,
+      "mean_p": 0.6311,
+      "hit_rate": 0.6666666666666666,
+      "brier": 0.20445867
+    },
+    {
+      "player": "Ace Bailey",
+      "games": 2,
+      "n": 3,
+      "hits": 2,
+      "mean_p": 0.6888,
+      "hit_rate": 0.6666666666666666,
+      "brier": 0.20596052666666664
+    },
+    {
+      "player": "VJ Edgecombe",
+      "games": 3,
+      "n": 3,
+      "hits": 3,
+      "mean_p": 0.8324666666666667,
+      "hit_rate": 1,
+      "brier": 0.028181153333333337
+    },
+    {
+      "player": "Derrick Jones Jr.",
+      "games": 2,
+      "n": 2,
+      "hits": 1,
+      "mean_p": 0.65575,
+      "hit_rate": 0.5,
+      "brier": 0.30776106500000006
+    },
+    {
+      "player": "Zion Williamson",
+      "games": 1,
+      "n": 2,
+      "hits": 2,
+      "mean_p": 0.7768999999999999,
+      "hit_rate": 1,
+      "brier": 0.05654690000000001
+    },
+    {
+      "player": "Walker Kessler",
+      "games": 2,
+      "n": 2,
+      "hits": 0,
+      "mean_p": 0.6282,
+      "hit_rate": 0,
+      "brier": 0.3949042
+    },
+    {
+      "player": "Matisse Thybulle",
+      "games": 2,
+      "n": 2,
+      "hits": 2,
+      "mean_p": 0.7544500000000001,
+      "hit_rate": 1,
+      "brier": 0.060635205
+    },
+    {
+      "player": "Naz Reid",
+      "games": 1,
+      "n": 2,
+      "hits": 0,
+      "mean_p": 0.76295,
+      "hit_rate": 0,
+      "brier": 0.5829078050000001
+    },
+    {
+      "player": "Ausar Thompson",
+      "games": 2,
+      "n": 2,
+      "hits": 2,
+      "mean_p": 0.6025,
+      "hit_rate": 1,
+      "brier": 0.15802224999999998
+    },
+    {
+      "player": "RJ Barrett",
+      "games": 2,
+      "n": 2,
+      "hits": 1,
+      "mean_p": 0.6496500000000001,
+      "hit_rate": 0.5,
+      "brier": 0.211750645
+    },
+    {
+      "player": "Jamal Murray",
+      "games": 2,
+      "n": 2,
+      "hits": 1,
+      "mean_p": 0.66035,
+      "hit_rate": 0.5,
+      "brier": 0.29751794499999995
+    },
+    {
+      "player": "Julian Champagnie",
+      "games": 2,
+      "n": 2,
+      "hits": 0,
+      "mean_p": 0.62355,
+      "hit_rate": 0,
+      "brier": 0.388833525
+    },
+    {
+      "player": "Dillon Brooks",
+      "games": 2,
+      "n": 2,
+      "hits": 2,
+      "mean_p": 0.7108000000000001,
+      "hit_rate": 1,
+      "brier": 0.08391552999999997
+    },
+    {
+      "player": "Jalen Green",
+      "games": 2,
+      "n": 2,
+      "hits": 2,
+      "mean_p": 0.6395500000000001,
+      "hit_rate": 1,
+      "brier": 0.129979705
+    },
+    {
+      "player": "Jalen Brunson",
+      "games": 2,
+      "n": 2,
+      "hits": 1,
+      "mean_p": 0.65025,
+      "hit_rate": 0.5,
+      "brier": 0.272025365
+    },
+    {
+      "player": "Karl-Anthony Towns",
+      "games": 2,
+      "n": 2,
+      "hits": 2,
+      "mean_p": 0.7171,
+      "hit_rate": 1,
+      "brier": 0.09213241000000001
+    },
+    {
+      "player": "Al Horford",
+      "games": 1,
+      "n": 2,
+      "hits": 1,
+      "mean_p": 0.7214,
+      "hit_rate": 0.5,
+      "brier": 0.33204195999999997
+    },
+    {
+      "player": "Ayo Dosunmu",
+      "games": 2,
+      "n": 2,
+      "hits": 0,
+      "mean_p": 0.63615,
+      "hit_rate": 0,
+      "brier": 0.40527974499999997
+    },
+    {
+      "player": "Devin Vassell",
+      "games": 2,
+      "n": 2,
+      "hits": 1,
+      "mean_p": 0.64865,
+      "hit_rate": 0.5,
+      "brier": 0.255530745
+    },
+    {
+      "player": "CJ McCollum",
+      "games": 1,
+      "n": 2,
+      "hits": 1,
+      "mean_p": 0.6174,
+      "hit_rate": 0.5,
+      "brier": 0.30754676
+    },
+    {
+      "player": "Quentin Grimes",
+      "games": 1,
+      "n": 2,
+      "hits": 2,
+      "mean_p": 0.61105,
+      "hit_rate": 1,
+      "brier": 0.151290225
+    },
+    {
+      "player": "Jalen Suggs",
+      "games": 1,
+      "n": 2,
+      "hits": 1,
+      "mean_p": 0.62905,
+      "hit_rate": 0.5,
+      "brier": 0.25105512499999993
+    },
+    {
+      "player": "Kelly Oubre Jr.",
+      "games": 2,
+      "n": 2,
+      "hits": 1,
+      "mean_p": 0.72305,
+      "hit_rate": 0.5,
+      "brier": 0.316678525
+    },
+    {
+      "player": "Cedric Coward",
+      "games": 2,
+      "n": 2,
+      "hits": 2,
+      "mean_p": 0.68545,
+      "hit_rate": 1,
+      "brier": 0.09902360499999999
+    },
+    {
+      "player": "Ty Jerome",
+      "games": 2,
+      "n": 2,
+      "hits": 0,
+      "mean_p": 0.6675,
+      "hit_rate": 0,
+      "brier": 0.44558874000000004
+    },
+    {
+      "player": "Julius Randle",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.6689,
+      "hit_rate": 1,
+      "brier": 0.10962720999999996
+    },
+    {
+      "player": "Danny Wolf",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.6685,
+      "hit_rate": 1,
+      "brier": 0.10989225000000001
+    },
+    {
+      "player": "Nolan Traore",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.6635,
+      "hit_rate": 1,
+      "brier": 0.11323225000000002
+    },
+    {
+      "player": "Nickeil Alexander-Walker",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.7364,
+      "hit_rate": 1,
+      "brier": 0.06948495999999997
+    },
+    {
+      "player": "Kingston Flemings",
+      "games": 1,
+      "n": 1,
+      "hits": 0,
+      "mean_p": 0.6926,
+      "hit_rate": 0,
+      "brier": 0.47969476
+    },
+    {
+      "player": "Trey Murphy III",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.6472,
+      "hit_rate": 1,
+      "brier": 0.12446784
+    },
+    {
+      "player": "Karlo Matkovic",
+      "games": 1,
+      "n": 1,
+      "hits": 0,
+      "mean_p": 0.6567,
+      "hit_rate": 0,
+      "brier": 0.43125488999999995
+    },
+    {
+      "player": "Klay Thompson",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.7027,
+      "hit_rate": 1,
+      "brier": 0.08838729000000001
+    },
+    {
+      "player": "Coby White",
+      "games": 1,
+      "n": 1,
+      "hits": 0,
+      "mean_p": 0.826,
+      "hit_rate": 0,
+      "brier": 0.6822759999999999
+    },
+    {
+      "player": "Grayson Allen",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.6638,
+      "hit_rate": 1,
+      "brier": 0.11303044000000004
+    },
+    {
+      "player": "Sion James",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.6539,
+      "hit_rate": 1,
+      "brier": 0.11978520999999998
+    },
+    {
+      "player": "Donovan Mitchell",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.7028,
+      "hit_rate": 1,
+      "brier": 0.08832784000000002
+    },
+    {
+      "player": "Victor Wembanyama",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.6739,
+      "hit_rate": 1,
+      "brier": 0.10634120999999996
+    },
+    {
+      "player": "De'Aaron Fox",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.6591,
+      "hit_rate": 1,
+      "brier": 0.11621280999999999
+    },
+    {
+      "player": "Stephen Curry",
+      "games": 1,
+      "n": 1,
+      "hits": 0,
+      "mean_p": 0.6599,
+      "hit_rate": 0,
+      "brier": 0.43546801000000007
+    },
+    {
+      "player": "OG Anunoby",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.6272,
+      "hit_rate": 1,
+      "brier": 0.13897984000000002
+    },
+    {
+      "player": "Jamal Cain",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.7399,
+      "hit_rate": 1,
+      "brier": 0.06765201
+    },
+    {
+      "player": "Wendell Carter Jr.",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.5852,
+      "hit_rate": 1,
+      "brier": 0.17205903999999997
+    },
+    {
+      "player": "Desmond Bane",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.6676,
+      "hit_rate": 1,
+      "brier": 0.11048976000000002
+    },
+    {
+      "player": "Josh Hart",
+      "games": 1,
+      "n": 1,
+      "hits": 0,
+      "mean_p": 0.6393,
+      "hit_rate": 0,
+      "brier": 0.40870449
+    },
+    {
+      "player": "Jalen Smith",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.7276,
+      "hit_rate": 1,
+      "brier": 0.07420175999999999
+    },
+    {
+      "player": "Isaac Okoro",
+      "games": 1,
+      "n": 1,
+      "hits": 0,
+      "mean_p": 0.6586,
+      "hit_rate": 0,
+      "brier": 0.43375395999999994
+    },
+    {
+      "player": "Josh Green",
+      "games": 1,
+      "n": 1,
+      "hits": 0,
+      "mean_p": 0.6754,
+      "hit_rate": 0,
+      "brier": 0.45616516
+    },
+    {
+      "player": "Immanuel Quickley",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.7104,
+      "hit_rate": 1,
+      "brier": 0.08386815999999998
+    },
+    {
+      "player": "Tristan da Silva",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.664,
+      "hit_rate": 1,
+      "brier": 0.11289599999999998
+    },
+    {
+      "player": "Max Strus",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.6145,
+      "hit_rate": 1,
+      "brier": 0.14861024999999997
+    },
+    {
+      "player": "Aaron Nesmith",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.5995,
+      "hit_rate": 1,
+      "brier": 0.16040024999999997
+    },
+    {
+      "player": "Luke Kornet",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.6172,
+      "hit_rate": 1,
+      "brier": 0.14653584000000003
+    },
+    {
+      "player": "Harrison Barnes",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.6198,
+      "hit_rate": 1,
+      "brier": 0.14455204
+    },
+    {
+      "player": "Brandon Ingram",
+      "games": 1,
+      "n": 1,
+      "hits": 0,
+      "mean_p": 0.6885,
+      "hit_rate": 0,
+      "brier": 0.47403225
+    },
+    {
+      "player": "Donovan Clingan",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.6838,
+      "hit_rate": 1,
+      "brier": 0.09998244000000002
+    },
+    {
+      "player": "Toumani Camara",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.7141,
+      "hit_rate": 1,
+      "brier": 0.08173881000000002
+    },
+    {
+      "player": "Kentavious Caldwell-Pope",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.7695,
+      "hit_rate": 1,
+      "brier": 0.05313025000000002
+    },
+    {
+      "player": "Sam Merrill",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.8497,
+      "hit_rate": 1,
+      "brier": 0.022590089999999997
+    },
+    {
+      "player": "Allen Graves",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.7235,
+      "hit_rate": 1,
+      "brier": 0.07645224999999999
+    },
+    {
+      "player": "Alperen Sengun",
+      "games": 1,
+      "n": 1,
+      "hits": 0,
+      "mean_p": 0.6886,
+      "hit_rate": 0,
+      "brier": 0.47416996
+    },
+    {
+      "player": "Marcus Smart",
+      "games": 1,
+      "n": 1,
+      "hits": 0,
+      "mean_p": 0.6821,
+      "hit_rate": 0,
+      "brier": 0.46526041000000007
+    },
+    {
+      "player": "Amen Thompson",
+      "games": 1,
+      "n": 1,
+      "hits": 0,
+      "mean_p": 0.6801,
+      "hit_rate": 0,
+      "brier": 0.46253601000000005
+    },
+    {
+      "player": "Ja Morant",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.7016,
+      "hit_rate": 1,
+      "brier": 0.08904255999999999
+    },
+    {
+      "player": "Moussa Diabate",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.7797,
+      "hit_rate": 1,
+      "brier": 0.04853209000000002
+    },
+    {
+      "player": "Brandon Miller",
+      "games": 1,
+      "n": 1,
+      "hits": 1,
+      "mean_p": 0.707,
+      "hit_rate": 1,
+      "brier": 0.08584900000000002
+    }
+  ],
+  "note": "Original V5 reconstructed last pretip cards only. Prior selected outcomes refer to previous available archived selection, not necessarily consecutive NBA games. Raw misses use fixed current target and preceding played boxes; no DNP in raw streak. Missing archive cards are not inferred. No causal or promotion claim."
+}
