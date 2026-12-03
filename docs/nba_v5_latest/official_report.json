@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_07_30PM.pdf",
-  "published_at_utc": "2026-12-03T00:30:00+00:00",
-  "captured_at_utc": "2026-12-03T00:42:51.313897+00:00",
-  "source_sha256": "a6c3354b724d571bc58986f7cf5a62718f9794bb4a240c45f7d1612eadcc0ac1",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-02_07_45PM.pdf",
+  "published_at_utc": "2026-12-03T00:45:00+00:00",
+  "captured_at_utc": "2026-12-03T00:52:45.112586+00:00",
+  "source_sha256": "8d4c74894abe0f30813a22032b2494060f0dbddfab5a0d8fb3f7c3ce5fef9463",
   "reports": [
     {
       "matchup": "DEN@PHI",
@@ -779,8 +779,16 @@
       "team_abbr": "PHX",
       "player": "Green, Jalen",
       "normalized_player": "jalen green",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Illness"
+    },
+    {
+      "matchup": "SAC@PHX",
+      "team_abbr": "PHX",
+      "player": "Timme, Drew",
+      "normalized_player": "drew timme",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
     },
     {
       "matchup": "SAC@PHX",
@@ -1012,10 +1020,10 @@
       "player": "Wilson, Caleb",
       "normalized_player": "caleb wilson",
       "status": "OUT",
-      "reason": ""
+      "reason": "Injury/Illness - Right Metacarpal"
     }
   ],
-  "rows": 126,
+  "rows": 127,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
