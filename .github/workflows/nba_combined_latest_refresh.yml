@@ -1,0 +1,189 @@
+name: NBA combined challenger latest pregame refresh
+on:
+  push:
+    branches: ['research/nba-top4-independent-20261202']
+    paths: ['.github/workflows/nba_combined_latest_refresh.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nba-independent-top4-state-writer
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy scikit-learn
+      - name: Recover exact pregame source and immutable original receipts
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth 1 origin nba-independent-top4-state
+          git worktree add --detach /tmp/nba-combined-state FETCH_HEAD
+          git fetch --no-tags --depth 1 origin main
+          echo "SOURCE_MAIN_SHA=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
+          git checkout FETCH_HEAD -- docs/nba_v5_latest/latest.json nba/data/nba_v4_games_2026_27.jsonl
+          git fetch --no-tags --depth 1 origin 605abc7d663fdd182eef4fb2e1975e39166e24de
+          git show FETCH_HEAD:docs/nba_v5_latest/latest.json > /tmp/pinned-nba-pregame.json
+      - name: Generate unchanged shooting probabilities on latest eligible pregame snapshot
+        run: |
+          python -u - <<'PY'
+          import collections,json,hashlib,os
+          from pathlib import Path
+          from nba import nba_shooting_forward as shots
+          from datetime import datetime,timezone
+          source=Path('docs/nba_v5_latest/latest.json')
+          current=json.loads(source.read_text())
+          pinned=json.loads(Path('/tmp/pinned-nba-pregame.json').read_text())
+          def eligible(g):
+              return shots.stamp(g['forecast_at_utc'])<shots.stamp(g['tipoff_utc']) and shots.stamp(g['tipoff_utc']).astimezone(shots.ET).date().isoformat()=='2026-12-02'
+          # Use one immutable source; if latest omitted target games or was post-tip, use pinned pregame snapshot.
+          ids={'401910079','401910080','401910081','401910082','401910085','401910088'}
+          if not ids.issubset({str(g['game_id']) for g in current['games'] if eligible(g)}):
+              source.write_bytes(Path('/tmp/pinned-nba-pregame.json').read_bytes())
+              os.environ['SOURCE_MAIN_SHA']='605abc7d663fdd182eef4fb2e1975e39166e24de'
+          Path('/tmp/nba-source-commit').write_text(os.environ['SOURCE_MAIN_SHA'])
+          def all_pregame(root):
+              doc=json.loads(source.read_text()); out=[]
+              for g in doc['games']:
+                  if not eligible(g):continue
+                  rows=shots.live_select(g)
+                  if len(rows)<4:continue
+                  star=collections.defaultdict(set)
+                  for r in g['rows']:
+                      if r.get('starter_evidence') in ('CONFIRMED_STARTER','EXPECTED_STARTER') and r.get('reported_status')!='OUT':
+                          star[str(r['team_id'])].add(str(r['player_id']))
+                  out.append({'id':str(g['game_id']),'asof':shots.stamp(g['forecast_at_utc']).astimezone(shots.ET).date(),
+                    'day':shots.stamp(g['tipoff_utc']).astimezone(shots.ET).date().isoformat(),
+                    'tip':g['tipoff_utc'],'forecast':g['forecast_at_utc'],'home':str(g['home_id']),'away':str(g['away_id']),
+                    'starters':{k:sorted(v) for k,v in star.items()},'rows':rows,
+                    'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest()})
+              return out
+          # Replay only: remove receipt time/coverage filters, not any statistical calculation.
+          import inspect
+          code=inspect.getsource(shots.main)
+          code=code.replace('if stamp(g["tip"])<=now+timedelta(minutes=5):continue','if False:continue')
+          code=code.replace('if not any(r["market"]=="three_pointers_made" and "x" in r for r in rows):continue','if False:continue')
+          shots.live_games=all_pregame
+          exec(code,shots.__dict__)
+          shots.main()
+          PY
+      - name: Run frozen direct rebound and assist heads; reuse exact shooting blend
+        run: |
+          python -u - <<'PY'
+          import collections, json, hashlib, datetime as dt
+          from pathlib import Path
+          import numpy as np
+          from sklearn.ensemble import HistGradientBoostingClassifier
+          from nba.nba_team_pool_lab import SPECIAL, PARAMS, add, player_features, starters_for
+          from nba.nba_raw_distribution_lab import CUT,dayof
+          from nba.nba_v4_backtest import load
+          from nba.nba_top4_independent_audit import MARKETS,stamp,ET
+          state=Path('/tmp/nba-combined-state/nba_research_forward')
+          source=Path('docs/nba_v5_latest/latest.json')
+          source_hash=hashlib.sha256(source.read_bytes()).hexdigest()
+          raw=load([Path('nba/data/nba_v4_games_2025_26.jsonl.gz'),Path('nba/data/nba_v4_games_2026_27.jsonl')])
+          queries=collections.defaultdict(list)
+          receipts={}
+          for g in json.loads(Path('nba_shooting_forward_receipts.json').read_text()):
+              if g['source_sha256']!=source_hash:raise ValueError('source hash mismatch')
+              if stamp(g['source_forecast_utc'])>=stamp(g['tipoff_utc']):raise ValueError('invalid source time')
+              g['receipt_sha256']=hashlib.sha256(json.dumps(g,sort_keys=True).encode()).hexdigest()
+              receipts[g['game_id']]=g
+          if not receipts:raise ValueError('no original receipts')
+          for g in json.loads(source.read_text())['games']:
+              gid=str(g['game_id'])
+              if gid not in receipts:continue
+              rec=receipts[gid]
+              assert g['forecast_at_utc']==rec['source_forecast_utc']
+              starters=starters_for(g)
+              rec['starters']=starters
+              queries[stamp(rec['source_forecast_utc']).astimezone(ET).date()].append(rec)
+          assert sum(map(len,queries.values()))==len(receipts)
+          events=collections.defaultdict(list)
+          for g in raw:events[dayof(g)].append(g)
+          player=collections.defaultdict(list);teams=collections.defaultdict(list);history=collections.defaultdict(list)
+          train={m:([],[]) for m in SPECIAL};known=[]
+          for day in sorted(set(events)|set(queries)):
+              for g in queries[day]:
+                  for r in g['rows']:
+                      r['combined']=r['blend'];r['combined_shrunk']=r['blend'];r['specialist_modeled']=False
+                      m=r['market']
+                      if m not in SPECIAL:continue
+                      own=str(r['team_id']);home=str(g['home_id']);away=str(g['away_id'])
+                      if own not in (home,away):raise ValueError('foreign team')
+                      opp=away if own==home else home;side='home' if own==home else 'away'
+                      s=g['starters'].get(own,[]);o=g['starters'].get(opp,[])
+                      if len(s)!=5 or len(o)!=5 or str(r['player_id']) not in s:continue
+                      f=player_features(player,teams,history,str(r['player_id']),own,opp,day,side,m,s,o)
+                      if f is not None:known.append((r,f))
+              for g in events[day]:
+                  if day>=CUT:continue
+                  st=collections.defaultdict(list)
+                  for p in g['players']:
+                      if p['start']:st[str(p['team'])].append(str(p['id']))
+                  for side,other in (('home','away'),('away','home')):
+                      own=str(g[side]['id']);opp=str(g[other]['id']);s=st[own];o=st[opp]
+                      if len(s)!=5 or len(o)!=5 or len(history[own])<3 or len(history[opp])<3:continue
+                      for p in g['players']:
+                          if p['side']!=side or not p['start'] or p['min']<=0:continue
+                          for m,stat in SPECIAL.items():
+                              f=player_features(player,teams,history,str(p['id']),own,opp,day,side,m,s,o)
+                              if f is None:continue
+                              x,y=train[m]
+                              for k in range(1,25 if m=='rebounds' else 21):
+                                  x.append(np.r_[f,k]);y.append(int(p[stat]>=k))
+              for g in events[day]:add(g,day,player,teams,history)
+          for m,(x,y) in train.items():
+              x=np.asarray(x);y=np.asarray(y)
+              if len(y)<1000:raise ValueError('insufficient training')
+              model=HistGradientBoostingClassifier(**PARAMS,monotonic_cst=[0]*(x.shape[1]-1)+[-1]).fit(x,y)
+              rows=[(r,f) for r,f in known if r['market']==m]
+              if rows:
+                  z=np.stack([np.r_[f,r['target']] for r,f in rows])
+                  for (r,f),q in zip(rows,model.predict_proba(z)[:,1]):
+                      r['combined']=float(q*r['p_active'])
+                      r['combined_shrunk']=(r['incumbent']+r['combined'])/2
+                      r['specialist_modeled']=True
+              print('COMBINED_TRAIN',m,len(y),'modeled',len(rows),flush=True)
+          now=dt.datetime.now(dt.timezone.utc)
+          out=[]
+          for g in receipts.values():
+              def card(key):
+                  return [{k:r[k] for k in ('player_id','player','market','target',key,'confirmed_starter','specialist_modeled')} for r in sorted(g['rows'],key=lambda r:(-r[key],-r['p_active'],r['player'].casefold(),MARKETS.index(r['market'])))[:4]]
+              result={'game_id':g['game_id'],'tipoff_utc':g['tipoff_utc'],'generated_utc':now.isoformat(),
+                      'source_forecast_utc':g['source_forecast_utc'],'source_commit':g['source_commit'],
+                      'source_receipt_sha256':g['receipt_sha256'],'source_sha256':source_hash,
+                      'classification':'PRETIP_RESEARCH' if now<stamp(g['tipoff_utc']) else 'POSTTIP_FROZEN_SOURCE_RECONSTRUCTION',
+                      'specialists_eligible':len(g['starters'].get(g['home_id'],[]))==5 and len(g['starters'].get(g['away_id'],[]))==5,
+                      'starters':g['starters'],'training_cutoff':CUT.isoformat(),'research_only':True,
+                      'cards':{k:card(k) for k in ('incumbent','blend','combined','combined_shrunk')},'rows':g['rows']}
+              out.append(result)
+              print('COMBINED_CARD',json.dumps({k:v for k,v in result.items() if k!='rows'}),flush=True)
+          dest=state/'combined_replay'
+          dest.mkdir(exist_ok=True)
+          p=dest/'2026-12-02-refresh.json'
+          if p.exists():raise ValueError('refusing overwrite of replay')
+          p.write_text(json.dumps(out,indent=2,allow_nan=False))
+          Path('nba_combined_replay.json').write_text(json.dumps(out,indent=2,allow_nan=False))
+          PY
+      - name: Preserve separate research results
+        run: |
+          cd /tmp/nba-combined-state
+          git add nba_research_forward/combined_replay
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Preserve combined challenger refreshed-source replay [skip ci]"
+          git push origin HEAD:refs/heads/nba-independent-top4-state
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nba-combined-replay
+          path: nba_combined_replay.json
