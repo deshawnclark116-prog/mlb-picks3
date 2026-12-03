@@ -1,0 +1,1396 @@
+{
+  "schema": "NBA_RECURRING_MISS_DIAGNOSTIC_V1",
+  "model_effect": "NONE",
+  "coverage": {
+    "archives": 201,
+    "graded_pretip": 193,
+    "no_eligible": 123,
+    "short_card": 123,
+    "missing_grade": 8
+  },
+  "raw_games": 322,
+  "archive_games": 193,
+  "eligible_events": 1784,
+  "date_range": [
+    "2026-11-05",
+    "2026-12-02"
+  ],
+  "thresholds": {
+    "repeat": "3+ misses of prior 4 same-target eligible predictions, mean p >= .55",
+    "raw": "last 4 played games vs preceding 8; minutes ratio <=.85; attempts or stat per-minute ratio <=.80; 3PT accuracy decrease >=15pp with 20 recent and 30 older attempts"
+  },
+  "limitations": [
+    "retrospective consulted archive; no promotion",
+    "same-player repeated events correlated; no independence-based p-values",
+    "last archive only, may not represent exact browser card",
+    "stat rate for assists/rebounds is an output proxy, not independently observed opportunity",
+    "no shot-quality or potential-assist source; flags not causal"
+  ],
+  "groups": {
+    "points_all": {
+      "all": {
+        "n": 479,
+        "hits": 264,
+        "expected": 241.5285,
+        "hit_rate": 0.5511482254697286,
+        "mean_p": 0.5042348643006263,
+        "mean_residual": 0.046913361169102295,
+        "brier": 0.25180318908141963
+      },
+      "repeat_alert": {
+        "n": 0
+      },
+      "repeat_no_alert_comparable": {
+        "n": 2,
+        "hits": 0,
+        "expected": 1.089,
+        "hit_rate": 0,
+        "mean_p": 0.5445,
+        "mean_residual": -0.5445,
+        "brier": 0.29656674
+      },
+      "minutes_down": {
+        "n": 8,
+        "hits": 7,
+        "expected": 3.9649,
+        "hit_rate": 0.875,
+        "mean_p": 0.4956125,
+        "mean_residual": 0.3793875,
+        "brier": 0.25005851124999995
+      },
+      "attempt_rate_down": {
+        "n": 0
+      },
+      "conversion_down": {
+        "n": 0
+      },
+      "stat_rate_down": {
+        "n": 48,
+        "hits": 28,
+        "expected": 23.9207,
+        "hit_rate": 0.5833333333333334,
+        "mean_p": 0.49834791666666667,
+        "mean_residual": 0.08498541666666666,
+        "brier": 0.247313435625
+      },
+      "no_screen_flag": {
+        "n": 228,
+        "hits": 123,
+        "expected": 115.8686,
+        "hit_rate": 0.5394736842105263,
+        "mean_p": 0.5081956140350877,
+        "mean_residual": 0.03127807017543859,
+        "brier": 0.24988925912280702
+      },
+      "insufficient_raw_history": {
+        "n": 196,
+        "hits": 107,
+        "expected": 98.2715,
+        "hit_rate": 0.5459183673469388,
+        "mean_p": 0.5013852040816327,
+        "mean_residual": 0.044533163265306125,
+        "brier": 0.25520546596938776
+      }
+    },
+    "points_top4": {
+      "all": {
+        "n": 1,
+        "hits": 0,
+        "expected": 0.5344,
+        "hit_rate": 0,
+        "mean_p": 0.5344,
+        "mean_residual": -0.5344,
+        "brier": 0.28558336
+      },
+      "repeat_alert": {
+        "n": 0
+      },
+      "repeat_no_alert_comparable": {
+        "n": 0
+      },
+      "minutes_down": {
+        "n": 0
+      },
+      "attempt_rate_down": {
+        "n": 0
+      },
+      "conversion_down": {
+        "n": 0
+      },
+      "stat_rate_down": {
+        "n": 0
+      },
+      "no_screen_flag": {
+        "n": 0
+      },
+      "insufficient_raw_history": {
+        "n": 1,
+        "hits": 0,
+        "expected": 0.5344,
+        "hit_rate": 0,
+        "mean_p": 0.5344,
+        "mean_residual": -0.5344,
+        "brier": 0.28558336
+      }
+    },
+    "rebounds_all": {
+      "all": {
+        "n": 453,
+        "hits": 268,
+        "expected": 253.972,
+        "hit_rate": 0.5916114790286976,
+        "mean_p": 0.5606445916114791,
+        "mean_residual": 0.030966887417218543,
+        "brier": 0.2388787630463576
+      },
+      "repeat_alert": {
+        "n": 2,
+        "hits": 1,
+        "expected": 0.9384,
+        "hit_rate": 0.5,
+        "mean_p": 0.4692,
+        "mean_residual": 0.030799999999999994,
+        "brier": 0.24845488999999998
+      },
+      "repeat_no_alert_comparable": {
+        "n": 14,
+        "hits": 10,
+        "expected": 8.5647,
+        "hit_rate": 0.7142857142857143,
+        "mean_p": 0.6117642857142858,
+        "mean_residual": 0.10252142857142856,
+        "brier": 0.19858598357142856
+      },
+      "minutes_down": {
+        "n": 11,
+        "hits": 8,
+        "expected": 6.4457,
+        "hit_rate": 0.7272727272727273,
+        "mean_p": 0.5859727272727273,
+        "mean_residual": 0.14129999999999998,
+        "brier": 0.20236674999999998
+      },
+      "attempt_rate_down": {
+        "n": 0
+      },
+      "conversion_down": {
+        "n": 0
+      },
+      "stat_rate_down": {
+        "n": 60,
+        "hits": 42,
+        "expected": 33.6024,
+        "hit_rate": 0.7,
+        "mean_p": 0.56004,
+        "mean_residual": 0.13996,
+        "brier": 0.24096305833333334
+      },
+      "no_screen_flag": {
+        "n": 196,
+        "hits": 110,
+        "expected": 111.48780000000001,
+        "hit_rate": 0.5612244897959183,
+        "mean_p": 0.568815306122449,
+        "mean_residual": -0.007590816326530613,
+        "brier": 0.2351970331632653
+      },
+      "insufficient_raw_history": {
+        "n": 186,
+        "hits": 108,
+        "expected": 102.4361,
+        "hit_rate": 0.5806451612903226,
+        "mean_p": 0.5507317204301075,
+        "mean_residual": 0.02991344086021506,
+        "brier": 0.24424539467741935
+      }
+    },
+    "rebounds_top4": {
+      "all": {
+        "n": 53,
+        "hits": 43,
+        "expected": 34.9643,
+        "hit_rate": 0.8113207547169812,
+        "mean_p": 0.6597037735849056,
+        "mean_residual": 0.15161698113207547,
+        "brier": 0.17651693679245284
+      },
+      "repeat_alert": {
+        "n": 0
+      },
+      "repeat_no_alert_comparable": {
+        "n": 3,
+        "hits": 3,
+        "expected": 2.0863,
+        "hit_rate": 1,
+        "mean_p": 0.6954333333333333,
+        "mean_residual": 0.30456666666666665,
+        "brier": 0.09303674999999999
+      },
+      "minutes_down": {
+        "n": 4,
+        "hits": 4,
+        "expected": 2.6051,
+        "hit_rate": 1,
+        "mean_p": 0.651275,
+        "mean_residual": 0.34872499999999995,
+        "brier": 0.12260520749999998
+      },
+      "attempt_rate_down": {
+        "n": 0
+      },
+      "conversion_down": {
+        "n": 0
+      },
+      "stat_rate_down": {
+        "n": 7,
+        "hits": 4,
+        "expected": 4.5571,
+        "hit_rate": 0.5714285714285714,
+        "mean_p": 0.6510142857142857,
+        "mean_residual": -0.07958571428571427,
+        "brier": 0.2750483185714286
+      },
+      "no_screen_flag": {
+        "n": 25,
+        "hits": 20,
+        "expected": 16.758,
+        "hit_rate": 0.8,
+        "mean_p": 0.67032,
+        "mean_residual": 0.12968,
+        "brier": 0.166483884
+      },
+      "insufficient_raw_history": {
+        "n": 17,
+        "hits": 15,
+        "expected": 11.0441,
+        "hit_rate": 0.8823529411764706,
+        "mean_p": 0.6496529411764705,
+        "mean_residual": 0.2327,
+        "brier": 0.16338479352941176
+      }
+    },
+    "assists_all": {
+      "all": {
+        "n": 429,
+        "hits": 263,
+        "expected": 244.0099,
+        "hit_rate": 0.6130536130536131,
+        "mean_p": 0.5687876456876457,
+        "mean_residual": 0.04426596736596737,
+        "brier": 0.24231903494172494
+      },
+      "repeat_alert": {
+        "n": 0
+      },
+      "repeat_no_alert_comparable": {
+        "n": 21,
+        "hits": 18,
+        "expected": 12.992799999999999,
+        "hit_rate": 0.8571428571428571,
+        "mean_p": 0.6187047619047619,
+        "mean_residual": 0.23843809523809525,
+        "brier": 0.20383271904761904
+      },
+      "minutes_down": {
+        "n": 9,
+        "hits": 6,
+        "expected": 5.0416,
+        "hit_rate": 0.6666666666666666,
+        "mean_p": 0.5601777777777778,
+        "mean_residual": 0.1064888888888889,
+        "brier": 0.2261505311111111
+      },
+      "attempt_rate_down": {
+        "n": 0
+      },
+      "conversion_down": {
+        "n": 0
+      },
+      "stat_rate_down": {
+        "n": 71,
+        "hits": 48,
+        "expected": 40.5575,
+        "hit_rate": 0.676056338028169,
+        "mean_p": 0.5712323943661972,
+        "mean_residual": 0.10482394366197183,
+        "brier": 0.2470540685915493
+      },
+      "no_screen_flag": {
+        "n": 180,
+        "hits": 109,
+        "expected": 104.41329999999999,
+        "hit_rate": 0.6055555555555555,
+        "mean_p": 0.5800738888888889,
+        "mean_residual": 0.025481666666666673,
+        "brier": 0.23959206172222222
+      },
+      "insufficient_raw_history": {
+        "n": 173,
+        "hits": 102,
+        "expected": 96.454,
+        "hit_rate": 0.5895953757225434,
+        "mean_p": 0.5575375722543353,
+        "mean_residual": 0.03205780346820809,
+        "brier": 0.24460109606936417
+      }
+    },
+    "assists_top4": {
+      "all": {
+        "n": 68,
+        "hits": 44,
+        "expected": 46.0428,
+        "hit_rate": 0.6470588235294118,
+        "mean_p": 0.6771,
+        "mean_residual": -0.030041176470588238,
+        "brier": 0.2423836517647059
+      },
+      "repeat_alert": {
+        "n": 0
+      },
+      "repeat_no_alert_comparable": {
+        "n": 6,
+        "hits": 5,
+        "expected": 4.1231,
+        "hit_rate": 0.8333333333333334,
+        "mean_p": 0.6871833333333334,
+        "mean_residual": 0.14615,
+        "brier": 0.185215195
+      },
+      "minutes_down": {
+        "n": 1,
+        "hits": 1,
+        "expected": 0.6321,
+        "hit_rate": 1,
+        "mean_p": 0.6321,
+        "mean_residual": 0.3679,
+        "brier": 0.13535041
+      },
+      "attempt_rate_down": {
+        "n": 0
+      },
+      "conversion_down": {
+        "n": 0
+      },
+      "stat_rate_down": {
+        "n": 13,
+        "hits": 9,
+        "expected": 8.623,
+        "hit_rate": 0.6923076923076923,
+        "mean_p": 0.6633076923076923,
+        "mean_residual": 0.029,
+        "brier": 0.21588450153846156
+      },
+      "no_screen_flag": {
+        "n": 32,
+        "hits": 19,
+        "expected": 22.0233,
+        "hit_rate": 0.59375,
+        "mean_p": 0.688228125,
+        "mean_residual": -0.094478125,
+        "brier": 0.2626730040625
+      },
+      "insufficient_raw_history": {
+        "n": 23,
+        "hits": 16,
+        "expected": 15.3965,
+        "hit_rate": 0.6956521739130435,
+        "mean_p": 0.6694130434782609,
+        "mean_residual": 0.026239130434782595,
+        "brier": 0.22913276826086956
+      }
+    },
+    "three_pointers_made_all": {
+      "all": {
+        "n": 423,
+        "hits": 265,
+        "expected": 257.6789,
+        "hit_rate": 0.6264775413711584,
+        "mean_p": 0.6091699763593381,
+        "mean_residual": 0.01730756501182033,
+        "brier": 0.2269871470212766
+      },
+      "repeat_alert": {
+        "n": 1,
+        "hits": 1,
+        "expected": 0.6052,
+        "hit_rate": 1,
+        "mean_p": 0.6052,
+        "mean_residual": 0.39480000000000004,
+        "brier": 0.15586704000000004
+      },
+      "repeat_no_alert_comparable": {
+        "n": 32,
+        "hits": 26,
+        "expected": 20.2335,
+        "hit_rate": 0.8125,
+        "mean_p": 0.632296875,
+        "mean_residual": 0.180203125,
+        "brier": 0.1902346784375
+      },
+      "minutes_down": {
+        "n": 9,
+        "hits": 8,
+        "expected": 5.3089,
+        "hit_rate": 0.8888888888888888,
+        "mean_p": 0.5898777777777778,
+        "mean_residual": 0.2990111111111111,
+        "brier": 0.17725881666666665
+      },
+      "attempt_rate_down": {
+        "n": 50,
+        "hits": 32,
+        "expected": 30.7603,
+        "hit_rate": 0.64,
+        "mean_p": 0.615206,
+        "mean_residual": 0.024793999999999997,
+        "brier": 0.216068969
+      },
+      "conversion_down": {
+        "n": 10,
+        "hits": 5,
+        "expected": 5.8733,
+        "hit_rate": 0.5,
+        "mean_p": 0.58733,
+        "mean_residual": -0.08733,
+        "brier": 0.206658337
+      },
+      "stat_rate_down": {
+        "n": 0
+      },
+      "no_screen_flag": {
+        "n": 186,
+        "hits": 112,
+        "expected": 114.8059,
+        "hit_rate": 0.6021505376344086,
+        "mean_p": 0.6172360215053764,
+        "mean_residual": -0.015085483870967743,
+        "brier": 0.2245027337096774
+      },
+      "insufficient_raw_history": {
+        "n": 172,
+        "hits": 111,
+        "expected": 103.4166,
+        "hit_rate": 0.6453488372093024,
+        "mean_p": 0.6012593023255814,
+        "mean_residual": 0.04408953488372093,
+        "brier": 0.2346082368604651
+      }
+    },
+    "three_pointers_made_top4": {
+      "all": {
+        "n": 158,
+        "hits": 109,
+        "expected": 111.3088,
+        "hit_rate": 0.689873417721519,
+        "mean_p": 0.7044860759493671,
+        "mean_residual": -0.014612658227848104,
+        "brier": 0.20625348797468354
+      },
+      "repeat_alert": {
+        "n": 0
+      },
+      "repeat_no_alert_comparable": {
+        "n": 14,
+        "hits": 13,
+        "expected": 10.216,
+        "hit_rate": 0.9285714285714286,
+        "mean_p": 0.7297142857142858,
+        "mean_residual": 0.19885714285714284,
+        "brier": 0.10774967285714286
+      },
+      "minutes_down": {
+        "n": 3,
+        "hits": 3,
+        "expected": 2.2316000000000003,
+        "hit_rate": 1,
+        "mean_p": 0.7438666666666667,
+        "mean_residual": 0.2561333333333333,
+        "brier": 0.06710836666666666
+      },
+      "attempt_rate_down": {
+        "n": 18,
+        "hits": 13,
+        "expected": 12.940900000000001,
+        "hit_rate": 0.7222222222222222,
+        "mean_p": 0.7189388888888889,
+        "mean_residual": 0.0032833333333333234,
+        "brier": 0.19238328833333335
+      },
+      "conversion_down": {
+        "n": 4,
+        "hits": 3,
+        "expected": 2.8565,
+        "hit_rate": 0.75,
+        "mean_p": 0.714125,
+        "mean_residual": 0.03587499999999999,
+        "brier": 0.16363119750000002
+      },
+      "stat_rate_down": {
+        "n": 0
+      },
+      "no_screen_flag": {
+        "n": 72,
+        "hits": 51,
+        "expected": 51.3914,
+        "hit_rate": 0.7083333333333334,
+        "mean_p": 0.7137694444444445,
+        "mean_residual": -0.00543611111111111,
+        "brier": 0.1925483988888889
+      },
+      "insufficient_raw_history": {
+        "n": 63,
+        "hits": 41,
+        "expected": 43.3382,
+        "hit_rate": 0.6507936507936508,
+        "mean_p": 0.6879079365079365,
+        "mean_residual": -0.03711428571428572,
+        "brier": 0.23106804507936507
+      }
+    },
+    "all_all": {
+      "all": {
+        "n": 1784,
+        "hits": 1060,
+        "expected": 997.1893,
+        "hit_rate": 0.594170403587444,
+        "mean_p": 0.5589626121076233,
+        "mean_residual": 0.03520779147982063,
+        "brier": 0.2403566347589686
+      },
+      "repeat_alert": {
+        "n": 3,
+        "hits": 2,
+        "expected": 1.5436,
+        "hit_rate": 0.6666666666666666,
+        "mean_p": 0.5145333333333333,
+        "mean_residual": 0.15213333333333334,
+        "brier": 0.21759227333333334
+      },
+      "repeat_no_alert_comparable": {
+        "n": 69,
+        "hits": 54,
+        "expected": 42.88,
+        "hit_rate": 0.782608695652174,
+        "mean_p": 0.6214492753623189,
+        "mean_residual": 0.16115942028985508,
+        "brier": 0.19914976898550724
+      },
+      "minutes_down": {
+        "n": 37,
+        "hits": 29,
+        "expected": 20.7611,
+        "hit_rate": 0.7837837837837838,
+        "mean_p": 0.5611108108108108,
+        "mean_residual": 0.22267297297297295,
+        "brier": 0.21235639108108106
+      },
+      "attempt_rate_down": {
+        "n": 50,
+        "hits": 32,
+        "expected": 30.7603,
+        "hit_rate": 0.64,
+        "mean_p": 0.615206,
+        "mean_residual": 0.024793999999999997,
+        "brier": 0.216068969
+      },
+      "conversion_down": {
+        "n": 10,
+        "hits": 5,
+        "expected": 5.8733,
+        "hit_rate": 0.5,
+        "mean_p": 0.58733,
+        "mean_residual": -0.08733,
+        "brier": 0.206658337
+      },
+      "stat_rate_down": {
+        "n": 179,
+        "hits": 118,
+        "expected": 98.0806,
+        "hit_rate": 0.659217877094972,
+        "mean_p": 0.547936312849162,
+        "mean_residual": 0.11128156424581005,
+        "brier": 0.24508194011173184
+      },
+      "no_screen_flag": {
+        "n": 790,
+        "hits": 454,
+        "expected": 446.5756,
+        "hit_rate": 0.5746835443037974,
+        "mean_p": 0.5652855696202531,
+        "mean_residual": 0.009397974683544304,
+        "brier": 0.237920821721519
+      },
+      "insufficient_raw_history": {
+        "n": 727,
+        "hits": 428,
+        "expected": 400.5782,
+        "hit_rate": 0.5887207702888583,
+        "mean_p": 0.5510016506189821,
+        "mean_residual": 0.037719119669876205,
+        "brier": 0.24500484332874828
+      }
+    },
+    "all_top4": {
+      "all": {
+        "n": 280,
+        "hits": 196,
+        "expected": 192.8503,
+        "hit_rate": 0.7,
+        "mean_p": 0.6887510714285714,
+        "mean_residual": 0.01124892857142857,
+        "brier": 0.20968257296428572
+      },
+      "repeat_alert": {
+        "n": 0
+      },
+      "repeat_no_alert_comparable": {
+        "n": 23,
+        "hits": 21,
+        "expected": 16.4254,
+        "hit_rate": 0.9130434782608695,
+        "mean_p": 0.7141478260869565,
+        "mean_residual": 0.19889565217391303,
+        "brier": 0.12603899304347826
+      },
+      "minutes_down": {
+        "n": 8,
+        "hits": 8,
+        "expected": 5.4688,
+        "hit_rate": 1,
+        "mean_p": 0.6836,
+        "mean_residual": 0.3164,
+        "brier": 0.10338704249999998
+      },
+      "attempt_rate_down": {
+        "n": 18,
+        "hits": 13,
+        "expected": 12.940900000000001,
+        "hit_rate": 0.7222222222222222,
+        "mean_p": 0.7189388888888889,
+        "mean_residual": 0.0032833333333333234,
+        "brier": 0.19238328833333335
+      },
+      "conversion_down": {
+        "n": 4,
+        "hits": 3,
+        "expected": 2.8565,
+        "hit_rate": 0.75,
+        "mean_p": 0.714125,
+        "mean_residual": 0.03587499999999999,
+        "brier": 0.16363119750000002
+      },
+      "stat_rate_down": {
+        "n": 20,
+        "hits": 13,
+        "expected": 13.1801,
+        "hit_rate": 0.65,
+        "mean_p": 0.659005,
+        "mean_residual": -0.009004999999999996,
+        "brier": 0.2365918375
+      },
+      "no_screen_flag": {
+        "n": 129,
+        "hits": 90,
+        "expected": 90.1727,
+        "hit_rate": 0.6976744186046512,
+        "mean_p": 0.6990131782945737,
+        "mean_residual": -0.0013387596899224795,
+        "brier": 0.20489238720930233
+      },
+      "insufficient_raw_history": {
+        "n": 104,
+        "hits": 72,
+        "expected": 70.3132,
+        "hit_rate": 0.6923076923076923,
+        "mean_p": 0.6760884615384616,
+        "mean_residual": 0.016219230769230764,
+        "brier": 0.22010062846153847
+      }
+    }
+  },
+  "repeat_watchlist": [
+    {
+      "id": "4431678",
+      "name": "Tyrese Maxey",
+      "market": "rebounds",
+      "target": 3,
+      "recent": [
+        {
+          "game": "401909976",
+          "day": "2026-11-12",
+          "y": 0,
+          "p": 0.703
+        },
+        {
+          "game": "401910050",
+          "day": "2026-11-28",
+          "y": 0,
+          "p": 0.6643
+        },
+        {
+          "game": "401910069",
+          "day": "2026-12-01",
+          "y": 0,
+          "p": 0.5608
+        },
+        {
+          "game": "401910077",
+          "day": "2026-12-02",
+          "y": 1,
+          "p": 0.5757
+        }
+      ],
+      "expected": 2.5038,
+      "hits": 1,
+      "last_day": "2026-12-02"
+    },
+    {
+      "id": "4701230",
+      "name": "Jalen Johnson",
+      "market": "three_pointers_made",
+      "target": 1,
+      "recent": [
+        {
+          "game": "401909952",
+          "day": "2026-11-09",
+          "y": 0,
+          "p": 0.7204
+        },
+        {
+          "game": "401909299",
+          "day": "2026-11-13",
+          "y": 0,
+          "p": 0.654
+        },
+        {
+          "game": "401909992",
+          "day": "2026-11-15",
+          "y": 0,
+          "p": 0.5836
+        },
+        {
+          "game": "401910070",
+          "day": "2026-12-01",
+          "y": 1,
+          "p": 0.6052
+        }
+      ],
+      "expected": 2.5632,
+      "hits": 1,
+      "last_day": "2026-12-01"
+    },
+    {
+      "id": "5149077",
+      "name": "Kingston Flemings",
+      "market": "assists",
+      "target": 4,
+      "recent": [
+        {
+          "game": "401909939",
+          "day": "2026-11-07",
+          "y": 0,
+          "p": 0.5391
+        },
+        {
+          "game": "401909952",
+          "day": "2026-11-09",
+          "y": 1,
+          "p": 0.6725
+        },
+        {
+          "game": "401909299",
+          "day": "2026-11-13",
+          "y": 0,
+          "p": 0.6926
+        },
+        {
+          "game": "401910070",
+          "day": "2026-12-01",
+          "y": 0,
+          "p": 0.6545
+        }
+      ],
+      "expected": 2.5587,
+      "hits": 1,
+      "last_day": "2026-12-01"
+    },
+    {
+      "id": "4709138",
+      "name": "Brandin Podziemski",
+      "market": "rebounds",
+      "target": 4,
+      "recent": [
+        {
+          "game": "401909324",
+          "day": "2026-11-25",
+          "y": 0,
+          "p": 0.6244
+        },
+        {
+          "game": "401909336",
+          "day": "2026-11-27",
+          "y": 1,
+          "p": 0.5833
+        },
+        {
+          "game": "401910059",
+          "day": "2026-11-29",
+          "y": 0,
+          "p": 0.6165
+        },
+        {
+          "game": "401910075",
+          "day": "2026-12-01",
+          "y": 0,
+          "p": 0.5449
+        }
+      ],
+      "expected": 2.3691,
+      "hits": 1,
+      "last_day": "2026-12-01"
+    },
+    {
+      "id": "4601023",
+      "name": "Oso Ighodaro",
+      "market": "assists",
+      "target": 3,
+      "recent": [
+        {
+          "game": "401909958",
+          "day": "2026-11-09",
+          "y": 0,
+          "p": 0.5066
+        },
+        {
+          "game": "401910018",
+          "day": "2026-11-18",
+          "y": 0,
+          "p": 0.5998
+        },
+        {
+          "game": "401909332",
+          "day": "2026-11-27",
+          "y": 1,
+          "p": 0.5257
+        },
+        {
+          "game": "401910073",
+          "day": "2026-12-01",
+          "y": 0,
+          "p": 0.6245
+        }
+      ],
+      "expected": 2.2566,
+      "hits": 1,
+      "last_day": "2026-12-01"
+    },
+    {
+      "id": "4431671",
+      "name": "Jaden McDaniels",
+      "market": "rebounds",
+      "target": 6,
+      "recent": [
+        {
+          "game": "401909984",
+          "day": "2026-11-14",
+          "y": 0,
+          "p": 0.5587
+        },
+        {
+          "game": "401910021",
+          "day": "2026-11-19",
+          "y": 0,
+          "p": 0.5376
+        },
+        {
+          "game": "401910026",
+          "day": "2026-11-21",
+          "y": 0,
+          "p": 0.5713
+        },
+        {
+          "game": "401910074",
+          "day": "2026-12-01",
+          "y": 1,
+          "p": 0.5796
+        }
+      ],
+      "expected": 2.2472,
+      "hits": 1,
+      "last_day": "2026-12-01"
+    },
+    {
+      "id": "4432822",
+      "name": "Isaac Okoro",
+      "market": "three_pointers_made",
+      "target": 1,
+      "recent": [
+        {
+          "game": "401909969",
+          "day": "2026-11-11",
+          "y": 0,
+          "p": 0.417
+        },
+        {
+          "game": "401910032",
+          "day": "2026-11-22",
+          "y": 1,
+          "p": 0.5598
+        },
+        {
+          "game": "401910048",
+          "day": "2026-11-28",
+          "y": 0,
+          "p": 0.6586
+        },
+        {
+          "game": "401910071",
+          "day": "2026-12-01",
+          "y": 0,
+          "p": 0.5887
+        }
+      ],
+      "expected": 2.2241,
+      "hits": 1,
+      "last_day": "2026-12-01"
+    },
+    {
+      "id": "3136193",
+      "name": "Devin Booker",
+      "market": "rebounds",
+      "target": 3,
+      "recent": [
+        {
+          "game": "401909958",
+          "day": "2026-11-09",
+          "y": 0,
+          "p": 0.5569
+        },
+        {
+          "game": "401910018",
+          "day": "2026-11-18",
+          "y": 0,
+          "p": 0.5639
+        },
+        {
+          "game": "401909332",
+          "day": "2026-11-27",
+          "y": 1,
+          "p": 0.5122
+        },
+        {
+          "game": "401910073",
+          "day": "2026-12-01",
+          "y": 0,
+          "p": 0.5798
+        }
+      ],
+      "expected": 2.2127999999999997,
+      "hits": 1,
+      "last_day": "2026-12-01"
+    },
+    {
+      "id": "4433136",
+      "name": "Walker Kessler",
+      "market": "assists",
+      "target": 2,
+      "recent": [
+        {
+          "game": "401909971",
+          "day": "2026-11-11",
+          "y": 1,
+          "p": 0.5695
+        },
+        {
+          "game": "401910017",
+          "day": "2026-11-18",
+          "y": 0,
+          "p": 0.6446
+        },
+        {
+          "game": "401910044",
+          "day": "2026-11-23",
+          "y": 0,
+          "p": 0.6118
+        },
+        {
+          "game": "401910064",
+          "day": "2026-11-30",
+          "y": 0,
+          "p": 0.6244
+        }
+      ],
+      "expected": 2.4503,
+      "hits": 1,
+      "last_day": "2026-11-30"
+    },
+    {
+      "id": "4845367",
+      "name": "Stephon Castle",
+      "market": "three_pointers_made",
+      "target": 2,
+      "recent": [
+        {
+          "game": "401909958",
+          "day": "2026-11-09",
+          "y": 0,
+          "p": 0.6198
+        },
+        {
+          "game": "401909969",
+          "day": "2026-11-11",
+          "y": 0,
+          "p": 0.5714
+        },
+        {
+          "game": "401909988",
+          "day": "2026-11-15",
+          "y": 0,
+          "p": 0.5646
+        },
+        {
+          "game": "401910045",
+          "day": "2026-11-23",
+          "y": 1,
+          "p": 0.6452
+        }
+      ],
+      "expected": 2.401,
+      "hits": 1,
+      "last_day": "2026-11-23"
+    }
+  ],
+  "latest_combined_misses": [
+    {
+      "game": "401910078",
+      "name": "Naz Reid",
+      "id": "4396971",
+      "market": "assists",
+      "target": 2,
+      "actual": 1,
+      "combined_p": 0.6247347720984217,
+      "original_p": 0.6408,
+      "eligible": true,
+      "confirmed": false,
+      "prior_eligible": [
+        {
+          "game": "401909953",
+          "day": "2026-11-09",
+          "y": 1,
+          "p": 0.4753
+        }
+      ],
+      "screen": {
+        "n": 19,
+        "flags": [
+          "no_screen_flag"
+        ],
+        "recent_min": 35.0,
+        "older_min": 32.875,
+        "minute_ratio": 1.064638783269962,
+        "opportunity_ratio": 0.8984472049689441,
+        "recent_rate": 0.07857142857142857,
+        "older_rate": 0.08745247148288973,
+        "recent_3pa": 24,
+        "older_3pa": 61,
+        "recent_3pct": 0.3333333333333333,
+        "older_3pct": 0.32786885245901637
+      },
+      "raw_actual": {
+        "min": 32.0,
+        "tpa": 4,
+        "tpm": 1,
+        "reb": 3,
+        "ast": 1,
+        "fga": 11
+      }
+    },
+    {
+      "game": "401910078",
+      "name": "Naz Reid",
+      "id": "4396971",
+      "market": "three_pointers_made",
+      "target": 2,
+      "actual": 1,
+      "combined_p": 0.5596910004532489,
+      "original_p": 0.5946,
+      "eligible": true,
+      "confirmed": false,
+      "prior_eligible": [
+        {
+          "game": "401909953",
+          "day": "2026-11-09",
+          "y": 1,
+          "p": 0.6469
+        }
+      ],
+      "screen": {
+        "n": 19,
+        "flags": [
+          "attempt_rate_down"
+        ],
+        "recent_min": 35.0,
+        "older_min": 32.875,
+        "minute_ratio": 1.064638783269962,
+        "opportunity_ratio": 0.7391100702576112,
+        "recent_rate": 0.17142857142857143,
+        "older_rate": 0.23193916349809887,
+        "recent_3pa": 24,
+        "older_3pa": 61,
+        "recent_3pct": 0.3333333333333333,
+        "older_3pct": 0.32786885245901637
+      },
+      "raw_actual": {
+        "min": 32.0,
+        "tpa": 4,
+        "tpm": 1,
+        "reb": 3,
+        "ast": 1,
+        "fga": 11
+      }
+    },
+    {
+      "game": "401910080",
+      "name": "Kel'el Ware",
+      "id": "5105623",
+      "market": "three_pointers_made",
+      "target": 1,
+      "actual": 0,
+      "combined_p": 0.4961,
+      "original_p": 0.4961,
+      "eligible": false,
+      "confirmed": false,
+      "prior_eligible": [],
+      "screen": {
+        "n": 22,
+        "flags": [
+          "no_screen_flag"
+        ],
+        "recent_min": 25.5,
+        "older_min": 21.25,
+        "minute_ratio": 1.2,
+        "opportunity_ratio": 1.176470588235294,
+        "recent_rate": 0.11764705882352941,
+        "older_rate": 0.1,
+        "recent_3pa": 12,
+        "older_3pa": 17,
+        "recent_3pct": 0.5,
+        "older_3pct": 0.4117647058823529
+      },
+      "raw_actual": {
+        "min": 30.0,
+        "tpa": 1,
+        "tpm": 0,
+        "reb": 13,
+        "ast": 2,
+        "fga": 9
+      }
+    },
+    {
+      "game": "401910081",
+      "name": "Matisse Thybulle",
+      "id": "3907498",
+      "market": "three_pointers_made",
+      "target": 1,
+      "actual": 0,
+      "combined_p": 0.7811386757868701,
+      "original_p": 0.7623,
+      "eligible": true,
+      "confirmed": false,
+      "prior_eligible": [
+        {
+          "game": "401909971",
+          "day": "2026-11-11",
+          "y": 1,
+          "p": 0.7729
+        },
+        {
+          "game": "401910064",
+          "day": "2026-11-30",
+          "y": 1,
+          "p": 0.736
+        }
+      ],
+      "screen": {
+        "n": 21,
+        "flags": [
+          "no_screen_flag"
+        ],
+        "recent_min": 23.25,
+        "older_min": 25.375,
+        "minute_ratio": 0.916256157635468,
+        "opportunity_ratio": 1.0231854838709677,
+        "recent_rate": 0.16129032258064516,
+        "older_rate": 0.15763546798029557,
+        "recent_3pa": 15,
+        "older_3pa": 32,
+        "recent_3pct": 0.3333333333333333,
+        "older_3pct": 0.375
+      },
+      "raw_actual": {
+        "min": 11.0,
+        "tpa": 2,
+        "tpm": 0,
+        "reb": 1,
+        "ast": 0,
+        "fga": 3
+      }
+    },
+    {
+      "game": "401910082",
+      "name": "Isaiah Hartenstein",
+      "id": "4222252",
+      "market": "assists",
+      "target": 4,
+      "actual": 3,
+      "combined_p": 0.5737802463712967,
+      "original_p": 0.5099,
+      "eligible": true,
+      "confirmed": false,
+      "prior_eligible": [
+        {
+          "game": "401909310",
+          "day": "2026-11-20",
+          "y": 1,
+          "p": 0.5876
+        }
+      ],
+      "screen": {
+        "n": 21,
+        "flags": [
+          "stat_rate_down"
+        ],
+        "recent_min": 31.5,
+        "older_min": 25.25,
+        "minute_ratio": 1.2475247524752475,
+        "opportunity_ratio": 0.5754985754985754,
+        "recent_rate": 0.1111111111111111,
+        "older_rate": 0.19306930693069307,
+        "recent_3pa": 0,
+        "older_3pa": 0,
+        "recent_3pct": null,
+        "older_3pct": null
+      },
+      "raw_actual": {
+        "min": 26.0,
+        "tpa": 0,
+        "tpm": 0,
+        "reb": 11,
+        "ast": 3,
+        "fga": 3
+      }
+    },
+    {
+      "game": "401910085",
+      "name": "Pascal Siakam",
+      "id": "3149673",
+      "market": "assists",
+      "target": 3,
+      "actual": 2,
+      "combined_p": 0.5336330805585379,
+      "original_p": 0.4955,
+      "eligible": true,
+      "confirmed": false,
+      "prior_eligible": [
+        {
+          "game": "401910034",
+          "day": "2026-11-22",
+          "y": 0,
+          "p": 0.6069
+        },
+        {
+          "game": "401910068",
+          "day": "2026-12-01",
+          "y": 1,
+          "p": 0.529
+        }
+      ],
+      "screen": {
+        "n": 20,
+        "flags": [
+          "no_screen_flag"
+        ],
+        "recent_min": 30.75,
+        "older_min": 32.625,
+        "minute_ratio": 0.9425287356321839,
+        "opportunity_ratio": 1.136759581881533,
+        "recent_rate": 0.12195121951219512,
+        "older_rate": 0.10727969348659004,
+        "recent_3pa": 20,
+        "older_3pa": 43,
+        "recent_3pct": 0.3,
+        "older_3pct": 0.4186046511627907
+      },
+      "raw_actual": {
+        "min": 33.0,
+        "tpa": 6,
+        "tpm": 3,
+        "reb": 8,
+        "ast": 2,
+        "fga": 18
+      }
+    },
+    {
+      "game": "401910084",
+      "name": "Darius Garland",
+      "id": "4396907",
+      "market": "three_pointers_made",
+      "target": 2,
+      "actual": 1,
+      "combined_p": 0.5898,
+      "original_p": 0.5898,
+      "eligible": false,
+      "confirmed": false,
+      "prior_eligible": [
+        {
+          "game": "401910025",
+          "day": "2026-11-21",
+          "y": 1,
+          "p": 0.7721
+        },
+        {
+          "game": "401909335",
+          "day": "2026-11-27",
+          "y": 1,
+          "p": 0.8121
+        },
+        {
+          "game": "401910059",
+          "day": "2026-11-29",
+          "y": 0,
+          "p": 0.8083
+        },
+        {
+          "game": "401910073",
+          "day": "2026-12-01",
+          "y": 1,
+          "p": 0.7378
+        }
+      ],
+      "screen": {
+        "n": 20,
+        "flags": [
+          "no_screen_flag"
+        ],
+        "recent_min": 32.0,
+        "older_min": 32.5,
+        "minute_ratio": 0.9846153846153847,
+        "opportunity_ratio": 0.826271186440678,
+        "recent_rate": 0.1875,
+        "older_rate": 0.22692307692307692,
+        "recent_3pa": 24,
+        "older_3pa": 59,
+        "recent_3pct": 0.4583333333333333,
+        "older_3pct": 0.3559322033898305
+      },
+      "raw_actual": {
+        "min": 20.0,
+        "tpa": 3,
+        "tpm": 1,
+        "reb": 3,
+        "ast": 8,
+        "fga": 9
+      }
+    }
+  ]
+}
