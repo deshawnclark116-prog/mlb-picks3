@@ -1,0 +1,721 @@
+{
+  "schema": "NBA_REPEAT_RISK_SHADOW_V1",
+  "model_effect": "NONE",
+  "source_commit": "1c629060313425c1b10449d3292d711f02d3576c",
+  "coverage": {
+    "archives": 201,
+    "graded_pretip": 193,
+    "no_eligible": 123,
+    "short_card": 123,
+    "missing_grade": 8
+  },
+  "events": 1784,
+  "groups": {
+    "all": {
+      "forecast_residual": {
+        "flagged": {
+          "n": 8,
+          "hits": 7,
+          "mean_p": 0.54385,
+          "actual_rate": 0.875,
+          "residual": 0.33115,
+          "brier": 0.2351421475
+        },
+        "eligible_unflagged": {
+          "n": 159,
+          "hits": 102,
+          "mean_p": 0.6079201257861635,
+          "actual_rate": 0.6415094339622641,
+          "residual": 0.033589308176100625,
+          "brier": 0.22461995805031446
+        },
+        "matched_n": 7,
+        "matched_residual_difference": 0.37663373626373625,
+        "flagged_day_block_residual_ci95": null,
+        "flagged_days": 7
+      },
+      "two_selected_misses": {
+        "flagged": {
+          "n": 11,
+          "hits": 6,
+          "mean_p": 0.6066636363636363,
+          "actual_rate": 0.5454545454545454,
+          "residual": -0.06120909090909089,
+          "brier": 0.25225232454545454
+        },
+        "eligible_unflagged": {
+          "n": 62,
+          "hits": 48,
+          "mean_p": 0.7019225806451613,
+          "actual_rate": 0.7741935483870968,
+          "residual": 0.07227096774193548,
+          "brier": 0.1855430706451613
+        },
+        "matched_n": 6,
+        "matched_residual_difference": -0.11920555555555551,
+        "flagged_day_block_residual_ci95": [
+          -0.35913625,
+          0.20502250000000005
+        ],
+        "flagged_days": 8
+      },
+      "raw_recent_misses": {
+        "flagged": {
+          "n": 336,
+          "hits": 208,
+          "mean_p": 0.503911011904762,
+          "actual_rate": 0.6190476190476191,
+          "residual": 0.11513660714285714,
+          "brier": 0.254130648125
+        },
+        "eligible_unflagged": {
+          "n": 1430,
+          "hits": 843,
+          "mean_p": 0.5713964335664335,
+          "actual_rate": 0.5895104895104896,
+          "residual": 0.018114055944055945,
+          "brier": 0.23688661021678323
+        },
+        "matched_n": 327,
+        "matched_residual_difference": 0.05573567745989461,
+        "flagged_day_block_residual_ci95": [
+          0.038675041879180284,
+          0.17711585072267394
+        ],
+        "flagged_days": 22
+      },
+      "minutes_decline": {
+        "flagged": {
+          "n": 37,
+          "hits": 29,
+          "mean_p": 0.5611108108108108,
+          "actual_rate": 0.7837837837837838,
+          "residual": 0.22267297297297295,
+          "brier": 0.21235639108108106
+        },
+        "eligible_unflagged": {
+          "n": 1020,
+          "hits": 603,
+          "mean_p": 0.5645588235294118,
+          "actual_rate": 0.5911764705882353,
+          "residual": 0.02661764705882353,
+          "brier": 0.238059342
+        },
+        "matched_n": 35,
+        "matched_residual_difference": 0.22585462112819857,
+        "flagged_day_block_residual_ci95": null,
+        "flagged_days": 7
+      },
+      "opportunity_decline": {
+        "flagged": {
+          "n": 50,
+          "hits": 32,
+          "mean_p": 0.615206,
+          "actual_rate": 0.64,
+          "residual": 0.024793999999999997,
+          "brier": 0.216068969
+        },
+        "eligible_unflagged": {
+          "n": 201,
+          "hits": 122,
+          "mean_p": 0.6144378109452736,
+          "actual_rate": 0.6069651741293532,
+          "residual": -0.007472636815920399,
+          "brier": 0.22318158208955224
+        },
+        "matched_n": 50,
+        "matched_residual_difference": -0.030658065268065266,
+        "flagged_day_block_residual_ci95": [
+          -0.12657683693910257,
+          0.24770868786549716
+        ],
+        "flagged_days": 15
+      },
+      "realized_rate_decline": {
+        "flagged": {
+          "n": 179,
+          "hits": 118,
+          "mean_p": 0.547936312849162,
+          "actual_rate": 0.659217877094972,
+          "residual": 0.11128156424581005,
+          "brier": 0.24508194011173184
+        },
+        "eligible_unflagged": {
+          "n": 627,
+          "hits": 360,
+          "mean_p": 0.5490720893141946,
+          "actual_rate": 0.5741626794258373,
+          "residual": 0.025090590111642743,
+          "brier": 0.24106076807017543
+        },
+        "matched_n": 176,
+        "matched_residual_difference": 0.06440354878839746,
+        "flagged_day_block_residual_ci95": [
+          0.01806762561924982,
+          0.17866461828963795
+        ],
+        "flagged_days": 18
+      }
+    },
+    "top4": {
+      "forecast_residual": {
+        "flagged": {
+          "n": 2,
+          "hits": 1,
+          "mean_p": 0.6144000000000001,
+          "actual_rate": 0.5,
+          "residual": -0.1144,
+          "brier": 0.233236
+        },
+        "eligible_unflagged": {
+          "n": 48,
+          "hits": 35,
+          "mean_p": 0.6980479166666667,
+          "actual_rate": 0.7291666666666666,
+          "residual": 0.03111875,
+          "brier": 0.189048798125
+        },
+        "matched_n": 1,
+        "matched_residual_difference": 0.4021,
+        "flagged_day_block_residual_ci95": null,
+        "flagged_days": 2
+      },
+      "two_selected_misses": {
+        "flagged": {
+          "n": 2,
+          "hits": 1,
+          "mean_p": 0.62315,
+          "actual_rate": 0.5,
+          "residual": -0.12314999999999998,
+          "brier": 0.227180125
+        },
+        "eligible_unflagged": {
+          "n": 45,
+          "hits": 33,
+          "mean_p": 0.7276977777777778,
+          "actual_rate": 0.7333333333333333,
+          "residual": 0.0056355555555555464,
+          "brier": 0.19245375244444446
+        },
+        "matched_n": 1,
+        "matched_residual_difference": 0.3936200000000001,
+        "flagged_day_block_residual_ci95": null,
+        "flagged_days": 2
+      },
+      "raw_recent_misses": {
+        "flagged": {
+          "n": 11,
+          "hits": 5,
+          "mean_p": 0.6326363636363637,
+          "actual_rate": 0.45454545454545453,
+          "residual": -0.1780909090909091,
+          "brier": 0.28218147454545456
+        },
+        "eligible_unflagged": {
+          "n": 266,
+          "hits": 190,
+          "mean_p": 0.6906327067669173,
+          "actual_rate": 0.7142857142857143,
+          "residual": 0.02365300751879699,
+          "brier": 0.20428918687969924
+        },
+        "matched_n": 10,
+        "matched_residual_difference": -0.146824818452381,
+        "flagged_day_block_residual_ci95": [
+          -0.4534645454545455,
+          0.1465766666666667
+        ],
+        "flagged_days": 9
+      },
+      "minutes_decline": {
+        "flagged": {
+          "n": 8,
+          "hits": 8,
+          "mean_p": 0.6836,
+          "actual_rate": 1,
+          "residual": 0.3164,
+          "brier": 0.10338704249999998
+        },
+        "eligible_unflagged": {
+          "n": 168,
+          "hits": 116,
+          "mean_p": 0.6968351190476191,
+          "actual_rate": 0.6904761904761905,
+          "residual": -0.006358928571428572,
+          "brier": 0.2082949924404762
+        },
+        "matched_n": 8,
+        "matched_residual_difference": 0.25077069900687543,
+        "flagged_day_block_residual_ci95": null,
+        "flagged_days": 3
+      },
+      "opportunity_decline": {
+        "flagged": {
+          "n": 18,
+          "hits": 13,
+          "mean_p": 0.7189388888888889,
+          "actual_rate": 0.7222222222222222,
+          "residual": 0.0032833333333333234,
+          "brier": 0.19238328833333335
+        },
+        "eligible_unflagged": {
+          "n": 77,
+          "hits": 55,
+          "mean_p": 0.7146714285714286,
+          "actual_rate": 0.7142857142857143,
+          "residual": -0.0003857142857142865,
+          "brier": 0.18919305285714286
+        },
+        "matched_n": 18,
+        "matched_residual_difference": -0.061663227513227524,
+        "flagged_day_block_residual_ci95": [
+          -0.21087250000000002,
+          0.22030718749999995
+        ],
+        "flagged_days": 13
+      },
+      "realized_rate_decline": {
+        "flagged": {
+          "n": 20,
+          "hits": 13,
+          "mean_p": 0.659005,
+          "actual_rate": 0.65,
+          "residual": -0.009004999999999996,
+          "brier": 0.2365918375
+        },
+        "eligible_unflagged": {
+          "n": 61,
+          "hits": 43,
+          "mean_p": 0.6784655737704918,
+          "actual_rate": 0.7049180327868853,
+          "residual": 0.026452459016393443,
+          "brier": 0.21406646
+        },
+        "matched_n": 20,
+        "matched_residual_difference": 0.047947500000000004,
+        "flagged_day_block_residual_ci95": [
+          -0.21001516666666667,
+          0.17720859375
+        ],
+        "flagged_days": 11
+      }
+    }
+  },
+  "current_source_sha256": "432e1ab17e894369e43a84315b557f949d6767be366e25894305a032615bc1b5",
+  "created_utc": "2026-12-03T20:59:48.099590+00:00",
+  "current_original_cards_shadow_only": [
+    {
+      "game": "401910086",
+      "away": "Washington Wizards",
+      "home": "Miami Heat",
+      "tip": "2026-12-04T00:30:00+00:00",
+      "forecast": "2026-12-03T19:48:42.315302+00:00",
+      "card": [
+        {
+          "rank": 1,
+          "id": "4601025",
+          "player": "Pelle Larsson",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.8538,
+          "confirmed": false,
+          "flags": [],
+          "prior_n": 3,
+          "prior_expected": 2.2026,
+          "prior_hits": 3,
+          "last_selected": [
+            {
+              "game": "401909951",
+              "day": "2026-11-08",
+              "p": 0.6067,
+              "y": 1,
+              "actual": 3
+            },
+            {
+              "game": "401909326",
+              "day": "2026-11-27",
+              "p": 0.7613,
+              "y": 1,
+              "actual": 1
+            },
+            {
+              "game": "401910070",
+              "day": "2026-12-01",
+              "p": 0.8346,
+              "y": 1,
+              "actual": 1
+            }
+          ],
+          "raw_last5": [
+            3,
+            1,
+            1,
+            2,
+            1
+          ],
+          "raw_history_n": 17,
+          "minutes_ratio": 1.0833333333333333,
+          "rate_ratio": 1.0256410256410255
+        },
+        {
+          "rank": 2,
+          "id": "4601025",
+          "player": "Pelle Larsson",
+          "market": "assists",
+          "k": 3,
+          "p": 0.6488,
+          "confirmed": false,
+          "flags": [],
+          "prior_n": 2,
+          "prior_expected": 1.168,
+          "prior_hits": 2,
+          "last_selected": [],
+          "raw_last5": [
+            5,
+            1,
+            3,
+            5,
+            3
+          ],
+          "raw_history_n": 17,
+          "minutes_ratio": 1.0833333333333333,
+          "rate_ratio": 0.8861538461538461
+        },
+        {
+          "rank": 3,
+          "id": "4601025",
+          "player": "Pelle Larsson",
+          "market": "rebounds",
+          "k": 3,
+          "p": 0.6261,
+          "confirmed": false,
+          "flags": [
+            "realized_rate_decline"
+          ],
+          "prior_n": 3,
+          "prior_expected": 1.9845,
+          "prior_hits": 1,
+          "last_selected": [
+            {
+              "game": "401909951",
+              "day": "2026-11-08",
+              "p": 0.6444,
+              "y": 1,
+              "actual": 3
+            },
+            {
+              "game": "401910070",
+              "day": "2026-12-01",
+              "p": 0.6978,
+              "y": 0,
+              "actual": 1
+            }
+          ],
+          "raw_last5": [
+            3,
+            4,
+            1,
+            4,
+            1
+          ],
+          "raw_history_n": 17,
+          "minutes_ratio": 1.0833333333333333,
+          "rate_ratio": 0.7384615384615385
+        },
+        {
+          "rank": 4,
+          "id": "5160992",
+          "player": "Alex Sarr",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6018,
+          "confirmed": false,
+          "flags": [
+            "opportunity_decline"
+          ],
+          "prior_n": 0,
+          "prior_expected": 0,
+          "prior_hits": 0,
+          "last_selected": [],
+          "raw_last5": [
+            1,
+            2,
+            1,
+            1,
+            1
+          ],
+          "raw_history_n": 20,
+          "minutes_ratio": 0.9009009009009009,
+          "rate_ratio": 0.78
+        }
+      ]
+    },
+    {
+      "game": "401910087",
+      "away": "Cleveland Cavaliers",
+      "home": "Chicago Bulls",
+      "tip": "2026-12-04T01:00:00+00:00",
+      "forecast": "2026-12-03T19:48:42.315302+00:00",
+      "card": [
+        {
+          "rank": 1,
+          "id": "4576087",
+          "player": "Peyton Watson",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6315,
+          "confirmed": false,
+          "flags": [
+            "opportunity_decline"
+          ],
+          "prior_n": 3,
+          "prior_expected": 2.2047,
+          "prior_hits": 2,
+          "last_selected": [
+            {
+              "game": "401909953",
+              "day": "2026-11-09",
+              "p": 0.6734,
+              "y": 1,
+              "actual": 2
+            },
+            {
+              "game": "401909298",
+              "day": "2026-11-13",
+              "p": 0.747,
+              "y": 0,
+              "actual": 0
+            },
+            {
+              "game": "401910068",
+              "day": "2026-12-01",
+              "p": 0.7843,
+              "y": 1,
+              "actual": 1
+            }
+          ],
+          "raw_last5": [
+            3,
+            1,
+            2,
+            2,
+            1
+          ],
+          "raw_history_n": 17,
+          "minutes_ratio": 1.052132701421801,
+          "rate_ratio": 0.6165084002921841
+        },
+        {
+          "rank": 2,
+          "id": "4576087",
+          "player": "Peyton Watson",
+          "market": "assists",
+          "k": 2,
+          "p": 0.5918,
+          "confirmed": false,
+          "flags": [],
+          "prior_n": 1,
+          "prior_expected": 0.698,
+          "prior_hits": 1,
+          "last_selected": [
+            {
+              "game": "401910068",
+              "day": "2026-12-01",
+              "p": 0.698,
+              "y": 1,
+              "actual": 3
+            }
+          ],
+          "raw_last5": [
+            3,
+            3,
+            2,
+            1,
+            3
+          ],
+          "raw_history_n": 17,
+          "minutes_ratio": 1.052132701421801,
+          "rate_ratio": 0.8146718146718147
+        },
+        {
+          "rank": 3,
+          "id": "4711294",
+          "player": "Matas Buzelis",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.5718,
+          "confirmed": false,
+          "flags": [
+            "opportunity_decline"
+          ],
+          "prior_n": 5,
+          "prior_expected": 3.1694,
+          "prior_hits": 5,
+          "last_selected": [
+            {
+              "game": "401910048",
+              "day": "2026-11-28",
+              "p": 0.6676,
+              "y": 1,
+              "actual": 2
+            },
+            {
+              "game": "401910071",
+              "day": "2026-12-01",
+              "p": 0.6676,
+              "y": 1,
+              "actual": 3
+            }
+          ],
+          "raw_last5": [
+            4,
+            4,
+            0,
+            2,
+            3
+          ],
+          "raw_history_n": 20,
+          "minutes_ratio": 1.0448979591836736,
+          "rate_ratio": 0.7723410087719299
+        },
+        {
+          "rank": 4,
+          "id": "2990984",
+          "player": "Buddy Hield",
+          "market": "rebounds",
+          "k": 3,
+          "p": 0.5329,
+          "confirmed": false,
+          "flags": [],
+          "prior_n": 1,
+          "prior_expected": 0.5753,
+          "prior_hits": 1,
+          "last_selected": [],
+          "raw_last5": [
+            7,
+            5,
+            4,
+            6,
+            1
+          ],
+          "raw_history_n": 18,
+          "minutes_ratio": 1.2409638554216869,
+          "rate_ratio": 1.0314563106796115
+        }
+      ]
+    },
+    {
+      "game": "401910089",
+      "away": "Utah Jazz",
+      "home": "Portland Trail Blazers",
+      "tip": "2026-12-04T03:00:00+00:00",
+      "forecast": "2026-12-03T19:48:42.315302+00:00",
+      "card": [
+        {
+          "rank": 1,
+          "id": "4683021",
+          "player": "Deni Avdija",
+          "market": "assists",
+          "k": 5,
+          "p": 0.5065,
+          "confirmed": false,
+          "flags": [],
+          "prior_n": 1,
+          "prior_expected": 0.6213,
+          "prior_hits": 1,
+          "last_selected": [],
+          "raw_last5": [
+            7,
+            7,
+            7,
+            0,
+            7
+          ],
+          "raw_history_n": 19,
+          "minutes_ratio": 0.935361216730038,
+          "rate_ratio": 0.9761399787910924
+        },
+        {
+          "rank": 2,
+          "id": "5081727",
+          "player": "Sidy Cissoko",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.4879,
+          "confirmed": false,
+          "flags": [],
+          "prior_n": 0,
+          "prior_expected": 0,
+          "prior_hits": 0,
+          "last_selected": [],
+          "raw_last5": [
+            1,
+            4,
+            0,
+            2,
+            0
+          ],
+          "raw_history_n": 21,
+          "minutes_ratio": 1.0707964601769913,
+          "rate_ratio": 1.1493960584869676
+        },
+        {
+          "rank": 3,
+          "id": "5105565",
+          "player": "Donovan Clingan",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.4734,
+          "confirmed": false,
+          "flags": [],
+          "prior_n": 2,
+          "prior_expected": 1.2029,
+          "prior_hits": 1,
+          "last_selected": [],
+          "raw_last5": [
+            1,
+            0,
+            1,
+            2,
+            0
+          ],
+          "raw_history_n": 21,
+          "minutes_ratio": 1.1031390134529149,
+          "rate_ratio": 1.0496362858365427
+        },
+        {
+          "rank": 4,
+          "id": "4431736",
+          "player": "Toumani Camara",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.4713,
+          "confirmed": false,
+          "flags": [],
+          "prior_n": 2,
+          "prior_expected": 1.1412,
+          "prior_hits": 2,
+          "last_selected": [],
+          "raw_last5": [
+            1,
+            1,
+            4,
+            0,
+            6
+          ],
+          "raw_history_n": 21,
+          "minutes_ratio": 1.0075757575757576,
+          "rate_ratio": 1.1069982648930017
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "historical consulted diagnostics; not independent holdout",
+    "prior eligible forecasts may be separated by missing archive games",
+    "matching uses retrospective control outcomes for description only, not predictions",
+    "residual confidence intervals account for dates only, not cross-date player correlation",
+    "current cards use expected/confirmed source as supplied; not challenger cards",
+    "no probability penalties, rerank or veto"
+  ]
+}
