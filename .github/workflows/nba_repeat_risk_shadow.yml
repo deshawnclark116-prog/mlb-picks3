@@ -1,0 +1,131 @@
+name: NBA frozen repeat-risk shadow audit
+on:
+  push:
+    branches: ['research/nba-shot-state-20261202']
+    paths: ['.github/workflows/nba_repeat_risk_shadow.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy scikit-learn
+      - name: Recover frozen historical and current snapshot
+        run: |
+          git fetch --no-tags --depth 1 origin 1c629060313425c1b10449d3292d711f02d3576c
+          git checkout FETCH_HEAD -- docs/nba_v5_archive docs/nba_v5_grades docs/nba_v5_latest/latest.json nba/data/nba_v4_games_2026_27.jsonl
+      - name: Prior-only diagnostics, no prediction changes
+        run: |
+          python -u - <<'PY'
+          import collections as C, json, math, hashlib, datetime as dt
+          from pathlib import Path
+          from statistics import mean
+          import numpy as np
+          from nba.nba_top4_independent_audit import collect,select,stamp,ET
+          from nba.nba_v4_backtest import load
+          stat={'points':'pts','rebounds':'reb','assists':'ast','three_pointers_made':'tpm'}
+          games,coverage=collect(Path('.'),'last')
+          raw=load(['nba/data/nba_v4_games_2026_27.jsonl'])
+          hist=C.defaultdict(list)
+          for g in raw:
+              d=stamp(g['date']).astimezone(ET).date().isoformat()
+              for p in g['players']:
+                  if p['min']>0:hist[str(p['id'])].append((d,p))
+          prior=C.defaultdict(list); picks=C.defaultdict(list); byday=C.defaultdict(list)
+          for g in games:byday[g['day']].append(g)
+          def features(r,d):
+              k=(r['id'],r['market'],r['k'])
+              ph=prior[k][-5:]; sh=picks[k][-4:]
+              h=[p for date,p in hist[r['id']] if date<d]
+              v=[p[stat[r['market']]] for p in h[-5:]]
+              flags=[]
+              if len(ph)>=3 and sum(x['p']-x['y'] for x in ph)>=1.5:flags.append('forecast_residual')
+              if len(sh)>=2 and all(not x['y'] for x in sh[-2:]):flags.append('two_selected_misses')
+              if len(v)>=4 and sum(x<r['k'] for x in v[-4:])>=3:flags.append('raw_recent_misses')
+              if len(h)>=12:
+                  old=h[-12:-4];new=h[-4:]
+                  mr=mean(p['min'] for p in new)/mean(p['min'] for p in old)
+                  key='tpa' if r['market']=='three_pointers_made' else stat[r['market']]
+                  oldrate=sum(p[key] for p in old)/sum(p['min'] for p in old)
+                  newrate=sum(p[key] for p in new)/sum(p['min'] for p in new)
+                  rr=newrate/oldrate if oldrate>0 else None
+                  if mr<=.85:flags.append('minutes_decline')
+                  if rr is not None and rr<=.8:flags.append('opportunity_decline' if key=='tpa' else 'realized_rate_decline')
+              else:mr=rr=None
+              return {'flags':flags,'prior_n':len(ph),'prior_expected':sum(x['p'] for x in ph),'prior_hits':sum(x['y'] for x in ph),'last_selected':sh,'raw_last5':v,'raw_history_n':len(h),'minutes_ratio':mr,'rate_ratio':rr}
+          events=[]
+          for d,gs in sorted(byday.items()):
+              for g in gs:
+                  for i,r in enumerate(g['rows']):
+                      events.append({'game':g['id'],'day':d,'rank':i+1,**{k:r[k] for k in ['id','player','market','k','p','y','confirmed','actual']},**features(r,d)})
+              for g in gs:
+                  for i,r in enumerate(g['rows']):
+                      k=(r['id'],r['market'],r['k'])
+                      x={'game':g['id'],'day':d,'p':r['p'],'y':r['y'],'actual':r['actual']}
+                      prior[k].append(x)
+                      if i<4:picks[k].append(x)
+          def metrics(v):
+              if not v:return {'n':0}
+              return {'n':len(v),'hits':sum(r['y'] for r in v),'mean_p':mean(r['p'] for r in v),'actual_rate':mean(r['y'] for r in v),'residual':mean(r['y']-r['p'] for r in v),'brier':mean((r['y']-r['p'])**2 for r in v)}
+          def group_report(v,flag):
+              a=[r for r in v if flag in r['flags']]; b=[r for r in v if flag not in r['flags']]
+              if flag=='forecast_residual':b=[r for r in b if r['prior_n']>=3]
+              elif flag=='raw_recent_misses':b=[r for r in b if r['raw_history_n']>=4]
+              elif flag in ('minutes_decline','opportunity_decline','realized_rate_decline'):b=[r for r in b if r['raw_history_n']>=12]
+              elif flag=='two_selected_misses':b=[r for r in b if len(r['last_selected'])>=2]
+              if flag=='opportunity_decline':b=[r for r in b if r['market']=='three_pointers_made']
+              if flag=='realized_rate_decline':b=[r for r in b if r['market']!='three_pointers_made']
+              # Compare within same market, target, 10-point probability bin and lineup certification.
+              def key(r):return (r['market'],r['k'],int(r['p']*10),r['confirmed'])
+              bins=C.defaultdict(list)
+              for r in b:bins[key(r)].append(r)
+              matched=[r for r in a if key(r) in bins]
+              differences=[(r['day'],(r['y']-r['p'])-mean(x['y']-x['p'] for x in bins[key(r)])) for r in matched]
+              # Date-block interval for flagged residual only; controls are reused, so no matched CI asserted.
+              days=C.defaultdict(list)
+              for r in a:days[r['day']].append(r['y']-r['p'])
+              ci=None
+              if len(days)>=8:
+                  arr=np.array([[sum(v),len(v)] for v in days.values()])
+                  rng=np.random.default_rng(20261203)
+                  z=arr[rng.integers(0,len(arr),size=(4000,len(arr)))].sum(1)
+                  ci=np.quantile(z[:,0]/z[:,1],[.025,.975]).tolist()
+              return {'flagged':metrics(a),'eligible_unflagged':metrics(b),'matched_n':len(matched),'matched_residual_difference':mean(x[1] for x in differences) if differences else None,'flagged_day_block_residual_ci95':ci,'flagged_days':len(days)}
+          flags=['forecast_residual','two_selected_misses','raw_recent_misses','minutes_decline','opportunity_decline','realized_rate_decline']
+          groups={s:{f:group_report(v,f) for f in flags} for s,v in [('all',events),('top4',[r for r in events if r['rank']<=4])]}
+          latest=Path('docs/nba_v5_latest/latest.json')
+          doc=json.loads(latest.read_text())
+          current=[]
+          for g in doc['games']:
+              if stamp(g['forecast_at_utc'])>=stamp(g['tipoff_utc']):continue
+              d=stamp(g['tipoff_utc']).astimezone(ET).date().isoformat()
+              # No current results are used: placeholders only satisfy archive selector; never persisted.
+              dummy={'rows':[{'player_id':r['player_id'],'market':r['market'],'played':False,'actual':None} for r in g['rows']]}
+              rows=select(g,dummy)
+              card=[]
+              for i,r in enumerate(rows[:4]):
+                  card.append({'rank':i+1,**{k:r[k] for k in ['id','player','market','k','p','confirmed']},**features(r,d)})
+              current.append({'game':g['game_id'],'away':g['away'],'home':g['home'],'tip':g['tipoff_utc'],'forecast':g['forecast_at_utc'],'card':card})
+          # Diagnostic history includes only earlier days for current slate; no current outcomes.
+          assert all(g['day']<'2026-12-03' for g in games if g['rows'])
+          out={'schema':'NBA_REPEAT_RISK_SHADOW_V1','model_effect':'NONE','source_commit':'1c629060313425c1b10449d3292d711f02d3576c','coverage':coverage,'events':len(events),'groups':groups,'current_source_sha256':hashlib.sha256(latest.read_bytes()).hexdigest(),'created_utc':dt.datetime.now(dt.timezone.utc).isoformat(),'current_original_cards_shadow_only':current,'limits':['historical consulted diagnostics; not independent holdout','prior eligible forecasts may be separated by missing archive games','matching uses retrospective control outcomes for description only, not predictions','residual confidence intervals account for dates only, not cross-date player correlation','current cards use expected/confirmed source as supplied; not challenger cards','no probability penalties, rerank or veto']}
+          Path('/tmp/repeat-risk-shadow.json').write_text(json.dumps(out,indent=2,allow_nan=False))
+          print(json.dumps(out,indent=2))
+          PY
+      - name: Save research-only evidence
+        run: |
+          git reset --hard HEAD
+          mkdir -p docs/nba_research_diagnostics
+          cp /tmp/repeat-risk-shadow.json docs/nba_research_diagnostics/2026-12-03-repeat-risk-shadow.json
+          git add docs/nba_research_diagnostics
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git diff --cached --quiet && exit 0
+          git commit -m "Save repeat-risk diagnostic and unchanged pregame cards [skip ci]"
+          git push origin HEAD:refs/heads/research/nba-shot-state-20261202
