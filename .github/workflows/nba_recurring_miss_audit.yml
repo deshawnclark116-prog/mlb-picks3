@@ -1,0 +1,39 @@
+name: NBA recurring-miss forensic audit
+on:
+  push:
+    branches: ['research/nba-shot-state-20261202']
+    paths: ['nba/nba_recurring_miss_audit.py','.github/workflows/nba_recurring_miss_audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nba-recurring-miss-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy scikit-learn
+      - name: Load original grade archives and frozen three-model results
+        run: |
+          git fetch --no-tags --depth 1 origin main
+          git checkout FETCH_HEAD -- docs/nba_v5_archive docs/nba_v5_grades nba/data/nba_v4_games_2026_27.jsonl
+          git fetch --no-tags --depth 1 origin nba-independent-top4-state
+          git show FETCH_HEAD:nba_research_forward/combined_replay/2026-12-02-three-model-grade.json > /tmp/frozen-grade.json
+      - run: python -u -m nba.nba_recurring_miss_audit --scorecard /tmp/frozen-grade.json --out /tmp/recurring-miss-audit.json
+      - name: Save diagnostic evidence only
+        run: |
+          git reset --hard HEAD
+          mkdir -p docs/nba_research_diagnostics
+          cp /tmp/recurring-miss-audit.json docs/nba_research_diagnostics/2026-12-03-recurring-misses.json
+          git add docs/nba_research_diagnostics
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git diff --cached --quiet && exit 0
+          git commit -m "Save recurring-miss forensic audit; no model changes [skip ci]"
+          git push origin HEAD:refs/heads/research/nba-shot-state-20261202
