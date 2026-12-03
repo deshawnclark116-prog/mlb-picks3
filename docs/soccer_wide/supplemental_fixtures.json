@@ -1,14 +1,14 @@
 {
   "schema": "supplemental-soccer-partial-fixtures-v1",
-  "generated_at_utc": "2026-12-02T11:13:25.699Z",
+  "generated_at_utc": "2026-12-03T15:17:23.822Z",
   "coverage": "FIVE_EXPLICIT_MISSING_LEAGUES_PARTIAL_NEXT_EVENT_ONLY",
   "competitions": [
     {
       "league": "NIC_1_primera",
       "name": "Nicaraguan Primera División",
       "providerLeagueId": "4806",
-      "status": "NO_NEXT_FIXTURE",
-      "count": 0
+      "status": "OK_NEXT_FIXTURE",
+      "count": 1
     },
     {
       "league": "COL_1_primera-a",
@@ -41,17 +41,30 @@
   ],
   "fixtures": [
     {
-      "id": "tsdb:2630940",
-      "league": "COL_1_primera-a",
+      "id": "tsdb:2635593",
+      "league": "NIC_1_primera",
       "season": "2026",
-      "date": "2026-12-02",
-      "home": "Once Caldas",
-      "away": "Independiente Medellín",
-      "kickoffUtc": "2026-12-02T23:20:00Z",
+      "date": "2026-12-06",
+      "home": "Managua",
+      "away": "UNAN Managua",
+      "kickoffUtc": "2026-12-06T00:00:00Z",
       "source": "THESPORTSDB_PUBLIC_NEXT_EVENT",
       "providerStatus": "NS",
       "coverage": "PARTIAL_NEXT_EVENT_ONLY",
-      "sourceCapturedAtUtc": "2026-12-02T11:13:25.699Z"
+      "sourceCapturedAtUtc": "2026-12-03T15:17:23.822Z"
+    },
+    {
+      "id": "tsdb:2634866",
+      "league": "COL_1_primera-a",
+      "season": "2026",
+      "date": "2026-12-05",
+      "home": "Deportivo Cali",
+      "away": "América de Cali",
+      "kickoffUtc": "2026-12-05T21:00:00Z",
+      "source": "THESPORTSDB_PUBLIC_NEXT_EVENT",
+      "providerStatus": "NS",
+      "coverage": "PARTIAL_NEXT_EVENT_ONLY",
+      "sourceCapturedAtUtc": "2026-12-03T15:17:23.822Z"
     },
     {
       "id": "tsdb:2635172",
@@ -64,20 +77,20 @@
       "source": "THESPORTSDB_PUBLIC_NEXT_EVENT",
       "providerStatus": "NS",
       "coverage": "PARTIAL_NEXT_EVENT_ONLY",
-      "sourceCapturedAtUtc": "2026-12-02T11:13:25.699Z"
+      "sourceCapturedAtUtc": "2026-12-03T15:17:23.822Z"
     },
     {
-      "id": "tsdb:2634337",
+      "id": "tsdb:2634338",
       "league": "AUS_2_championship",
       "season": "2026",
-      "date": "2026-12-05",
-      "home": "Broadmeadow Magic",
-      "away": "South Melbourne",
-      "kickoffUtc": "2026-12-05T04:00:00Z",
+      "date": "2026-12-04",
+      "home": "Preston Lions",
+      "away": "Sydney United 58",
+      "kickoffUtc": "2026-12-04T08:30:00Z",
       "source": "THESPORTSDB_PUBLIC_NEXT_EVENT",
       "providerStatus": "NS",
       "coverage": "PARTIAL_NEXT_EVENT_ONLY",
-      "sourceCapturedAtUtc": "2026-12-02T11:13:25.699Z"
+      "sourceCapturedAtUtc": "2026-12-03T15:17:23.822Z"
     }
   ],
   "guardrails": {
