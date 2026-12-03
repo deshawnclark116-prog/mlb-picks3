@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "96be01021ee10909a5b5f5ea1f229f36",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "c0cfe2061f20ca4e76b32fd066e23272a5bb80483565ea4e5148529e718efa7d",
+  "source_fixtures_sha256": "69b5e82a9302ee733045da9564e6f92478347218306eadc3bd2443304fa9f957",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_4_league-two",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Tranmere Rovers",
+    "away": "Salford City",
+    "expectedHomeGoals": 1.5693,
+    "expectedAwayGoals": 1.3211,
+    "baselineHomeGoals": 1.5511,
+    "baselineAwayGoals": 1.1526,
+    "probabilities": {
+      "home": 0.4323,
+      "draw": 0.2461,
+      "away": 0.3216,
+      "over25": 0.5518,
+      "btts": 0.5805
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.9568,
+    "awayWeightedMatches": 11.9656,
+    "source": "open-matchday/fixture/ENG_4_league-two",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

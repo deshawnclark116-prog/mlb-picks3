@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9f844437aebebef038c62dc06142f982",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "0485b9b5141b9605f96664f9b84a729c0290d82694df24d75986fd5e1e70ea1f",
+  "source_fixtures_sha256": "a6195b4bcaf2e79aefa2633772ff40ee931295df87f0638241f1b80eaf843531",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SCO_4_league-two",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Stirling",
+    "away": "Edinburgh City",
+    "expectedHomeGoals": 1.653,
+    "expectedAwayGoals": 1.429,
+    "baselineHomeGoals": 1.753,
+    "baselineAwayGoals": 1.4575,
+    "probabilities": {
+      "home": 0.4297,
+      "draw": 0.2377,
+      "away": 0.3326,
+      "over25": 0.5949,
+      "btts": 0.6148
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.1234,
+    "awayWeightedMatches": 9.9075,
+    "source": "open-matchday/fixture/SCO_4_league-two",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

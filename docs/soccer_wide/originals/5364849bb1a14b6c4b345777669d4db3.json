@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "5364849bb1a14b6c4b345777669d4db3",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "5551129b40bfd92236c430c5204f617098b202dd0ab7fff41018f4c436e49a74",
+  "source_fixtures_sha256": "61fd9fe1d97d8c474507f8aaf9baac152a86b4de4504f521a16c92b05679b192",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_2_championship",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Norwich City",
+    "away": "Wrexham",
+    "expectedHomeGoals": 1.5446,
+    "expectedAwayGoals": 1.1625,
+    "baselineHomeGoals": 1.5849,
+    "baselineAwayGoals": 1.2124,
+    "probabilities": {
+      "home": 0.4612,
+      "draw": 0.2524,
+      "away": 0.2864,
+      "over25": 0.5081,
+      "btts": 0.5406
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 13.8537,
+    "awayWeightedMatches": 13.8224,
+    "source": "open-matchday/fixture/ENG_2_championship",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

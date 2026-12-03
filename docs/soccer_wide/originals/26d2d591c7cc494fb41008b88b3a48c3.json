@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "26d2d591c7cc494fb41008b88b3a48c3",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "4116b4a4055bb15f2265050ab34d0e1b4e49114b77337e4352f3decdfbfe8fe8",
+  "source_fixtures_sha256": "d8d0f14d7e90e0b3bedbda435a8bab669a3218e67c213e396c8028b9f5960ba7",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ITA_1_serie-a",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Napoli",
+    "away": "Lecce",
+    "expectedHomeGoals": 1.7262,
+    "expectedAwayGoals": 1.2206,
+    "baselineHomeGoals": 1.6658,
+    "baselineAwayGoals": 1.3725,
+    "probabilities": {
+      "home": 0.4924,
+      "draw": 0.237,
+      "away": 0.2705,
+      "over25": 0.5648,
+      "btts": 0.5795
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.4717,
+    "awayWeightedMatches": 10.89,
+    "source": "open-matchday/fixture/ITA_1_serie-a",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

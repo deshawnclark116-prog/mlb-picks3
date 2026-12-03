@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "c6f404db8b8321aa634db864712454ff",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "9bb751a958c4aec5ebaee62064ba8a264bc95d10246c159088c999d1532923f1",
+  "source_fixtures_sha256": "f1a16d998b45a0969ffe758f34d33682f4ebce7981dfffce5bdbacfd533826fa",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GRE_2_super-league-2",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Panthrakikos",
+    "away": "Karditsa",
+    "expectedHomeGoals": 1.3425,
+    "expectedAwayGoals": 0.8862,
+    "baselineHomeGoals": 1.4129,
+    "baselineAwayGoals": 0.9933,
+    "probabilities": {
+      "home": 0.4735,
+      "draw": 0.2793,
+      "away": 0.2472,
+      "over25": 0.385,
+      "btts": 0.4343
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 12.4806,
+    "awayWeightedMatches": 10.7567,
+    "source": "open-matchday/fixture/GRE_2_super-league-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

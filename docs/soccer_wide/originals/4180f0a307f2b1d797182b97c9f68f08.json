@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "4180f0a307f2b1d797182b97c9f68f08",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "9d20fa15757f593292e7c06bf6cabdb5e86c254dd50beab6fdb8db6caf1f1601",
+  "source_fixtures_sha256": "a97d1ac9f1d271067e34868800b3956725f5f05147275cd49f6b90e5027eb49a",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "CRO_1_hnl",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Rudes",
+    "away": "Istra 1961",
+    "expectedHomeGoals": 1.5313,
+    "expectedAwayGoals": 1.5318,
+    "baselineHomeGoals": 1.6322,
+    "baselineAwayGoals": 1.2887,
+    "probabilities": {
+      "home": 0.3798,
+      "draw": 0.2401,
+      "away": 0.38,
+      "over25": 0.5908,
+      "btts": 0.6144
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 10.2572,
+    "awayWeightedMatches": 10.4192,
+    "source": "open-matchday/fixture/CRO_1_hnl",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

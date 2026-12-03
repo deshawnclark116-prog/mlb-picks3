@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "13910c2b47fd5f7ea1ce9322f40b9b37",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "a60e633bd82778b4c6fa63a9bf542acd52e0e21f13184c66267cbeffa94f57ba",
+  "source_fixtures_sha256": "8ee1d7d793b30dc49734abdb05555182aeef6f168903204566bae58d73b8be6e",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GER_1_bundesliga",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "FC Augsburg",
+    "away": "1. FC Köln",
+    "expectedHomeGoals": 1.9378,
+    "expectedAwayGoals": 1.2362,
+    "baselineHomeGoals": 1.9931,
+    "baselineAwayGoals": 1.3193,
+    "probabilities": {
+      "home": 0.5373,
+      "draw": 0.2207,
+      "away": 0.242,
+      "over25": 0.6147,
+      "btts": 0.6073
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.41,
+    "awayWeightedMatches": 7.8713,
+    "source": "open-matchday/fixture/GER_1_bundesliga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

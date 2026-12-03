@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "e8e8d1c4b0329b31960d953e86a661b9",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "c770a3ed570bd920855096ce33812665488449fbcd042147115708e7d319778d",
+  "source_fixtures_sha256": "a3b6bc166862fa34cdab3cf8adacd11f87b9522105fac45426485e23d53dc64f",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ISR_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Maccabi Tel Aviv",
+    "away": "Ironi Tiberias",
+    "expectedHomeGoals": 1.7006,
+    "expectedAwayGoals": 1.3013,
+    "baselineHomeGoals": 1.4842,
+    "baselineAwayGoals": 1.4054,
+    "probabilities": {
+      "home": 0.4684,
+      "draw": 0.2377,
+      "away": 0.2939,
+      "over25": 0.5772,
+      "btts": 0.5949
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.593,
+    "awayWeightedMatches": 9.2187,
+    "source": "open-matchday/fixture/ISR_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

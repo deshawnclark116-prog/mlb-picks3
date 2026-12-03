@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "cb85f0ad711302143debea133368e049",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "acf16f5c750c36352b97a0161057089a2896c58dfaac5f5d900b0d8173639270",
+  "source_fixtures_sha256": "fceb105ce500e4a9a55df284a514bdebd694ece62460c290815aa45c5d10a1e7",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GER_3_3-liga",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Fortuna Düsseldorf",
+    "away": "SV Wehen Wiesbaden",
+    "expectedHomeGoals": 1.5963,
+    "expectedAwayGoals": 1.4497,
+    "baselineHomeGoals": 1.7468,
+    "baselineAwayGoals": 1.3987,
+    "probabilities": {
+      "home": 0.4119,
+      "draw": 0.2402,
+      "away": 0.3479,
+      "over25": 0.587,
+      "btts": 0.6103
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.5284,
+    "awayWeightedMatches": 10.6124,
+    "source": "open-matchday/fixture/GER_3_3-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

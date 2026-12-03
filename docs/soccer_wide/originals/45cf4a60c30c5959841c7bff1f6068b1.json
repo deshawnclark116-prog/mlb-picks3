@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "45cf4a60c30c5959841c7bff1f6068b1",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "c8b1082ea40b6d21a0986e1b05298ec70ac22ece93af4c036fc60e38d948261f",
+  "source_fixtures_sha256": "c6c0ff90912b3b3fcf89ab72418c767d547b9010addf5112768f4f60541dce37",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SCO_2_championship",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Greenock Morton",
+    "away": "Inverness Caledonian Thistle",
+    "expectedHomeGoals": 1.513,
+    "expectedAwayGoals": 1.3228,
+    "baselineHomeGoals": 1.3372,
+    "baselineAwayGoals": 1.0694,
+    "probabilities": {
+      "home": 0.418,
+      "draw": 0.2497,
+      "away": 0.3323,
+      "over25": 0.539,
+      "btts": 0.572
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.9469,
+    "awayWeightedMatches": 11.9125,
+    "source": "open-matchday/fixture/SCO_2_championship",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

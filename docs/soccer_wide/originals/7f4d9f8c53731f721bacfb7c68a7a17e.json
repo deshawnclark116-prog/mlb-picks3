@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "7f4d9f8c53731f721bacfb7c68a7a17e",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "08fff6bdbe6c413c1f513bee04e18374e727660e731a7a23783ed2905a576cdc",
+  "source_fixtures_sha256": "66fbba8135848e816fbbe0ebdf2d43961fb94130468bc9cdd023832d2d638358",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "NOR_1_eliteserien",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Valerenga",
+    "away": "Rosenborg",
+    "expectedHomeGoals": 1.8795,
+    "expectedAwayGoals": 1.7916,
+    "baselineHomeGoals": 2.0556,
+    "baselineAwayGoals": 1.6152,
+    "probabilities": {
+      "home": 0.4092,
+      "draw": 0.2168,
+      "away": 0.374,
+      "over25": 0.7096,
+      "btts": 0.7061
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.0253,
+    "awayWeightedMatches": 11.7946,
+    "source": "open-matchday/fixture/NOR_1_eliteserien",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

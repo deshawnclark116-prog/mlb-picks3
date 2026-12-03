@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "d728f055751ef45dc47614428f78519a",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "0e9811d036f487f93ef890d399f9ae6335faba5ee9b9d31b447bfb9845179d61",
+  "source_fixtures_sha256": "2e45b29effb09107b890205746b530f9b453e350b27a3b9fe3bc9f28296aea2b",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ITA_2_serie-b",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Mantova",
+    "away": "Ascoli",
+    "expectedHomeGoals": 1.4554,
+    "expectedAwayGoals": 1.1968,
+    "baselineHomeGoals": 1.4798,
+    "baselineAwayGoals": 1.1837,
+    "probabilities": {
+      "home": 0.4307,
+      "draw": 0.2583,
+      "away": 0.311,
+      "over25": 0.4946,
+      "btts": 0.535
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.98,
+    "awayWeightedMatches": 9.3947,
+    "source": "open-matchday/fixture/ITA_2_serie-b",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

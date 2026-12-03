@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "12ce576c5c474734667b2b235e039038",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "33e3505f5c557b594466752b186b0127453d8aaeeafab3db8fe0907874b45c0b",
+  "source_fixtures_sha256": "fbd28759d43275ac46c6f3725c5976736f8bc7bdb3cab1b64f114755883db1fa",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BUL_1_efbet-liga",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "CSKA 1948 Sofia",
+    "away": "Lok. Sofia",
+    "expectedHomeGoals": 1.8661,
+    "expectedAwayGoals": 1.1559,
+    "baselineHomeGoals": 1.4888,
+    "baselineAwayGoals": 1.0961,
+    "probabilities": {
+      "home": 0.5397,
+      "draw": 0.226,
+      "away": 0.2343,
+      "over25": 0.5817,
+      "btts": 0.5792
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.1656,
+    "awayWeightedMatches": 8.1898,
+    "source": "open-matchday/fixture/BUL_1_efbet-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

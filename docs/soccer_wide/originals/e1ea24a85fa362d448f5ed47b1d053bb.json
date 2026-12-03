@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "e1ea24a85fa362d448f5ed47b1d053bb",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "35d1cc2a46098882d5fd81ae9dd6e16f669fcc132de4fcde3cd09fdfa3e4b9d2",
+  "source_fixtures_sha256": "46c37d6e1e9aba87504d4de345770b4ce4f3917b6872e360dca20b123a86c5d1",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SCO_1_premiership",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "St. Mirren",
+    "away": "Heart of Midlothian",
+    "expectedHomeGoals": 1.5076,
+    "expectedAwayGoals": 1.8748,
+    "baselineHomeGoals": 1.5684,
+    "baselineAwayGoals": 1.5368,
+    "probabilities": {
+      "home": 0.3122,
+      "draw": 0.2233,
+      "away": 0.4645,
+      "over25": 0.6568,
+      "btts": 0.6591
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 12.1649,
+    "awayWeightedMatches": 10.327,
+    "source": "open-matchday/fixture/SCO_1_premiership",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

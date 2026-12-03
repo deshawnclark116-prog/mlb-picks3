@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "bb4c07ab7efb2eef5300de4296c74fcc",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "5551129b40bfd92236c430c5204f617098b202dd0ab7fff41018f4c436e49a74",
+  "source_fixtures_sha256": "61fd9fe1d97d8c474507f8aaf9baac152a86b4de4504f521a16c92b05679b192",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_2_championship",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Bolton Wanderers",
+    "away": "Blackburn Rovers",
+    "expectedHomeGoals": 1.5155,
+    "expectedAwayGoals": 1.4263,
+    "baselineHomeGoals": 1.5849,
+    "baselineAwayGoals": 1.2124,
+    "probabilities": {
+      "home": 0.3971,
+      "draw": 0.2455,
+      "away": 0.3575,
+      "over25": 0.5636,
+      "btts": 0.5929
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 13.8212,
+    "awayWeightedMatches": 13.8452,
+    "source": "open-matchday/fixture/ENG_2_championship",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "95df33ff2c687e620390a30cbaba28fe",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "cb51ae79a881e22aecaeef932be6801de4c164997efbb5a3d728477e3d869aa5",
+  "source_fixtures_sha256": "17145ea3eac21729daeb4270a14bc0f6141a1c30207f0bce93401313345d1d04",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_7_northern-premier-league",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Stockton",
+    "away": "Gainsborough",
+    "expectedHomeGoals": 1.6207,
+    "expectedAwayGoals": 1.6682,
+    "baselineHomeGoals": 1.7196,
+    "baselineAwayGoals": 1.5305,
+    "probabilities": {
+      "home": 0.3747,
+      "draw": 0.2306,
+      "away": 0.3947,
+      "over25": 0.6383,
+      "btts": 0.651
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 8.2864,
+    "awayWeightedMatches": 10.2397,
+    "source": "open-matchday/fixture/ENG_7_northern-premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

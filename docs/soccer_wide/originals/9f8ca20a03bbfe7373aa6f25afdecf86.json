@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9f8ca20a03bbfe7373aa6f25afdecf86",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "4fd5b1aef5497cd6c428318f3e8739f24634192e0948d2655adda8e7683a2c07",
+  "source_fixtures_sha256": "48e7fe0bccc575dcdd3628f70d05f83d933b6d93a15f15489df012adc3d2d575",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "FRA_1_ligue-1",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Paris FC",
+    "away": "Le Mans FC",
+    "expectedHomeGoals": 1.8936,
+    "expectedAwayGoals": 1.2571,
+    "baselineHomeGoals": 1.6182,
+    "baselineAwayGoals": 1.3488,
+    "probabilities": {
+      "home": 0.5228,
+      "draw": 0.2241,
+      "away": 0.2531,
+      "over25": 0.6097,
+      "btts": 0.6078
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.2301,
+    "awayWeightedMatches": 9.3745,
+    "source": "open-matchday/fixture/FRA_1_ligue-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

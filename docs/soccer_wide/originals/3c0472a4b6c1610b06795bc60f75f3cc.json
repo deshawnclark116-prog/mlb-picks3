@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "3c0472a4b6c1610b06795bc60f75f3cc",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "bfe0d8414fdcc0cdc9ea84a2ac541697592111340c56c1cb9c9f6eb74bc01557",
+  "source_fixtures_sha256": "8dad2bc03911030e9b1c234b312bbf5491559fa9bdf274968f793ed0c4e00f33",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "CZE_1_chance-liga",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Liberec",
+    "away": "Brno",
+    "expectedHomeGoals": 1.5737,
+    "expectedAwayGoals": 1.0898,
+    "baselineHomeGoals": 1.467,
+    "baselineAwayGoals": 1.2796,
+    "probabilities": {
+      "home": 0.4854,
+      "draw": 0.2514,
+      "away": 0.2632,
+      "over25": 0.4974,
+      "btts": 0.5261
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.1125,
+    "awayWeightedMatches": 9.1383,
+    "source": "open-matchday/fixture/CZE_1_chance-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "7cfeb8d20bb35028c6a5b66ce19da507",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "493ed7ba226de981650691c6f4459b6ed11aa7f524b473e58c739c4d6cc6cd9f",
+  "source_fixtures_sha256": "0672a143a79d61f7c5c818b7c0c9b20d25692a3bd048777ecb1262c36953d814",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "COL_1_primera-a",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Atlético Bucaramanga",
+    "away": "Millonarios",
+    "expectedHomeGoals": 1.4598,
+    "expectedAwayGoals": 1.0571,
+    "baselineHomeGoals": 1.451,
+    "baselineAwayGoals": 1.0206,
+    "probabilities": {
+      "home": 0.4638,
+      "draw": 0.2624,
+      "away": 0.2738,
+      "over25": 0.4605,
+      "btts": 0.501
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 22.4384,
+    "awayWeightedMatches": 22.8919,
+    "source": "open-matchday/fixture/COL_1_primera-a",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

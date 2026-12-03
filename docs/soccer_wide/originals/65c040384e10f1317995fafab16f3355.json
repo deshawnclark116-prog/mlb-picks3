@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "65c040384e10f1317995fafab16f3355",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "9732fafcbd9da7d9e85c5ee5c5c48948e012582db74365941ee986b05b6ed282",
+  "source_fixtures_sha256": "5898d58728f07dc7a43e096e58ff27a1243a610b8cba9140bb346821a7371c65",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "JPN_1_j1-league",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "JEF United Ichihara-Chiba",
+    "away": "Kashima Antlers",
+    "expectedHomeGoals": 1.4715,
+    "expectedAwayGoals": 1.3786,
+    "baselineHomeGoals": 1.5011,
+    "baselineAwayGoals": 1.2669,
+    "probabilities": {
+      "home": 0.3959,
+      "draw": 0.2499,
+      "away": 0.3541,
+      "over25": 0.5424,
+      "btts": 0.5763
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 18.9581,
+    "awayWeightedMatches": 16.6183,
+    "source": "open-matchday/fixture/JPN_1_j1-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

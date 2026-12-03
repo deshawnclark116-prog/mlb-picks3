@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "891cf78495ac171a5c21dc9cd718b9a9",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "6f451829034b6bdb60304c8c42427b6c562729ab9eb25551f4e90b3f0c0ba3d4",
+  "source_fixtures_sha256": "63ccc0d921cdb2bb9bcb8a9061547fe7ce2f19e147394fa0e6710f0ce16737ef",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "RSA_1_premiership",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Golden Arrows",
+    "away": "Kruger United",
+    "expectedHomeGoals": 1.0609,
+    "expectedAwayGoals": 0.9687,
+    "baselineHomeGoals": 1.3036,
+    "baselineAwayGoals": 1.0698,
+    "probabilities": {
+      "home": 0.3713,
+      "draw": 0.3053,
+      "away": 0.3233,
+      "over25": 0.3314,
+      "btts": 0.4057
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 6.6934,
+    "awayWeightedMatches": 5.3197,
+    "source": "open-matchday/fixture/RSA_1_premiership",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

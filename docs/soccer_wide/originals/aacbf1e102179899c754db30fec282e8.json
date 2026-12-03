@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "aacbf1e102179899c754db30fec282e8",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "e09ebad053229f33c425a34aa55e739c278a073ff6fd6873ce42df1a43bf8921",
+  "source_fixtures_sha256": "e04b00dd1696037b868a3e31354083b44d1369806f368ce7a3043199d75e1a24",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "MKD_1_1-mfl",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "FK Skopje",
+    "away": "Bregalnica Stip",
+    "expectedHomeGoals": 1.4525,
+    "expectedAwayGoals": 1.123,
+    "baselineHomeGoals": 1.3776,
+    "baselineAwayGoals": 1.0689,
+    "probabilities": {
+      "home": 0.4466,
+      "draw": 0.2611,
+      "away": 0.2923,
+      "over25": 0.4754,
+      "btts": 0.5168
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 12.4068,
+    "awayWeightedMatches": 11.7995,
+    "source": "open-matchday/fixture/MKD_1_1-mfl",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

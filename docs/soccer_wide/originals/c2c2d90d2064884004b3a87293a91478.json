@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "c2c2d90d2064884004b3a87293a91478",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "3d7e85f0182d69c15f648b2570351e44c1cee82f27e17dd64af76ce9829df678",
+  "source_fixtures_sha256": "637430d1776117c3dc0e4c4af0c2ef837ee536dce98df9c9907a1d7def9560a4",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_2_segunda-division",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "FC Andorra",
+    "away": "Real Oviedo",
+    "expectedHomeGoals": 1.6125,
+    "expectedAwayGoals": 1.3986,
+    "baselineHomeGoals": 1.5789,
+    "baselineAwayGoals": 1.1546,
+    "probabilities": {
+      "home": 0.4264,
+      "draw": 0.241,
+      "away": 0.3326,
+      "over25": 0.5793,
+      "btts": 0.6029
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.307,
+    "awayWeightedMatches": 12.4201,
+    "source": "open-matchday/fixture/ESP_2_segunda-division",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

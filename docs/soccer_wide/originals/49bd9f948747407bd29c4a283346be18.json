@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "49bd9f948747407bd29c4a283346be18",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "6c98e279088137609b2eaf6bfedae0203568f1b87ab6717ff8d6c20b42a583fe",
+  "source_fixtures_sha256": "c709a82a5c22876ddfe189669244c9a8a5e4ba694cdffdbdd17c6f7c635837e8",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "DEN_1_superliga",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Aarhus",
+    "away": "Randers FC",
+    "expectedHomeGoals": 1.544,
+    "expectedAwayGoals": 1.1867,
+    "baselineHomeGoals": 1.5992,
+    "baselineAwayGoals": 1.3574,
+    "probabilities": {
+      "home": 0.4556,
+      "draw": 0.2518,
+      "away": 0.2926,
+      "over25": 0.5139,
+      "btts": 0.5464
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.772,
+    "awayWeightedMatches": 10.2508,
+    "source": "open-matchday/fixture/DEN_1_superliga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

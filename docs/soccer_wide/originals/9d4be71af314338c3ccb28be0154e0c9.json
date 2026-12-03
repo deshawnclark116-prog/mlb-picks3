@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9d4be71af314338c3ccb28be0154e0c9",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "acf16f5c750c36352b97a0161057089a2896c58dfaac5f5d900b0d8173639270",
+  "source_fixtures_sha256": "fceb105ce500e4a9a55df284a514bdebd694ece62460c290815aa45c5d10a1e7",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GER_3_3-liga",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "SV Meppen",
+    "away": "Rot-Weiss Essen",
+    "expectedHomeGoals": 1.6516,
+    "expectedAwayGoals": 1.4859,
+    "baselineHomeGoals": 1.7468,
+    "baselineAwayGoals": 1.3987,
+    "probabilities": {
+      "home": 0.4177,
+      "draw": 0.236,
+      "away": 0.3463,
+      "over25": 0.6069,
+      "btts": 0.6253
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.4396,
+    "awayWeightedMatches": 10.5284,
+    "source": "open-matchday/fixture/GER_3_3-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

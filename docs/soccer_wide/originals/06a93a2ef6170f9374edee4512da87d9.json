@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "06a93a2ef6170f9374edee4512da87d9",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "0e6e12bffa6af3379cc3e2dbd3b8702eb9b4545487faa0735e50ee48173d4681",
+  "source_fixtures_sha256": "edc95fa417c9582878e73dcd161fb5be518a7a4bb57dc25116b92aa9dbd6908a",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "CYP_1_first-division",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "APOEL",
+    "away": "Ol. Nicosia",
+    "expectedHomeGoals": 1.6405,
+    "expectedAwayGoals": 1.1015,
+    "baselineHomeGoals": 1.4896,
+    "baselineAwayGoals": 1.2993,
+    "probabilities": {
+      "home": 0.4992,
+      "draw": 0.2453,
+      "away": 0.2554,
+      "over25": 0.5166,
+      "btts": 0.5382
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.2201,
+    "awayWeightedMatches": 7.9638,
+    "source": "open-matchday/fixture/CYP_1_first-division",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

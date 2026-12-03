@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "3bc9324c546172820bd84601a6eac965",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "bb66669a6457d5532cc3314c9a5b2b3d14896316a75361d3dbbf3fe4ff3d0feb",
+  "source_fixtures_sha256": "23bdd2340267f5b41dc5fed820c9457cd392e9c1eb73f267d6a2af8b26dd0292",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BOL_1_division-profesional",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Real Oruro",
+    "away": "Real Tomayapo",
+    "expectedHomeGoals": 1.6099,
+    "expectedAwayGoals": 1.3779,
+    "baselineHomeGoals": 1.7848,
+    "baselineAwayGoals": 1.2775,
+    "probabilities": {
+      "home": 0.4301,
+      "draw": 0.2418,
+      "away": 0.3281,
+      "over25": 0.5741,
+      "btts": 0.5984
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 21.076,
+    "awayWeightedMatches": 17.0066,
+    "source": "open-matchday/fixture/BOL_1_division-profesional",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "c5f2fa8040bc38fda1e91ccc1701782e",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "1e82b650ac68348d7873f2b32018bf2cb132394409d4e8ce0e09fc589a717c95",
+  "source_fixtures_sha256": "fd2f93f77debec8c1a93003944d6ad5add71bfcc35691deea56bf64e79b6e676",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "AUT_1_bundesliga",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "SK Rapid",
+    "away": "LASK",
+    "expectedHomeGoals": 2.0746,
+    "expectedAwayGoals": 1.3568,
+    "baselineHomeGoals": 1.7706,
+    "baselineAwayGoals": 1.3464,
+    "probabilities": {
+      "home": 0.5401,
+      "draw": 0.2114,
+      "away": 0.2484,
+      "over25": 0.6663,
+      "btts": 0.6493
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.9759,
+    "awayWeightedMatches": 10.5166,
+    "source": "open-matchday/fixture/AUT_1_bundesliga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

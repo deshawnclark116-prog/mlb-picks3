@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "7e9302aef90f22ac980bcded6e038cb0",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "b6063eba330f5a893a7a9768ae3fd573c1c124ccf925e6b45c8c55de6c4978cb",
+  "source_fixtures_sha256": "f5941b7d0d29037bbdf5558dfdd98d327ee13090bdf466bcf0e596a39ab493d5",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "WAL_3_cymru-south",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Treowen",
+    "away": "Llanelli",
+    "expectedHomeGoals": 1.9765,
+    "expectedAwayGoals": 1.3342,
+    "baselineHomeGoals": 1.7586,
+    "baselineAwayGoals": 1.671,
+    "probabilities": {
+      "home": 0.524,
+      "draw": 0.2182,
+      "away": 0.2578,
+      "over25": 0.6427,
+      "btts": 0.6346
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.4621,
+    "awayWeightedMatches": 11.6077,
+    "source": "open-matchday/fixture/WAL_3_cymru-south",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

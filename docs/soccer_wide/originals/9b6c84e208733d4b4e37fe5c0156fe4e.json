@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9b6c84e208733d4b4e37fe5c0156fe4e",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "2b9355cf58f29a7c251fd350a69fd1ac00b7aba55a4e53ecd90c7b09f6a49c0d",
+  "source_fixtures_sha256": "d879fa5eeb22fa68e10f595c49c69c40745312c531165915071e6423605a0091",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Aston Villa",
+    "away": "Crystal Palace",
+    "expectedHomeGoals": 1.5925,
+    "expectedAwayGoals": 1.1246,
+    "baselineHomeGoals": 1.5596,
+    "baselineAwayGoals": 1.2118,
+    "probabilities": {
+      "home": 0.482,
+      "draw": 0.2492,
+      "away": 0.2689,
+      "over25": 0.5106,
+      "btts": 0.5379
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.4072,
+    "awayWeightedMatches": 9.1304,
+    "source": "open-matchday/fixture/ENG_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

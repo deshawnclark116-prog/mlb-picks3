@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "bc346ef237a69336a0756e954e0bdd03",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "4ff107f04250bf08e2e9f65cf05402dbcba756e49459b74a0845ed4d3b0fea1f",
+  "source_fixtures_sha256": "dc57aeadfc8b3964a61e6291b0e3660c61dc709a03a4217f860df61aee70d8e0",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SCO_3_league-one",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Alloa",
+    "away": "Cove Rangers",
+    "expectedHomeGoals": 1.6514,
+    "expectedAwayGoals": 1.2006,
+    "baselineHomeGoals": 1.631,
+    "baselineAwayGoals": 1.2356,
+    "probabilities": {
+      "home": 0.479,
+      "draw": 0.2431,
+      "away": 0.2779,
+      "over25": 0.5429,
+      "btts": 0.5649
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.9305,
+    "awayWeightedMatches": 11.6398,
+    "source": "open-matchday/fixture/SCO_3_league-one",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

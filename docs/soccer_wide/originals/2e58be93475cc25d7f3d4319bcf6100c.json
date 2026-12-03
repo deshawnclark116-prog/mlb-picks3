@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "2e58be93475cc25d7f3d4319bcf6100c",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "744c32a4ae1c9a11e8171432d007d0e4a136aee8792bcee22279eeef62ea8f16",
+  "source_fixtures_sha256": "a4c15bbf747cf8e67de12bbe5cda29a6c7f3318f2bd7d2aa83ea0760ba5d7a54",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GER_2_2-bundesliga",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "1. FC Kaiserslautern",
+    "away": "SpVgg Greuther Fürth",
+    "expectedHomeGoals": 1.7378,
+    "expectedAwayGoals": 1.0899,
+    "baselineHomeGoals": 1.7125,
+    "baselineAwayGoals": 1.1396,
+    "probabilities": {
+      "home": 0.5254,
+      "draw": 0.2368,
+      "away": 0.2378,
+      "over25": 0.5371,
+      "btts": 0.547
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.0861,
+    "awayWeightedMatches": 10.6174,
+    "source": "open-matchday/fixture/GER_2_2-bundesliga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

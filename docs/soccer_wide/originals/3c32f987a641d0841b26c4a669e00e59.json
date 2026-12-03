@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "3c32f987a641d0841b26c4a669e00e59",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "1193e4c0ee055aa03c1388a183a951769f75b58ce5a6f5bd24e8f6fd7993fd0a",
+  "source_fixtures_sha256": "147906a339779745ab3d2a1c8f8f59b9f62a0ff4d77854543a595d8750da4b26",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_3_league-one",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Peterborough United",
+    "away": "Oxford United",
+    "expectedHomeGoals": 1.3198,
+    "expectedAwayGoals": 1.4498,
+    "baselineHomeGoals": 1.4846,
+    "baselineAwayGoals": 1.2683,
+    "probabilities": {
+      "home": 0.3435,
+      "draw": 0.2538,
+      "away": 0.4027,
+      "over25": 0.5233,
+      "btts": 0.5609
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 10.4676,
+    "awayWeightedMatches": 10.5957,
+    "source": "open-matchday/fixture/ENG_3_league-one",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

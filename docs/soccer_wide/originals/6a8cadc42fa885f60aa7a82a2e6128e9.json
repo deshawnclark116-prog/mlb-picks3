@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "6a8cadc42fa885f60aa7a82a2e6128e9",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "b7a4f972473eb81a54df279bc6ce7569a7b4dfe7d501dcb652261aa4c6819987",
+  "source_fixtures_sha256": "79683884c2aeee96a095f1e53cabbb6218b9e5dffd0d65f1b59d53c5b5f0fd07",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_6_national-league-south",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Chelmsford",
+    "away": "Slough",
+    "expectedHomeGoals": 1.9528,
+    "expectedAwayGoals": 1.3343,
+    "baselineHomeGoals": 1.7441,
+    "baselineAwayGoals": 1.354,
+    "probabilities": {
+      "home": 0.5188,
+      "draw": 0.2198,
+      "away": 0.2614,
+      "over25": 0.638,
+      "btts": 0.6321
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.7873,
+    "awayWeightedMatches": 6.7902,
+    "source": "open-matchday/fixture/ENG_6_national-league-south",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

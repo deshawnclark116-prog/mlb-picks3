@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "55de3d47c7c69f3476a79d29bca8371f",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "623aee1494e2f6cc36f15f11901fe6678c04462eacd6e1bca819072fd90ab5e1",
+  "source_fixtures_sha256": "1c10313ee6c13de91ac9591c59636ad13a5abf36173e02204e4717abc3464ac3",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_5_national-league",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Solihull Moors",
+    "away": "Eastleigh",
+    "expectedHomeGoals": 1.5222,
+    "expectedAwayGoals": 1.3788,
+    "baselineHomeGoals": 1.727,
+    "baselineAwayGoals": 1.3853,
+    "probabilities": {
+      "home": 0.4085,
+      "draw": 0.247,
+      "away": 0.3445,
+      "over25": 0.5543,
+      "btts": 0.5849
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 14.604,
+    "awayWeightedMatches": 13.3858,
+    "source": "open-matchday/fixture/ENG_5_national-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

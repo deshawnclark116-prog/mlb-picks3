@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "4d7f729823d19be5432c8550c7a26bc9",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "c8b1082ea40b6d21a0986e1b05298ec70ac22ece93af4c036fc60e38d948261f",
+  "source_fixtures_sha256": "c6c0ff90912b3b3fcf89ab72418c767d547b9010addf5112768f4f60541dce37",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SCO_2_championship",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Partick Thistle",
+    "away": "Dunfermline Athletic",
+    "expectedHomeGoals": 1.2261,
+    "expectedAwayGoals": 0.9108,
+    "baselineHomeGoals": 1.3372,
+    "baselineAwayGoals": 1.0694,
+    "probabilities": {
+      "home": 0.4342,
+      "draw": 0.2915,
+      "away": 0.2743,
+      "over25": 0.3603,
+      "btts": 0.4224
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.7933,
+    "awayWeightedMatches": 11.6736,
+    "source": "open-matchday/fixture/SCO_2_championship",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

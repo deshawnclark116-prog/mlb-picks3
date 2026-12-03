@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "fcc3a28c18c42c0ec370f18e2bba6e0e",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "cb3c3763407a42d27b0fef0b12c2439f90ca975f900f38c9c0481a3ec592a03b",
+  "source_fixtures_sha256": "7bc74ea69b6acc64d514ed057c6ec0f4e9f3827c9cf0b389d91339a22b24b6f1",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_1_la-liga",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "R. Racing Club",
+    "away": "RC Deportivo",
+    "expectedHomeGoals": 1.6232,
+    "expectedAwayGoals": 1.409,
+    "baselineHomeGoals": 1.5184,
+    "baselineAwayGoals": 1.3813,
+    "probabilities": {
+      "home": 0.4268,
+      "draw": 0.24,
+      "away": 0.3332,
+      "over25": 0.584,
+      "btts": 0.6066
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.6108,
+    "awayWeightedMatches": 10.7492,
+    "source": "open-matchday/fixture/ESP_1_la-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9a356f9f214c71e9c688bcb2ef955f0e",
+  "captured_at_utc": "2026-12-03T17:19:45.624Z",
+  "catalog_generated_at_utc": "2026-12-02T20:56:31Z",
+  "original_code_sha": "5596da25e22baaca004087bef928f72c07ac15aa",
+  "source_results_sha256": "695cd7451b45298d85b3c1dda5d664e65e7983a860ecfe266bc040c1ab38c0a8",
+  "source_fixtures_sha256": "bb730d3a20776dc2ca52e8397e27411c56497b00aeac99941e59ed832e56879f",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "UKR_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-05",
+    "home": "Polissya Zhytomyr",
+    "away": "Epitsentr",
+    "expectedHomeGoals": 1.5327,
+    "expectedAwayGoals": 0.9484,
+    "baselineHomeGoals": 1.2859,
+    "baselineAwayGoals": 1.04,
+    "probabilities": {
+      "home": 0.509,
+      "draw": 0.2573,
+      "away": 0.2337,
+      "over25": 0.4513,
+      "btts": 0.4804
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.4237,
+    "awayWeightedMatches": 9.3962,
+    "source": "open-matchday/fixture/UKR_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}
