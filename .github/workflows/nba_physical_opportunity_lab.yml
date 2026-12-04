@@ -1,0 +1,162 @@
+name: NBA physical opportunity count distribution lab
+on:
+  push:
+    branches: ['research/nba-shot-state-20261202']
+    paths: ['.github/workflows/nba_physical_opportunity_lab.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy scikit-learn
+      - name: Load archived inputs and completed historical box scores
+        run: |
+          git fetch --no-tags --depth 1 origin main
+          git checkout FETCH_HEAD -- docs/nba_v5_archive docs/nba_v5_grades nba/data/nba_v4_games_2025_26.jsonl.gz nba/data/nba_v4_games_2026_27.jsonl
+      - name: Test frozen factorized opportunity worlds at original targets
+        run: |
+          python -u - <<'PY'
+          import collections, hashlib, json
+          from pathlib import Path
+          import numpy as np
+          from nba.nba_v4_backtest import load
+          from nba.nba_raw_distribution_lab import raw_test_games,dayof
+          from nba.nba_top4_independent_audit import collect,MARKETS,score
+          N=16384
+          root=Path('.')
+          allg,cov=collect(root,'last')
+          cards=[g for g in allg if '2026-11-07'<=g['day']<='2026-12-03' and len(g['rows'])>=4 and all(r['confirmed'] for r in g['rows'][:4])]
+          assert len(cards)==80 and sum(r['y'] for g in cards for r in g['rows'][:4])==224
+          mapped,_=raw_test_games(root)
+          lookup={g['id']:g for g in mapped}
+          queries=collections.defaultdict(list)
+          for g in cards:
+              for r in g['rows']:r['opportunity']=r['anchored']=r['p'];r['modeled']=False
+              if g['id'] in lookup:
+                  z=lookup[g['id']]
+                  g['teams']=(z['home'],z['away'])
+                  g['mapping']={(r['id'],r['market']):r['team'] for r in z['rows']}
+                  queries[z['asof']].append(g)
+          raw=load([root/'nba/data/nba_v4_games_2025_26.jsonl.gz',root/'nba/data/nba_v4_games_2026_27.jsonl'])
+          events=collections.defaultdict(list)
+          for g in raw:events[dayof(g)].append(g)
+          ph=collections.defaultdict(list);th=collections.defaultdict(list)
+          def weights(n):
+              w=.5**(np.arange(n-1,-1,-1)/12.)
+              return w
+          def totals(g,side):
+              p=[x for x in g['players'] if x['side']==side]
+              return np.array([sum(x['oreb'] for x in p),sum(x['reb']-x['oreb'] for x in p),sum(x['fgm'] for x in p)],float)
+          def update(g,day):
+              h=totals(g,'home');a=totals(g,'away')
+              for side,own,opp in [('home',h,a),('away',a,h)]:
+                  tid=str(g[side]['id'])
+                  th[tid].append((day,own,opp))
+                  for p in g['players']:
+                      if p['side']!=side or p['min']<=0:continue
+                      y=np.array([p['oreb'],p['reb']-p['oreb'],p['ast']],float)
+                      opportunities=np.array([own[0],own[1],own[2]-p['fgm']],float)
+                      if np.any(y<0) or np.any(opportunities<y):continue
+                      ph[str(p['id'])].append((day,float(p['min']),y,opportunities,float(p['fgm']),bool(p['start'])))
+          def posterior(s,t,w):
+              # Jeffreys prior on an opportunity share; weighted past games only.
+              return .5+np.dot(w,s),.5+np.dot(w,t-s)
+          def predict(g,r,day):
+              pid=r['id'];m=r['market']
+              own=g['mapping'].get((pid,m));home,away=g['teams']
+              if own not in (home,away):return None
+              opp=away if own==home else home
+              hist=ph[pid][-30:];h=th[own][-20:];a=th[opp][-20:]
+              if len(hist)<8 or len(h)<8 or len(a)<8 or not np.isfinite(r['minutes']) or r['minutes']<=0:return None
+              assert all(x[0]<day for x in hist+h+a)
+              seed=int.from_bytes(hashlib.sha256((g['id']+pid+m).encode()).digest()[:8],'little')
+              rng=np.random.default_rng(seed)
+              w=weights(len(hist));w*=np.array([1. if x[5] else .5 for x in hist])
+              v=w/w.sum()
+              mins=np.array([x[1] for x in hist]);s=np.stack([x[2] for x in hist]);t=np.stack([x[3] for x in hist])
+              avg=np.dot(v,mins)
+              sampled_mins=np.clip(mins[rng.choice(len(hist),N,p=v)]*r['minutes']/max(avg,1),0,48)
+              exposure=sampled_mins/max(avg,1)
+              # Alternate draws from the team's own opportunity history and
+              # its opponent's allowed opportunity history. Keep pool components joint.
+              wh=weights(len(h));wa=weights(len(a))
+              i=rng.choice(len(h),N,p=wh/wh.sum());j=rng.choice(len(a),N,p=wa/wa.sum())
+              own_pool=np.stack([x[1] for x in h])[i];allowed=np.stack([x[2] for x in a])[j]
+              pools=np.where((rng.random(N)<.5)[:,None],own_pool,allowed).astype(int)
+              if m=='assists':
+                  # Teammate made baskets, NOT tracking-derived potential assists.
+                  ownfgm=np.array([x[4] for x in hist]);rate=np.dot(w,ownfgm)/max(np.dot(w,mins),1)
+                  opps=np.maximum(0,pools[:,2]-np.rint(rate*sampled_mins).astype(int))
+                  comps=[(2,opps)]
+              else:comps=[(0,pools[:,0]),(1,pools[:,1])]
+              probs=[];counts=[]
+              for c,pool in comps:
+                  aa,bb=posterior(s[:,c],t[:,c],w)
+                  pr=np.clip(rng.beta(aa,bb,N)*exposure,0,1)
+                  probs.append(pr);counts.append(pool)
+              expected=sum(np.mean(p*n) for p,n in zip(probs,counts))
+              # Separate shape from mean: solve a single exposure-share multiplier
+              # to match the original conditional count mean, without using outcomes.
+              target=r['mean'];cap=sum(np.mean(n*(p>0)) for p,n in zip(probs,counts))
+              def scaled(c):return sum(np.mean(np.minimum(1,p*c)*n) for p,n in zip(probs,counts))
+              if target>cap+1e-6 or expected<=0:return None
+              lo,hi=0.,1.
+              while scaled(hi)<target and hi<1e6:hi*=2
+              if scaled(hi)<target-1e-6:return None
+              for _ in range(24):
+                  mid=(lo+hi)/2
+                  if scaled(mid)<target:lo=mid
+                  else:hi=mid
+              mult=(lo+hi)/2
+              assert abs(scaled(mult)-target)<.002
+              raw_counts=np.zeros(N,dtype=int);anch_counts=np.zeros(N,dtype=int)
+              for p,n in zip(probs,counts):
+                  raw_counts+=rng.binomial(n,p)
+                  anch_counts+=rng.binomial(n,np.minimum(1,p*mult))
+              assert np.all(raw_counts<=sum(counts)) and np.all(anch_counts<=sum(counts))
+              return float(r['pactive']*np.mean(raw_counts>=r['k'])),float(r['pactive']*np.mean(anch_counts>=r['k'])),float(expected)
+          for day in sorted(set(events)|set(queries)):
+              # Every query is generated before admitting ANY outcomes from its date.
+              for g in queries[day]:
+                  for r in g['rows']:
+                      if r['market'] not in ('rebounds','assists') or not r['confirmed'] or r['contract']!='DNP_INCLUSIVE':continue
+                      pred=predict(g,r,day)
+                      if pred is None:continue
+                      r['opportunity'],r['anchored'],r['opportunity_mean']=pred;r['modeled']=True
+              for g in events[day]:update(g,day)
+          rows=[r for g in cards for r in g['rows']]
+          known=[r for r in rows if r['modeled']]
+          assert known
+          def ranked(g,key):return sorted(g['rows'],key=lambda r:(-r[key],-r['pactive'],r['player'].casefold(),MARKETS.index(r['market'])))[:4]
+          def evaluate(key):
+              selected=[ranked(g,key) for g in cards];old=[g['rows'][:4] for g in cards]
+              by=collections.defaultdict(list)
+              for g,n,o in zip(cards,selected,old):by[g['day']].append(sum(r['y'] for r in n)-sum(r['y'] for r in o))
+              ds=np.array([[sum(v),len(v)*4] for v in by.values()])
+              rng=np.random.default_rng(1204);v=ds[rng.integers(0,len(ds),(20000,len(ds)))].sum(1)
+              flat=[r for a in selected for r in a]
+              return {'top4':score(flat,key),'rank1':score([a[0] for a in selected],key),'perfect':sum(sum(r['y'] for r in a)==4 for a in selected),
+                      'same_all':score(rows,key),'same_modeled':score(known,key),
+                      'modeled_market':{m:score([r for r in known if r['market']==m],key) for m in ('rebounds','assists')},
+                      'hit_delta_ci95':np.quantile(v[:,0]/v[:,1],[.025,.975]).tolist()}
+          out={'schema':'NBA_PHYSICAL_OPPORTUNITY_V1','model_effect':'NONE','cohort':'consulted retrospective, no promotion','games':len(cards),'worlds':N,
+               'modeled':len(known),'eligible_special':sum(r['market'] in ('rebounds','assists') for r in rows),
+               'mean_mae':{m:{k:float(np.mean([abs(r[k]-r['actual']) for r in known if r['market']==m and r['played']])) for k in ('mean','opportunity_mean')} for m in ('rebounds','assists')},
+               'arms':{k:evaluate(k) for k in ('p','opportunity','anchored')}}
+          Path('physical-opportunity.json').write_text(json.dumps(out,indent=2,allow_nan=False))
+          print('OPPORTUNITY_RESULT '+json.dumps(out,allow_nan=False),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-physical-opportunity
+          path: physical-opportunity.json
