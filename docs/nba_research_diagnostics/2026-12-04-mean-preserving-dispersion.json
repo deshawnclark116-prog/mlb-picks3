@@ -1,0 +1,228 @@
+{
+  "schema": "NBA_MEAN_PRESERVING_RAW_COUNT_DISPERSION_V1",
+  "model_effect": "NONE",
+  "raw_train_n": 6925,
+  "raw_validation_n": 3036,
+  "raw_validation": {
+    "0": {
+      "n": 1343,
+      "alpha": 0.27996844394294645,
+      "poisson_nll": 1.5021831705171735,
+      "dispersion_nll": 1.4721164270810643
+    },
+    "1": {
+      "n": 1116,
+      "alpha": 0.0975605502823081,
+      "poisson_nll": 1.7651401539038833,
+      "dispersion_nll": 1.7547256622040397
+    },
+    "2": {
+      "n": 577,
+      "alpha": 0.07413618016046737,
+      "poisson_nll": 1.9444696495209024,
+      "dispersion_nll": 1.9421846478614353
+    }
+  },
+  "final_pre_october_alpha": {
+    "0": 0.3093130293755242,
+    "1": 0.1022069477821951,
+    "2": 0.06560410620332381
+  },
+  "coverage": {
+    "archives": 206,
+    "graded_pretip": 204,
+    "no_eligible": 123,
+    "short_card": 123,
+    "missing_grade": 2
+  },
+  "all_cards": {
+    "n": 80,
+    "models": {
+      "p": {
+        "top4": {
+          "n": 320,
+          "played": 320,
+          "dnp": 0,
+          "hits": 224,
+          "hit_rate": 0.7,
+          "played_only_hit_rate": 0.7,
+          "avg_p": 0.6924109375,
+          "brier": 0.21031010803125003,
+          "logloss": 0.6124216800878111
+        },
+        "same_original_top4": {
+          "n": 320,
+          "played": 320,
+          "dnp": 0,
+          "hits": 224,
+          "hit_rate": 0.7,
+          "played_only_hit_rate": 0.7,
+          "avg_p": 0.6924109375,
+          "brier": 0.21031010803125003,
+          "logloss": 0.6124216800878111
+        },
+        "same_shot_rows": {
+          "n": 502,
+          "played": 502,
+          "dnp": 0,
+          "hits": 314,
+          "hit_rate": 0.6254980079681275,
+          "played_only_hit_rate": 0.6254980079681275,
+          "avg_p": 0.609266733067729,
+          "brier": 0.22877347910358564,
+          "logloss": 0.6495224661936224
+        },
+        "rank1": {
+          "n": 80,
+          "played": 80,
+          "dnp": 0,
+          "hits": 53,
+          "hit_rate": 0.6625,
+          "played_only_hit_rate": 0.6625,
+          "avg_p": 0.75531875,
+          "brier": 0.232523402125,
+          "logloss": 0.6662336344740011
+        },
+        "perfect_cards": 20,
+        "three_plus_cards": 49,
+        "same_original_rank1_two_threes": {
+          "n": 14,
+          "played": 14,
+          "dnp": 0,
+          "hits": 8,
+          "hit_rate": 0.5714285714285714,
+          "played_only_hit_rate": 0.5714285714285714,
+          "avg_p": 0.7441928571428572,
+          "brier": 0.25913665785714285,
+          "logloss": 0.7162378320631684
+        }
+      },
+      "poisson": {
+        "top4": {
+          "n": 320,
+          "played": 320,
+          "dnp": 0,
+          "hits": 223,
+          "hit_rate": 0.696875,
+          "played_only_hit_rate": 0.696875,
+          "avg_p": 0.7042605355313301,
+          "brier": 0.20960932435995977,
+          "logloss": 0.6098263593088407
+        },
+        "same_original_top4": {
+          "n": 320,
+          "played": 320,
+          "dnp": 0,
+          "hits": 224,
+          "hit_rate": 0.7,
+          "played_only_hit_rate": 0.7,
+          "avg_p": 0.6938604931237788,
+          "brier": 0.2100332798174737,
+          "logloss": 0.6111116263593541
+        },
+        "same_shot_rows": {
+          "n": 502,
+          "played": 502,
+          "dnp": 0,
+          "hits": 314,
+          "hit_rate": 0.6254980079681275,
+          "played_only_hit_rate": 0.6254980079681275,
+          "avg_p": 0.6345695501225836,
+          "brier": 0.22413618466511043,
+          "logloss": 0.6392373517438261
+        },
+        "rank1": {
+          "n": 80,
+          "played": 80,
+          "dnp": 0,
+          "hits": 55,
+          "hit_rate": 0.6875,
+          "played_only_hit_rate": 0.6875,
+          "avg_p": 0.7584097927653932,
+          "brier": 0.21931453548937002,
+          "logloss": 0.6338457672346476
+        },
+        "perfect_cards": 18,
+        "three_plus_cards": 52,
+        "same_original_rank1_two_threes": {
+          "n": 14,
+          "played": 14,
+          "dnp": 0,
+          "hits": 8,
+          "hit_rate": 0.5714285714285714,
+          "played_only_hit_rate": 0.5714285714285714,
+          "avg_p": 0.7010136975459085,
+          "brier": 0.2531875540541829,
+          "logloss": 0.7001791044511417
+        }
+      },
+      "dispersion": {
+        "top4": {
+          "n": 320,
+          "played": 320,
+          "dnp": 0,
+          "hits": 227,
+          "hit_rate": 0.709375,
+          "played_only_hit_rate": 0.709375,
+          "avg_p": 0.6768805696684965,
+          "brier": 0.20471359868571276,
+          "logloss": 0.5997206322884832
+        },
+        "same_original_top4": {
+          "n": 320,
+          "played": 320,
+          "dnp": 0,
+          "hits": 224,
+          "hit_rate": 0.7,
+          "played_only_hit_rate": 0.7,
+          "avg_p": 0.6678027429410219,
+          "brier": 0.20945959715499943,
+          "logloss": 0.6099616879857812
+        },
+        "same_shot_rows": {
+          "n": 502,
+          "played": 502,
+          "dnp": 0,
+          "hits": 314,
+          "hit_rate": 0.6254980079681275,
+          "played_only_hit_rate": 0.6254980079681275,
+          "avg_p": 0.5984922617687382,
+          "brier": 0.2246380169406189,
+          "logloss": 0.6403908879834732
+        },
+        "rank1": {
+          "n": 80,
+          "played": 80,
+          "dnp": 0,
+          "hits": 58,
+          "hit_rate": 0.725,
+          "played_only_hit_rate": 0.725,
+          "avg_p": 0.7236659531717976,
+          "brier": 0.1978025891893517,
+          "logloss": 0.586224407717473
+        },
+        "perfect_cards": 20,
+        "three_plus_cards": 52,
+        "same_original_rank1_two_threes": {
+          "n": 14,
+          "played": 14,
+          "dnp": 0,
+          "hits": 8,
+          "hit_rate": 0.5714285714285714,
+          "played_only_hit_rate": 0.5714285714285714,
+          "avg_p": 0.6699275018317278,
+          "brier": 0.2439568560185846,
+          "logloss": 0.679794968762061
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Raw mean proxy is a prior-only weighted same-team player box mean; applying dispersion fitted on that proxy to V5 conditional means is a transport assumption",
+    "Pre-March raw fit, March-to-September raw validation; final fit strictly before October 2026",
+    "Original archived confirmed-lineup outcomes already consulted; no promotion on this evaluation",
+    "Negative binomial preserves conditional mean but only models nonnegative overdispersion; no rank penalty, no reduced targets",
+    "All-played historical cohort cannot validate availability",
+    "Poisson is a fixed control, not a tuned alternative"
+  ]
+}
