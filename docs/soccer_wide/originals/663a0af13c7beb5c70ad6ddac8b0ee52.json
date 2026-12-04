@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "663a0af13c7beb5c70ad6ddac8b0ee52",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "524eb0ff6e917ef77e4760cd034b47a6798bc9f3e7ae1d07698b6e3956eb4755",
+  "source_fixtures_sha256": "77cadc2930436407b1ef8ee9bc39dac16f2074a0ae5a5b29e8f5363649487792",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "CRO_1_hnl",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "Din. Zagreb",
+    "away": "Osijek",
+    "expectedHomeGoals": 1.7722,
+    "expectedAwayGoals": 1.2854,
+    "baselineHomeGoals": 1.6231,
+    "baselineAwayGoals": 1.2987,
+    "probabilities": {
+      "home": 0.4887,
+      "draw": 0.2329,
+      "away": 0.2784,
+      "over25": 0.5896,
+      "btts": 0.6005
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.7592,
+    "awayWeightedMatches": 9.7788,
+    "source": "open-matchday/fixture/CRO_1_hnl",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

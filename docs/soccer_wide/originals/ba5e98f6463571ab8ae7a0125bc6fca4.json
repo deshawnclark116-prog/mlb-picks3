@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "ba5e98f6463571ab8ae7a0125bc6fca4",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "683d5d069830c245ca54898b3d40727d50261ca850eca5e1e479170308c797cf",
+  "source_fixtures_sha256": "7e775697d6493a4c92f4a1d179ec3cbb5159f2bcefab3ebf294b6230e77c440e",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BOL_1_division-profesional",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "Guabirá",
+    "away": "ABB",
+    "expectedHomeGoals": 2.1015,
+    "expectedAwayGoals": 1.3483,
+    "baselineHomeGoals": 1.7831,
+    "baselineAwayGoals": 1.2929,
+    "probabilities": {
+      "home": 0.5477,
+      "draw": 0.2095,
+      "away": 0.2428,
+      "over25": 0.6698,
+      "btts": 0.6498
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 17.1899,
+    "awayWeightedMatches": 16.9919,
+    "source": "open-matchday/fixture/BOL_1_division-profesional",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

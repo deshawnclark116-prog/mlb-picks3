@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "e7aa9c33ed19bd9880e15283aff77188",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "2c7821c40fabf93e9e855b3b6744b31e7efae0c152c25f361e3dde118a99c4b6",
+  "source_fixtures_sha256": "c9974da8f8410afddb3b810eef0bcd83e8926884c5cf0f9419c50bebeb763ab0",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SUI_1_super-league",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "St. Gallen",
+    "away": "Grasshoppers",
+    "expectedHomeGoals": 1.94,
+    "expectedAwayGoals": 1.4536,
+    "baselineHomeGoals": 1.8028,
+    "baselineAwayGoals": 1.6117,
+    "probabilities": {
+      "home": 0.4902,
+      "draw": 0.2201,
+      "away": 0.2896,
+      "over25": 0.659,
+      "btts": 0.6562
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.8525,
+    "awayWeightedMatches": 9.7554,
+    "source": "open-matchday/fixture/SUI_1_super-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

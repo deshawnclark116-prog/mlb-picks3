@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "62b762609375c0808a8ff1d9f22d89a2",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "a74e53e00d1a4069176808041c60232ad6d4cb7e5c9ce4503c99eb450536530c",
+  "source_fixtures_sha256": "e09bfc6cb8ba73448ffd488e0a9821f3091203a40f47f47aa7f6c209e1c222b3",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SVK_1_nike-liga",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "Kosice",
+    "away": "Podbrezova",
+    "expectedHomeGoals": 1.5949,
+    "expectedAwayGoals": 1.4195,
+    "baselineHomeGoals": 1.5125,
+    "baselineAwayGoals": 1.4527,
+    "probabilities": {
+      "home": 0.4178,
+      "draw": 0.2413,
+      "away": 0.3409,
+      "over25": 0.58,
+      "btts": 0.6043
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.7747,
+    "awayWeightedMatches": 11.2953,
+    "source": "open-matchday/fixture/SVK_1_nike-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

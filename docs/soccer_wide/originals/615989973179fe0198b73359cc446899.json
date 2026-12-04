@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "615989973179fe0198b73359cc446899",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "6f451829034b6bdb60304c8c42427b6c562729ab9eb25551f4e90b3f0c0ba3d4",
+  "source_fixtures_sha256": "63ccc0d921cdb2bb9bcb8a9061547fe7ce2f19e147394fa0e6710f0ce16737ef",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "RSA_1_premiership",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "TS Galaxy FC",
+    "away": "Richards Bay FC",
+    "expectedHomeGoals": 1.2847,
+    "expectedAwayGoals": 1.077,
+    "baselineHomeGoals": 1.3037,
+    "baselineAwayGoals": 1.0699,
+    "probabilities": {
+      "home": 0.412,
+      "draw": 0.2774,
+      "away": 0.3107,
+      "over25": 0.4203,
+      "btts": 0.4769
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 5.1145,
+    "awayWeightedMatches": 7.3376,
+    "source": "open-matchday/fixture/RSA_1_premiership",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

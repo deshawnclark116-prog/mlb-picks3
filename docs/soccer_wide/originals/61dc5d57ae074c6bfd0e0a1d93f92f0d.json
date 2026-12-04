@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "61dc5d57ae074c6bfd0e0a1d93f92f0d",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "9da24d3f4be1ac77c3657626c0b3e9197b3e4e2f3b0abc381d825a5b9dde4aa6",
+  "source_fixtures_sha256": "3a863a6987fb356f38a225ac512d43675fde14f98ee6a23dd14e807e54b60b4d",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "MAR_1_botola-pro",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "FUS Rabat",
+    "away": "IR Tanger",
+    "expectedHomeGoals": 1.1758,
+    "expectedAwayGoals": 1.0287,
+    "baselineHomeGoals": 1.147,
+    "baselineAwayGoals": 1.1112,
+    "probabilities": {
+      "home": 0.392,
+      "draw": 0.2899,
+      "away": 0.3181,
+      "over25": 0.3785,
+      "btts": 0.4443
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 4.7329,
+    "awayWeightedMatches": 6.3917,
+    "source": "open-matchday/fixture/MAR_1_botola-pro",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

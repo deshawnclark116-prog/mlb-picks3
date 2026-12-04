@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "37025127df90861b1affc895cf44bd3c",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "02b31d7fdcba5f6fbe4e90d1d8d7b63a3c762dbbffa20925e36118584a8623df",
+  "source_fixtures_sha256": "1bdf44ae4e23b613b52b176c60d177e6609afdc18b22bfac43110fa0d907603b",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "CHI_1_primera-division",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "Universidad de Concepción",
+    "away": "Universidad Católica",
+    "expectedHomeGoals": 1.5204,
+    "expectedAwayGoals": 1.3244,
+    "baselineHomeGoals": 1.6538,
+    "baselineAwayGoals": 1.2042,
+    "probabilities": {
+      "home": 0.4195,
+      "draw": 0.2492,
+      "away": 0.3314,
+      "over25": 0.5412,
+      "btts": 0.5736
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 14.6541,
+    "awayWeightedMatches": 13.6388,
+    "source": "open-matchday/fixture/CHI_1_primera-division",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

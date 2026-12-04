@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "da98ef6b259ba1b7728138825f1a319c",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "be341c0714ddbee360eb0b7917a207649d87e8a02165ea6bbaa76d0cae4d7018",
+  "source_fixtures_sha256": "a5ebd1bc8443a36fde60ad17029e3410dc99ee261eb47c9a47c9438f43997350",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "IDN_1_liga-1",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "Persebaya",
+    "away": "Persib Bandung",
+    "expectedHomeGoals": 1.6317,
+    "expectedAwayGoals": 1.1279,
+    "baselineHomeGoals": 1.7012,
+    "baselineAwayGoals": 1.1535,
+    "probabilities": {
+      "home": 0.4909,
+      "draw": 0.2458,
+      "away": 0.2633,
+      "over25": 0.5209,
+      "btts": 0.544
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.5527,
+    "awayWeightedMatches": 9.7168,
+    "source": "open-matchday/fixture/IDN_1_liga-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

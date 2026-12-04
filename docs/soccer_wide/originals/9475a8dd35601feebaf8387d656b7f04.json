@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9475a8dd35601feebaf8387d656b7f04",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "034032ba75c16741ce078d9a3e0342a0766990d559193efad434d059cd67c81a",
+  "source_fixtures_sha256": "abcdbea97f2a470e9558546b29a58fd6d9fc4c921a425bea76e2a5a727f67662",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "USA_1_mls",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "New England Revolution",
+    "away": "Columbus Crew",
+    "expectedHomeGoals": 1.745,
+    "expectedAwayGoals": 1.4785,
+    "baselineHomeGoals": 1.7909,
+    "baselineAwayGoals": 1.3851,
+    "probabilities": {
+      "home": 0.441,
+      "draw": 0.2312,
+      "away": 0.3278,
+      "over25": 0.625,
+      "btts": 0.6372
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 21.8619,
+    "awayWeightedMatches": 19.9937,
+    "source": "open-matchday/fixture/USA_1_mls",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

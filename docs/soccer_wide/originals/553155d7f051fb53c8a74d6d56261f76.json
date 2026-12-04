@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "553155d7f051fb53c8a74d6d56261f76",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "e6052ca0283ec00e44521006d81846627ce12d6247d2364db75aa82353503027",
+  "source_fixtures_sha256": "f68953d93c4bc51ba7ba6143247ad1d08dfa3c14ae869e703b0df2d590a6f905",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "KOR_1_k-league-1",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "Daejeon",
+    "away": "Ulsan HD",
+    "expectedHomeGoals": 1.6315,
+    "expectedAwayGoals": 1.2991,
+    "baselineHomeGoals": 1.4203,
+    "baselineAwayGoals": 1.3492,
+    "probabilities": {
+      "home": 0.4523,
+      "draw": 0.2426,
+      "away": 0.3052,
+      "over25": 0.5611,
+      "btts": 0.5849
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.1607,
+    "awayWeightedMatches": 12.5737,
+    "source": "open-matchday/fixture/KOR_1_k-league-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

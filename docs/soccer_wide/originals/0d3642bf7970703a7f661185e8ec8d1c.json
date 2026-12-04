@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "0d3642bf7970703a7f661185e8ec8d1c",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "08fff6bdbe6c413c1f513bee04e18374e727660e731a7a23783ed2905a576cdc",
+  "source_fixtures_sha256": "66fbba8135848e816fbbe0ebdf2d43961fb94130468bc9cdd023832d2d638358",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "NOR_1_eliteserien",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "Tromso",
+    "away": "Start",
+    "expectedHomeGoals": 2.1224,
+    "expectedAwayGoals": 1.4695,
+    "baselineHomeGoals": 2.0552,
+    "baselineAwayGoals": 1.6149,
+    "probabilities": {
+      "home": 0.526,
+      "draw": 0.2088,
+      "away": 0.2652,
+      "over25": 0.6958,
+      "btts": 0.6778
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.8909,
+    "awayWeightedMatches": 7.9125,
+    "source": "open-matchday/fixture/NOR_1_eliteserien",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

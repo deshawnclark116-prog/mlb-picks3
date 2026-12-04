@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "b9ad36748f8f8ba011c32e5b556f3360",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "4fd5b1aef5497cd6c428318f3e8739f24634192e0948d2655adda8e7683a2c07",
+  "source_fixtures_sha256": "48e7fe0bccc575dcdd3628f70d05f83d933b6d93a15f15489df012adc3d2d575",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "FRA_1_ligue-1",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "Estac Troyes",
+    "away": "Olympique Lyonnais",
+    "expectedHomeGoals": 1.4774,
+    "expectedAwayGoals": 1.2953,
+    "baselineHomeGoals": 1.6181,
+    "baselineAwayGoals": 1.3487,
+    "probabilities": {
+      "home": 0.4149,
+      "draw": 0.253,
+      "away": 0.3321,
+      "over25": 0.524,
+      "btts": 0.5604
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.2212,
+    "awayWeightedMatches": 9.3838,
+    "source": "open-matchday/fixture/FRA_1_ligue-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

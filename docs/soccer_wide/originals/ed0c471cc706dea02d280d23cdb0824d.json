@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "ed0c471cc706dea02d280d23cdb0824d",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "9bb751a958c4aec5ebaee62064ba8a264bc95d10246c159088c999d1532923f1",
+  "source_fixtures_sha256": "a71f224ac9804b96ce5780487816eacd4cb68c86cfe78b2f4d38f4fd8c5ca2ac",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GRE_2_super-league-2",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "Zakynthos",
+    "away": "Olympiacos Piraeus B",
+    "expectedHomeGoals": 1.3885,
+    "expectedAwayGoals": 1.3063,
+    "baselineHomeGoals": 1.4129,
+    "baselineAwayGoals": 0.9934,
+    "probabilities": {
+      "home": 0.3898,
+      "draw": 0.2582,
+      "away": 0.352,
+      "over25": 0.5051,
+      "btts": 0.5473
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.1914,
+    "awayWeightedMatches": 11.1915,
+    "source": "open-matchday/fixture/GRE_2_super-league-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

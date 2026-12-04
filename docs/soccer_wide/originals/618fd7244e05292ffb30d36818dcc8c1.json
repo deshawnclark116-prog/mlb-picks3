@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "618fd7244e05292ffb30d36818dcc8c1",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "73049ffb5b7d04ebcc2e9f416e11afd1c9e6212ecb278e56fd1cc9baebc16080",
+  "source_fixtures_sha256": "901f501d88e939fa8e83c0f0a63cff1198082040e6980200b6f2da6f21971bad",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_1_la-liga",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "Athletic Club",
+    "away": "Real Madrid",
+    "expectedHomeGoals": 1.3612,
+    "expectedAwayGoals": 1.4495,
+    "baselineHomeGoals": 1.5223,
+    "baselineAwayGoals": 1.3781,
+    "probabilities": {
+      "home": 0.354,
+      "draw": 0.252,
+      "away": 0.394,
+      "over25": 0.5331,
+      "btts": 0.5691
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 10.4839,
+    "awayWeightedMatches": 12.3583,
+    "source": "open-matchday/fixture/ESP_1_la-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

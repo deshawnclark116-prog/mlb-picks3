@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9166e509b69393197a025e833373ccb7",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "8ff8be68967f5bffeb75ea6a394c1bef057fa943e1e42c1fbb3705d7e54ff4d0",
+  "source_fixtures_sha256": "7475e633cab85bcd0734c784788672f504412176da10f0d264deb2773b900d9b",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ROU_1_liga-1",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "FC Botosani",
+    "away": "U. Cluj",
+    "expectedHomeGoals": 1.5726,
+    "expectedAwayGoals": 1.3288,
+    "baselineHomeGoals": 1.5412,
+    "baselineAwayGoals": 1.1928,
+    "probabilities": {
+      "home": 0.4315,
+      "draw": 0.2457,
+      "away": 0.3229,
+      "over25": 0.5544,
+      "btts": 0.5827
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.336,
+    "awayWeightedMatches": 10.7076,
+    "source": "open-matchday/fixture/ROU_1_liga-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

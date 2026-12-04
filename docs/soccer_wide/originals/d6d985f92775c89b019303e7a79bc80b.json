@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "d6d985f92775c89b019303e7a79bc80b",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "07e1e6b158dc19cd418964820226723380065b174e48e6d8b0f3b289f82ed1ff",
+  "source_fixtures_sha256": "2c527e5b699e68d09d1046f927a7d4a1c1634a62d0073bdd25414d3291c6d3eb",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "COL_1_primera-a",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "Independiente Medellín",
+    "away": "Atlético Nacional",
+    "expectedHomeGoals": 1.2963,
+    "expectedAwayGoals": 1.1461,
+    "baselineHomeGoals": 1.4514,
+    "baselineAwayGoals": 1.0204,
+    "probabilities": {
+      "home": 0.3997,
+      "draw": 0.2728,
+      "away": 0.3275,
+      "over25": 0.4413,
+      "btts": 0.4955
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 21.6852,
+    "awayWeightedMatches": 24.7359,
+    "source": "open-matchday/fixture/COL_1_primera-a",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

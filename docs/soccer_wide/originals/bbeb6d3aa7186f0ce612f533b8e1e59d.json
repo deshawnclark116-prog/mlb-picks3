@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "bbeb6d3aa7186f0ce612f533b8e1e59d",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "f9e87db9e00c7a7795a03753fd930fbf0678ad14a7d51cf68c0b2a62cfca6b44",
+  "source_fixtures_sha256": "30c7cdb09b8244ba528cd9d087d210239546a35bb599c5d398fed0536c2c7a9d",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BUL_1_efbet-liga",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "Lok. Plovdiv",
+    "away": "Levski Sofia",
+    "expectedHomeGoals": 1.1388,
+    "expectedAwayGoals": 1.1312,
+    "baselineHomeGoals": 1.4804,
+    "baselineAwayGoals": 1.1021,
+    "probabilities": {
+      "home": 0.3589,
+      "draw": 0.2859,
+      "away": 0.3551,
+      "over25": 0.396,
+      "btts": 0.4605
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.5009,
+    "awayWeightedMatches": 8.6049,
+    "source": "open-matchday/fixture/BUL_1_efbet-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "f67f2669a0c9778b606e4bddd1d12104",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "18a2d60e9bc2388087d0efac2ec0a46bbd850ef6f742c794cabe27575f66f469",
+  "source_fixtures_sha256": "780d76f4900fc3d5dae8611eed7865aacd529b875b5fe1851a9e342766ac53b6",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_2_liga-portugal-2",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "Torreense",
+    "away": "Sporting CP B",
+    "expectedHomeGoals": 1.2204,
+    "expectedAwayGoals": 1.3071,
+    "baselineHomeGoals": 1.3652,
+    "baselineAwayGoals": 1.1845,
+    "probabilities": {
+      "home": 0.3454,
+      "draw": 0.268,
+      "away": 0.3866,
+      "over25": 0.4632,
+      "btts": 0.5142
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 7.2166,
+    "awayWeightedMatches": 8.8863,
+    "source": "open-matchday/fixture/POR_2_liga-portugal-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

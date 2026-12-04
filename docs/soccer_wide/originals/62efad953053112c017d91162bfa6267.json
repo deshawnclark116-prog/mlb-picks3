@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "62efad953053112c017d91162bfa6267",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "9732fafcbd9da7d9e85c5ee5c5c48948e012582db74365941ee986b05b6ed282",
+  "source_fixtures_sha256": "5898d58728f07dc7a43e096e58ff27a1243a610b8cba9140bb346821a7371c65",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "JPN_1_j1-league",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "Sanfrecce Hiroshima",
+    "away": "Vissel Kobe",
+    "expectedHomeGoals": 1.6706,
+    "expectedAwayGoals": 1.1638,
+    "baselineHomeGoals": 1.5011,
+    "baselineAwayGoals": 1.2668,
+    "probabilities": {
+      "home": 0.4921,
+      "draw": 0.2421,
+      "away": 0.2658,
+      "over25": 0.5387,
+      "btts": 0.5583
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 16.8236,
+    "awayWeightedMatches": 16.5797,
+    "source": "open-matchday/fixture/JPN_1_j1-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

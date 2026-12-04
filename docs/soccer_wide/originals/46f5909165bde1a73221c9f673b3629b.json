@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "46f5909165bde1a73221c9f673b3629b",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "62079db6498eff029e0ff7fe6258ef7d2b246c4a281fb7d25268cda5fbd1aa60",
+  "source_fixtures_sha256": "d4ca8cd7436ea019e5ee497004f75fb2abdaf9a5cc91da29bdf7934a8fd7da6a",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "TUR_2_1-lig",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "Bursaspor",
+    "away": "Boluspor",
+    "expectedHomeGoals": 1.4666,
+    "expectedAwayGoals": 1.1707,
+    "baselineHomeGoals": 1.4603,
+    "baselineAwayGoals": 1.374,
+    "probabilities": {
+      "home": 0.4395,
+      "draw": 0.2584,
+      "away": 0.3022,
+      "over25": 0.4909,
+      "btts": 0.5307
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.0709,
+    "awayWeightedMatches": 6.5569,
+    "source": "open-matchday/fixture/TUR_2_1-lig",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

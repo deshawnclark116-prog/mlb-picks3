@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "741127eb61cfeba74b89a496677aeb54",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "744c32a4ae1c9a11e8171432d007d0e4a136aee8792bcee22279eeef62ea8f16",
+  "source_fixtures_sha256": "a4c15bbf747cf8e67de12bbe5cda29a6c7f3318f2bd7d2aa83ea0760ba5d7a54",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GER_2_2-bundesliga",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "FC St. Pauli",
+    "away": "1. FC Heidenheim 1846",
+    "expectedHomeGoals": 1.7607,
+    "expectedAwayGoals": 1.1154,
+    "baselineHomeGoals": 1.7124,
+    "baselineAwayGoals": 1.1397,
+    "probabilities": {
+      "home": 0.5248,
+      "draw": 0.2348,
+      "away": 0.2404,
+      "over25": 0.5485,
+      "btts": 0.5566
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.8874,
+    "awayWeightedMatches": 9.0394,
+    "source": "open-matchday/fixture/GER_2_2-bundesliga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

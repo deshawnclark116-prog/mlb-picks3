@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "7abe6fd0dac027dda8e1232e290910ea",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "84b8f2fd3b4c84e7cb909bf0d339ab8ecf8223a23e03ecf2ad9e458c07c8853c",
+  "source_fixtures_sha256": "fc9adf13a937b390b5c4e374098ca4050ca5fb00945ebd37c70a86ec4568e580",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "Spurs",
+    "away": "Arsenal",
+    "expectedHomeGoals": 1.3977,
+    "expectedAwayGoals": 1.1222,
+    "baselineHomeGoals": 1.5508,
+    "baselineAwayGoals": 1.1789,
+    "probabilities": {
+      "home": 0.4324,
+      "draw": 0.2657,
+      "away": 0.3019,
+      "over25": 0.4613,
+      "btts": 0.5077
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.145,
+    "awayWeightedMatches": 11.1481,
+    "source": "open-matchday/fixture/ENG_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

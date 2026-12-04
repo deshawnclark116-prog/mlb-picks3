@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "dada7f59d0d08dd57e115b5c3f37cb63",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "40dae5197c1df558a0c0377375f6feb5831babfc144215238eb7b7348525dde7",
+  "source_fixtures_sha256": "b32be0eb62e02d03386cc3c26ef633d03dde395ca989bae874462875a24d4990",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "NED_2_eerste-divisie",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "FC Eindhoven",
+    "away": "Roda JC Kerkrade",
+    "expectedHomeGoals": 1.7502,
+    "expectedAwayGoals": 1.4907,
+    "baselineHomeGoals": 1.9216,
+    "baselineAwayGoals": 1.5539,
+    "probabilities": {
+      "home": 0.4397,
+      "draw": 0.2306,
+      "away": 0.3297,
+      "over25": 0.6286,
+      "btts": 0.6402
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 13.4923,
+    "awayWeightedMatches": 13.3925,
+    "source": "open-matchday/fixture/NED_2_eerste-divisie",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

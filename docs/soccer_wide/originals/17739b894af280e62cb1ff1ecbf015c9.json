@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "17739b894af280e62cb1ff1ecbf015c9",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "25a4d8031f771d17ef10d912aa951902f0fad396e0dfc5c00f14f5a27849b0c5",
+  "source_fixtures_sha256": "312fea025a532288aade3887047c6226746636e6ea08c4e2eebe8345d3853564",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ARG_2_primera-nacional",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "Atlanta",
+    "away": "Deportivo Madryn",
+    "expectedHomeGoals": 1.0547,
+    "expectedAwayGoals": 0.7714,
+    "baselineHomeGoals": 1.2037,
+    "baselineAwayGoals": 0.7812,
+    "probabilities": {
+      "home": 0.4161,
+      "draw": 0.3212,
+      "away": 0.2627,
+      "over25": 0.2764,
+      "btts": 0.3504
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 21.1322,
+    "awayWeightedMatches": 19.8373,
+    "source": "open-matchday/fixture/ARG_2_primera-nacional",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

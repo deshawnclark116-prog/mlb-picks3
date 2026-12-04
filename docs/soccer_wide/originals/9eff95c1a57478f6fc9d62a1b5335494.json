@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9eff95c1a57478f6fc9d62a1b5335494",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "a74e53e00d1a4069176808041c60232ad6d4cb7e5c9ce4503c99eb450536530c",
+  "source_fixtures_sha256": "e09bfc6cb8ba73448ffd488e0a9821f3091203a40f47f47aa7f6c209e1c222b3",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SVK_1_nike-liga",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "Dun. Streda",
+    "away": "Skalica",
+    "expectedHomeGoals": 1.7553,
+    "expectedAwayGoals": 1.1891,
+    "baselineHomeGoals": 1.5125,
+    "baselineAwayGoals": 1.4527,
+    "probabilities": {
+      "home": 0.5065,
+      "draw": 0.235,
+      "away": 0.2585,
+      "over25": 0.5642,
+      "btts": 0.5753
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.3148,
+    "awayWeightedMatches": 9.69,
+    "source": "open-matchday/fixture/SVK_1_nike-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

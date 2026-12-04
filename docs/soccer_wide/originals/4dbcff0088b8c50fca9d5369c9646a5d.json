@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "4dbcff0088b8c50fca9d5369c9646a5d",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "0e9811d036f487f93ef890d399f9ae6335faba5ee9b9d31b447bfb9845179d61",
+  "source_fixtures_sha256": "2e45b29effb09107b890205746b530f9b453e350b27a3b9fe3bc9f28296aea2b",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ITA_2_serie-b",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "US Avellino",
+    "away": "Sudtirol",
+    "expectedHomeGoals": 1.7753,
+    "expectedAwayGoals": 1.1293,
+    "baselineHomeGoals": 1.4798,
+    "baselineAwayGoals": 1.1837,
+    "probabilities": {
+      "home": 0.525,
+      "draw": 0.2335,
+      "away": 0.2415,
+      "over25": 0.5551,
+      "btts": 0.5621
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.5933,
+    "awayWeightedMatches": 9.5713,
+    "source": "open-matchday/fixture/ITA_2_serie-b",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

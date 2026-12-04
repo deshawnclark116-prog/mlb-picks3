@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "d21771f0f48bbe62bbe4f10f4d46af90",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "b2565f566e71ec3ed4f3937cc1679132260531ac7afa3cc8ee4a66b8642f51f7",
+  "source_fixtures_sha256": "fb0163fcfae854e560ab8a9460e450e872ea0c2c2ec280ffdc0d1042628b83c8",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POL_1_ekstraklasa",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "Piast Gliwice",
+    "away": "Jagiellonia",
+    "expectedHomeGoals": 1.7215,
+    "expectedAwayGoals": 1.2446,
+    "baselineHomeGoals": 1.5706,
+    "baselineAwayGoals": 1.2734,
+    "probabilities": {
+      "home": 0.4859,
+      "draw": 0.2371,
+      "away": 0.277,
+      "over25": 0.5692,
+      "btts": 0.5847
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.7436,
+    "awayWeightedMatches": 9.0654,
+    "source": "open-matchday/fixture/POL_1_ekstraklasa",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

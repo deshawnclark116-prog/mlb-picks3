@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "ebc76c59914be773d265b00941b66c51",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "33250bc5fa442a4f9c9616fc201c0682101481ed25061d29e665d46b2e931714",
+  "source_fixtures_sha256": "e3bb4ee338a23717cc0272e25b26f46021482d398ff877bfd4c29e36d88b3f67",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "TUR_1_super-lig",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "Besiktas",
+    "away": "Samsunspor",
+    "expectedHomeGoals": 1.9253,
+    "expectedAwayGoals": 1.1303,
+    "baselineHomeGoals": 1.6254,
+    "baselineAwayGoals": 1.3523,
+    "probabilities": {
+      "home": 0.5588,
+      "draw": 0.2208,
+      "away": 0.2204,
+      "over25": 0.5891,
+      "btts": 0.5783
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.715,
+    "awayWeightedMatches": 9.1023,
+    "source": "open-matchday/fixture/TUR_1_super-lig",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

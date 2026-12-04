@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9d7a259076e52ae1021957d892a056cd",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "9ea765168bf6a8a07ae349112926ae21ef71abe414f03535a5fb31d9985aad8d",
+  "source_fixtures_sha256": "b7223d2cec3bdff28b116f613ae966cde911908bbdfaeeba534138185ec04732",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ISR_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "Beitar Jerusalem",
+    "away": "H. Beer Sheva",
+    "expectedHomeGoals": 1.5124,
+    "expectedAwayGoals": 1.5856,
+    "baselineHomeGoals": 1.5105,
+    "baselineAwayGoals": 1.3817,
+    "probabilities": {
+      "home": 0.3649,
+      "draw": 0.2384,
+      "away": 0.3966,
+      "over25": 0.5984,
+      "btts": 0.6199
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 7.3253,
+    "awayWeightedMatches": 9.4607,
+    "source": "open-matchday/fixture/ISR_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

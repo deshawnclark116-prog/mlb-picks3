@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "3fecbb81b47a207598dc03b9ae29d5f4",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "49c484e1a0fd98dfafdc1233ee4d4a43c56a5fb46e8da2e73691b5faf47e371b",
+  "source_fixtures_sha256": "13af5825c3049c446febe7124b6594678f9f11cbfc76bff51d76acb993f266ee",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "MEX_1_liga-mx",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "Cruz Azul",
+    "away": "Toluca",
+    "expectedHomeGoals": 1.7182,
+    "expectedAwayGoals": 1.4732,
+    "baselineHomeGoals": 1.5421,
+    "baselineAwayGoals": 1.4013,
+    "probabilities": {
+      "home": 0.4359,
+      "draw": 0.2328,
+      "away": 0.3313,
+      "over25": 0.6183,
+      "btts": 0.6325
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 12.7702,
+    "awayWeightedMatches": 14.9556,
+    "source": "open-matchday/fixture/MEX_1_liga-mx",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

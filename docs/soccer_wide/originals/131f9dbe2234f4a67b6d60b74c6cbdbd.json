@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "131f9dbe2234f4a67b6d60b74c6cbdbd",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "3d7e85f0182d69c15f648b2570351e44c1cee82f27e17dd64af76ce9829df678",
+  "source_fixtures_sha256": "8da5108039d20b131b04e029b2da59654e3e0d3cd91b510b914234cdd948e162",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_2_segunda-division",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "RC Celta Fortuna",
+    "away": "Mallorca",
+    "expectedHomeGoals": 1.3832,
+    "expectedAwayGoals": 1.0979,
+    "baselineHomeGoals": 1.5788,
+    "baselineAwayGoals": 1.1546,
+    "probabilities": {
+      "home": 0.434,
+      "draw": 0.2679,
+      "away": 0.2981,
+      "over25": 0.4513,
+      "btts": 0.4993
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 12.0251,
+    "awayWeightedMatches": 10.5269,
+    "source": "open-matchday/fixture/ESP_2_segunda-division",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

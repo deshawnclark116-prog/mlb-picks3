@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "83e6e05ea20e9d47f4bc412825daa633",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "5c83c11810dc6e2e6d2f72d9750de60f3fac3f84035404dca703ad186af28b26",
+  "source_fixtures_sha256": "98ef5e768680a6fcc46d818048071f8176459dcbade0bb564dc4e08cd427bbbd",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POL_2_division-1",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "Ruch Chorzow",
+    "away": "Puszcza",
+    "expectedHomeGoals": 1.6284,
+    "expectedAwayGoals": 1.2596,
+    "baselineHomeGoals": 1.4973,
+    "baselineAwayGoals": 1.1514,
+    "probabilities": {
+      "home": 0.4602,
+      "draw": 0.2437,
+      "away": 0.2961,
+      "over25": 0.5512,
+      "btts": 0.5757
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.7632,
+    "awayWeightedMatches": 8.1299,
+    "source": "open-matchday/fixture/POL_2_division-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

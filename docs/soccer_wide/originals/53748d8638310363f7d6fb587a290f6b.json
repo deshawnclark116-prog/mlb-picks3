@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "53748d8638310363f7d6fb587a290f6b",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "9bb751a958c4aec5ebaee62064ba8a264bc95d10246c159088c999d1532923f1",
+  "source_fixtures_sha256": "a71f224ac9804b96ce5780487816eacd4cb68c86cfe78b2f4d38f4fd8c5ca2ac",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GRE_2_super-league-2",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "Niki Volos",
+    "away": "Marko",
+    "expectedHomeGoals": 1.3395,
+    "expectedAwayGoals": 1.1945,
+    "baselineHomeGoals": 1.4129,
+    "baselineAwayGoals": 0.9934,
+    "probabilities": {
+      "home": 0.4008,
+      "draw": 0.2671,
+      "away": 0.3322,
+      "over25": 0.4649,
+      "btts": 0.5145
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.4109,
+    "awayWeightedMatches": 8.1908,
+    "source": "open-matchday/fixture/GRE_2_super-league-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "0aba21918eb3ca3c21e5aed42c7feded",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "79811fad365e5c14ed685a9b354399abe605b8e2f819117aca22ced53cde5e1d",
+  "source_fixtures_sha256": "9f7a3915d8504ecbee6005aae706357f018fcb21a3a1ca923c83b4fa5052e9c2",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GRE_1_super-league",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "OFI Crete",
+    "away": "Iraklis",
+    "expectedHomeGoals": 1.7037,
+    "expectedAwayGoals": 0.9432,
+    "baselineHomeGoals": 1.6578,
+    "baselineAwayGoals": 1.0546,
+    "probabilities": {
+      "home": 0.5528,
+      "draw": 0.2396,
+      "away": 0.2077,
+      "over25": 0.4933,
+      "btts": 0.4995
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.2866,
+    "awayWeightedMatches": 10.3842,
+    "source": "open-matchday/fixture/GRE_1_super-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

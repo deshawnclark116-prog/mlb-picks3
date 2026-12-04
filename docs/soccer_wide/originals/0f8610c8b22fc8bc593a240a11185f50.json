@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "0f8610c8b22fc8bc593a240a11185f50",
+  "captured_at_utc": "2026-12-04T13:48:16.146Z",
+  "catalog_generated_at_utc": "2026-12-04T00:32:03Z",
+  "original_code_sha": "8c55c032fc2c3067076b42966a3f5125c90b0b47",
+  "source_results_sha256": "d8637e59d9eea7578c0a443bcb4bcd69629b6a7e2b98d7a1acd9c5383367cde9",
+  "source_fixtures_sha256": "d94654d9d0e4f2b67292a85e7ff14c0c82d243e23307d827809ab90b658828ab",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "NED_1_eredivisie",
+    "season": "2026-27",
+    "date": "2026-12-06",
+    "home": "Go Ahead Eagles",
+    "away": "FC Twente",
+    "expectedHomeGoals": 1.5839,
+    "expectedAwayGoals": 2.0036,
+    "baselineHomeGoals": 1.7652,
+    "baselineAwayGoals": 1.9002,
+    "probabilities": {
+      "home": 0.3078,
+      "draw": 0.2152,
+      "away": 0.477,
+      "over25": 0.695,
+      "btts": 0.6876
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 8.7738,
+    "awayWeightedMatches": 10.5608,
+    "source": "open-matchday/fixture/NED_1_eredivisie",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}
