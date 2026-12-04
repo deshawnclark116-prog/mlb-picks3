@@ -26,6 +26,8 @@ jobs:
         run: |
           python -u - <<'PY'
           import collections,hashlib,json,math,subprocess
+          import numpy as np
+          from zoneinfo import ZoneInfo
           from datetime import datetime,timezone
           from pathlib import Path
           from nba.nba_v4_backtest import load
@@ -47,6 +49,10 @@ jobs:
               history=subprocess.check_output(['git','-C',str(ROOT),'log','--follow','--format=%H|%cI','--diff-filter=A','--',rel],text=True).strip().splitlines()
               if not history:excluded['no_commit_provenance']+=len(doc);continue
               commit,persisted=history[-1].split('|',1)
+              # A pretip addition timestamp alone cannot authenticate later modifications.
+              original=subprocess.check_output(['git','-C',str(ROOT),'show',commit+':'+rel])
+              if original!=f.read_bytes():
+                  excluded['receipt_modified_after_creation']+=len(doc);continue
               for r in doc:
                   if not isinstance(r,dict) or not {'rows','cards','generated_utc','source_forecast_utc','tipoff_utc','classification'}<=r.keys():
                       excluded['not_receipt']+=1;continue
@@ -99,9 +105,42 @@ jobs:
                   cards[a].extend(c);allrows[a].extend(full);perfect[a]+=int(sum(x['y'] for x in c)==4)
                   per[a]=c
               details.append({'game_id':gid,'tipoff':r['tipoff_utc'],'receipt_sha256':sha(r),'commit':commit,'commit_time':persisted,'path':rel,'cards':per})
-          out={'schema':'NBA_COMBINED_CONFIRMED_GRADE_V1','model_effect':'NONE','eligible_games':len(eligible),'graded_games':len(details),'pending':pending,
+          out={'schema':'NBA_COMBINED_CONFIRMED_GRADE_V2','model_effect':'NONE','eligible_games':len(eligible),'graded_games':len(details),'pending':pending,
                'excluded':dict(excluded),'top4':{a:metric(cards[a]) for a in ARMS},'same_rows':{a:metric(allrows[a]) for a in ARMS},
                'perfect':dict(perfect),'details':details,'limitation':'Git commit timestamp is persistence proxy, not independent proof of public publication; no expected/posttip cards; no promotion.'}
+          # Predeclared primary comparison only; other arms are descriptive.
+          # Restrict prospective gate to new dates after the Dec 4 architecture freeze.
+          cohort=[g for g in details if stamp(g['tipoff']).astimezone(ZoneInfo('America/New_York')).date().isoformat()>='2026-12-04']
+          by=collections.defaultdict(list)
+          for g in cohort:
+              day=stamp(g['tipoff']).astimezone(ZoneInfo('America/New_York')).date().isoformat()
+              a=g['cards']['combined'];b=g['cards']['incumbent']
+              by[day].append(sum(x['y'] for x in a)-sum(x['y'] for x in b))
+          ci=None;delta=None
+          if by:
+              z=np.array([[sum(v),4*len(v)] for v in by.values()])
+              delta=float(z[:,0].sum()/z[:,1].sum())
+              if len(by)>=5:
+                  rng=np.random.default_rng(20261204)
+                  w=z[rng.integers(0,len(z),(20000,len(z)))].sum(axis=1)
+                  ci=np.quantile(w[:,0]/w[:,1],[.025,.975]).tolist()
+          # Collect identical-event probability errors for only fresh-cohort games.
+          ff={g['game_id'] for g in cohort};fresh=collections.defaultdict(list)
+          for gid,(r,_,_,_) in eligible.items():
+              if gid not in ff:continue
+              ps={str(p['id']):p for p in finals[gid]['players'] if p['min']>0}
+              for x in r['rows']:
+                  p=ps.get(str(x['player_id']));y=int(p is not None and p[STATS[x['market']]]>=x['target'])
+                  for arm in ARMS:fresh[arm].append({'y':y,'p':x[arm],'played':p is not None})
+          ms={a:metric(fresh[a]) for a in ARMS}
+          tests={'minimum_100_cards':len(cohort)>=100,'minimum_30_dates':len(by)>=30,
+                 'positive_paired_ci':ci is not None and ci[0]>0,
+                 'brier_nonregression':bool(cohort) and ms['combined']['brier']<=ms['incumbent']['brier'],
+                 'logloss_nonregression':bool(cohort) and ms['combined']['logloss']<=ms['incumbent']['logloss']}
+          out['prospective_gate']={'primary':'combined','baseline':'incumbent','start_et':'2026-12-04',
+                'cards':len(cohort),'dates':len(by),'paired_hit_delta':delta,'paired_day_block_ci95':ci,'same_rows':ms,
+                'checks':tests,'numerical_gate_passed':all(tests.values()),'promotion_allowed':False,
+                'remaining_manual_checks':'DNP-inclusive source coverage and authentic pretip persistence; no automatic promotion'}
           Path('confirmed-combined-grade.json').write_text(json.dumps(out,indent=2,allow_nan=False))
           print('CONFIRMED_GRADE '+json.dumps(out,allow_nan=False),flush=True)
           PY
