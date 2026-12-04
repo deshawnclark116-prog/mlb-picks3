@@ -53,3 +53,6 @@ published card or future performance. No automatic promotion.
   shots 46993153654; recovery 46993405797; pool corrected 46994853417;
   teammate identity 46995090929; first-seen capture 46994963369;
   first-seen grader 46995177822.
+
+## December 4 — rank calibration forensic audit
+80 complete confirmed-starter original V5 four-market last-pretip cards Nov7–Dec3, 320 exact timestamp-matched grades. Hits by rank 53/59/57/55 of 80; mean p .75531875/.696185/.66805875/.65008125; sole misses 10/5/6/8. Rank1 includes 61 three-point props; rank position confounded with market and target; no proof rank penalty works. 20 perfect cards,29 three-hit,26 two-hit,5 one-hit,0 zero-hit. Dec2 combined rank hits7/8/6/8 of9 (7 fully modeled:5/6/6/6); challenger sample separate. New .github/workflows/nba_rank_one_forensics.yml commit66df1a3c8c9ece903368d4085067a7ccf0c6095b, run47320201220 compares exact matched shot attempt/minute errors, conversion proxy, target-stratified calibration, unchanged-mean Poisson reference, actual-attempt oracle (diagnostic only). No new rank penalty, target changes or production changes. Results pending.
