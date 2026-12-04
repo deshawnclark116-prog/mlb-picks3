@@ -1,0 +1,72 @@
+{
+  "schema": "NBA_RANK_ONE_SHOT_FORENSICS_V1",
+  "model_effect": "NONE",
+  "coverage": {
+    "archives": 204,
+    "graded_pretip": 203,
+    "no_eligible": 123,
+    "short_card": 123,
+    "missing_grade": 1
+  },
+  "cards": 80,
+  "missing": {
+    "missing_forecast": 484,
+    "missing_box": 18
+  },
+  "groups": {
+    "rank1": {
+      "all": {
+        "n": 0
+      },
+      "targets": {},
+      "hits": {
+        "n": 0
+      },
+      "misses": {
+        "n": 0
+      },
+      "p70plus": {
+        "n": 0
+      }
+    },
+    "rank2to4": {
+      "all": {
+        "n": 0
+      },
+      "targets": {},
+      "hits": {
+        "n": 0
+      },
+      "misses": {
+        "n": 0
+      },
+      "p70plus": {
+        "n": 0
+      }
+    },
+    "rank5plus": {
+      "all": {
+        "n": 0
+      },
+      "targets": {},
+      "hits": {
+        "n": 0
+      },
+      "misses": {
+        "n": 0
+      },
+      "p70plus": {
+        "n": 0
+      }
+    }
+  },
+  "rank1_misses": [],
+  "limitations": [
+    "Archive-based retrospective attribution, not causal decomposition",
+    "Predicted conversion is proxy mean makes / mean attempts, not latent shooting talent; attempt-weighted comparison conditions on actual attempts",
+    "Actual-attempt oracle uses future observations and is not deployable",
+    "Poisson reference uses unchanged forecast mean; no target adjustments or fitted calibration",
+    "Rank groups differ in player and target composition; stratify target before interpreting",
+    "Only exact raw box matches admitted"
+  ]
+}
