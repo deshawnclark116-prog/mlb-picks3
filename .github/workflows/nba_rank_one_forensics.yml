@@ -25,7 +25,7 @@ jobs:
           python -u - <<'PY'
           import json,collections,statistics,math
           from pathlib import Path
-          from nba.nba_top4_independent_audit import collect,finite
+          from nba.nba_top4_independent_audit import collect,finite,read
           from nba.nba_v4_backtest import load
           from scipy.stats import binom
           import numpy as np
@@ -33,6 +33,11 @@ jobs:
           cards=[g for g in games if len(g['rows'])>=4 and all(r['confirmed'] for r in g['rows'][:4])]
           raw=load(['nba/data/nba_v4_games_2026_27.jsonl'])
           box={(str(g['game_id']),str(p['id'])):p for g in raw for p in g['players']}
+          archive={}
+          for f in Path('docs/nba_v5_archive/last').glob('*.json*'):
+              for g in read(f).get('games',[]):
+                  for r in g['rows']:
+                      if r.get('market')=='three_pointers_made':archive[(str(g['game_id']),str(r['player_id']))]=r
           rows=[];missing=collections.Counter()
           for g in cards:
               for i,r in enumerate(g['rows']):
@@ -40,7 +45,11 @@ jobs:
                   b=box.get((g['id'],r['id']))
                   if b is None:missing['missing_box']+=1;continue
                   if not r['played'] or b['min']<=0 or b['tpm']!=r['actual']:missing['grade_disagreement_or_dnp']+=1;continue
-                  pred=r['three_attempts'];mins=r['minutes']
+                  ar=archive.get((g['id'],r['id']),{})
+                  mins=finite(ar.get('conditional_minutes_mean'),r['minutes'])
+                  rate=finite((ar.get('archetype') or {}).get('opportunity_features',{}).get('three_attempts_per36'))
+                  pred=r['three_attempts'];basis='archived_attempt_mean'
+                  if not math.isfinite(pred) or pred<=0:pred=rate*mins/36;basis='prior_box_rate_times_conditional_minutes_proxy'
                   if not math.isfinite(pred) or pred<=0 or not math.isfinite(mins) or mins<=0:missing['missing_forecast']+=1;continue
                   conv=min(1,max(0,r['mean']/pred))
                   # Counterfactual actual attempt count only; not a deployable forecast.
@@ -48,16 +57,17 @@ jobs:
                   # Poisson thinning reference with same forecast mean (not a fitted challenger).
                   from scipy.stats import poisson
                   ref=float(poisson.sf(r['k']-1,r['mean']))
-                  rows.append({'game':g['id'],'day':g['day'],'rank':i+1,'player':r['player'],'id':r['id'],'k':r['k'],'p':r['p'],'y':r['y'],'actual':r['actual'],'mean':r['mean'],'pred_attempts':pred,'actual_attempts':b['tpa'],'pred_minutes':mins,'actual_minutes':b['min'],'pred_conversion_proxy':conv,'actual_conversion':b['tpm']/b['tpa'] if b['tpa'] else None,'actual_attempt_oracle':oracle,'poisson_reference':ref,'attempt_shortfall':b['tpa']<pred-1,'minutes_shortfall':b['min']<mins-6,'rate_shortfall':b['tpa']/b['min']<.8*pred/mins,'causes':r['causes']})
+                  rows.append({'game':g['id'],'day':g['day'],'rank':i+1,'player':r['player'],'id':r['id'],'k':r['k'],'p':r['p'],'y':r['y'],'actual':r['actual'],'mean':r['mean'],'pred_attempts':pred,'attempt_basis':basis,'actual_attempts':b['tpa'],'pred_minutes':mins,'actual_minutes':b['min'],'pred_conversion_proxy':conv,'actual_conversion':b['tpm']/b['tpa'] if b['tpa'] else None,'actual_attempt_oracle':oracle,'poisson_reference':ref,'attempt_shortfall':b['tpa']<pred-1,'minutes_shortfall':b['min']<mins-6,'rate_shortfall':b['tpa']/b['min']<.8*pred/mins,'causes':r['causes']})
           def metrics(rr):
               if not rr:return {'n':0}
               n=len(rr)
-              return {'n':n,'hits':sum(r['y'] for r in rr),'hit_rate':statistics.mean(r['y'] for r in rr),'mean_p':statistics.mean(r['p'] for r in rr),'gap':statistics.mean(r['p']-r['y'] for r in rr),'brier':statistics.mean((r['p']-r['y'])**2 for r in rr),'mean_prediction':statistics.mean(r['mean'] for r in rr),'mean_actual':statistics.mean(r['actual'] for r in rr),'attempt_bias':statistics.mean(r['pred_attempts']-r['actual_attempts'] for r in rr),'minute_bias':statistics.mean(r['pred_minutes']-r['actual_minutes'] for r in rr),'attempt_shortfall':sum(r['attempt_shortfall'] for r in rr),'minute_shortfall':sum(r['minutes_shortfall'] for r in rr),'rate_shortfall':sum(r['rate_shortfall'] for r in rr),'actual_attempt_oracle_brier':statistics.mean((r['actual_attempt_oracle']-r['y'])**2 for r in rr),'poisson_reference_brier':statistics.mean((r['poisson_reference']-r['y'])**2 for r in rr),'poisson_reference_mean_p':statistics.mean(r['poisson_reference'] for r in rr),'attempt_weighted_conversion_pred':sum(r['pred_conversion_proxy']*r['actual_attempts'] for r in rr)/max(1,sum(r['actual_attempts'] for r in rr)),'attempt_weighted_conversion_actual':sum(r['actual'] for r in rr)/max(1,sum(r['actual_attempts'] for r in rr))}
+              return {'n':n,'attempt_basis':dict(collections.Counter(r['attempt_basis'] for r in rr)),'hits':sum(r['y'] for r in rr),'hit_rate':statistics.mean(r['y'] for r in rr),'mean_p':statistics.mean(r['p'] for r in rr),'gap':statistics.mean(r['p']-r['y'] for r in rr),'brier':statistics.mean((r['p']-r['y'])**2 for r in rr),'mean_prediction':statistics.mean(r['mean'] for r in rr),'mean_actual':statistics.mean(r['actual'] for r in rr),'attempt_bias':statistics.mean(r['pred_attempts']-r['actual_attempts'] for r in rr),'minute_bias':statistics.mean(r['pred_minutes']-r['actual_minutes'] for r in rr),'attempt_shortfall':sum(r['attempt_shortfall'] for r in rr),'minute_shortfall':sum(r['minutes_shortfall'] for r in rr),'rate_shortfall':sum(r['rate_shortfall'] for r in rr),'actual_attempt_oracle_brier':statistics.mean((r['actual_attempt_oracle']-r['y'])**2 for r in rr),'poisson_reference_brier':statistics.mean((r['poisson_reference']-r['y'])**2 for r in rr),'poisson_reference_mean_p':statistics.mean(r['poisson_reference'] for r in rr),'attempt_weighted_conversion_pred':sum(r['pred_conversion_proxy']*r['actual_attempts'] for r in rr)/max(1,sum(r['actual_attempts'] for r in rr)),'attempt_weighted_conversion_actual':sum(r['actual'] for r in rr)/max(1,sum(r['actual_attempts'] for r in rr))}
           groups={'rank1': [r for r in rows if r['rank']==1],'rank2to4':[r for r in rows if 2<=r['rank']<=4],'rank5plus':[r for r in rows if r['rank']>=5]}
-          out={'schema':'NBA_RANK_ONE_SHOT_FORENSICS_V1','model_effect':'NONE','coverage':coverage,'cards':len(cards),'missing':dict(missing),'groups':{},'rank1_misses':[],'limitations':['Archive-based retrospective attribution, not causal decomposition','Predicted conversion is proxy mean makes / mean attempts, not latent shooting talent; attempt-weighted comparison conditions on actual attempts','Actual-attempt oracle uses future observations and is not deployable','Poisson reference uses unchanged forecast mean; no target adjustments or fitted calibration','Rank groups differ in player and target composition; stratify target before interpreting','Only exact raw box matches admitted']}
+          out={'schema':'NBA_RANK_ONE_SHOT_FORENSICS_V2','model_effect':'NONE','coverage':coverage,'cards':len(cards),'missing':dict(missing),'groups':{},'rank1_misses':[],'limitations':['Archive-based retrospective attribution, not causal decomposition','Attempt projection unavailable in original archive; prior box 3PA/36 times archived conditional minutes is a proxy, not actual simulated attempt mean. Conversion proxy divides model mean makes by proxy attempts; not latent talent. Attempt-weighted comparison conditions on actual attempts','Actual-attempt oracle uses future observations and is not deployable','Poisson reference uses unchanged forecast mean; no target adjustments or fitted calibration','Rank groups differ in player and target composition; stratify target before interpreting','Only exact raw box matches admitted']}
           for name,rr in groups.items():
               out['groups'][name]={'all':metrics(rr),'targets':{str(k):metrics([r for r in rr if r['k']==k]) for k in sorted({r['k'] for r in rr})},'hits':metrics([r for r in rr if r['y']]),'misses':metrics([r for r in rr if not r['y']]),'p70plus':metrics([r for r in rr if r['p']>=.7])}
           out['rank1_misses']=[r for r in groups['rank1'] if not r['y']]
+          if not rows:raise ValueError('no matched forecast evidence')
           Path('/tmp/rank-one-forensics.json').write_text(json.dumps(out,indent=2,allow_nan=False))
           print('RANK_ONE '+json.dumps({k:v for k,v in out.items() if k!='rank1_misses'}),flush=True)
           PY
