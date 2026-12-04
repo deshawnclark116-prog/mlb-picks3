@@ -1,0 +1,2964 @@
+{
+  "schema": "NBA_FROZEN_DISPERSION_PAIRED_V1",
+  "model_effect": "NONE",
+  "games": 80,
+  "dates": 23,
+  "alpha": [
+    0.3093130293755242,
+    0.1022069477821951,
+    0.06560410620332381
+  ],
+  "metrics": {
+    "hit_rate_delta": {
+      "point": 0.009375,
+      "day_block_95pct_ci": [
+        -0.02445785379369139,
+        0.042105263157894736
+      ]
+    },
+    "rank1_hit_rate_delta": {
+      "point": 0.0625,
+      "day_block_95pct_ci": [
+        -0.047619047619047616,
+        0.1744186046511628
+      ]
+    },
+    "same_old_card_brier_reduction": {
+      "point": 0.0008505108762506179,
+      "day_block_95pct_ci": [
+        -0.0045712257995979295,
+        0.006116982156474237
+      ]
+    },
+    "perfect_card_rate_delta": {
+      "point": 0.0,
+      "day_block_95pct_ci": [
+        -0.07142857142857142,
+        0.06944444444444445
+      ]
+    },
+    "three_plus_rate_delta": {
+      "point": 0.0375,
+      "day_block_95pct_ci": [
+        -0.05263157894736842,
+        0.12
+      ]
+    }
+  },
+  "changed_cards": 55,
+  "added_hits": 45,
+  "removed_hits": 42,
+  "details": [
+    {
+      "game": "401909939",
+      "day": "2026-11-07",
+      "old_hits": 3,
+      "new_hits": 1,
+      "old_rank1": {
+        "player": "Jalen Johnson",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7365,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Jalen Johnson",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.6946942089555735,
+        "y": 0
+      },
+      "removed": [
+        {
+          "player": "Julius Randle",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6689,
+          "q": 0.635208672528572,
+          "y": 1
+        },
+        {
+          "player": "Nolan Traore",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6635,
+          "q": 0.6348890896077094,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Michael Porter Jr.",
+          "market": "assists",
+          "k": 2,
+          "p": 0.6502,
+          "q": 0.6502,
+          "y": 0
+        },
+        {
+          "player": "Danny Wolf",
+          "market": "assists",
+          "k": 2,
+          "p": 0.6442,
+          "q": 0.6442,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "game": "401909950",
+      "day": "2026-11-08",
+      "old_hits": 2,
+      "new_hits": 2,
+      "old_rank1": {
+        "player": "Derrick Jones Jr.",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.6882,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Trey Murphy III",
+        "market": "three_pointers_made",
+        "k": 2,
+        "q": 0.6639119818096803,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Dejounte Murray",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6483,
+          "q": 0.6185711673794498,
+          "y": 0
+        }
+      ],
+      "added": [
+        {
+          "player": "Rui Hachimura",
+          "market": "rebounds",
+          "k": 4,
+          "p": 0.6242,
+          "q": 0.6242,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "game": "401909951",
+      "day": "2026-11-08",
+      "old_hits": 4,
+      "new_hits": 4,
+      "old_rank1": {
+        "player": "Bam Adebayo",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7607,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Bam Adebayo",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7697833758220038,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Pelle Larsson",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6067,
+          "q": 0.5795688041420511,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Klay Thompson",
+          "market": "three_pointers_made",
+          "k": 3,
+          "p": 0.585,
+          "q": 0.6100478347071909,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401909952",
+      "day": "2026-11-09",
+      "old_hits": 3,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Aaron Wiggins",
+        "market": "three_pointers_made",
+        "k": 2,
+        "p": 0.7728,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Onyeka Okongwu",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7534560514243599,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Aaron Wiggins",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.7728,
+          "q": 0.6751445445512206,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Aaron Wiggins",
+          "market": "assists",
+          "k": 2,
+          "p": 0.7194,
+          "q": 0.7194,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401909953",
+      "day": "2026-11-09",
+      "old_hits": 3,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Coby White",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.826,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Coby White",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7074176326483934,
+        "y": 0
+      },
+      "removed": [
+        {
+          "player": "Peyton Watson",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6734,
+          "q": 0.6168729281970029,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Evan Mobley",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6414,
+          "q": 0.6980823346383324,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401909954",
+      "day": "2026-11-09",
+      "old_hits": 4,
+      "new_hits": 4,
+      "old_rank1": {
+        "player": "Duncan Robinson",
+        "market": "assists",
+        "k": 2,
+        "p": 0.8844,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Duncan Robinson",
+        "market": "assists",
+        "k": 2,
+        "q": 0.8844,
+        "y": 1
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "game": "401909955",
+      "day": "2026-11-09",
+      "old_hits": 2,
+      "new_hits": 2,
+      "old_rank1": {
+        "player": "Ja'Kobe Walter",
+        "market": "assists",
+        "k": 2,
+        "p": 0.6891,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Ja'Kobe Walter",
+        "market": "assists",
+        "k": 2,
+        "q": 0.6891,
+        "y": 0
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "game": "401909957",
+      "day": "2026-11-09",
+      "old_hits": 2,
+      "new_hits": 2,
+      "old_rank1": {
+        "player": "Christian Braun",
+        "market": "rebounds",
+        "k": 3,
+        "p": 0.7201,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Christian Braun",
+        "market": "rebounds",
+        "k": 3,
+        "q": 0.7201,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Aaron Gordon",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6524,
+          "q": 0.6035174971961698,
+          "y": 0
+        }
+      ],
+      "added": [
+        {
+          "player": "Christian Braun",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.645,
+          "q": 0.6550194281571545,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "game": "401909958",
+      "day": "2026-11-09",
+      "old_hits": 2,
+      "new_hits": 2,
+      "old_rank1": {
+        "player": "Dylan Harper",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7833,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Julian Champagnie",
+        "market": "three_pointers_made",
+        "k": 2,
+        "q": 0.6677998811665982,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Devin Booker",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.726,
+          "q": 0.5939950587393029,
+          "y": 1
+        },
+        {
+          "player": "Devin Booker",
+          "market": "assists",
+          "k": 5,
+          "p": 0.643,
+          "q": 0.643,
+          "y": 0
+        }
+      ],
+      "added": [
+        {
+          "player": "Julian Champagnie",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.6244,
+          "q": 0.6677998811665982,
+          "y": 1
+        },
+        {
+          "player": "Jalen Green",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.5396,
+          "q": 0.6568925836347393,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "game": "401909959",
+      "day": "2026-11-09",
+      "old_hits": 3,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Saddiq Bey",
+        "market": "three_pointers_made",
+        "k": 2,
+        "p": 0.7143,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Saddiq Bey",
+        "market": "three_pointers_made",
+        "k": 2,
+        "q": 0.6677805487940297,
+        "y": 0
+      },
+      "removed": [
+        {
+          "player": "Saddiq Bey",
+          "market": "assists",
+          "k": 2,
+          "p": 0.6421,
+          "q": 0.6421,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Herbert Jones",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6096,
+          "q": 0.6522844266159927,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401909960",
+      "day": "2026-11-10",
+      "old_hits": 2,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Jalen Brunson",
+        "market": "three_pointers_made",
+        "k": 2,
+        "p": 0.6497,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Jalen Brunson",
+        "market": "three_pointers_made",
+        "k": 2,
+        "q": 0.6572229367963713,
+        "y": 0
+      },
+      "removed": [
+        {
+          "player": "Mikal Bridges",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6273,
+          "q": 0.5865155203151546,
+          "y": 0
+        }
+      ],
+      "added": [
+        {
+          "player": "OG Anunoby",
+          "market": "assists",
+          "k": 2,
+          "p": 0.5986,
+          "q": 0.5986,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401909964",
+      "day": "2026-11-10",
+      "old_hits": 4,
+      "new_hits": 4,
+      "old_rank1": {
+        "player": "Jamal Cain",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7399,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Jamal Cain",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.754940237084334,
+        "y": 1
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "game": "401909967",
+      "day": "2026-11-11",
+      "old_hits": 2,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Karl-Anthony Towns",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.8271,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Karl-Anthony Towns",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7684182453751541,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Mikal Bridges",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6265,
+          "q": 0.5814233926323741,
+          "y": 0
+        }
+      ],
+      "added": [
+        {
+          "player": "OG Anunoby",
+          "market": "assists",
+          "k": 2,
+          "p": 0.5916,
+          "q": 0.5916,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401909969",
+      "day": "2026-11-11",
+      "old_hits": 4,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Josh Giddey",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7839,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Jalen Smith",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7034175467789426,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Dylan Harper",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6979,
+          "q": 0.6249350788232201,
+          "y": 1
+        },
+        {
+          "player": "De'Aaron Fox",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6591,
+          "q": 0.6500254846096957,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Dylan Harper",
+          "market": "rebounds",
+          "k": 5,
+          "p": 0.6583,
+          "q": 0.6583,
+          "y": 1
+        },
+        {
+          "player": "Victor Wembanyama",
+          "market": "assists",
+          "k": 3,
+          "p": 0.6576,
+          "q": 0.6576,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "game": "401909970",
+      "day": "2026-11-11",
+      "old_hits": 4,
+      "new_hits": 4,
+      "old_rank1": {
+        "player": "Aaron Gordon",
+        "market": "assists",
+        "k": 2,
+        "p": 0.686,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Aaron Gordon",
+        "market": "assists",
+        "k": 2,
+        "q": 0.686,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Cameron Johnson",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.683,
+          "q": 0.6243808431642682,
+          "y": 1
+        },
+        {
+          "player": "Nikola Jokic",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.637,
+          "q": 0.5742008908494881,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Jamal Murray",
+          "market": "three_pointers_made",
+          "k": 3,
+          "p": 0.6351,
+          "q": 0.6619127649565256,
+          "y": 1
+        },
+        {
+          "player": "Christian Braun",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6015,
+          "q": 0.6418878577884445,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401909971",
+      "day": "2026-11-11",
+      "old_hits": 3,
+      "new_hits": 2,
+      "old_rank1": {
+        "player": "Matisse Thybulle",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7729,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Matisse Thybulle",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7633558923207852,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Luka Doncic",
+          "market": "three_pointers_made",
+          "k": 5,
+          "p": 0.6274,
+          "q": 0.5622622558198445,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Jake LaRavia",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.513,
+          "q": 0.5919586259364276,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "game": "401909972",
+      "day": "2026-11-11",
+      "old_hits": 2,
+      "new_hits": 2,
+      "old_rank1": {
+        "player": "Jeremiah Fears",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7072,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Karlo Matkovic",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7521331763940713,
+        "y": 0
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "game": "401909973",
+      "day": "2026-11-11",
+      "old_hits": 4,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Anthony Black",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.686,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Anthony Black",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7693490866335384,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Darryn Peterson",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.6495,
+          "q": 0.5905812196942539,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Wendell Carter Jr.",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.5391,
+          "q": 0.6075874341091116,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "game": "401909974",
+      "day": "2026-11-11",
+      "old_hits": 1,
+      "new_hits": 2,
+      "old_rank1": {
+        "player": "Al Horford",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7534,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Al Horford",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7074176326483934,
+        "y": 0
+      },
+      "removed": [
+        {
+          "player": "Stephen Curry",
+          "market": "three_pointers_made",
+          "k": 4,
+          "p": 0.6599,
+          "q": 0.6148416350968267,
+          "y": 0
+        }
+      ],
+      "added": [
+        {
+          "player": "Yaxel Lendeborg",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.58,
+          "q": 0.67603274350113,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401909976",
+      "day": "2026-11-12",
+      "old_hits": 2,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Tyrese Maxey",
+        "market": "three_pointers_made",
+        "k": 2,
+        "p": 0.7475,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "RJ Barrett",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7603051239606491,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Tyrese Maxey",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.7475,
+          "q": 0.6629724570421117,
+          "y": 0
+        }
+      ],
+      "added": [
+        {
+          "player": "Immanuel Quickley",
+          "market": "assists",
+          "k": 5,
+          "p": 0.6947,
+          "q": 0.6947,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401909977",
+      "day": "2026-11-12",
+      "old_hits": 2,
+      "new_hits": 2,
+      "old_rank1": {
+        "player": "Duncan Robinson",
+        "market": "assists",
+        "k": 2,
+        "p": 0.8719,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Duncan Robinson",
+        "market": "assists",
+        "k": 2,
+        "q": 0.8719,
+        "y": 0
+      },
+      "removed": [
+        {
+          "player": "Daniss Jenkins",
+          "market": "rebounds",
+          "k": 4,
+          "p": 0.5235,
+          "q": 0.5235,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Daniss Jenkins",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.497,
+          "q": 0.5272215290062887,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401909978",
+      "day": "2026-11-12",
+      "old_hits": 3,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Jaden McDaniels",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7955,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Jaden McDaniels",
+        "market": "assists",
+        "k": 3,
+        "q": 0.7674,
+        "y": 1
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "game": "401909297",
+      "day": "2026-11-13",
+      "old_hits": 4,
+      "new_hits": 4,
+      "old_rank1": {
+        "player": "Anthony Black",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7306,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Anthony Black",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7026048513570015,
+        "y": 1
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "game": "401909298",
+      "day": "2026-11-13",
+      "old_hits": 3,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Peyton Watson",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.747,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Donovan Mitchell",
+        "market": "three_pointers_made",
+        "k": 2,
+        "q": 0.6930904841661583,
+        "y": 1
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "game": "401909299",
+      "day": "2026-11-13",
+      "old_hits": 3,
+      "new_hits": 2,
+      "old_rank1": {
+        "player": "Josh Giddey",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7938,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Onyeka Okongwu",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7643295176220132,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Josh Giddey",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.7938,
+          "q": 0.6574323192657777,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Jalen Johnson",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.654,
+          "q": 0.6823018172400321,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "game": "401909300",
+      "day": "2026-11-13",
+      "old_hits": 2,
+      "new_hits": 2,
+      "old_rank1": {
+        "player": "Jeremiah Fears",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.741,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Jeremiah Fears",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7031131283098879,
+        "y": 0
+      },
+      "removed": [
+        {
+          "player": "Herbert Jones",
+          "market": "rebounds",
+          "k": 3,
+          "p": 0.6441,
+          "q": 0.6441,
+          "y": 0
+        }
+      ],
+      "added": [
+        {
+          "player": "Jordan Poole",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.58,
+          "q": 0.6514210366848369,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "game": "401909301",
+      "day": "2026-11-13",
+      "old_hits": 2,
+      "new_hits": 2,
+      "old_rank1": {
+        "player": "Darryn Peterson",
+        "market": "assists",
+        "k": 4,
+        "p": 0.7421,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Darryn Peterson",
+        "market": "assists",
+        "k": 4,
+        "q": 0.7421,
+        "y": 0
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "game": "401909980",
+      "day": "2026-11-14",
+      "old_hits": 2,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Jeremiah Fears",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.738,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Saddiq Bey",
+        "market": "rebounds",
+        "k": 3,
+        "q": 0.6981,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Cameron Johnson",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.7122,
+          "q": 0.6606916157877012,
+          "y": 0
+        }
+      ],
+      "added": [
+        {
+          "player": "Jamal Murray",
+          "market": "rebounds",
+          "k": 4,
+          "p": 0.6718,
+          "q": 0.6718,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401909982",
+      "day": "2026-11-14",
+      "old_hits": 3,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Klay Thompson",
+        "market": "assists",
+        "k": 2,
+        "p": 0.7027,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Klay Thompson",
+        "market": "assists",
+        "k": 2,
+        "q": 0.7027,
+        "y": 1
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "game": "401909984",
+      "day": "2026-11-14",
+      "old_hits": 2,
+      "new_hits": 2,
+      "old_rank1": {
+        "player": "Jaden McDaniels",
+        "market": "assists",
+        "k": 3,
+        "p": 0.747,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Jonathan Kuminga",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7598096665243976,
+        "y": 0
+      },
+      "removed": [
+        {
+          "player": "Ayo Dosunmu",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.6118,
+          "q": 0.5917532356192995,
+          "y": 0
+        }
+      ],
+      "added": [
+        {
+          "player": "Jonathan Kuminga",
+          "market": "rebounds",
+          "k": 5,
+          "p": 0.5958,
+          "q": 0.5958,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "game": "401909988",
+      "day": "2026-11-15",
+      "old_hits": 3,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Dylan Harper",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7431,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Dylan Harper",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.643106123807401,
+        "y": 1
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "game": "401909992",
+      "day": "2026-11-15",
+      "old_hits": 2,
+      "new_hits": 1,
+      "old_rank1": {
+        "player": "CJ McCollum",
+        "market": "three_pointers_made",
+        "k": 2,
+        "p": 0.6594,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Jalen Johnson",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.6572852292754597,
+        "y": 0
+      },
+      "removed": [
+        {
+          "player": "Onyeka Okongwu",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.6171,
+          "q": 0.48392715936757896,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Jalen Johnson",
+          "market": "assists",
+          "k": 7,
+          "p": 0.563,
+          "q": 0.563,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "game": "401910015",
+      "day": "2026-11-18",
+      "old_hits": 3,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Nikola Jokic",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7319,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Christian Braun",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.680809935195134,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Nikola Jokic",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.7319,
+          "q": 0.6105314593953198,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Aaron Gordon",
+          "market": "rebounds",
+          "k": 4,
+          "p": 0.6482,
+          "q": 0.6482,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401910017",
+      "day": "2026-11-18",
+      "old_hits": 2,
+      "new_hits": 2,
+      "old_rank1": {
+        "player": "Luka Doncic",
+        "market": "three_pointers_made",
+        "k": 5,
+        "p": 0.6686,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Quentin Grimes",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.6917045196724843,
+        "y": 1
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "game": "401910018",
+      "day": "2026-11-18",
+      "old_hits": 4,
+      "new_hits": 4,
+      "old_rank1": {
+        "player": "Miles Bridges",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7154,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Miles Bridges",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7571480094205519,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Devin Booker",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.6366,
+          "q": 0.5608162414177756,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Jalen Green",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6166,
+          "q": 0.632292250478445,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401910019",
+      "day": "2026-11-19",
+      "old_hits": 2,
+      "new_hits": 2,
+      "old_rank1": {
+        "player": "Yaxel Lendeborg",
+        "market": "rebounds",
+        "k": 7,
+        "p": 0.6958,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Yaxel Lendeborg",
+        "market": "rebounds",
+        "k": 7,
+        "q": 0.6958,
+        "y": 1
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "game": "401910021",
+      "day": "2026-11-19",
+      "old_hits": 3,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Jaden McDaniels",
+        "market": "assists",
+        "k": 3,
+        "p": 0.8211,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Jaden McDaniels",
+        "market": "assists",
+        "k": 3,
+        "q": 0.8211,
+        "y": 0
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "game": "401909310",
+      "day": "2026-11-20",
+      "old_hits": 4,
+      "new_hits": 4,
+      "old_rank1": {
+        "player": "Zion Williamson",
+        "market": "assists",
+        "k": 2,
+        "p": 0.8592,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Zion Williamson",
+        "market": "assists",
+        "k": 2,
+        "q": 0.8592,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Jeremiah Fears",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.7513,
+          "q": 0.6677614299068221,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Jared McCain",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.6029,
+          "q": 0.6909792912774506,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401910025",
+      "day": "2026-11-21",
+      "old_hits": 4,
+      "new_hits": 4,
+      "old_rank1": {
+        "player": "Darius Garland",
+        "market": "three_pointers_made",
+        "k": 2,
+        "p": 0.7721,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Darius Garland",
+        "market": "three_pointers_made",
+        "k": 2,
+        "q": 0.7040037249512116,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Max Strus",
+          "market": "assists",
+          "k": 3,
+          "p": 0.6145,
+          "q": 0.6145,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Derrick Jones Jr.",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6137,
+          "q": 0.6924502166698865,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401910026",
+      "day": "2026-11-21",
+      "old_hits": 3,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Jaden McDaniels",
+        "market": "assists",
+        "k": 3,
+        "p": 0.7874,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Jaden McDaniels",
+        "market": "assists",
+        "k": 3,
+        "q": 0.7874,
+        "y": 1
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "game": "401910027",
+      "day": "2026-11-21",
+      "old_hits": 3,
+      "new_hits": 2,
+      "old_rank1": {
+        "player": "Jeremiah Fears",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7467,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Saddiq Bey",
+        "market": "rebounds",
+        "k": 5,
+        "q": 0.7243,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Herbert Jones",
+          "market": "assists",
+          "k": 2,
+          "p": 0.6274,
+          "q": 0.6274,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Herbert Jones",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6162,
+          "q": 0.6827896910859297,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "game": "401910031",
+      "day": "2026-11-22",
+      "old_hits": 2,
+      "new_hits": 2,
+      "old_rank1": {
+        "player": "Franz Wagner",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.6881,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Franz Wagner",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.6750927219674688,
+        "y": 0
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "game": "401910032",
+      "day": "2026-11-22",
+      "old_hits": 4,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Nikola Jokic",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7731,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Christian Braun",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7010731449635086,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Nikola Jokic",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.7731,
+          "q": 0.6690061003444908,
+          "y": 1
+        },
+        {
+          "player": "Josh Giddey",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.7559,
+          "q": 0.6270253816364592,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Cameron Johnson",
+          "market": "rebounds",
+          "k": 3,
+          "p": 0.6976,
+          "q": 0.6976,
+          "y": 0
+        },
+        {
+          "player": "Buddy Hield",
+          "market": "assists",
+          "k": 2,
+          "p": 0.6975,
+          "q": 0.6975,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401910033",
+      "day": "2026-11-22",
+      "old_hits": 2,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Ace Bailey",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7987,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Ace Bailey",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.669357253430241,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Darryn Peterson",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.6532,
+          "q": 0.5555950653268212,
+          "y": 0
+        }
+      ],
+      "added": [
+        {
+          "player": "Keyonte George",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.5597,
+          "q": 0.5988604279907451,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401910034",
+      "day": "2026-11-22",
+      "old_hits": 2,
+      "new_hits": 2,
+      "old_rank1": {
+        "player": "Kelly Oubre Jr.",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7397,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Pascal Siakam",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7675231161241033,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Aaron Nesmith",
+          "market": "assists",
+          "k": 2,
+          "p": 0.5995,
+          "q": 0.5995,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Andrew Nembhard",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.5937,
+          "q": 0.6048793170637817,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401910035",
+      "day": "2026-11-22",
+      "old_hits": 4,
+      "new_hits": 4,
+      "old_rank1": {
+        "player": "Brandin Podziemski",
+        "market": "three_pointers_made",
+        "k": 2,
+        "p": 0.7175,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Yaxel Lendeborg",
+        "market": "rebounds",
+        "k": 7,
+        "q": 0.6628,
+        "y": 1
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "game": "401910044",
+      "day": "2026-11-23",
+      "old_hits": 1,
+      "new_hits": 1,
+      "old_rank1": {
+        "player": "Jake LaRavia",
+        "market": "assists",
+        "k": 2,
+        "p": 0.6972,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Jake LaRavia",
+        "market": "assists",
+        "k": 2,
+        "q": 0.6972,
+        "y": 0
+      },
+      "removed": [
+        {
+          "player": "Walker Kessler",
+          "market": "assists",
+          "k": 2,
+          "p": 0.6118,
+          "q": 0.6118,
+          "y": 0
+        }
+      ],
+      "added": [
+        {
+          "player": "Quentin Grimes",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.5146,
+          "q": 0.6467784797196772,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "game": "401910045",
+      "day": "2026-11-23",
+      "old_hits": 4,
+      "new_hits": 4,
+      "old_rank1": {
+        "player": "Devin Vassell",
+        "market": "rebounds",
+        "k": 4,
+        "p": 0.6655,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Stephon Castle",
+        "market": "three_pointers_made",
+        "k": 2,
+        "q": 0.6664246118556311,
+        "y": 1
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "game": "401909324",
+      "day": "2026-11-25",
+      "old_hits": 3,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Brandin Podziemski",
+        "market": "three_pointers_made",
+        "k": 2,
+        "p": 0.7449,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "De'Anthony Melton",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7535623939437833,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "De'Anthony Melton",
+          "market": "assists",
+          "k": 3,
+          "p": 0.6385,
+          "q": 0.6385,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "De'Anthony Melton",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6177,
+          "q": 0.7535623939437833,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401909325",
+      "day": "2026-11-25",
+      "old_hits": 2,
+      "new_hits": 2,
+      "old_rank1": {
+        "player": "Victor Wembanyama",
+        "market": "three_pointers_made",
+        "k": 2,
+        "p": 0.6739,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Victor Wembanyama",
+        "market": "three_pointers_made",
+        "k": 2,
+        "q": 0.6539619090312827,
+        "y": 1
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "game": "401909326",
+      "day": "2026-11-27",
+      "old_hits": 3,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Pelle Larsson",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7613,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Pelle Larsson",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.6648490780458687,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Davion Mitchell",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.6699,
+          "q": 0.6423474117147943,
+          "y": 0
+        }
+      ],
+      "added": [
+        {
+          "player": "Klay Thompson",
+          "market": "three_pointers_made",
+          "k": 3,
+          "p": 0.6502,
+          "q": 0.6600940284821545,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "game": "401909332",
+      "day": "2026-11-27",
+      "old_hits": 3,
+      "new_hits": 2,
+      "old_rank1": {
+        "player": "Miles Bridges",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7367,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Jalen Green",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7547711173694057,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Devin Booker",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.6742,
+          "q": 0.5810721952108947,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Devin Booker",
+          "market": "assists",
+          "k": 6,
+          "p": 0.5979,
+          "q": 0.5979,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "game": "401909334",
+      "day": "2026-11-27",
+      "old_hits": 4,
+      "new_hits": 4,
+      "old_rank1": {
+        "player": "Nikola Jokic",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7956,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Christian Braun",
+        "market": "assists",
+        "k": 2,
+        "q": 0.7145,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Nikola Jokic",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.7956,
+          "q": 0.6421475200663131,
+          "y": 1
+        },
+        {
+          "player": "Cameron Johnson",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.6744,
+          "q": 0.6133639129838983,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Aaron Gordon",
+          "market": "assists",
+          "k": 2,
+          "p": 0.6693,
+          "q": 0.6693,
+          "y": 1
+        },
+        {
+          "player": "Nikola Jokic",
+          "market": "assists",
+          "k": 8,
+          "p": 0.6638,
+          "q": 0.6638,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401909335",
+      "day": "2026-11-27",
+      "old_hits": 2,
+      "new_hits": 2,
+      "old_rank1": {
+        "player": "Darius Garland",
+        "market": "three_pointers_made",
+        "k": 2,
+        "p": 0.8121,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Brandon Ingram",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7011960623291039,
+        "y": 0
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "game": "401909336",
+      "day": "2026-11-27",
+      "old_hits": 4,
+      "new_hits": 4,
+      "old_rank1": {
+        "player": "Brandin Podziemski",
+        "market": "three_pointers_made",
+        "k": 2,
+        "p": 0.767,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Yaxel Lendeborg",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7563305598324425,
+        "y": 1
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "game": "401910048",
+      "day": "2026-11-28",
+      "old_hits": 2,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Kelly Oubre Jr.",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7064,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Aaron Nesmith",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7669042436488112,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Pascal Siakam",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.6702,
+          "q": 0.5321466126747342,
+          "y": 0
+        },
+        {
+          "player": "Matas Buzelis",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.6676,
+          "q": 0.6489644296933669,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Aaron Nesmith",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.5736,
+          "q": 0.7669042436488112,
+          "y": 1
+        },
+        {
+          "player": "Kelly Oubre Jr.",
+          "market": "rebounds",
+          "k": 4,
+          "p": 0.6565,
+          "q": 0.6565,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401910050",
+      "day": "2026-11-28",
+      "old_hits": 3,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "VJ Edgecombe",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.8176,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "VJ Edgecombe",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7719998248675279,
+        "y": 1
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "game": "401910059",
+      "day": "2026-11-29",
+      "old_hits": 3,
+      "new_hits": 4,
+      "old_rank1": {
+        "player": "Darius Garland",
+        "market": "three_pointers_made",
+        "k": 2,
+        "p": 0.8083,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Yaxel Lendeborg",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7051549872971796,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Darius Garland",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.8083,
+          "q": 0.6615388060443578,
+          "y": 0
+        }
+      ],
+      "added": [
+        {
+          "player": "Brandon Ingram",
+          "market": "assists",
+          "k": 3,
+          "p": 0.6728,
+          "q": 0.6728,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401910064",
+      "day": "2026-11-30",
+      "old_hits": 4,
+      "new_hits": 4,
+      "old_rank1": {
+        "player": "Matisse Thybulle",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.736,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Matisse Thybulle",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.6845115168876785,
+        "y": 1
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "game": "401910068",
+      "day": "2026-12-01",
+      "old_hits": 4,
+      "new_hits": 4,
+      "old_rank1": {
+        "player": "Sam Merrill",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.8497,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Sam Merrill",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7622756724520732,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Pascal Siakam",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.7202,
+          "q": 0.6749555095171277,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Jaylon Tyson",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6446,
+          "q": 0.7002108607440912,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401910069",
+      "day": "2026-12-01",
+      "old_hits": 3,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "VJ Edgecombe",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.8377,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "LeBron James",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7551936746849227,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Tyrese Maxey",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.6714,
+          "q": 0.5981686131736278,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "LeBron James",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6631,
+          "q": 0.7551936746849227,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401910070",
+      "day": "2026-12-01",
+      "old_hits": 2,
+      "new_hits": 2,
+      "old_rank1": {
+        "player": "Pelle Larsson",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.8346,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Aaron Wiggins",
+        "market": "assists",
+        "k": 2,
+        "q": 0.7192,
+        "y": 0
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "game": "401910071",
+      "day": "2026-12-01",
+      "old_hits": 3,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Matas Buzelis",
+        "market": "rebounds",
+        "k": 5,
+        "p": 0.6808,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Matas Buzelis",
+        "market": "rebounds",
+        "k": 5,
+        "q": 0.6808,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Matas Buzelis",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.6676,
+          "q": 0.6154976719364782,
+          "y": 1
+        },
+        {
+          "player": "Josh Giddey",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6458,
+          "q": 0.5836474168509886,
+          "y": 0
+        }
+      ],
+      "added": [
+        {
+          "player": "Isaac Okoro",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.5887,
+          "q": 0.6402724175038692,
+          "y": 0
+        },
+        {
+          "player": "Jalen Smith",
+          "market": "assists",
+          "k": 2,
+          "p": 0.6205,
+          "q": 0.6205,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401910072",
+      "day": "2026-12-01",
+      "old_hits": 1,
+      "new_hits": 1,
+      "old_rank1": {
+        "player": "Allen Graves",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7235,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Amen Thompson",
+        "market": "assists",
+        "k": 3,
+        "q": 0.6801,
+        "y": 0
+      },
+      "removed": [
+        {
+          "player": "Alperen Sengun",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6886,
+          "q": 0.5813915080286866,
+          "y": 0
+        }
+      ],
+      "added": [
+        {
+          "player": "Amen Thompson",
+          "market": "rebounds",
+          "k": 6,
+          "p": 0.6614,
+          "q": 0.6614,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "game": "401910073",
+      "day": "2026-12-01",
+      "old_hits": 4,
+      "new_hits": 4,
+      "old_rank1": {
+        "player": "Miles Bridges",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7717,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Dillon Brooks",
+        "market": "rebounds",
+        "k": 3,
+        "q": 0.7275,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Darius Garland",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.7378,
+          "q": 0.6350225118998633,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Brandon Ingram",
+          "market": "assists",
+          "k": 3,
+          "p": 0.7038,
+          "q": 0.7038,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401910075",
+      "day": "2026-12-01",
+      "old_hits": 3,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Yaxel Lendeborg",
+        "market": "rebounds",
+        "k": 7,
+        "p": 0.7187,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Yaxel Lendeborg",
+        "market": "rebounds",
+        "k": 7,
+        "q": 0.7187,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Brandin Podziemski",
+          "market": "three_pointers_made",
+          "k": 3,
+          "p": 0.6372,
+          "q": 0.5171220018383085,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Brandin Podziemski",
+          "market": "assists",
+          "k": 3,
+          "p": 0.6068,
+          "q": 0.6068,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401910074",
+      "day": "2026-12-01",
+      "old_hits": 3,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Jonathan Kuminga",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.764,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Jonathan Kuminga",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7627858886668647,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Ja Morant",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.7016,
+          "q": 0.6894962153161002,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Donovan Clingan",
+          "market": "assists",
+          "k": 2,
+          "p": 0.7006,
+          "q": 0.7006,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401910076",
+      "day": "2026-12-02",
+      "old_hits": 1,
+      "new_hits": 1,
+      "old_rank1": {
+        "player": "Duncan Robinson",
+        "market": "assists",
+        "k": 2,
+        "p": 0.7153,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Duncan Robinson",
+        "market": "assists",
+        "k": 2,
+        "q": 0.7153,
+        "y": 0
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "game": "401910077",
+      "day": "2026-12-02",
+      "old_hits": 3,
+      "new_hits": 4,
+      "old_rank1": {
+        "player": "VJ Edgecombe",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.8421,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "VJ Edgecombe",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.6977707007203299,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Tyrese Maxey",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.6756,
+          "q": 0.6098734228788374,
+          "y": 0
+        }
+      ],
+      "added": [
+        {
+          "player": "Aaron Gordon",
+          "market": "assists",
+          "k": 2,
+          "p": 0.6601,
+          "q": 0.6601,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401910078",
+      "day": "2026-12-02",
+      "old_hits": 2,
+      "new_hits": 2,
+      "old_rank1": {
+        "player": "Naz Reid",
+        "market": "assists",
+        "k": 2,
+        "p": 0.7915,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Naz Reid",
+        "market": "assists",
+        "k": 2,
+        "q": 0.7915,
+        "y": 0
+      },
+      "removed": [
+        {
+          "player": "Naz Reid",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.7344,
+          "q": 0.6238162988863535,
+          "y": 0
+        },
+        {
+          "player": "Brandon Miller",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.707,
+          "q": 0.6695354028226237,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Grayson Allen",
+          "market": "assists",
+          "k": 3,
+          "p": 0.6995,
+          "q": 0.6995,
+          "y": 1
+        },
+        {
+          "player": "Neemias Queta",
+          "market": "assists",
+          "k": 2,
+          "p": 0.6928,
+          "q": 0.6928,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "game": "401910079",
+      "day": "2026-12-02",
+      "old_hits": 2,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Desmond Bane",
+        "market": "three_pointers_made",
+        "k": 3,
+        "p": 0.7249,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Daniel Gafford",
+        "market": "assists",
+        "k": 2,
+        "q": 0.652,
+        "y": 0
+      },
+      "removed": [
+        {
+          "player": "Zaccharie Risacher",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6502,
+          "q": 0.5510739123086248,
+          "y": 0
+        }
+      ],
+      "added": [
+        {
+          "player": "Wendell Carter Jr.",
+          "market": "rebounds",
+          "k": 8,
+          "p": 0.6299,
+          "q": 0.6299,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401910080",
+      "day": "2026-12-02",
+      "old_hits": 2,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Jaime Jaquez Jr.",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.845,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Kyle Kuzma",
+        "market": "assists",
+        "k": 2,
+        "q": 0.7065,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Kel'el Ware",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6787,
+          "q": 0.6190787116081262,
+          "y": 0
+        }
+      ],
+      "added": [
+        {
+          "player": "Ryan Rollins",
+          "market": "assists",
+          "k": 4,
+          "p": 0.6659,
+          "q": 0.6659,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401910081",
+      "day": "2026-12-02",
+      "old_hits": 3,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Matisse Thybulle",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7613,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Trey Murphy III",
+        "market": "rebounds",
+        "k": 5,
+        "q": 0.7149,
+        "y": 1
+      },
+      "removed": [],
+      "added": []
+    },
+    {
+      "game": "401910082",
+      "day": "2026-12-02",
+      "old_hits": 4,
+      "new_hits": 4,
+      "old_rank1": {
+        "player": "Julius Randle",
+        "market": "assists",
+        "k": 4,
+        "p": 0.7028,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Julius Randle",
+        "market": "assists",
+        "k": 4,
+        "q": 0.7028,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Michael Porter Jr.",
+          "market": "three_pointers_made",
+          "k": 3,
+          "p": 0.6682,
+          "q": 0.6035188930298667,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Ajay Mitchell",
+          "market": "assists",
+          "k": 4,
+          "p": 0.6398,
+          "q": 0.6398,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401910085",
+      "day": "2026-12-02",
+      "old_hits": 3,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Pascal Siakam",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7372,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Pascal Siakam",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.7623369624854547,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Andrew Nembhard",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.6253,
+          "q": 0.5906281582561101,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Aaron Nesmith",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.5552,
+          "q": 0.7566453233636107,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401910088",
+      "day": "2026-12-02",
+      "old_hits": 1,
+      "new_hits": 2,
+      "old_rank1": {
+        "player": "Allen Graves",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7248,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Allen Graves",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.6884816378274826,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Dylan Harper",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.6759,
+          "q": 0.6448591077826122,
+          "y": 0
+        }
+      ],
+      "added": [
+        {
+          "player": "Jakob Poeltl",
+          "market": "assists",
+          "k": 2,
+          "p": 0.6592,
+          "q": 0.6592,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401910083",
+      "day": "2026-12-02",
+      "old_hits": 4,
+      "new_hits": 4,
+      "old_rank1": {
+        "player": "Darius Acuff Jr.",
+        "market": "three_pointers_made",
+        "k": 2,
+        "p": 0.8224,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Dillon Brooks",
+        "market": "rebounds",
+        "k": 3,
+        "q": 0.7442,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Collin Gillespie",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.7529,
+          "q": 0.6426996655683664,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Dillon Brooks",
+          "market": "rebounds",
+          "k": 3,
+          "p": 0.7442,
+          "q": 0.7442,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401910084",
+      "day": "2026-12-02",
+      "old_hits": 3,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Darius Garland",
+        "market": "three_pointers_made",
+        "k": 2,
+        "p": 0.7568,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Jaden McDaniels",
+        "market": "assists",
+        "k": 3,
+        "q": 0.7454,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Derrick Jones Jr.",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.7004,
+          "q": 0.6534813703336293,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Brook Lopez",
+          "market": "rebounds",
+          "k": 5,
+          "p": 0.6821,
+          "q": 0.6821,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401910086",
+      "day": "2026-12-03",
+      "old_hits": 3,
+      "new_hits": 3,
+      "old_rank1": {
+        "player": "Pelle Larsson",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.8511,
+        "y": 0
+      },
+      "new_rank1": {
+        "player": "Pelle Larsson",
+        "market": "three_pointers_made",
+        "k": 1,
+        "q": 0.6995104263980603,
+        "y": 0
+      },
+      "removed": [
+        {
+          "player": "Alex Sarr",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.7577,
+          "q": 0.6399586471224681,
+          "y": 1
+        },
+        {
+          "player": "AJ Dybantsa",
+          "market": "three_pointers_made",
+          "k": 1,
+          "p": 0.7376,
+          "q": 0.6301593552159958,
+          "y": 1
+        }
+      ],
+      "added": [
+        {
+          "player": "Kyshawn George",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.6154,
+          "q": 0.6644393683828181,
+          "y": 1
+        },
+        {
+          "player": "AJ Dybantsa",
+          "market": "assists",
+          "k": 3,
+          "p": 0.6576,
+          "q": 0.6576,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "game": "401910087",
+      "day": "2026-12-03",
+      "old_hits": 3,
+      "new_hits": 4,
+      "old_rank1": {
+        "player": "Peyton Watson",
+        "market": "three_pointers_made",
+        "k": 1,
+        "p": 0.7907,
+        "y": 1
+      },
+      "new_rank1": {
+        "player": "Jaylon Tyson",
+        "market": "assists",
+        "k": 2,
+        "q": 0.7308,
+        "y": 1
+      },
+      "removed": [
+        {
+          "player": "Matas Buzelis",
+          "market": "three_pointers_made",
+          "k": 2,
+          "p": 0.712,
+          "q": 0.6560858991709846,
+          "y": 0
+        }
+      ],
+      "added": [
+        {
+          "player": "James Harden",
+          "market": "rebounds",
+          "k": 4,
+          "p": 0.6914,
+          "q": 0.6914,
+          "y": 1
+        }
+      ]
+    }
+  ],
+  "limitations": "Same consulted 80-card sample, uncertainty descriptive, not independent confirmation. No parameter fitting or target changes. No promotion."
+}
