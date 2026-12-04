@@ -1,0 +1,208 @@
+{
+  "schema": "NBA_RANK_POSITION_AUDIT_V1",
+  "coverage": {
+    "archives": 204,
+    "graded_pretip": 203,
+    "no_eligible": 123,
+    "short_card": 123,
+    "missing_grade": 1
+  },
+  "original_last_pretip_complete": {
+    "n": 80,
+    "dates": 23,
+    "first_date": "2026-11-07",
+    "last_date": "2026-12-03",
+    "by_rank": {
+      "1": {
+        "hits": 53,
+        "misses": 27,
+        "n": 80,
+        "hit_rate": 0.6625,
+        "mean_probability": 0.75531875,
+        "brier": 0.232523402125,
+        "dnp": 0,
+        "sole_miss": 10,
+        "markets": {
+          "three_pointers_made": 61,
+          "assists": 14,
+          "rebounds": 5
+        }
+      },
+      "2": {
+        "hits": 59,
+        "misses": 21,
+        "n": 80,
+        "hit_rate": 0.7375,
+        "mean_probability": 0.696185,
+        "brier": 0.18899548275,
+        "dnp": 0,
+        "sole_miss": 5,
+        "markets": {
+          "three_pointers_made": 49,
+          "rebounds": 12,
+          "assists": 19
+        }
+      },
+      "3": {
+        "hits": 57,
+        "misses": 23,
+        "n": 80,
+        "hit_rate": 0.7125,
+        "mean_probability": 0.66805875,
+        "brier": 0.196370729875,
+        "dnp": 0,
+        "sole_miss": 6,
+        "markets": {
+          "three_pointers_made": 41,
+          "assists": 17,
+          "rebounds": 21,
+          "points": 1
+        }
+      },
+      "4": {
+        "hits": 55,
+        "misses": 25,
+        "n": 80,
+        "hit_rate": 0.6875,
+        "mean_probability": 0.6500812499999999,
+        "brier": 0.223350817375,
+        "dnp": 0,
+        "sole_miss": 8,
+        "markets": {
+          "three_pointers_made": 34,
+          "rebounds": 18,
+          "assists": 28
+        }
+      }
+    },
+    "prefixes": {
+      "1": {
+        "hits": 53,
+        "n": 80,
+        "all_hit_games": 53
+      },
+      "2": {
+        "hits": 112,
+        "n": 160,
+        "all_hit_games": 35
+      },
+      "3": {
+        "hits": 169,
+        "n": 240,
+        "all_hit_games": 28
+      },
+      "4": {
+        "hits": 224,
+        "n": 320,
+        "all_hit_games": 20
+      }
+    },
+    "card_hit_histogram": {
+      "3": 29,
+      "2": 26,
+      "4": 20,
+      "1": 5
+    }
+  },
+  "all_four_confirmed": {
+    "n": 80,
+    "dates": 23,
+    "first_date": "2026-11-07",
+    "last_date": "2026-12-03",
+    "by_rank": {
+      "1": {
+        "hits": 53,
+        "misses": 27,
+        "n": 80,
+        "hit_rate": 0.6625,
+        "mean_probability": 0.75531875,
+        "brier": 0.232523402125,
+        "dnp": 0,
+        "sole_miss": 10,
+        "markets": {
+          "three_pointers_made": 61,
+          "assists": 14,
+          "rebounds": 5
+        }
+      },
+      "2": {
+        "hits": 59,
+        "misses": 21,
+        "n": 80,
+        "hit_rate": 0.7375,
+        "mean_probability": 0.696185,
+        "brier": 0.18899548275,
+        "dnp": 0,
+        "sole_miss": 5,
+        "markets": {
+          "three_pointers_made": 49,
+          "rebounds": 12,
+          "assists": 19
+        }
+      },
+      "3": {
+        "hits": 57,
+        "misses": 23,
+        "n": 80,
+        "hit_rate": 0.7125,
+        "mean_probability": 0.66805875,
+        "brier": 0.196370729875,
+        "dnp": 0,
+        "sole_miss": 6,
+        "markets": {
+          "three_pointers_made": 41,
+          "assists": 17,
+          "rebounds": 21,
+          "points": 1
+        }
+      },
+      "4": {
+        "hits": 55,
+        "misses": 25,
+        "n": 80,
+        "hit_rate": 0.6875,
+        "mean_probability": 0.6500812499999999,
+        "brier": 0.223350817375,
+        "dnp": 0,
+        "sole_miss": 8,
+        "markets": {
+          "three_pointers_made": 34,
+          "rebounds": 18,
+          "assists": 28
+        }
+      }
+    },
+    "prefixes": {
+      "1": {
+        "hits": 53,
+        "n": 80,
+        "all_hit_games": 53
+      },
+      "2": {
+        "hits": 112,
+        "n": 160,
+        "all_hit_games": 35
+      },
+      "3": {
+        "hits": 169,
+        "n": 240,
+        "all_hit_games": 28
+      },
+      "4": {
+        "hits": 224,
+        "n": 320,
+        "all_hit_games": 20
+      }
+    },
+    "card_hit_histogram": {
+      "3": 29,
+      "2": 26,
+      "4": 20,
+      "1": 5
+    }
+  },
+  "contains_expected_starter": {
+    "n": 0
+  },
+  "note": "Four-market original model, unchanged archived targets, exact timestamp-matched grades; DNP counted as miss, no model changes. Complete cards only; no posttip or missing-grade inference."
+}
