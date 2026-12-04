@@ -1,0 +1,86 @@
+name: NBA market calibration and ranking failure attribution
+on:
+  push:
+    branches: ['research/nba-shot-state-20261202']
+    paths: ['.github/workflows/nba_market_calibration_attribution.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy scikit-learn
+      - name: Read archived forecasts and grades
+        run: |
+          git fetch --no-tags --depth 1 origin main
+          git checkout FETCH_HEAD -- docs/nba_v5_archive docs/nba_v5_grades
+      - name: Attribute errors without fitting or changing selection
+        run: |
+          python -u - <<'PY'
+          import collections,json,math
+          from pathlib import Path
+          import numpy as np
+          from nba.nba_top4_independent_audit import collect,MARKETS,score
+          games,cov=collect(Path('.'),'last')
+          cards=[g for g in games if '2026-11-07'<=g['day']<='2026-12-03' and len(g['rows'])>=4 and all(r['confirmed'] for r in g['rows'][:4])]
+          assert len(cards)==80 and sum(r['y'] for g in cards for r in g['rows'][:4])==224
+          days=sorted(set(g['day'] for g in cards)); split=days[len(days)//2]
+          rng=np.random.default_rng(1204)
+          idx=rng.integers(0,len(days),(20000,len(days)))
+          def summary(rows):
+              if not rows:return {'n':0}
+              a=score(rows);a['calibration_residual']=a['hit_rate']-a['avg_p']
+              return {k:a[k] for k in ('n','hits','avg_p','hit_rate','calibration_residual','brier','logloss','dnp')}
+          def interval(rs):
+              b=collections.defaultdict(list)
+              for day,r in rs:b[day].append(r['y']-r['p'])
+              z=np.array([[sum(b[d]),len(b[d])] for d in days])
+              v=z[idx].sum(1);v=v[v[:,1]>0]
+              return np.quantile(v[:,0]/v[:,1],[.025,.975]).tolist() if len(v) else None
+          def stratify(gs):
+              allr=[(g['day'],r) for g in gs for r in g['rows'] if r['confirmed']]
+              top=[(g['day'],r) for g in gs for r in g['rows'][:4]]
+              report={}
+              for m in MARKETS:
+                  ar=[x for x in allr if x[1]['market']==m];tr=[x for x in top if x[1]['market']==m]
+                  report[m]={'all':summary([r for _,r in ar]),'top4':summary([r for _,r in tr]),
+                    'all_ci':interval(ar),'top4_ci':interval(tr),
+                    'bins':{f'{lo:.2f}':summary([r for _,r in ar if lo<=r['p']<hi]) for lo,hi in ((0,.5),(.5,.6),(.6,.65),(.65,.7),(.7,.75),(.75,1.01))}}
+              return report
+          # Within each game and fixed probability band compare different markets.
+          # All eligible confirmed rows, not just winners picked after the fact.
+          pairs={}
+          for m in ('rebounds','assists','points'):
+              by=collections.defaultdict(list)
+              for g in cards:
+                  a=[r for r in g['rows'] if r['confirmed'] and r['market']==m]
+                  b=[r for r in g['rows'] if r['confirmed'] and r['market']=='three_pointers_made']
+                  # At most one nearest-probability pair per player row on each side, greedy deterministic.
+                  candidates=sorted((abs(r['p']-s['p']),i,j) for i,r in enumerate(a) for j,s in enumerate(b) if abs(r['p']-s['p'])<=.025)
+                  u=set();v=set()
+                  for dist,i,j in candidates:
+                      if i in u or j in v:continue
+                      u.add(i);v.add(j);r=a[i];s=b[j]
+                      by[g['day']].append([r['y']-s['y'],r['p']-s['p'],(r['y']-r['p'])-(s['y']-s['p']),1])
+              z=np.array([np.sum(by[d],axis=0) if by[d] else np.zeros(4) for d in days])
+              w=z[idx].sum(1);w=w[w[:,3]>0];t=z.sum(0)
+              pairs[m]={'pairs':int(t[3]),'hit_delta':float(t[0]/t[3]),'forecast_delta':float(t[1]/t[3]),'residual_delta':float(t[2]/t[3]),
+                        'residual_ci95':np.quantile(w[:,2]/w[:,3],[.025,.975]).tolist()}
+          out={'schema':'NBA_MARKET_CALIBRATION_ATTRIBUTION_V1','model_effect':'NONE','cohort':'reused diagnostic only','games':len(cards),'dates':len(days),'split':split,
+               'all':stratify(cards),'early':stratify([g for g in cards if g['day']<split]),'late':stratify([g for g in cards if g['day']>=split]),'matched':pairs}
+          Path('market-attribution.json').write_text(json.dumps(out,indent=2,allow_nan=False))
+          brief={k:v for k,v in out.items() if k not in ('all','early','late')}
+          for period in ('all','early','late'):
+              brief[period]={m:{k:v for k,v in q.items() if k!='bins'} for m,q in out[period].items()}
+          print('MARKET_ATTRIBUTION '+json.dumps(brief,allow_nan=False),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-market-calibration-attribution
+          path: market-attribution.json
