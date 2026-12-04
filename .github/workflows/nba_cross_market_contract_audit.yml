@@ -1,0 +1,87 @@
+name: NBA cross-market probability contract audit
+on:
+  push:
+    branches: ['research/nba-shot-state-20261202']
+    paths: ['.github/workflows/nba_cross_market_contract_audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy scikit-learn
+      - name: Read original archived forecast and grade receipts
+        run: |
+          git fetch --no-tags --depth 1 origin main
+          git checkout FETCH_HEAD -- docs/nba_v5_archive docs/nba_v5_grades
+      - name: Compare probability contracts, markets and frozen candidate
+        run: |
+          python -u - <<'PY'
+          import collections,json
+          from pathlib import Path
+          import numpy as np
+          from scipy.stats import nbinom
+          from nba.nba_top4_independent_audit import collect,MARKETS,score
+          alpha=(.3093130293755242,.1022069477821951,.06560410620332381)
+          games,cov=collect(Path('.'),'last')
+          cards=[g for g in games if '2026-11-07'<=g['day']<='2026-12-03' and len(g['rows'])>=4 and all(r['confirmed'] for r in g['rows'][:4])]
+          if len(cards)!=80 or sum(r['y'] for g in cards for r in g['rows'][:4])!=224:
+              raise ValueError('frozen benchmark cohort changed')
+          def probabilities(r):
+              p=r['p']; a=r['pactive']
+              # A conditional fallback is explicitly conditional on playing.
+              uniform=p*a if r['contract']=='CONDITIONAL_FALLBACK' else p
+              dispersion=p
+              if r['market']=='three_pointers_made' and r['confirmed'] and r['contract']=='DNP_INCLUSIVE':
+                  mu=r['mean']; d=alpha[0 if mu<1.5 else 1 if mu<2.5 else 2]
+                  dispersion=float(a*nbinom.sf(r['k']-1,1/d,1/(1+d*mu)))
+              return uniform,dispersion,uniform if r['contract']=='CONDITIONAL_FALLBACK' else dispersion
+          def select(rows,key):
+              return sorted(rows,key=lambda r:(-r[key],-r['pactive'],r['player'].casefold(),MARKETS.index(r['market'])))[:4]
+          keys=('p','uniform','dispersion','both')
+          for g in cards:
+              for r in g['rows']:
+                  r['uniform'],r['dispersion'],r['both']=probabilities(r)
+                  assert all(0<=r[k]<=1 for k in keys)
+                  assert r['uniform']<=r['p']
+          rows=[r for g in cards for r in g['rows']]
+          old=[r for g in cards for r in g['rows'][:4]]
+          def stratify(rs):
+              groups={}
+              for m in MARKETS:
+                  for contract in ('ALL','DNP_INCLUSIVE','CONDITIONAL_FALLBACK'):
+                      group=[r for r in rs if r['market']==m and (contract=='ALL' or r['contract']==contract)]
+                      groups[m+':'+contract]={k:score(group,k) for k in keys}
+              return groups
+          def cohort(key):
+              chosen=[select(g['rows'],key) for g in cards]
+              byday=collections.defaultdict(list)
+              for g,n in zip(cards,chosen):
+                  byday[g['day']].append(sum(r['y'] for r in n)-sum(r['y'] for r in g['rows'][:4]))
+              ds=np.array([[sum(v),len(v)*4] for v in byday.values()])
+              rng=np.random.default_rng(1204); v=ds[rng.integers(0,len(ds),(20000,len(ds)))].sum(1)
+              flat=[r for rs in chosen for r in rs]
+              return {'selected':score(flat,key),'all_same_rows':score(rows,key),'old_card_same_rows':score(old,key),
+                      'rank1':score([rs[0] for rs in chosen],key),'perfect_cards':sum(sum(r['y'] for r in rs)==4 for rs in chosen),
+                      'three_plus_cards':sum(sum(r['y'] for r in rs)>=3 for rs in chosen),
+                      'fallback_selected':sum(r['contract']=='CONDITIONAL_FALLBACK' for r in flat),
+                      'expected_selected':sum(not r['confirmed'] for r in flat),
+                      'selected_by_market':{m:score([r for r in flat if r['market']==m],key) for m in MARKETS},
+                      'paired_hit_delta_ci95':np.quantile(v[:,0]/v[:,1],[.025,.975]).tolist()}
+          out={'schema':'NBA_CROSS_MARKET_CONTRACT_AUDIT_V1','model_effect':'NONE','cohort':'already consulted; no fitting; no promotion',
+               'coverage':cov,'games':len(cards),'eligible_rows':len(rows),'fallback_rows':sum(r['contract']=='CONDITIONAL_FALLBACK' for r in rows),
+               'fallback_top4':sum(r['contract']=='CONDITIONAL_FALLBACK' for r in old),
+               'market_same_rows':stratify(rows),'market_original_card':stratify(old),'arms':{k:cohort(k) for k in keys}}
+          Path('nba-cross-market-contract-audit.json').write_text(json.dumps(out,indent=2,allow_nan=False))
+          print('CONTRACT_AUDIT '+json.dumps({k:v for k,v in out.items() if k not in ('market_same_rows','market_original_card')},allow_nan=False),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-cross-market-contract-audit
+          path: nba-cross-market-contract-audit.json
