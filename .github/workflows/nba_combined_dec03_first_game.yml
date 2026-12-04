@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install numpy scipy scikit-learn
-      - name: Recover exact pregame source and immutable original receipts
+      - name: Refresh latest available pregame source and immutable original receipts
         run: |
           set -euo pipefail
           git fetch --no-tags --depth 1 origin nba-independent-top4-state
@@ -162,7 +162,7 @@ jobs:
           dest=state/'combined_replay'
           dest.mkdir(exist_ok=True)
           p=dest/'2026-12-03-was-mia-confirmed.json'
-          if p.exists():raise ValueError('refusing overwrite of replay')
+          if p.exists():raise ValueError('refusing overwrite of confirmed replay')
           # No early or expected-lineup receipts enter the official comparison archive.
           confirmed=all(g['classification']=='PRETIP_RESEARCH' and g['specialists_eligible'] and all(r['confirmed_starter'] for r in g['rows']) for g in out)
           if confirmed:p.write_text(json.dumps(out,indent=2,allow_nan=False))
