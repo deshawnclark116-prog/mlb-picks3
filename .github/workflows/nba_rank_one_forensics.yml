@@ -1,0 +1,74 @@
+name: NBA rank-one shot probability forensics
+on:
+  push:
+    branches: ['research/nba-shot-state-20261202']
+    paths: ['.github/workflows/nba_rank_one_forensics.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy scikit-learn
+      - name: Read unchanged historical receipts
+        run: |
+          git fetch --no-tags --depth 1 origin main
+          git checkout FETCH_HEAD -- docs/nba_v5_archive docs/nba_v5_grades nba/data/nba_v4_games_2026_27.jsonl
+      - name: Diagnose first-ranked shot predictions
+        run: |
+          python -u - <<'PY'
+          import json,collections,statistics,math
+          from pathlib import Path
+          from nba.nba_top4_independent_audit import collect,finite
+          from nba.nba_v4_backtest import load
+          from scipy.stats import binom
+          import numpy as np
+          games,coverage=collect(Path('.'),'last')
+          cards=[g for g in games if len(g['rows'])>=4 and all(r['confirmed'] for r in g['rows'][:4])]
+          raw=load(['nba/data/nba_v4_games_2026_27.jsonl'])
+          box={(str(g['game_id']),str(p['id'])):p for g in raw for p in g['players']}
+          rows=[];missing=collections.Counter()
+          for g in cards:
+              for i,r in enumerate(g['rows']):
+                  if r['market']!='three_pointers_made' or not r['confirmed']:continue
+                  b=box.get((g['id'],r['id']))
+                  if b is None:missing['missing_box']+=1;continue
+                  if not r['played'] or b['min']<=0 or b['tpm']!=r['actual']:missing['grade_disagreement_or_dnp']+=1;continue
+                  pred=r['three_attempts'];mins=r['minutes']
+                  if not math.isfinite(pred) or pred<=0 or not math.isfinite(mins) or mins<=0:missing['missing_forecast']+=1;continue
+                  conv=min(1,max(0,r['mean']/pred))
+                  # Counterfactual actual attempt count only; not a deployable forecast.
+                  oracle=float(binom.sf(r['k']-1,int(b['tpa']),conv))
+                  # Poisson thinning reference with same forecast mean (not a fitted challenger).
+                  from scipy.stats import poisson
+                  ref=float(poisson.sf(r['k']-1,r['mean']))
+                  rows.append({'game':g['id'],'day':g['day'],'rank':i+1,'player':r['player'],'id':r['id'],'k':r['k'],'p':r['p'],'y':r['y'],'actual':r['actual'],'mean':r['mean'],'pred_attempts':pred,'actual_attempts':b['tpa'],'pred_minutes':mins,'actual_minutes':b['min'],'pred_conversion_proxy':conv,'actual_conversion':b['tpm']/b['tpa'] if b['tpa'] else None,'actual_attempt_oracle':oracle,'poisson_reference':ref,'attempt_shortfall':b['tpa']<pred-1,'minutes_shortfall':b['min']<mins-6,'rate_shortfall':b['tpa']/b['min']<.8*pred/mins,'causes':r['causes']})
+          def metrics(rr):
+              if not rr:return {'n':0}
+              n=len(rr)
+              return {'n':n,'hits':sum(r['y'] for r in rr),'hit_rate':statistics.mean(r['y'] for r in rr),'mean_p':statistics.mean(r['p'] for r in rr),'gap':statistics.mean(r['p']-r['y'] for r in rr),'brier':statistics.mean((r['p']-r['y'])**2 for r in rr),'mean_prediction':statistics.mean(r['mean'] for r in rr),'mean_actual':statistics.mean(r['actual'] for r in rr),'attempt_bias':statistics.mean(r['pred_attempts']-r['actual_attempts'] for r in rr),'minute_bias':statistics.mean(r['pred_minutes']-r['actual_minutes'] for r in rr),'attempt_shortfall':sum(r['attempt_shortfall'] for r in rr),'minute_shortfall':sum(r['minutes_shortfall'] for r in rr),'rate_shortfall':sum(r['rate_shortfall'] for r in rr),'actual_attempt_oracle_brier':statistics.mean((r['actual_attempt_oracle']-r['y'])**2 for r in rr),'poisson_reference_brier':statistics.mean((r['poisson_reference']-r['y'])**2 for r in rr),'poisson_reference_mean_p':statistics.mean(r['poisson_reference'] for r in rr),'attempt_weighted_conversion_pred':sum(r['pred_conversion_proxy']*r['actual_attempts'] for r in rr)/max(1,sum(r['actual_attempts'] for r in rr)),'attempt_weighted_conversion_actual':sum(r['actual'] for r in rr)/max(1,sum(r['actual_attempts'] for r in rr))}
+          groups={'rank1': [r for r in rows if r['rank']==1],'rank2to4':[r for r in rows if 2<=r['rank']<=4],'rank5plus':[r for r in rows if r['rank']>=5]}
+          out={'schema':'NBA_RANK_ONE_SHOT_FORENSICS_V1','model_effect':'NONE','coverage':coverage,'cards':len(cards),'missing':dict(missing),'groups':{},'rank1_misses':[],'limitations':['Archive-based retrospective attribution, not causal decomposition','Predicted conversion is proxy mean makes / mean attempts, not latent shooting talent; attempt-weighted comparison conditions on actual attempts','Actual-attempt oracle uses future observations and is not deployable','Poisson reference uses unchanged forecast mean; no target adjustments or fitted calibration','Rank groups differ in player and target composition; stratify target before interpreting','Only exact raw box matches admitted']}
+          for name,rr in groups.items():
+              out['groups'][name]={'all':metrics(rr),'targets':{str(k):metrics([r for r in rr if r['k']==k]) for k in sorted({r['k'] for r in rr})},'hits':metrics([r for r in rr if r['y']]),'misses':metrics([r for r in rr if not r['y']]),'p70plus':metrics([r for r in rr if r['p']>=.7])}
+          out['rank1_misses']=[r for r in groups['rank1'] if not r['y']]
+          Path('/tmp/rank-one-forensics.json').write_text(json.dumps(out,indent=2,allow_nan=False))
+          print('RANK_ONE '+json.dumps({k:v for k,v in out.items() if k!='rank1_misses'}),flush=True)
+          PY
+      - name: Save research results only
+        run: |
+          git reset --hard HEAD
+          mkdir -p docs/nba_research_diagnostics
+          cp /tmp/rank-one-forensics.json docs/nba_research_diagnostics/2026-12-04-rank-one-forensics.json
+          git add docs/nba_research_diagnostics
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git diff --cached --quiet && exit 0
+          git commit -m "Save first-ranked shot probability forensic audit [skip ci]"
+          git push origin HEAD:refs/heads/research/nba-shot-state-20261202
