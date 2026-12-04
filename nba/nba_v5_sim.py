@@ -391,7 +391,7 @@ def simulate_game(home: TeamInput, away: TeamInput, L: League, tables: dict, S=2
     rate = [{k: np.array([x["rate"][k] for x in t.prof]) for k in t.prof[0]["rate"]} for t in teams]
     sh3 = [np.array([x["sh3"] for x in t.prof]) for t in teams]
     usage = [r["fga"] + 0.44 * r["fta"] + r["tov"] for r in rate]
-    st = [{k: np.zeros((S, N[i])) for k in ("min", "pts", "reb", "ast", "tpm", "stl", "blk", "tov", "pf", "fgm", "fga", "ftm", "fta")} for i in range(2)]
+    st = [{k: np.zeros((S, N[i])) for k in ("min", "pts", "reb", "ast", "tpm", "stl", "blk", "tov", "pf", "fgm", "fga", "ftm", "fta", "tpa")} for i in range(2)]
     fouls = [np.zeros((S, N[i])) for i in range(2)]
     score = np.zeros((S, 2))
     gum = [rng.gumbel(size=(S, N[i])) for i in range(2)]
@@ -547,6 +547,7 @@ def simulate_game(home: TeamInput, away: TeamInput, L: League, tables: dict, S=2
         make = is_shot & (rng.random(S) < pm)
         pts = np.where(is3, 3, 2)
         st[o]["fga"][ar[is_shot], fi[is_shot]] += 1
+        st[o]["tpa"][ar[is3], fi[is3]] += 1  # diagnostic: already-sampled shot types; no RNG
         st[o]["fgm"][ar[make], fi[make]] += 1
         st[o]["pts"][ar[make], fi[make]] += pts[make]
         st[o]["tpm"][ar[make & is3], fi[make & is3]] += 1
