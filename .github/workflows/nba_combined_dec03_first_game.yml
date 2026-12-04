@@ -30,6 +30,57 @@ jobs:
           git fetch --no-tags --depth 1 origin main
           echo "SOURCE_MAIN_SHA=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
           git checkout FETCH_HEAD -- docs/nba_v5_latest/latest.json nba/data/nba_v4_games_2026_27.jsonl
+      - name: Obtain fresh official lineups and rerun original V5 on the confirmed game
+        run: |
+          set -euo pipefail
+          git worktree add --detach /tmp/nba-confirmed-main "$SOURCE_MAIN_SHA"
+          cd /tmp/nba-confirmed-main
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('docs/nba_v3_latest/latest.json').read_text())
+          d['games']=[g for g in d['games'] if str(g['game_id'])=='401910086']
+          if len(d['games'])!=1:raise ValueError('missing game')
+          Path('/tmp/v3-miami.json').write_text(json.dumps(d))
+          PY
+          PYTHONPATH=. python -u -m nba.nba_v5_daily_lineups_feed --v3 /tmp/v3-miami.json --out /tmp/miami-daily.json --audit /tmp/miami-daily-audit.json
+          PYTHONPATH=. python -u -m nba.nba_v5_live_confirmed_lineups --v3 /tmp/v3-miami.json --out /tmp/miami-live.json --audit /tmp/miami-live-audit.json || true
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          verified={}
+          for p in ['/tmp/miami-daily.json','/tmp/miami-live.json']:
+              if not Path(p).exists():continue
+              d=json.loads(Path(p).read_text())
+              for g in d.get('games',[]):
+                  for t in g.get('teams',[]):
+                      if t.get('lineup_state')!='CONFIRMED' or len(set(t.get('starters',[])))!=5:continue
+                      team=str(t['team_id']); ids=set(map(str,t['starters']))
+                      if team in verified and verified[team]!=ids:raise ValueError('conflicting confirmed sources')
+                      verified[team]=ids
+          print('MIAMI_CONFIRMED_FIVES', {k:sorted(v) for k,v in verified.items()},flush=True)
+          if set(verified)!={'14','27'}:raise ValueError('both verified starting fives not available')
+          PY
+          PREGAME_ARGS=(--pregame-evidence /tmp/miami-daily.json)
+          if [ -s /tmp/miami-live.json ]; then PREGAME_ARGS+=(--pregame-evidence /tmp/miami-live.json); fi
+          PYTHONPATH=. python -u -m nba.nba_v5_forecast \
+            --games nba/data/nba_v4_games_2025_26.jsonl.gz --games nba/data/nba_v4_games_2026_27.jsonl \
+            --pbp nba/data/nba_v5_pbp_2025_26.jsonl.gz --pbp nba/data/nba_v5_pbp_2026_27.jsonl.gz \
+            --v3 /tmp/v3-miami.json --out /tmp/miami-confirmed-v5.json --sims 10000 \
+            --calibration docs/nba_v5_latest/calibration.json --receipt docs/nba_v5_latest/information_receipt.json \
+            --grades docs/nba_v5_grades/summary.json --features docs/nba_v5_latest/features.json "${PREGAME_ARGS[@]}"
+          python - <<'PY'
+          import json
+          d=json.load(open('/tmp/miami-confirmed-v5.json'))
+          if len(d.get('games',[]))!=1:raise ValueError('no fresh pretip simulation')
+          g=d['games'][0]; s={}
+          for r in g['rows']:
+              if r.get('starter_evidence')=='CONFIRMED_STARTER':
+                  s.setdefault(str(r['team_id']),set()).add(str(r['player_id']))
+          if set(s)!={'14','27'} or any(len(v)!=5 for v in s.values()):raise ValueError('confirmed roster incomplete in V5 output')
+          print('FRESH_CONFIRMED_V5',g['forecast_at_utc'],{k:sorted(v) for k,v in s.items()},flush=True)
+          PY
+          cp /tmp/miami-confirmed-v5.json "$GITHUB_WORKSPACE/docs/nba_v5_latest/latest.json"
       - name: Generate unchanged shooting probabilities on latest eligible pregame snapshot
         run: |
           python -u - <<'PY'
