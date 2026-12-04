@@ -1,6 +1,6 @@
 {
   "schema": "supplemental-soccer-partial-fixtures-v1",
-  "generated_at_utc": "2026-12-03T15:17:23.822Z",
+  "generated_at_utc": "2026-12-04T21:08:36.598Z",
   "coverage": "FIVE_EXPLICIT_MISSING_LEAGUES_PARTIAL_NEXT_EVENT_ONLY",
   "competitions": [
     {
@@ -28,8 +28,8 @@
       "league": "KOR_2_k-league",
       "name": "South Korean K2 League",
       "providerLeagueId": "4822",
-      "status": "NO_NEXT_FIXTURE",
-      "count": 0
+      "status": "OK_NEXT_FIXTURE",
+      "count": 1
     },
     {
       "league": "AUS_2_championship",
@@ -51,7 +51,7 @@
       "source": "THESPORTSDB_PUBLIC_NEXT_EVENT",
       "providerStatus": "NS",
       "coverage": "PARTIAL_NEXT_EVENT_ONLY",
-      "sourceCapturedAtUtc": "2026-12-03T15:17:23.822Z"
+      "sourceCapturedAtUtc": "2026-12-04T21:08:36.598Z"
     },
     {
       "id": "tsdb:2634866",
@@ -64,7 +64,7 @@
       "source": "THESPORTSDB_PUBLIC_NEXT_EVENT",
       "providerStatus": "NS",
       "coverage": "PARTIAL_NEXT_EVENT_ONLY",
-      "sourceCapturedAtUtc": "2026-12-03T15:17:23.822Z"
+      "sourceCapturedAtUtc": "2026-12-04T21:08:36.598Z"
     },
     {
       "id": "tsdb:2635172",
@@ -77,20 +77,33 @@
       "source": "THESPORTSDB_PUBLIC_NEXT_EVENT",
       "providerStatus": "NS",
       "coverage": "PARTIAL_NEXT_EVENT_ONLY",
-      "sourceCapturedAtUtc": "2026-12-03T15:17:23.822Z"
+      "sourceCapturedAtUtc": "2026-12-04T21:08:36.598Z"
     },
     {
-      "id": "tsdb:2634338",
-      "league": "AUS_2_championship",
+      "id": "tsdb:2635863",
+      "league": "KOR_2_k-league",
       "season": "2026",
-      "date": "2026-12-04",
-      "home": "Preston Lions",
-      "away": "Sydney United 58",
-      "kickoffUtc": "2026-12-04T08:30:00Z",
+      "date": "2026-12-05",
+      "home": "Seoul E-Land",
+      "away": "Daegu FC",
+      "kickoffUtc": "2026-12-05T07:30:00Z",
       "source": "THESPORTSDB_PUBLIC_NEXT_EVENT",
       "providerStatus": "NS",
       "coverage": "PARTIAL_NEXT_EVENT_ONLY",
-      "sourceCapturedAtUtc": "2026-12-03T15:17:23.822Z"
+      "sourceCapturedAtUtc": "2026-12-04T21:08:36.598Z"
+    },
+    {
+      "id": "tsdb:2634337",
+      "league": "AUS_2_championship",
+      "season": "2026",
+      "date": "2026-12-05",
+      "home": "Broadmeadow Magic",
+      "away": "South Melbourne",
+      "kickoffUtc": "2026-12-05T04:00:00Z",
+      "source": "THESPORTSDB_PUBLIC_NEXT_EVENT",
+      "providerStatus": "NS",
+      "coverage": "PARTIAL_NEXT_EVENT_ONLY",
+      "sourceCapturedAtUtc": "2026-12-04T21:08:36.598Z"
     }
   ],
   "guardrails": {
