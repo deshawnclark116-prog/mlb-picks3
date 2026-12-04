@@ -2,15 +2,15 @@
   "schema": "soccer-forward-scorecard-v1",
   "status": "RESEARCH_FIRSTSEEN_NEEDS_GITHUB_COMMIT_TIME_PROOF",
   "originallyFrozen": 253,
-  "graded": 107,
-  "ungraded": 146,
-  "gradedTeamScores": 214,
-  "modelGoalMAE": 1.0718,
-  "baselineGoalMAE": 1.0874,
-  "exactRoundedGoalRate": 0.2757,
-  "withinOneGoalRate": 0.5421,
-  "model3wayBrier": 0.6274,
-  "baseline3wayBrier": 0.6471,
+  "graded": 115,
+  "ungraded": 138,
+  "gradedTeamScores": 230,
+  "modelGoalMAE": 1.0365,
+  "baselineGoalMAE": 1.053,
+  "exactRoundedGoalRate": 0.3043,
+  "withinOneGoalRate": 0.5609,
+  "model3wayBrier": 0.6253,
+  "baseline3wayBrier": 0.6453,
   "byLeague": {
     "Ligue1": {
       "n": 27,
@@ -27,31 +27,31 @@
       "modelGoalMAE": 1.165,
       "baselineGoalMAE": 1.1773
     },
+    "EPL": {
+      "n": 23,
+      "modelGoalMAE": 0.8669,
+      "baselineGoalMAE": 0.8661
+    },
     "SerieA": {
       "n": 25,
       "modelGoalMAE": 1.1043,
       "baselineGoalMAE": 1.1405
-    },
-    "EPL": {
-      "n": 15,
-      "modelGoalMAE": 1.0287,
-      "baselineGoalMAE": 1.0115
     }
   },
-  "asofDateUTC": "2026-12-03",
+  "asofDateUTC": "2026-12-04",
   "evidence": "Github earliest original commit BEFORE fixture date; no same-day freeze. Independent result source matches exact names/date/league and records source SHA",
   "finalSourceAudit": {
     "providerAudit": {
       "EPL": {
         "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ENG_1_premier-league/results_2627.csv",
-        "sha256": "2b9355cf58f29a7c251fd350a69fd1ac00b7aba55a4e53ecd90c7b09f6a49c0d",
-        "rows": 121,
-        "latest": "2026-12-01"
+        "sha256": "84b8f2fd3b4c84e7cb909bf0d339ab8ecf8223a23e03ecf2ad9e458c07c8853c",
+        "rows": 130,
+        "latest": "2026-12-03"
       },
       "LaLiga": {
         "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ESP_1_la-liga/results_2627.csv",
-        "sha256": "cb3c3763407a42d27b0fef0b12c2439f90ca975f900f38c9c0481a3ec592a03b",
-        "rows": 140,
+        "sha256": "73049ffb5b7d04ebcc2e9f416e11afd1c9e6212ecb278e56fd1cc9baebc16080",
+        "rows": 141,
         "latest": "2026-12-02"
       },
       "SerieA": {
@@ -73,10 +73,10 @@
         "latest": "2026-11-29"
       }
     },
-    "independentGraded": 0,
+    "independentGraded": 8,
     "primaryGraded": 0,
     "conflicted": 0,
-    "unresolved": 50,
+    "unresolved": 42,
     "independentRawSourceIsNotOriginalForecastData": true
   }
 }
