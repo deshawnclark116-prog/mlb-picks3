@@ -17,3 +17,6 @@ Game-relative pairwise ranker vs matched pointwise XGBoost classifier. Identical
 
 ## Forward gate
 At least 100 complete paired cards across at least 30 game dates, positive paired day-block hit interval, nonregression in same-row Brier/log loss, DNP-inclusive coverage. Only actual confirmed pretip challenger receipts enter official comparison. Posttip reconstructions and expected lineups remain diagnostic.
+
+## Game-relative ranking result (run 47449088356)
+824 training games / 28,208 rows; 335 separate calibration games / 11,542 rows; 2,111/2,115 modeled evaluation rows. Conventional pointwise: 223/320, rank one 60/80, 22 perfect cards, same-row Brier .2387607772, log loss .6702941409, paired hit CI [-.05921,.04412]. Pairwise: 221/320, rank one 61/80, 21 perfect, Brier .2382168083, log loss .6693131976, paired CI [-.07792,.05319]. Reject full-card replacement. No further tuning using these 80 outcomes; preserve ranking architecture as frozen research only. Next: grade genuinely pretip confirmed combined receipts and build forward comparison infrastructure rather than optimize on the burned cohort.
