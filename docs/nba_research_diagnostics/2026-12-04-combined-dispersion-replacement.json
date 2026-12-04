@@ -1,0 +1,84 @@
+{
+  "schema": "FROZEN_COMBINED_DISPERSION_REPLACEMENT_V1",
+  "note": "Replace only original half of frozen shooting blend with fixed dispersion on confirmed modeled DNP-inclusive shot rows. Expected/fallback unchanged. Same original rounded targets, pinned original commits, not independent holdout.",
+  "cohorts": {
+    "all": {
+      "games": 9,
+      "modeled": 8,
+      "old": {
+        "n": 36,
+        "hits": 29,
+        "brier": 0.19893369630693375
+      },
+      "hybrid": {
+        "n": 36,
+        "hits": 29,
+        "brier": 0.19982590300972336
+      },
+      "same_rows_old": {
+        "n": 275,
+        "hits": 162,
+        "brier": 0.2498151599386063
+      },
+      "same_rows_hybrid": {
+        "n": 275,
+        "hits": 162,
+        "brier": 0.250304091028835
+      },
+      "perfect_old": 3,
+      "perfect_hybrid": 3
+    },
+    "confirmed": {
+      "games": 1,
+      "modeled": 8,
+      "old": {
+        "n": 4,
+        "hits": 4,
+        "brier": 0.049314002233314086
+      },
+      "hybrid": {
+        "n": 4,
+        "hits": 4,
+        "brier": 0.05734386255842073
+      },
+      "same_rows_old": {
+        "n": 34,
+        "hits": 24,
+        "brier": 0.1983151951707441
+      },
+      "same_rows_hybrid": {
+        "n": 34,
+        "hits": 24,
+        "brier": 0.20226978487112346
+      },
+      "perfect_old": 1,
+      "perfect_hybrid": 1
+    },
+    "affected": {
+      "games": 1,
+      "modeled": 8,
+      "old": {
+        "n": 4,
+        "hits": 4,
+        "brier": 0.049314002233314086
+      },
+      "hybrid": {
+        "n": 4,
+        "hits": 4,
+        "brier": 0.05734386255842073
+      },
+      "same_rows_old": {
+        "n": 34,
+        "hits": 24,
+        "brier": 0.1983151951707441
+      },
+      "same_rows_hybrid": {
+        "n": 34,
+        "hits": 24,
+        "brier": 0.20226978487112346
+      },
+      "perfect_old": 1,
+      "perfect_hybrid": 1
+    }
+  }
+}
