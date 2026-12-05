@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "e3a12939c9ae42a8c34caa4ca2d1ed93",
+  "captured_at_utc": "2026-12-05T11:58:00.179Z",
+  "catalog_generated_at_utc": "2026-12-05T06:56:18Z",
+  "original_code_sha": "88f8e9150a9432f5b11101b499ac32beb4dc9561",
+  "source_results_sha256": "9ea765168bf6a8a07ae349112926ae21ef71abe414f03535a5fb31d9985aad8d",
+  "source_fixtures_sha256": "b7223d2cec3bdff28b116f613ae966cde911908bbdfaeeba534138185ec04732",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ISR_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-07",
+    "home": "Sakhnin",
+    "away": "Hapoel Tel Aviv",
+    "expectedHomeGoals": 1.3786,
+    "expectedAwayGoals": 1.2239,
+    "baselineHomeGoals": 1.5104,
+    "baselineAwayGoals": 1.3815,
+    "probabilities": {
+      "home": 0.4048,
+      "draw": 0.2628,
+      "away": 0.3324,
+      "over25": 0.4822,
+      "btts": 0.5281
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.146,
+    "awayWeightedMatches": 9.443,
+    "source": "open-matchday/fixture/ISR_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

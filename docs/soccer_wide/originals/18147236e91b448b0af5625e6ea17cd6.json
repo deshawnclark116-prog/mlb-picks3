@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "18147236e91b448b0af5625e6ea17cd6",
+  "captured_at_utc": "2026-12-05T11:58:00.179Z",
+  "catalog_generated_at_utc": "2026-12-05T06:56:18Z",
+  "original_code_sha": "88f8e9150a9432f5b11101b499ac32beb4dc9561",
+  "source_results_sha256": "7ebc1b56840212c6d35a203654f75ca1365ba2e5dd461a6d0f97204dd9853c23",
+  "source_fixtures_sha256": "ff884a94b8c95f8ef4d7a2ebf81a98cfbe9e89aff3406d92a5544332883fd5aa",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ITA_1_serie-a",
+    "season": "2026-27",
+    "date": "2026-12-07",
+    "home": "Venezia",
+    "away": "Sassuolo",
+    "expectedHomeGoals": 1.5894,
+    "expectedAwayGoals": 1.2999,
+    "baselineHomeGoals": 1.6599,
+    "baselineAwayGoals": 1.3606,
+    "probabilities": {
+      "home": 0.4418,
+      "draw": 0.2454,
+      "away": 0.3128,
+      "over25": 0.5516,
+      "btts": 0.579
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.837,
+    "awayWeightedMatches": 8.8607,
+    "source": "open-matchday/fixture/ITA_1_serie-a",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

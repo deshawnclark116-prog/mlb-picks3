@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "c91834df7457416942a805c36a5d9c9d",
+  "captured_at_utc": "2026-12-05T11:58:00.179Z",
+  "catalog_generated_at_utc": "2026-12-05T06:56:18Z",
+  "original_code_sha": "88f8e9150a9432f5b11101b499ac32beb4dc9561",
+  "source_results_sha256": "a8fbf21a051e667f84701f2eea3ed4c7effa0eea414a80b1c823a1e4e1d64587",
+  "source_fixtures_sha256": "f970567a510136e859288cef4a4741a179dd2773fe0418c40b1ca25f9d058eec",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SCO_1_premiership",
+    "season": "2026-27",
+    "date": "2026-12-07",
+    "home": "Hibernian",
+    "away": "Rangers",
+    "expectedHomeGoals": 1.2904,
+    "expectedAwayGoals": 1.6839,
+    "baselineHomeGoals": 1.5862,
+    "baselineAwayGoals": 1.5563,
+    "probabilities": {
+      "home": 0.2941,
+      "draw": 0.2391,
+      "away": 0.4668,
+      "over25": 0.571,
+      "btts": 0.5903
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 12.1132,
+    "awayWeightedMatches": 11.887,
+    "source": "open-matchday/fixture/SCO_1_premiership",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "6a419ea52a41f75359ddd34ad34c52a6",
+  "captured_at_utc": "2026-12-05T11:58:00.179Z",
+  "catalog_generated_at_utc": "2026-12-05T06:56:18Z",
+  "original_code_sha": "88f8e9150a9432f5b11101b499ac32beb4dc9561",
+  "source_results_sha256": "5f9d9b4b10a0926fbe67f9f2e2968094a6c4c47184e53639b1ce53999f881704",
+  "source_fixtures_sha256": "1e82011186f0224f165d37e0d76736ca779358f888973fd4d62f865ff23b7da8",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ROU_1_liga-1",
+    "season": "2026-27",
+    "date": "2026-12-07",
+    "home": "Sepsi Sf. Gheorghe",
+    "away": "Corvinul",
+    "expectedHomeGoals": 1.3468,
+    "expectedAwayGoals": 1.4388,
+    "baselineHomeGoals": 1.5249,
+    "baselineAwayGoals": 1.2013,
+    "probabilities": {
+      "home": 0.3525,
+      "draw": 0.2532,
+      "away": 0.3943,
+      "over25": 0.5271,
+      "btts": 0.5644
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 9.3634,
+    "awayWeightedMatches": 9.107,
+    "source": "open-matchday/fixture/ROU_1_liga-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "a926e2eb2fdf16418c34df824f1940f2",
+  "captured_at_utc": "2026-12-05T11:58:00.179Z",
+  "catalog_generated_at_utc": "2026-12-05T06:56:18Z",
+  "original_code_sha": "88f8e9150a9432f5b11101b499ac32beb4dc9561",
+  "source_results_sha256": "47cf914205897017f8e2e3a0838f23c1f2d337fa5bba3bd1e377412fa8f7013a",
+  "source_fixtures_sha256": "a2c1cd3d2a818965391a1952f07327a7f61a31c689b35a25664dccfdee8eaf13",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POL_2_division-1",
+    "season": "2026-27",
+    "date": "2026-12-07",
+    "home": "Polonia Bytom",
+    "away": "Termalica B-B.",
+    "expectedHomeGoals": 1.5209,
+    "expectedAwayGoals": 1.0712,
+    "baselineHomeGoals": 1.4902,
+    "baselineAwayGoals": 1.1526,
+    "probabilities": {
+      "home": 0.4764,
+      "draw": 0.2565,
+      "away": 0.2672,
+      "over25": 0.4796,
+      "btts": 0.5137
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.7199,
+    "awayWeightedMatches": 9.3329,
+    "source": "open-matchday/fixture/POL_2_division-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

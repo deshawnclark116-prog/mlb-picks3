@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "2dc12fbd7995bb6021b76cb2a410d1cc",
+  "captured_at_utc": "2026-12-05T11:58:00.179Z",
+  "catalog_generated_at_utc": "2026-12-05T06:56:18Z",
+  "original_code_sha": "88f8e9150a9432f5b11101b499ac32beb4dc9561",
+  "source_results_sha256": "6c98e279088137609b2eaf6bfedae0203568f1b87ab6717ff8d6c20b42a583fe",
+  "source_fixtures_sha256": "c709a82a5c22876ddfe189669244c9a8a5e4ba694cdffdbdd17c6f7c635837e8",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "DEN_1_superliga",
+    "season": "2026-27",
+    "date": "2026-12-07",
+    "home": "Viborg",
+    "away": "Sonderjyske",
+    "expectedHomeGoals": 1.7704,
+    "expectedAwayGoals": 1.1644,
+    "baselineHomeGoals": 1.5989,
+    "baselineAwayGoals": 1.3571,
+    "probabilities": {
+      "home": 0.5157,
+      "draw": 0.2339,
+      "away": 0.2504,
+      "over25": 0.5621,
+      "btts": 0.5708
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.3122,
+    "awayWeightedMatches": 9.864,
+    "source": "open-matchday/fixture/DEN_1_superliga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

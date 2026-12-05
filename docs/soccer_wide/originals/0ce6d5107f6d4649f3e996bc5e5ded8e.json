@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "0ce6d5107f6d4649f3e996bc5e5ded8e",
+  "captured_at_utc": "2026-12-05T11:58:00.179Z",
+  "catalog_generated_at_utc": "2026-12-05T06:56:18Z",
+  "original_code_sha": "88f8e9150a9432f5b11101b499ac32beb4dc9561",
+  "source_results_sha256": "62079db6498eff029e0ff7fe6258ef7d2b246c4a281fb7d25268cda5fbd1aa60",
+  "source_fixtures_sha256": "d4ca8cd7436ea019e5ee497004f75fb2abdaf9a5cc91da29bdf7934a8fd7da6a",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "TUR_2_1-lig",
+    "season": "2026-27",
+    "date": "2026-12-07",
+    "home": "Karagumruk",
+    "away": "Vanspor FK",
+    "expectedHomeGoals": 1.3155,
+    "expectedAwayGoals": 1.34,
+    "baselineHomeGoals": 1.4603,
+    "baselineAwayGoals": 1.3739,
+    "probabilities": {
+      "home": 0.364,
+      "draw": 0.2607,
+      "away": 0.3753,
+      "over25": 0.4954,
+      "btts": 0.5401
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 8.0251,
+    "awayWeightedMatches": 7.7525,
+    "source": "open-matchday/fixture/TUR_2_1-lig",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

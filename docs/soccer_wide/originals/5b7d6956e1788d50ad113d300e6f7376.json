@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "5b7d6956e1788d50ad113d300e6f7376",
+  "captured_at_utc": "2026-12-05T11:58:00.179Z",
+  "catalog_generated_at_utc": "2026-12-05T06:56:18Z",
+  "original_code_sha": "88f8e9150a9432f5b11101b499ac32beb4dc9561",
+  "source_results_sha256": "524eb0ff6e917ef77e4760cd034b47a6798bc9f3e7ae1d07698b6e3956eb4755",
+  "source_fixtures_sha256": "77cadc2930436407b1ef8ee9bc39dac16f2074a0ae5a5b29e8f5363649487792",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "CRO_1_hnl",
+    "season": "2026-27",
+    "date": "2026-12-07",
+    "home": "Rijeka",
+    "away": "Lok. Zagreb",
+    "expectedHomeGoals": 1.7827,
+    "expectedAwayGoals": 1.1742,
+    "baselineHomeGoals": 1.6229,
+    "baselineAwayGoals": 1.2986,
+    "probabilities": {
+      "home": 0.5163,
+      "draw": 0.2329,
+      "away": 0.2508,
+      "over25": 0.5671,
+      "btts": 0.5747
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.5566,
+    "awayWeightedMatches": 9.108,
+    "source": "open-matchday/fixture/CRO_1_hnl",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

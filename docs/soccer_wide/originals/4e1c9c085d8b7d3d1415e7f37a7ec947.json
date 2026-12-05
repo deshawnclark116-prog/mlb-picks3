@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "4e1c9c085d8b7d3d1415e7f37a7ec947",
+  "captured_at_utc": "2026-12-05T11:58:00.179Z",
+  "catalog_generated_at_utc": "2026-12-05T06:56:18Z",
+  "original_code_sha": "88f8e9150a9432f5b11101b499ac32beb4dc9561",
+  "source_results_sha256": "a63316bcfbaf363097d072d573f5b714c3b57117d1360dec17275806dd8c6d8a",
+  "source_fixtures_sha256": "80fcb49582fc5e5becf2142ec69f84c99854a935c72d98cf3cff3d685db7e8d9",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BOL_1_division-profesional",
+    "season": "2026-27",
+    "date": "2026-12-07",
+    "home": "Nacional Potosí",
+    "away": "San Antonio Bulo Bulo",
+    "expectedHomeGoals": 2.0658,
+    "expectedAwayGoals": 1.1583,
+    "baselineHomeGoals": 1.7784,
+    "baselineAwayGoals": 1.2912,
+    "probabilities": {
+      "home": 0.5826,
+      "draw": 0.2096,
+      "away": 0.2078,
+      "over25": 0.6251,
+      "btts": 0.599
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 17.6065,
+    "awayWeightedMatches": 17.3625,
+    "source": "open-matchday/fixture/BOL_1_division-profesional",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

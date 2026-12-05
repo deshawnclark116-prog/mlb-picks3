@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "2d0444f0363d1df1e65cba7c39572785",
+  "captured_at_utc": "2026-12-05T11:58:00.179Z",
+  "catalog_generated_at_utc": "2026-12-05T06:56:18Z",
+  "original_code_sha": "88f8e9150a9432f5b11101b499ac32beb4dc9561",
+  "source_results_sha256": "53ba12229644813193aad9e3ffd131242664cd3f4da032e46214aba9d6f951f6",
+  "source_fixtures_sha256": "28a9efe8cdcc44ebc0825dab5deab8f6ad0a7a8046bcd2d6015347b74b726427",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "NED_2_eerste-divisie",
+    "season": "2026-27",
+    "date": "2026-12-07",
+    "home": "Jong PSV",
+    "away": "De Graafschap",
+    "expectedHomeGoals": 1.7495,
+    "expectedAwayGoals": 1.4543,
+    "baselineHomeGoals": 1.9312,
+    "baselineAwayGoals": 1.5413,
+    "probabilities": {
+      "home": 0.4471,
+      "draw": 0.2315,
+      "away": 0.3214,
+      "over25": 0.6209,
+      "btts": 0.6332
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.4976,
+    "awayWeightedMatches": 13.5633,
+    "source": "open-matchday/fixture/NED_2_eerste-divisie",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

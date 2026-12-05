@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "a0d02c2d552781405d58952a42a2062d",
+  "captured_at_utc": "2026-12-05T11:58:00.179Z",
+  "catalog_generated_at_utc": "2026-12-05T06:56:18Z",
+  "original_code_sha": "88f8e9150a9432f5b11101b499ac32beb4dc9561",
+  "source_results_sha256": "53ba12229644813193aad9e3ffd131242664cd3f4da032e46214aba9d6f951f6",
+  "source_fixtures_sha256": "28a9efe8cdcc44ebc0825dab5deab8f6ad0a7a8046bcd2d6015347b74b726427",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "NED_2_eerste-divisie",
+    "season": "2026-27",
+    "date": "2026-12-07",
+    "home": "Jong AZ",
+    "away": "TOP Oss",
+    "expectedHomeGoals": 1.9099,
+    "expectedAwayGoals": 1.4168,
+    "baselineHomeGoals": 1.9312,
+    "baselineAwayGoals": 1.5413,
+    "probabilities": {
+      "home": 0.4914,
+      "draw": 0.2223,
+      "away": 0.2863,
+      "over25": 0.6459,
+      "btts": 0.6453
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.942,
+    "awayWeightedMatches": 11.5518,
+    "source": "open-matchday/fixture/NED_2_eerste-divisie",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

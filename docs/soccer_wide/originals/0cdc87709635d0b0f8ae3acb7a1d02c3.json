@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "0cdc87709635d0b0f8ae3acb7a1d02c3",
+  "captured_at_utc": "2026-12-05T11:58:00.179Z",
+  "catalog_generated_at_utc": "2026-12-05T06:56:18Z",
+  "original_code_sha": "88f8e9150a9432f5b11101b499ac32beb4dc9561",
+  "source_results_sha256": "ee7cd85ac85d7bdd5423adcc960dc4202f8b146ee5d5937e4c0b42e5db2e5652",
+  "source_fixtures_sha256": "a96eba05c5c482d630c11569abd8a11dd21b028e0c8eff2894e2e17df1075e46",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "MEX_1_liga-mx",
+    "season": "2026-27",
+    "date": "2026-12-07",
+    "home": "Guadalajara",
+    "away": "Monterrey",
+    "expectedHomeGoals": 1.6049,
+    "expectedAwayGoals": 1.3168,
+    "baselineHomeGoals": 1.5306,
+    "baselineAwayGoals": 1.3907,
+    "probabilities": {
+      "home": 0.442,
+      "draw": 0.2439,
+      "away": 0.3142,
+      "over25": 0.5591,
+      "btts": 0.585
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 14.8102,
+    "awayWeightedMatches": 15.3375,
+    "source": "open-matchday/fixture/MEX_1_liga-mx",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

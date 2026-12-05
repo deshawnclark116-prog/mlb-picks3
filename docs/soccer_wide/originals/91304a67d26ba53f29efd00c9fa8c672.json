@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "91304a67d26ba53f29efd00c9fa8c672",
+  "captured_at_utc": "2026-12-05T11:58:00.179Z",
+  "catalog_generated_at_utc": "2026-12-05T06:56:18Z",
+  "original_code_sha": "88f8e9150a9432f5b11101b499ac32beb4dc9561",
+  "source_results_sha256": "d371e832393f66149d1ac5097f5458edbb7fee7f3d789eb9cf742e827a9e5a2d",
+  "source_fixtures_sha256": "3f77ae8835d1a8f69815691fca420182760ca93ae32c166d0b58cbc0f7921812",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SAU_1_pro-league",
+    "season": "2026-27",
+    "date": "2026-12-07",
+    "home": "Abha",
+    "away": "Al Kholood",
+    "expectedHomeGoals": 1.4499,
+    "expectedAwayGoals": 1.4213,
+    "baselineHomeGoals": 1.5536,
+    "baselineAwayGoals": 1.3793,
+    "probabilities": {
+      "home": 0.3818,
+      "draw": 0.2492,
+      "away": 0.369,
+      "over25": 0.5473,
+      "btts": 0.5806
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.9359,
+    "awayWeightedMatches": 10.2715,
+    "source": "open-matchday/fixture/SAU_1_pro-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9128c1a79039a739766a13f3bea733dd",
+  "captured_at_utc": "2026-12-05T11:58:00.179Z",
+  "catalog_generated_at_utc": "2026-12-05T06:56:18Z",
+  "original_code_sha": "88f8e9150a9432f5b11101b499ac32beb4dc9561",
+  "source_results_sha256": "afdb4ee4c1c9fc89080641d5c515444709467c6715d5c52ddea3f8abc1ce5284",
+  "source_fixtures_sha256": "e5ffac04fc0ba33671378e40fef051caeda86e671141593b8c4a8afbbd084a54",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_1_primeira-liga",
+    "season": "2026-27",
+    "date": "2026-12-07",
+    "home": "FC Alverca",
+    "away": "Moreirense FC",
+    "expectedHomeGoals": 1.2773,
+    "expectedAwayGoals": 1.2252,
+    "baselineHomeGoals": 1.3309,
+    "baselineAwayGoals": 1.3,
+    "probabilities": {
+      "home": 0.3775,
+      "draw": 0.2698,
+      "away": 0.3527,
+      "over25": 0.4568,
+      "btts": 0.5094
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.5037,
+    "awayWeightedMatches": 8.523,
+    "source": "open-matchday/fixture/POR_1_primeira-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}
