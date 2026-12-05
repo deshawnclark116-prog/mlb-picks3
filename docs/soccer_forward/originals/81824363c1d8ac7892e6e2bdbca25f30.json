@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-forward-original-v1",
+  "id": "81824363c1d8ac7892e6e2bdbca25f30",
+  "captured_at_utc": "2026-12-05T10:33:37.660Z",
+  "capture_code_sha": "815d1cd3683caa1599d9608dccd20142dab3c963",
+  "source_set_sha256": "ab57af47e25f6bd95f74ad89d3c28e78399886286741c85167226f8de274a2ef",
+  "fixture_source_sha256": "07fab65d4a1de8ce4c8472da9ccf4d1d2b145ecd5abdc5b6d4250a5c119d7681",
+  "source_receipts_count": 20,
+  "model_version": "soccer-v1-raw-goal-poisson-historical-walkforward-20261018",
+  "forecast": {
+    "league": "Bundesliga",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "SV 07 Elversberg",
+    "away": "Hamburger SV",
+    "expectedHomeGoals": 2.0228,
+    "expectedAwayGoals": 1.3861,
+    "baselineHomeGoals": 1.9148,
+    "baselineAwayGoals": 1.4727,
+    "probabilities": {
+      "home": 0.5227,
+      "draw": 0.2151,
+      "away": 0.2622,
+      "over25": 0.662,
+      "btts": 0.6507
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 2.4695,
+    "awayWeightedMatches": 9.1315,
+    "source": "openfootball/football.json/2026-27/de.1.json",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  },
+  "eligibility": "FROZEN_ON_PRIOR_UTC_CALENDAR_DAY_NO_VERIFIED_KICKOFF"
+}

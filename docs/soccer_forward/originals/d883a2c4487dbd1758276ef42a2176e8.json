@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-forward-original-v1",
+  "id": "d883a2c4487dbd1758276ef42a2176e8",
+  "captured_at_utc": "2026-12-05T10:33:37.660Z",
+  "capture_code_sha": "815d1cd3683caa1599d9608dccd20142dab3c963",
+  "source_set_sha256": "ab57af47e25f6bd95f74ad89d3c28e78399886286741c85167226f8de274a2ef",
+  "fixture_source_sha256": "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2",
+  "source_receipts_count": 20,
+  "model_version": "soccer-v1-raw-goal-poisson-historical-walkforward-20261018",
+  "forecast": {
+    "league": "EPL",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Leeds United FC",
+    "away": "Fulham FC",
+    "expectedHomeGoals": 1.6807,
+    "expectedAwayGoals": 1.216,
+    "baselineHomeGoals": 1.6189,
+    "baselineAwayGoals": 1.3407,
+    "probabilities": {
+      "home": 0.4826,
+      "draw": 0.2406,
+      "away": 0.2768,
+      "over25": 0.5533,
+      "btts": 0.5726
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.7222,
+    "awayWeightedMatches": 9.9207,
+    "source": "openfootball/football.json/2026-27/en.1.json",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  },
+  "eligibility": "FROZEN_ON_PRIOR_UTC_CALENDAR_DAY_NO_VERIFIED_KICKOFF"
+}
