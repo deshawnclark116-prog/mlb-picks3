@@ -8,16 +8,16 @@
       "verified_n": 0
     },
     "points": {
-      "hit_rate": 0.841897,
-      "mean_brier": 0.146091,
-      "mean_model_p": 0.730941,
-      "verified_n": 253
+      "hit_rate": 0.84252,
+      "mean_brier": 0.145771,
+      "mean_model_p": 0.730999,
+      "verified_n": 254
     },
     "rebounds": {
-      "hit_rate": 0.837398,
-      "mean_brier": 0.151364,
-      "mean_model_p": 0.711422,
-      "verified_n": 123
+      "hit_rate": 0.833333,
+      "mean_brier": 0.152377,
+      "mean_model_p": 0.711144,
+      "verified_n": 126
     },
     "three_pointers_made": {
       "hit_rate": 0.814815,
@@ -27,7 +27,7 @@
     }
   },
   "firstseen_games": 239,
-  "graded_at_utc": "2026-12-05T01:25:34.149Z",
+  "graded_at_utc": "2026-12-05T22:30:11.696Z",
   "official_bets": 0,
   "original_probabilistic_predictions": 468,
   "predicted_vs_actual": [
@@ -11394,13 +11394,13 @@
       "tipoff_utc": "2026-12-04T03:00:00+00:00"
     },
     {
-      "actual_stat": null,
+      "actual_stat": 9,
       "away": "Philadelphia 76ers",
       "bookmaker_line": null,
       "bookmaker_odds": null,
-      "brier": null,
+      "brier": 0.074043,
       "current_season_calibration_verified": false,
-      "event_happened": null,
+      "event_happened": true,
       "forecast_id": "2c6fa2237c427d44a089938b73806a8288f1f71d62a11497412e0f93b10dd7c5",
       "frozen_probability_at_utc": "2026-12-01T06:12:21.626Z",
       "game_id": "401909450",
@@ -11414,19 +11414,19 @@
       "player_id": "4701230",
       "predicted_stat": 8.5648,
       "probability_historical_holdout_validated": true,
-      "result": "SOURCE_UNVERIFIED",
+      "result": "HIT",
       "source_numeric_original_at_utc": "2026-12-01T06:05:38.526430+00:00",
       "team_id": "1",
       "tipoff_utc": "2026-12-05T00:00:00+00:00"
     },
     {
-      "actual_stat": null,
+      "actual_stat": 10,
       "away": "Philadelphia 76ers",
       "bookmaker_line": null,
       "bookmaker_odds": null,
-      "brier": null,
+      "brier": 0.079955,
       "current_season_calibration_verified": false,
-      "event_happened": null,
+      "event_happened": true,
       "forecast_id": "61803740feecd98556b3ee2eab4f46daec6969017be000bfc9e8507f4640bd77",
       "frozen_probability_at_utc": "2026-12-01T06:12:21.626Z",
       "game_id": "401909450",
@@ -11440,19 +11440,19 @@
       "player_id": "4869342",
       "predicted_stat": 8.4309,
       "probability_historical_holdout_validated": true,
-      "result": "SOURCE_UNVERIFIED",
+      "result": "HIT",
       "source_numeric_original_at_utc": "2026-12-01T06:05:38.526430+00:00",
       "team_id": "1",
       "tipoff_utc": "2026-12-05T00:00:00+00:00"
     },
     {
-      "actual_stat": null,
+      "actual_stat": 4,
       "away": "Philadelphia 76ers",
       "bookmaker_line": null,
       "bookmaker_odds": null,
-      "brier": null,
+      "brier": 0.42777,
       "current_season_calibration_verified": false,
-      "event_happened": null,
+      "event_happened": false,
       "forecast_id": "4f208374a5abe73ef3d729f6f25fa9077cd0552e724389d97ae56e2bf175421f",
       "frozen_probability_at_utc": "2026-12-01T06:12:21.626Z",
       "game_id": "401909450",
@@ -11466,19 +11466,19 @@
       "player_id": "4431680",
       "predicted_stat": 7.6948,
       "probability_historical_holdout_validated": true,
-      "result": "SOURCE_UNVERIFIED",
+      "result": "MISS",
       "source_numeric_original_at_utc": "2026-12-01T06:05:38.526430+00:00",
       "team_id": "1",
       "tipoff_utc": "2026-12-05T00:00:00+00:00"
     },
     {
-      "actual_stat": null,
+      "actual_stat": 38,
       "away": "San Antonio Spurs",
       "bookmaker_line": null,
       "bookmaker_odds": null,
-      "brier": null,
+      "brier": 0.064687,
       "current_season_calibration_verified": false,
-      "event_happened": null,
+      "event_happened": true,
       "forecast_id": "12ed7df82d6afe8912ee8e388df97b1938a909d26e74de2e3d53872e5768196e",
       "frozen_probability_at_utc": "2026-12-01T06:12:21.626Z",
       "game_id": "401909451",
@@ -11492,7 +11492,7 @@
       "player_id": "5041939",
       "predicted_stat": 21.6758,
       "probability_historical_holdout_validated": true,
-      "result": "SOURCE_UNVERIFIED",
+      "result": "HIT",
       "source_numeric_original_at_utc": "2026-12-01T06:05:38.526430+00:00",
       "team_id": "6",
       "tipoff_utc": "2026-12-05T02:30:00+00:00"
@@ -12201,6 +12201,6 @@
     }
   ],
   "schema": "NBA_V2_PROSPECTIVE_PROBABILITY_MILESTONE_ACTUAL_GRADE_V1",
-  "unverified": 38,
-  "verified_hit_or_miss": 430
+  "unverified": 34,
+  "verified_hit_or_miss": 434
 }
