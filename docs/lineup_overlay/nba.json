@@ -1,37 +1,33 @@
 {
  "schema": "LATE_LINEUP_PUBLISHED_V1",
  "sport": "nba",
- "generated_at": "2026-12-04T21:59:51.696Z",
+ "generated_at": "2026-12-05T03:35:23.543Z",
  "note": "Injury/scratch/starter statuses only. Never a forecast; applied by server/lineupOverlay.ts.",
  "games": {
-  "401909450": {
-   "lineupPosted": false,
-   "sources": [
-    "espn_injuries"
-   ],
-   "players": {
-    "1|asanewell": "OUT",
-    "1|cjmccollum": "OUT",
-    "1|mouhamedgueye": "OUT",
-    "1|henriveesaar": "OUT",
-    "20|deanwade": "OUT",
-    "20|jaylenbrown": "OUT",
-    "20|arielhukporti": "OUT"
-   }
-  },
   "401909451": {
-   "lineupPosted": false,
+   "lineupPosted": true,
    "sources": [
-    "espn_injuries"
+    "espn_injuries",
+    "espn_starters"
    ],
    "players": {
-    "6|marcussasser": "QUESTIONABLE",
-    "6|calebmartin": "QUESTIONABLE",
-    "6|tobilawal": "OUT",
+    "6|marcussasser": "OUT",
+    "6|calebmartin": "OUT",
     "6|tarikbiberovic": "OUT",
     "6|derecklively": "OUT",
+    "6|sergiodelarrea": "OUT",
     "24|tobiasharris": "OUT",
-    "24|jaydenquaintance": "OUT"
+    "24|jaydenquaintance": "OUT",
+    "24|victorwembanyama": "IN",
+    "24|deaaronfox": "IN",
+    "24|devinvassell": "IN",
+    "24|stephoncastle": "IN",
+    "24|dylanharper": "IN",
+    "6|danielgafford": "IN",
+    "6|pjwashington": "IN",
+    "6|cooperflagg": "IN",
+    "6|zaccharierisacher": "IN",
+    "6|kyrieirving": "IN"
    }
   },
   "401909452": {
@@ -40,9 +36,9 @@
     "espn_injuries"
    ],
    "players": {
-    "8|jalenduren": "OUT",
-    "8|cadecunningham": "OUT",
     "8|ebukaokorie": "OUT",
+    "8|cadecunningham": "OUT",
+    "8|jalenduren": "OUT",
     "8|taureanprince": "OUT"
    }
   },
@@ -52,11 +48,11 @@
     "espn_injuries"
    ],
    "players": {
-    "22|robertwilliams": "OUT",
     "22|yanghansen": "OUT",
+    "22|robertwilliams": "OUT",
+    "22|jrueholiday": "QUESTIONABLE",
     "22|damianlillard": "OUT",
     "22|vitkrejci": "OUT",
-    "22|shaedonsharpe": "OUT",
     "29|scottypippen": "OUT",
     "29|cameronboozer": "OUT",
     "29|jeramigrant": "OUT",
