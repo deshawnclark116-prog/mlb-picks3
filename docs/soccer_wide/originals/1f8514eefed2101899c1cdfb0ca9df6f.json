@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "1f8514eefed2101899c1cdfb0ca9df6f",
+  "captured_at_utc": "2026-12-06T11:54:48.201Z",
+  "catalog_generated_at_utc": "2026-12-06T06:42:48Z",
+  "original_code_sha": "509025b9e91d0d48f5c11969fd7d3f667d62fbd8",
+  "source_results_sha256": "c3255db9f826d23bf93f09701eb17b067ada4174cf803284ed6baa2cfed48e35",
+  "source_fixtures_sha256": "8bb0b01423197522a3cc940cdeef1186542f254ddd74e7ec7323adff990aa3df",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "RSA_1_premiership",
+    "season": "2026-27",
+    "date": "2026-12-08",
+    "home": "Orlando Pirates",
+    "away": "Stellenbosch",
+    "expectedHomeGoals": 1.4142,
+    "expectedAwayGoals": 0.8669,
+    "baselineHomeGoals": 1.3371,
+    "baselineAwayGoals": 1.0388,
+    "probabilities": {
+      "home": 0.4981,
+      "draw": 0.2715,
+      "away": 0.2305,
+      "over25": 0.3989,
+      "btts": 0.4388
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.7989,
+    "awayWeightedMatches": 6.5884,
+    "source": "open-matchday/fixture/RSA_1_premiership",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

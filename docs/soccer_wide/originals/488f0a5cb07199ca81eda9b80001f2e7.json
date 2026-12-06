@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "488f0a5cb07199ca81eda9b80001f2e7",
+  "captured_at_utc": "2026-12-06T11:54:48.201Z",
+  "catalog_generated_at_utc": "2026-12-06T06:42:48Z",
+  "original_code_sha": "509025b9e91d0d48f5c11969fd7d3f667d62fbd8",
+  "source_results_sha256": "0475ac6e522de1ac6bbed9df90ded6b017834ba4d5fb82864b725dd39112e283",
+  "source_fixtures_sha256": "cbff560e42f34156c4778a99af4d08555eec3515e09468bc0d7d413f6020dcc6",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_2_championship",
+    "season": "2026-27",
+    "date": "2026-12-08",
+    "home": "Wrexham",
+    "away": "Charlton Athletic",
+    "expectedHomeGoals": 1.6992,
+    "expectedAwayGoals": 1.0447,
+    "baselineHomeGoals": 1.593,
+    "baselineAwayGoals": 1.2262,
+    "probabilities": {
+      "home": 0.527,
+      "draw": 0.2404,
+      "away": 0.2327,
+      "over25": 0.5171,
+      "btts": 0.5297
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 13.6266,
+    "awayWeightedMatches": 13.7222,
+    "source": "open-matchday/fixture/ENG_2_championship",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

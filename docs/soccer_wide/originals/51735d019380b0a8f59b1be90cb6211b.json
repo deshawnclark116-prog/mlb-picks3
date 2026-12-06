@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "51735d019380b0a8f59b1be90cb6211b",
+  "captured_at_utc": "2026-12-06T11:54:48.201Z",
+  "catalog_generated_at_utc": "2026-12-06T06:42:48Z",
+  "original_code_sha": "509025b9e91d0d48f5c11969fd7d3f667d62fbd8",
+  "source_results_sha256": "407909dbecf91de5eed009b52fb7ebb9ddd4f330024de17a2194639b24a115e8",
+  "source_fixtures_sha256": "3a0e21a4ae55e499b6ab854afbbcaae4eb2b51350e0c958f6f3e7a8c785c1483",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "IDN_1_liga-1",
+    "season": "2026-27",
+    "date": "2026-12-08",
+    "home": "PSM Makassar",
+    "away": "Persik Kediri",
+    "expectedHomeGoals": 1.5709,
+    "expectedAwayGoals": 1.2218,
+    "baselineHomeGoals": 1.6722,
+    "baselineAwayGoals": 1.1725,
+    "probabilities": {
+      "home": 0.4545,
+      "draw": 0.2488,
+      "away": 0.2967,
+      "over25": 0.5288,
+      "btts": 0.5587
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.7721,
+    "awayWeightedMatches": 9.5866,
+    "source": "open-matchday/fixture/IDN_1_liga-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

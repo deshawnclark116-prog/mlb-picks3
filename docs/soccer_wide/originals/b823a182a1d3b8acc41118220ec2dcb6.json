@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "b823a182a1d3b8acc41118220ec2dcb6",
+  "captured_at_utc": "2026-12-06T11:54:48.201Z",
+  "catalog_generated_at_utc": "2026-12-06T06:42:48Z",
+  "original_code_sha": "509025b9e91d0d48f5c11969fd7d3f667d62fbd8",
+  "source_results_sha256": "a90522e42a561f4bd8903e80bac15f61a7c8137e44a7c860e1f28a88d2f96cd2",
+  "source_fixtures_sha256": "09e0ff009eef43535db9eca5123af0eceecb43391e05536a422ed6f6c0527b22",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_5_national-league",
+    "season": "2026-27",
+    "date": "2026-12-08",
+    "home": "Eastleigh",
+    "away": "AFC Hornchurch",
+    "expectedHomeGoals": 1.9608,
+    "expectedAwayGoals": 1.3109,
+    "baselineHomeGoals": 1.7227,
+    "baselineAwayGoals": 1.3998,
+    "probabilities": {
+      "home": 0.5257,
+      "draw": 0.2192,
+      "away": 0.2551,
+      "over25": 0.6348,
+      "btts": 0.6276
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 16.4651,
+    "awayWeightedMatches": 16.3677,
+    "source": "open-matchday/fixture/ENG_5_national-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

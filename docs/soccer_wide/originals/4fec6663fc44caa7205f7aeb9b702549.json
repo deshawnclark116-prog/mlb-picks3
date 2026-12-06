@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "4fec6663fc44caa7205f7aeb9b702549",
+  "captured_at_utc": "2026-12-06T11:54:48.201Z",
+  "catalog_generated_at_utc": "2026-12-06T06:42:48Z",
+  "original_code_sha": "509025b9e91d0d48f5c11969fd7d3f667d62fbd8",
+  "source_results_sha256": "8d6bc47c093dd2c5f2a676b8bd3a9d1227db692ca94fdb84035dec1e5513040f",
+  "source_fixtures_sha256": "501fc680cdd59ea690ac514ec20456d78466cd04a4dc768c172b18d7cdf260cd",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_6_national-league-north",
+    "season": "2026-27",
+    "date": "2026-12-08",
+    "home": "Spennymoor",
+    "away": "Morecambe",
+    "expectedHomeGoals": 1.6856,
+    "expectedAwayGoals": 1.6486,
+    "baselineHomeGoals": 1.631,
+    "baselineAwayGoals": 1.372,
+    "probabilities": {
+      "home": 0.3933,
+      "draw": 0.2289,
+      "away": 0.3778,
+      "over25": 0.6474,
+      "btts": 0.658
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.9615,
+    "awayWeightedMatches": 8.7275,
+    "source": "open-matchday/fixture/ENG_6_national-league-north",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

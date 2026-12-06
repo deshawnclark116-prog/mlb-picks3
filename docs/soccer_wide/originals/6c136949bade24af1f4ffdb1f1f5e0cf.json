@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "6c136949bade24af1f4ffdb1f1f5e0cf",
+  "captured_at_utc": "2026-12-06T11:54:48.201Z",
+  "catalog_generated_at_utc": "2026-12-06T06:42:48Z",
+  "original_code_sha": "509025b9e91d0d48f5c11969fd7d3f667d62fbd8",
+  "source_results_sha256": "aaeb92c2ac3ed42a8f759aadb09d308d9dfc06b5ee225325b20a2804ddc3381a",
+  "source_fixtures_sha256": "3e45247999e0bdcc05f6b1307c9c3212d9376c1277f0d1eba4d9e80ac4c39fda",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ITA_2_serie-b",
+    "season": "2026-27",
+    "date": "2026-12-08",
+    "home": "Carrarese",
+    "away": "Pisa",
+    "expectedHomeGoals": 1.2944,
+    "expectedAwayGoals": 1.1496,
+    "baselineHomeGoals": 1.4883,
+    "baselineAwayGoals": 1.1753,
+    "probabilities": {
+      "home": 0.3984,
+      "draw": 0.2728,
+      "away": 0.3288,
+      "over25": 0.4418,
+      "btts": 0.496
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 12.6187,
+    "awayWeightedMatches": 11.2975,
+    "source": "open-matchday/fixture/ITA_2_serie-b",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

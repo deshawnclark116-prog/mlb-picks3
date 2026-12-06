@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "c4f1db09f275cd95749d366d7bb6165b",
+  "captured_at_utc": "2026-12-06T11:54:48.201Z",
+  "catalog_generated_at_utc": "2026-12-06T06:42:48Z",
+  "original_code_sha": "509025b9e91d0d48f5c11969fd7d3f667d62fbd8",
+  "source_results_sha256": "7972803ee34f73dba1354e050d3c7de31801d3de817143e37910016c50ec772b",
+  "source_fixtures_sha256": "94db3e0dad5024e2eee3b46d85f41fc9da35b67821d54ba267241269dbe4f9e6",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "FRA_2_ligue-2",
+    "season": "2026-27",
+    "date": "2026-12-07",
+    "home": "Rodez Aveyron Football",
+    "away": "Stade de Reims",
+    "expectedHomeGoals": 1.3633,
+    "expectedAwayGoals": 1.425,
+    "baselineHomeGoals": 1.4278,
+    "baselineAwayGoals": 1.3061,
+    "probabilities": {
+      "home": 0.3593,
+      "draw": 0.2533,
+      "away": 0.3874,
+      "over25": 0.5277,
+      "btts": 0.5652
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 8.39,
+    "awayWeightedMatches": 8.6513,
+    "source": "open-matchday/fixture/FRA_2_ligue-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

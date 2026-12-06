@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "0d4c5aa7e4bc1325c3fc7481df78cd4f",
+  "captured_at_utc": "2026-12-06T11:54:48.201Z",
+  "catalog_generated_at_utc": "2026-12-06T06:42:48Z",
+  "original_code_sha": "509025b9e91d0d48f5c11969fd7d3f667d62fbd8",
+  "source_results_sha256": "ae9bce44758f3c05f23b351529ef1ce4048b5da77df2e3501c1cf67422a14639",
+  "source_fixtures_sha256": "b6801164ed8c93aa35c9436110f47cd1576661d750a6d48b7f572fc9247074e4",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_7_northern-premier-league",
+    "season": "2026-27",
+    "date": "2026-12-08",
+    "home": "Hyde",
+    "away": "Workington",
+    "expectedHomeGoals": 1.7844,
+    "expectedAwayGoals": 1.6674,
+    "baselineHomeGoals": 1.6852,
+    "baselineAwayGoals": 1.6746,
+    "probabilities": {
+      "home": 0.4121,
+      "draw": 0.2242,
+      "away": 0.3638,
+      "over25": 0.6701,
+      "btts": 0.6751
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.0018,
+    "awayWeightedMatches": 8.178,
+    "source": "open-matchday/fixture/ENG_7_northern-premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}
