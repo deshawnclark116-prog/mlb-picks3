@@ -8,16 +8,16 @@
       "verified_n": 0
     },
     "points": {
-      "hit_rate": 0.84252,
-      "mean_brier": 0.145771,
-      "mean_model_p": 0.730999,
-      "verified_n": 254
+      "hit_rate": 0.843137,
+      "mean_brier": 0.145464,
+      "mean_model_p": 0.731035,
+      "verified_n": 255
     },
     "rebounds": {
-      "hit_rate": 0.833333,
-      "mean_brier": 0.152377,
-      "mean_model_p": 0.711144,
-      "verified_n": 126
+      "hit_rate": 0.826772,
+      "mean_brier": 0.15465,
+      "mean_model_p": 0.710773,
+      "verified_n": 127
     },
     "three_pointers_made": {
       "hit_rate": 0.814815,
@@ -27,7 +27,7 @@
     }
   },
   "firstseen_games": 239,
-  "graded_at_utc": "2026-12-05T22:30:11.696Z",
+  "graded_at_utc": "2026-12-06T22:29:59.414Z",
   "official_bets": 0,
   "original_probabilistic_predictions": 468,
   "predicted_vs_actual": [
@@ -11498,13 +11498,13 @@
       "tipoff_utc": "2026-12-05T02:30:00+00:00"
     },
     {
-      "actual_stat": null,
+      "actual_stat": 27,
       "away": "Boston Celtics",
       "bookmaker_line": null,
       "bookmaker_odds": null,
-      "brier": null,
+      "brier": 0.067533,
       "current_season_calibration_verified": false,
-      "event_happened": null,
+      "event_happened": true,
       "forecast_id": "0efa0611685eaa20f83e9afa353b398d1e71b3caed61cfa65d306d81cf6fb006",
       "frozen_probability_at_utc": "2026-12-02T13:18:07.749Z",
       "game_id": "401909452",
@@ -11518,19 +11518,19 @@
       "player_id": "4065648",
       "predicted_stat": 21.5374,
       "probability_historical_holdout_validated": true,
-      "result": "SOURCE_UNVERIFIED",
+      "result": "HIT",
       "source_numeric_original_at_utc": "2026-12-02T13:15:14.998054+00:00",
       "team_id": "2",
       "tipoff_utc": "2026-12-06T00:30:00+00:00"
     },
     {
-      "actual_stat": null,
+      "actual_stat": 6,
       "away": "Memphis Grizzlies",
       "bookmaker_line": null,
       "bookmaker_odds": null,
-      "brier": null,
+      "brier": 0.441006,
       "current_season_calibration_verified": false,
-      "event_happened": null,
+      "event_happened": false,
       "forecast_id": "615d2844ba2ce74e26580f314a7467b9d4b128c996358cc094fb6f34b285c164",
       "frozen_probability_at_utc": "2026-12-02T13:18:07.749Z",
       "game_id": "401909453",
@@ -11544,7 +11544,7 @@
       "player_id": "5105565",
       "predicted_stat": 10.0662,
       "probability_historical_holdout_validated": true,
-      "result": "SOURCE_UNVERIFIED",
+      "result": "MISS",
       "source_numeric_original_at_utc": "2026-12-02T13:15:14.998054+00:00",
       "team_id": "22",
       "tipoff_utc": "2026-12-06T03:00:00+00:00"
@@ -12201,6 +12201,6 @@
     }
   ],
   "schema": "NBA_V2_PROSPECTIVE_PROBABILITY_MILESTONE_ACTUAL_GRADE_V1",
-  "unverified": 34,
-  "verified_hit_or_miss": 434
+  "unverified": 32,
+  "verified_hit_or_miss": 436
 }
