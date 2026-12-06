@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_11_30AM.pdf",
-  "published_at_utc": "2026-12-06T16:30:00+00:00",
-  "captured_at_utc": "2026-12-06T16:35:21.968166+00:00",
-  "source_sha256": "25305fd796ce79e7f3762064ce93a42460269d543f4a91b7fe4aec0efd89590d",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_12_45PM.pdf",
+  "published_at_utc": "2026-12-06T17:45:00+00:00",
+  "captured_at_utc": "2026-12-06T17:48:44.189892+00:00",
+  "source_sha256": "9cdbf98500234dc17efc52a7fb943b100102a5656b276255bfbef2f87e92191f",
   "reports": [
     {
       "matchup": "PHX@HOU",
@@ -225,6 +225,14 @@
     {
       "matchup": "ORL@CLE",
       "team_abbr": "CLE",
+      "player": "Thomas, Meleek",
+      "normalized_player": "meleek thomas",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Illness"
+    },
+    {
+      "matchup": "ORL@CLE",
+      "team_abbr": "CLE",
       "player": "Tomlin, Nae'Qwan",
       "normalized_player": "nae qwan tomlin",
       "status": "OUT",
@@ -235,7 +243,7 @@
       "team_abbr": "WAS",
       "player": "Ayton, Deandre",
       "normalized_player": "deandre ayton",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Illness"
     },
     {
@@ -365,6 +373,14 @@
       "normalized_player": "anthony edwards",
       "status": "OUT",
       "reason": ""
+    },
+    {
+      "matchup": "LAC@MIN",
+      "team_abbr": "MIN",
+      "player": "McDaniels, Jaden",
+      "normalized_player": "jaden mcdaniels",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Illness"
     },
     {
       "matchup": "LAL@OKC",
@@ -535,7 +551,7 @@
       "reason": "G League - Two-Way"
     }
   ],
-  "rows": 66,
+  "rows": 68,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
