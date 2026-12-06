@@ -2,25 +2,25 @@
   "all_original_four_market_stat_forecasts_accounted": 30324,
   "conditional_stat_mae": {
     "assists": {
-      "mae": 1.4013,
-      "n": 5536
+      "mae": 1.3984,
+      "n": 5582
     },
     "points": {
-      "mae": 4.8254,
-      "n": 5536
+      "mae": 4.8196,
+      "n": 5582
     },
     "rebounds": {
-      "mae": 1.9596,
-      "n": 5536
+      "mae": 1.9589,
+      "n": 5582
     },
     "three_pointers_made": {
-      "mae": 0.937,
-      "n": 5536
+      "mae": 0.9367,
+      "n": 5582
     }
   },
   "expected_minutes_mae": {
-    "mae": 7.6321,
-    "n": 7145
+    "mae": 7.6311,
+    "n": 7198
   },
   "games": [
     {
@@ -6833,16 +6833,21 @@
     },
     {
       "away": "Boston Celtics",
-      "box_verified": false,
-      "final_away_points": null,
-      "final_complete": false,
-      "final_home_points": null,
+      "box_verified": true,
+      "final_away_points": 117,
+      "final_complete": true,
+      "final_home_points": 103,
       "game_id": "401909452",
       "home": "Detroit Pistons",
       "original_player_forecasts": 27,
       "original_unmodeled_roster_players": 8,
       "player_status_counts": {
-        "WAITING_FOR_FINAL_COMPLETE_PLAYER_BOX": 27
+        "VERIFIED_DID_NOT_PLAY": 3,
+        "VERIFIED_PLAYED": 24,
+        "assists_VERIFIED": 24,
+        "points_VERIFIED": 24,
+        "rebounds_VERIFIED": 24,
+        "three_pointers_made_VERIFIED": 24
       },
       "source_error": null,
       "stat_forecasts_accounted": 108,
@@ -6850,16 +6855,21 @@
     },
     {
       "away": "Memphis Grizzlies",
-      "box_verified": false,
-      "final_away_points": null,
-      "final_complete": false,
-      "final_home_points": null,
+      "box_verified": true,
+      "final_away_points": 102,
+      "final_complete": true,
+      "final_home_points": 88,
       "game_id": "401909453",
       "home": "Portland Trail Blazers",
       "original_player_forecasts": 26,
       "original_unmodeled_roster_players": 10,
       "player_status_counts": {
-        "WAITING_FOR_FINAL_COMPLETE_PLAYER_BOX": 26
+        "VERIFIED_DID_NOT_PLAY": 4,
+        "VERIFIED_PLAYED": 22,
+        "assists_VERIFIED": 22,
+        "points_VERIFIED": 22,
+        "rebounds_VERIFIED": 22,
+        "three_pointers_made_VERIFIED": 22
       },
       "source_error": null,
       "stat_forecasts_accounted": 104,
@@ -7053,20 +7063,20 @@
       "tipoff_original_utc": "2026-12-08T01:00:00+00:00"
     }
   ],
-  "graded_at_utc": "2026-12-05T22:24:54.594462+00:00",
+  "graded_at_utc": "2026-12-06T22:25:19.028474+00:00",
   "official_bets": 0,
   "original_player_forecasts": 7581,
   "original_rolling_games": 323,
   "originals_immutable": true,
   "play_probability_brier": {
-    "mae": 0.1591,
-    "n": 7145
+    "mae": 0.1587,
+    "n": 7198
   },
-  "player_status_unverified": 436,
-  "player_status_verified": 7145,
+  "player_status_unverified": 383,
+  "player_status_verified": 7198,
   "schema": "NBA_V2_ALL_IMMUTABLE_ROLLING_PLAYER_STATS_ACTUAL_GRADES_V1",
   "status": "ALL_ORIGINALS_ACCOUNTED_PARTIAL_ACTUAL_VERIFICATION",
-  "unverified_conditional_stats": 1744,
-  "verified_DNP_conditional_stats_not_applicable": 6436,
-  "verified_played_stat_outcomes": 22144
+  "unverified_conditional_stats": 1532,
+  "verified_DNP_conditional_stats_not_applicable": 6464,
+  "verified_played_stat_outcomes": 22328
 }
