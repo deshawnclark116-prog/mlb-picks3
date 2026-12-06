@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_05_45PM.pdf",
-  "published_at_utc": "2026-12-06T22:45:00+00:00",
-  "captured_at_utc": "2026-12-06T22:52:51.493179+00:00",
-  "source_sha256": "21195ff2144e31bfcc7148f53aebea8390c44c79343abd57784279607b119f21",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-06_06_30PM.pdf",
+  "published_at_utc": "2026-12-06T23:30:00+00:00",
+  "captured_at_utc": "2026-12-06T23:42:46.365712+00:00",
+  "source_sha256": "c63f038a58e3e7684c96ffcb58c22935894edc5e8b49f8392b7c990b44d4aea7",
   "reports": [
     {
       "matchup": "PHX@HOU",
@@ -427,7 +427,7 @@
       "team_abbr": "OKC",
       "player": "Barnhizer, Brooks",
       "normalized_player": "brooks barnhizer",
-      "status": "PROBABLE",
+      "status": "AVAILABLE",
       "reason": "G League - Two-Way"
     },
     {
@@ -443,7 +443,7 @@
       "team_abbr": "OKC",
       "player": "Dix, Josh",
       "normalized_player": "josh dix",
-      "status": "PROBABLE",
+      "status": "OUT",
       "reason": "G League - Two-Way"
     },
     {
@@ -792,6 +792,46 @@
     },
     {
       "matchup": "GSW@NOP",
+      "team_abbr": "GSW",
+      "player": "Butler III, Jimmy",
+      "normalized_player": "jimmy butler",
+      "status": "OUT",
+      "reason": ""
+    },
+    {
+      "matchup": "GSW@NOP",
+      "team_abbr": "GSW",
+      "player": "Curry, Stephen",
+      "normalized_player": "stephen curry",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Right Oblique Tear"
+    },
+    {
+      "matchup": "GSW@NOP",
+      "team_abbr": "GSW",
+      "player": "Moody, Moses",
+      "normalized_player": "moses moody",
+      "status": "OUT",
+      "reason": ""
+    },
+    {
+      "matchup": "GSW@NOP",
+      "team_abbr": "GSW",
+      "player": "Payton II, Gary",
+      "normalized_player": "gary payton",
+      "status": "OUT",
+      "reason": ""
+    },
+    {
+      "matchup": "GSW@NOP",
+      "team_abbr": "GSW",
+      "player": "Porzingis, Kristaps",
+      "normalized_player": "kristaps porzingis",
+      "status": "OUT",
+      "reason": "Not With Team"
+    },
+    {
+      "matchup": "GSW@NOP",
       "team_abbr": "NOP",
       "player": "Dia, Malik",
       "normalized_player": "malik dia",
@@ -839,7 +879,7 @@
       "reason": "G League - Two-Way"
     }
   ],
-  "rows": 104,
+  "rows": 109,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
