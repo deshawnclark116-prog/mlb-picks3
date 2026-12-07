@@ -5695,12 +5695,157 @@
       "played_players": 25,
       "played_players_missing_from_v5": 0,
       "report_is_postgame_diagnostic_only": true
+    },
+    {
+      "away": "Milwaukee Bucks",
+      "forecast_at_utc": "2026-12-06T21:43:28.008021+00:00",
+      "forecast_player_id_count": 26,
+      "game_id": "401937097",
+      "home": "Utah Jazz",
+      "missing_minutes_by_side": {
+        "away": 0.0,
+        "home": 19.0
+      },
+      "missing_players": [
+        {
+          "actual_minutes": 19.0,
+          "actually_started": true,
+          "cause": "ABSENT_FROM_FROZEN_V5_INPUT",
+          "frozen_availability_source": null,
+          "frozen_model_version": null,
+          "frozen_p_active": null,
+          "frozen_reported_status": null,
+          "player": "Jusuf Nurkic",
+          "player_id": "3102530",
+          "side": "home",
+          "team_id": "26"
+        }
+      ],
+      "omitted_played_starters": 1,
+      "played_minutes_missing_from_v5": 19.0,
+      "played_players": 24,
+      "played_players_missing_from_v5": 1,
+      "report_is_postgame_diagnostic_only": true
+    },
+    {
+      "away": "Orlando Magic",
+      "forecast_at_utc": "2026-12-06T22:43:25.368730+00:00",
+      "forecast_player_id_count": 24,
+      "game_id": "401937098",
+      "home": "Cleveland Cavaliers",
+      "missing_minutes_by_side": {
+        "away": 14.0,
+        "home": 6.0
+      },
+      "missing_players": [
+        {
+          "actual_minutes": 14.0,
+          "actually_started": false,
+          "cause": "ABSENT_FROM_FROZEN_V5_INPUT",
+          "frozen_availability_source": null,
+          "frozen_model_version": null,
+          "frozen_p_active": null,
+          "frozen_reported_status": null,
+          "player": "Kevin Porter Jr.",
+          "player_id": "4397140",
+          "side": "away",
+          "team_id": "19"
+        },
+        {
+          "actual_minutes": 4.0,
+          "actually_started": false,
+          "cause": "ABSENT_FROM_FROZEN_V5_INPUT",
+          "frozen_availability_source": null,
+          "frozen_model_version": null,
+          "frozen_p_active": null,
+          "frozen_reported_status": null,
+          "player": "Zack Austin",
+          "player_id": "4702099",
+          "side": "home",
+          "team_id": "5"
+        },
+        {
+          "actual_minutes": 1.0,
+          "actually_started": false,
+          "cause": "ABSENT_FROM_FROZEN_V5_INPUT",
+          "frozen_availability_source": null,
+          "frozen_model_version": null,
+          "frozen_p_active": null,
+          "frozen_reported_status": null,
+          "player": "Khalifa Diop",
+          "player_id": "4997530",
+          "side": "home",
+          "team_id": "5"
+        },
+        {
+          "actual_minutes": 1.0,
+          "actually_started": false,
+          "cause": "ABSENT_FROM_FROZEN_V5_INPUT",
+          "frozen_availability_source": null,
+          "frozen_model_version": null,
+          "frozen_p_active": null,
+          "frozen_reported_status": null,
+          "player": "Ernest Udeh Jr.",
+          "player_id": "5106261",
+          "side": "home",
+          "team_id": "5"
+        }
+      ],
+      "omitted_played_starters": 0,
+      "played_minutes_missing_from_v5": 20.0,
+      "played_players": 25,
+      "played_players_missing_from_v5": 4,
+      "report_is_postgame_diagnostic_only": true
+    },
+    {
+      "away": "Washington Wizards",
+      "forecast_at_utc": "2026-12-06T22:43:25.368730+00:00",
+      "forecast_player_id_count": 27,
+      "game_id": "401937099",
+      "home": "New York Knicks",
+      "missing_minutes_by_side": {
+        "away": 0.0,
+        "home": 8.0
+      },
+      "missing_players": [
+        {
+          "actual_minutes": 6.0,
+          "actually_started": false,
+          "cause": "ABSENT_FROM_FROZEN_V5_INPUT",
+          "frozen_availability_source": null,
+          "frozen_model_version": null,
+          "frozen_p_active": null,
+          "frozen_reported_status": null,
+          "player": "Tyler Nickel",
+          "player_id": "4838721",
+          "side": "home",
+          "team_id": "18"
+        },
+        {
+          "actual_minutes": 2.0,
+          "actually_started": false,
+          "cause": "ABSENT_FROM_FROZEN_V5_INPUT",
+          "frozen_availability_source": null,
+          "frozen_model_version": null,
+          "frozen_p_active": null,
+          "frozen_reported_status": null,
+          "player": "James Wiseman",
+          "player_id": "4432808",
+          "side": "home",
+          "team_id": "18"
+        }
+      ],
+      "omitted_played_starters": 0,
+      "played_minutes_missing_from_v5": 8.0,
+      "played_players": 20,
+      "played_players_missing_from_v5": 2,
+      "report_is_postgame_diagnostic_only": true
     }
   ],
-  "games_graded": 209,
-  "games_with_missing_played_players": 89,
+  "games_graded": 212,
+  "games_with_missing_played_players": 92,
   "purpose": "Postgame validation only; cannot supply a future pretip roster",
   "schema": "NBA_V5_POSTGAME_ROSTER_OMISSION_AUDIT_V1",
-  "total_missing_played_minutes": 2212.0,
-  "total_missing_played_players": 158
+  "total_missing_played_minutes": 2259.0,
+  "total_missing_played_players": 165
 }
