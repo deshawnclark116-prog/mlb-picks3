@@ -2,15 +2,15 @@
   "schema": "soccer-forward-scorecard-v1",
   "status": "RESEARCH_FIRSTSEEN_NEEDS_GITHUB_COMMIT_TIME_PROOF",
   "originallyFrozen": 292,
-  "graded": 133,
-  "ungraded": 159,
-  "gradedTeamScores": 266,
-  "modelGoalMAE": 1.0156,
-  "baselineGoalMAE": 1.0324,
-  "exactRoundedGoalRate": 0.312,
-  "withinOneGoalRate": 0.5639,
-  "model3wayBrier": 0.631,
-  "baseline3wayBrier": 0.6489,
+  "graded": 141,
+  "ungraded": 151,
+  "gradedTeamScores": 282,
+  "modelGoalMAE": 1.0343,
+  "baselineGoalMAE": 1.0524,
+  "exactRoundedGoalRate": 0.3085,
+  "withinOneGoalRate": 0.5603,
+  "model3wayBrier": 0.6342,
+  "baseline3wayBrier": 0.652,
   "byLeague": {
     "Ligue1": {
       "n": 32,
@@ -18,9 +18,9 @@
       "baselineGoalMAE": 0.9562
     },
     "LaLiga": {
-      "n": 13,
-      "modelGoalMAE": 1.0695,
-      "baselineGoalMAE": 1.1395
+      "n": 17,
+      "modelGoalMAE": 1.2232,
+      "baselineGoalMAE": 1.2832
     },
     "Bundesliga": {
       "n": 33,
@@ -33,50 +33,50 @@
       "baselineGoalMAE": 0.9041
     },
     "SerieA": {
-      "n": 25,
-      "modelGoalMAE": 1.1043,
-      "baselineGoalMAE": 1.1405
+      "n": 29,
+      "modelGoalMAE": 1.0852,
+      "baselineGoalMAE": 1.1239
     }
   },
-  "asofDateUTC": "2026-12-06",
+  "asofDateUTC": "2026-12-07",
   "evidence": "Github earliest original commit BEFORE fixture date; no same-day freeze. Independent result source matches exact names/date/league and records source SHA",
   "finalSourceAudit": {
     "providerAudit": {
       "EPL": {
         "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ENG_1_premier-league/results_2627.csv",
-        "sha256": "4417a0476b0a84055e4f5cc639fbde150e4af5bac009db9c815a4c40c15eaae9",
-        "rows": 137,
-        "latest": "2026-12-05"
+        "sha256": "cc7dc9a43cacc8f0f5406e07a6f276173fa7e6e6e75f064015c57f5da604bd62",
+        "rows": 140,
+        "latest": "2026-12-06"
       },
       "LaLiga": {
         "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ESP_1_la-liga/results_2627.csv",
-        "sha256": "9f96870f913605f9d9f0e0a9503657ae55370a3843b935f164f4e86f8d9e68a8",
-        "rows": 146,
-        "latest": "2026-12-05"
+        "sha256": "2aefb4302a41fba3953c256c6267380e16e825e424335e22880cb670f63fbf1d",
+        "rows": 150,
+        "latest": "2026-12-06"
       },
       "SerieA": {
         "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ITA_1_serie-a/results_2627.csv",
-        "sha256": "cdcdc0c27c87285ed1a6d183efdbc657c2f9c6184a928081aff2c47254b76f00",
-        "rows": 134,
-        "latest": "2026-12-05"
+        "sha256": "1ecbcb32742d446c2013a4690abe22a5e550d77efa5eda43fd24d713e9ba14c3",
+        "rows": 138,
+        "latest": "2026-12-06"
       },
       "Bundesliga": {
         "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/GER_1_bundesliga/results_2627.csv",
-        "sha256": "c36d24d9b1f80b5fd363f70cbbddf1401ede2b194c16419952cd573d2e399107",
-        "rows": 106,
-        "latest": "2026-12-05"
+        "sha256": "55f0cefda20481f76ecb52c4b56743dee6ea5b801a56ff0ea6ff943882fff192",
+        "rows": 108,
+        "latest": "2026-12-06"
       },
       "Ligue1": {
         "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/FRA_1_ligue-1/results_2627.csv",
-        "sha256": "10bd26ff151c4440769d9db29707d400feb71e31701d9ca364d73f0188808105",
-        "rows": 102,
-        "latest": "2026-12-05"
+        "sha256": "1098ffee850212bcd0c629fefdcf1938453af5cbd02cf9549998f35c9ecac40c",
+        "rows": 104,
+        "latest": "2026-12-06"
       }
     },
-    "independentGraded": 0,
+    "independentGraded": 8,
     "primaryGraded": 0,
     "conflicted": 0,
-    "unresolved": 52,
+    "unresolved": 64,
     "independentRawSourceIsNotOriginalForecastData": true
   }
 }
