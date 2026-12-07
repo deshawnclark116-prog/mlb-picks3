@@ -1,17 +1,17 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_05_30PM.pdf",
-  "published_at_utc": "2026-12-07T22:30:00+00:00",
-  "captured_at_utc": "2026-12-07T22:45:16.309638+00:00",
-  "source_sha256": "fc6850889423e1fd8f71093389b01f1647d73bfb6b56a722cb984df0832ea2a9",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_06_30PM.pdf",
+  "published_at_utc": "2026-12-07T23:30:00+00:00",
+  "captured_at_utc": "2026-12-07T23:42:50.700382+00:00",
+  "source_sha256": "82c3d25f07d32778d27870daa512fa50cc4c3fb39aeb8e166bfda1eaa3d59cf1",
   "reports": [
     {
       "matchup": "MIA@IND",
       "team_abbr": "MIA",
       "player": "Antetokounmpo, Giannis",
       "normalized_player": "giannis antetokounmpo",
-      "status": "DOUBTFUL",
+      "status": "OUT",
       "reason": "Injury/Illness - Left Toe Soreness"
     },
     {
@@ -123,7 +123,7 @@
       "team_abbr": "TOR",
       "player": "Barrett, RJ",
       "normalized_player": "rj barrett",
-      "status": "DOUBTFUL",
+      "status": "OUT",
       "reason": ""
     },
     {
@@ -213,6 +213,14 @@
       "normalized_player": "tobe awaka",
       "status": "OUT",
       "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "BKN@CHI",
+      "team_abbr": "CHI",
+      "player": "Giddey, Josh",
+      "normalized_player": "josh giddey",
+      "status": "QUESTIONABLE",
+      "reason": ""
     },
     {
       "matchup": "BKN@CHI",
@@ -365,9 +373,89 @@
       "normalized_player": "henri veesaar",
       "status": "OUT",
       "reason": ""
+    },
+    {
+      "matchup": "SAS@MEM",
+      "team_abbr": "SAS",
+      "player": "Harris, Tobias",
+      "normalized_player": "tobias harris",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Calf Strain"
+    },
+    {
+      "matchup": "SAS@MEM",
+      "team_abbr": "SAS",
+      "player": "Quaintance, Jayden",
+      "normalized_player": "jayden quaintance",
+      "status": "OUT",
+      "reason": "Injury/Illness - Right Knee Surgery"
+    },
+    {
+      "matchup": "SAS@MEM",
+      "team_abbr": "MEM",
+      "player": "Boozer, Cameron",
+      "normalized_player": "cameron boozer",
+      "status": "OUT",
+      "reason": "Injury/Illness - Right Medial Ankle"
+    },
+    {
+      "matchup": "SAS@MEM",
+      "team_abbr": "MEM",
+      "player": "Coward, Cedric",
+      "normalized_player": "cedric coward",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Right Calf Soreness"
+    },
+    {
+      "matchup": "SAS@MEM",
+      "team_abbr": "MEM",
+      "player": "Grant, Jerami",
+      "normalized_player": "jerami grant",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Left Calf Strain"
+    },
+    {
+      "matchup": "SAS@MEM",
+      "team_abbr": "MEM",
+      "player": "Jackson, GG",
+      "normalized_player": "gg jackson",
+      "status": "OUT",
+      "reason": ""
+    },
+    {
+      "matchup": "SAS@MEM",
+      "team_abbr": "MEM",
+      "player": "Jerome, Ty",
+      "normalized_player": "ty jerome",
+      "status": "QUESTIONABLE",
+      "reason": ""
+    },
+    {
+      "matchup": "SAS@MEM",
+      "team_abbr": "MEM",
+      "player": "Lopez, Karim",
+      "normalized_player": "karim lopez",
+      "status": "OUT",
+      "reason": "G League - On Assignment"
+    },
+    {
+      "matchup": "SAS@MEM",
+      "team_abbr": "MEM",
+      "player": "Pippen Jr., Scotty",
+      "normalized_player": "scotty pippen",
+      "status": "QUESTIONABLE",
+      "reason": ""
+    },
+    {
+      "matchup": "SAS@MEM",
+      "team_abbr": "MEM",
+      "player": "Saunders, Richie",
+      "normalized_player": "richie saunders",
+      "status": "OUT",
+      "reason": "Injury/Illness - Right Knee Surgery"
     }
   ],
-  "rows": 45,
+  "rows": 56,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
