@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "cbbdaae0c1ed3a575504b0b3bc7b2bfb",
+  "captured_at_utc": "2026-12-07T13:26:17.983Z",
+  "catalog_generated_at_utc": "2026-12-07T07:11:58Z",
+  "original_code_sha": "3a8c2bcb0c54460976a11d17e99381471da8a1d3",
+  "source_results_sha256": "aef9a63e893df246ca3d80e92d9d83508491eb8d75a918ef316dfe0c64a83b36",
+  "source_fixtures_sha256": "c24eaf9b61c150df447ceac418c59bbe601aef02e7918f02a91efb9d62a7e585",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "COL_1_primera-a",
+    "season": "2026-27",
+    "date": "2026-12-09",
+    "home": "América de Cali",
+    "away": "Atlético Bucaramanga",
+    "expectedHomeGoals": 1.5027,
+    "expectedAwayGoals": 0.9978,
+    "baselineHomeGoals": 1.4543,
+    "baselineAwayGoals": 1.0159,
+    "probabilities": {
+      "home": 0.4892,
+      "draw": 0.2596,
+      "away": 0.2512,
+      "over25": 0.4563,
+      "btts": 0.4908
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 23.7744,
+    "awayWeightedMatches": 21.4292,
+    "source": "open-matchday/fixture/COL_1_primera-a",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

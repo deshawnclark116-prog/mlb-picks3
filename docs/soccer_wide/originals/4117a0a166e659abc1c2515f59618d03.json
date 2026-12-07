@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "4117a0a166e659abc1c2515f59618d03",
+  "captured_at_utc": "2026-12-07T13:26:17.983Z",
+  "catalog_generated_at_utc": "2026-12-07T07:11:58Z",
+  "original_code_sha": "3a8c2bcb0c54460976a11d17e99381471da8a1d3",
+  "source_results_sha256": "d4168b42b9bc6ad9368adbda349acb6f5dd045fc198794f8a767660a238fa300",
+  "source_fixtures_sha256": "a0e027119590a62f32dbe8ded55b69e31e778d3156d3984ecf75869356b1e14f",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ITA_2_serie-b",
+    "season": "2026-27",
+    "date": "2026-12-09",
+    "home": "Catanzaro",
+    "away": "Virtus Entella",
+    "expectedHomeGoals": 1.4389,
+    "expectedAwayGoals": 1.2286,
+    "baselineHomeGoals": 1.4812,
+    "baselineAwayGoals": 1.1775,
+    "probabilities": {
+      "home": 0.4195,
+      "draw": 0.2583,
+      "away": 0.3222,
+      "over25": 0.4984,
+      "btts": 0.5395
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.9006,
+    "awayWeightedMatches": 10.8867,
+    "source": "open-matchday/fixture/ITA_2_serie-b",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

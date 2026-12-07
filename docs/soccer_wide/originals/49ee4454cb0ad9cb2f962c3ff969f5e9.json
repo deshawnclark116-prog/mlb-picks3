@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "49ee4454cb0ad9cb2f962c3ff969f5e9",
+  "captured_at_utc": "2026-12-07T13:26:17.983Z",
+  "catalog_generated_at_utc": "2026-12-07T07:11:58Z",
+  "original_code_sha": "3a8c2bcb0c54460976a11d17e99381471da8a1d3",
+  "source_results_sha256": "a90522e42a561f4bd8903e80bac15f61a7c8137e44a7c860e1f28a88d2f96cd2",
+  "source_fixtures_sha256": "09e0ff009eef43535db9eca5123af0eceecb43391e05536a422ed6f6c0527b22",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_5_national-league",
+    "season": "2026-27",
+    "date": "2026-12-09",
+    "home": "Scunthorpe United",
+    "away": "AFC Fylde",
+    "expectedHomeGoals": 1.7744,
+    "expectedAwayGoals": 1.5436,
+    "baselineHomeGoals": 1.7226,
+    "baselineAwayGoals": 1.3997,
+    "probabilities": {
+      "home": 0.4344,
+      "draw": 0.228,
+      "away": 0.3376,
+      "over25": 0.6442,
+      "btts": 0.653
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 13.5992,
+    "awayWeightedMatches": 14.4482,
+    "source": "open-matchday/fixture/ENG_5_national-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

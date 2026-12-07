@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "98e7c46c6a6c14734914503276e88980",
+  "captured_at_utc": "2026-12-07T13:26:17.983Z",
+  "catalog_generated_at_utc": "2026-12-07T07:11:58Z",
+  "original_code_sha": "3a8c2bcb0c54460976a11d17e99381471da8a1d3",
+  "source_results_sha256": "b15dcc0f3a324449c719472b636ec5a6d45635ea014417d8b4f06fab14971485",
+  "source_fixtures_sha256": "823edd1a54c0ed35a44e1d1e4e387373ccd36d124a81615d196a4764c46083a3",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "WAL_1_cymru-premier",
+    "season": "2026-27",
+    "date": "2026-12-09",
+    "home": "Holywell",
+    "away": "Llandudno",
+    "expectedHomeGoals": 1.8033,
+    "expectedAwayGoals": 1.6365,
+    "baselineHomeGoals": 1.7832,
+    "baselineAwayGoals": 1.4664,
+    "probabilities": {
+      "home": 0.4224,
+      "draw": 0.2242,
+      "away": 0.3534,
+      "over25": 0.6679,
+      "btts": 0.6727
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.1465,
+    "awayWeightedMatches": 8.6613,
+    "source": "open-matchday/fixture/WAL_1_cymru-premier",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

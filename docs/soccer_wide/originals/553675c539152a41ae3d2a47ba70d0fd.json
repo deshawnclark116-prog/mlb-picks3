@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "553675c539152a41ae3d2a47ba70d0fd",
+  "captured_at_utc": "2026-12-07T13:26:17.983Z",
+  "catalog_generated_at_utc": "2026-12-07T07:11:58Z",
+  "original_code_sha": "3a8c2bcb0c54460976a11d17e99381471da8a1d3",
+  "source_results_sha256": "ba0b7788c721382529780a5225f683cbbf9f2dde3c246acac32b0a0c77bb3e05",
+  "source_fixtures_sha256": "06dbe36d75eac6c2abfbdd4cc51d2e5ef8684930560081cc368c0372604826e7",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "UKR_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-09",
+    "home": "Kolos Kovalivka",
+    "away": "Polissya Zhytomyr",
+    "expectedHomeGoals": 1.3135,
+    "expectedAwayGoals": 1.0653,
+    "baselineHomeGoals": 1.3555,
+    "baselineAwayGoals": 1.005,
+    "probabilities": {
+      "home": 0.4226,
+      "draw": 0.2754,
+      "away": 0.302,
+      "over25": 0.4248,
+      "btts": 0.4792
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 5.9243,
+    "awayWeightedMatches": 6.5382,
+    "source": "open-matchday/fixture/UKR_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

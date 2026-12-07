@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "0e417f38a18192ae5c7efed5cc9a9b31",
+  "captured_at_utc": "2026-12-07T13:26:17.983Z",
+  "catalog_generated_at_utc": "2026-12-07T07:11:58Z",
+  "original_code_sha": "3a8c2bcb0c54460976a11d17e99381471da8a1d3",
+  "source_results_sha256": "1fd71f3ca5e0db5e4f8644c14f677b4115f5314461e31b6fe2c5a05408424d64",
+  "source_fixtures_sha256": "ef50569d930d87948d3faf46f417c531520033e236ff5067f7c9b5ade897cb02",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "EGY_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-09",
+    "home": "Petrojet",
+    "away": "Pyramids",
+    "expectedHomeGoals": 1.1082,
+    "expectedAwayGoals": 1.4114,
+    "baselineHomeGoals": 1.1739,
+    "baselineAwayGoals": 1.143,
+    "probabilities": {
+      "home": 0.2957,
+      "draw": 0.2651,
+      "away": 0.4392,
+      "over25": 0.4612,
+      "btts": 0.5065
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 5.7395,
+    "awayWeightedMatches": 7.2763,
+    "source": "open-matchday/fixture/EGY_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

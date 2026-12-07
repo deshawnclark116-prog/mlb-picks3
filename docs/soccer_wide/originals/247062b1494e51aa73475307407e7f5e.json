@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "247062b1494e51aa73475307407e7f5e",
+  "captured_at_utc": "2026-12-07T13:26:17.983Z",
+  "catalog_generated_at_utc": "2026-12-07T07:11:58Z",
+  "original_code_sha": "3a8c2bcb0c54460976a11d17e99381471da8a1d3",
+  "source_results_sha256": "9d4897b3fdb63ada1bad6afffcddc84a0c0a7d1c10b14c9f565c729794823069",
+  "source_fixtures_sha256": "6dd5cb99458cc467907e880bc16c87c799fba92aa8cafecfbeeb048147e56377",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "IND_1_super-league",
+    "season": "2026-27",
+    "date": "2026-12-09",
+    "home": "Odisha FC",
+    "away": "FC GOA",
+    "expectedHomeGoals": 1.2422,
+    "expectedAwayGoals": 1.3508,
+    "baselineHomeGoals": 1.4039,
+    "baselineAwayGoals": 1.366,
+    "probabilities": {
+      "home": 0.3426,
+      "draw": 0.2639,
+      "away": 0.3935,
+      "over25": 0.4798,
+      "btts": 0.527
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 3.5713,
+    "awayWeightedMatches": 3.5183,
+    "source": "open-matchday/fixture/IND_1_super-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

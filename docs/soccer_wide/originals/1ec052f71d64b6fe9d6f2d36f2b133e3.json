@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "1ec052f71d64b6fe9d6f2d36f2b133e3",
+  "captured_at_utc": "2026-12-07T13:26:17.983Z",
+  "catalog_generated_at_utc": "2026-12-07T07:11:58Z",
+  "original_code_sha": "3a8c2bcb0c54460976a11d17e99381471da8a1d3",
+  "source_results_sha256": "be839395bae33fa256e5d3b4fd8a716ee858b98a421686520cf22032e1372082",
+  "source_fixtures_sha256": "d4e4d1088d6bc3837feace4402bb25aab8f82afbea20b8473ca20887a78950d2",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_2_championship",
+    "season": "2026-27",
+    "date": "2026-12-09",
+    "home": "Southampton",
+    "away": "Burnley",
+    "expectedHomeGoals": 1.9667,
+    "expectedAwayGoals": 1.1371,
+    "baselineHomeGoals": 1.5898,
+    "baselineAwayGoals": 1.225,
+    "probabilities": {
+      "home": 0.5663,
+      "draw": 0.2174,
+      "away": 0.2162,
+      "over25": 0.5997,
+      "btts": 0.5842
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 13.587,
+    "awayWeightedMatches": 13.5538,
+    "source": "open-matchday/fixture/ENG_2_championship",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

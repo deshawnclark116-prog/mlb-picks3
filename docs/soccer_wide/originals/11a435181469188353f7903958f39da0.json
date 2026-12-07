@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "11a435181469188353f7903958f39da0",
+  "captured_at_utc": "2026-12-07T13:26:17.983Z",
+  "catalog_generated_at_utc": "2026-12-07T07:11:58Z",
+  "original_code_sha": "3a8c2bcb0c54460976a11d17e99381471da8a1d3",
+  "source_results_sha256": "179566b21018156c70a52c5b9df8de50cce9cbd5bf6985d5c58653196b6a2618",
+  "source_fixtures_sha256": "07a13854991e239ab1054252c5c74c24655e8104389536189e4d1cf8d33178a4",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "IDN_1_liga-1",
+    "season": "2026-27",
+    "date": "2026-12-09",
+    "home": "FC Bhayangkara",
+    "away": "Garudayaksa",
+    "expectedHomeGoals": 1.6393,
+    "expectedAwayGoals": 0.9546,
+    "baselineHomeGoals": 1.6615,
+    "baselineAwayGoals": 1.2073,
+    "probabilities": {
+      "home": 0.5343,
+      "draw": 0.2462,
+      "away": 0.2195,
+      "over25": 0.4801,
+      "btts": 0.4957
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.679,
+    "awayWeightedMatches": 9.4073,
+    "source": "open-matchday/fixture/IDN_1_liga-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}
