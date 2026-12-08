@@ -89,6 +89,16 @@ test('NHL exact-count chance uses survival DIFFERENCE, never easier P(2+)',()=>{
  assert.match(html,/Alternative threshold: P\(2\+ shots\) 76.0%/);
  assert.doesNotMatch(html,/4 shots.*76.0%<\/strong>/);
 });
+test('a 1-shot prediction is never featured; 2+ shots still is',()=>{
+ const one=pick({id:'one',player:'Low Volume Forward',target:'',modelProbability:null,prediction:1.1,predictionKind:'mean',unit:'shots',
+  exactCountEvent:wholeStatEvent(1.1,{1:.68,2:.30,3:.10,4:.03,5:.01})});
+ assert.equal(one.exactCountEvent!.count,1);
+ assert.deepEqual(nhlResearchShortlist([one]),[]);
+ const two=pick({id:'two',player:'Shooter',target:'',modelProbability:null,prediction:2.2,predictionKind:'mean',unit:'shots',
+  exactCountEvent:wholeStatEvent(2.2,{1:.90,2:.62,3:.30,4:.10,5:.03})});
+ assert.equal(two.exactCountEvent!.count,2);
+ assert.deepEqual(nhlResearchShortlist([one,two]).map(p=>p.id),['two']);
+});
 test('absence of original integer CDF or low P(exact) cannot promote a false best chance',()=>{
  const low=pick({id:'low',target:'',modelProbability:null,
   prediction:4.3,predictionKind:'mean',exactCountEvent:{
