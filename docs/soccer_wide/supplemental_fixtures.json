@@ -1,14 +1,14 @@
 {
   "schema": "supplemental-soccer-partial-fixtures-v1",
-  "generated_at_utc": "2026-12-08T02:30:09.201Z",
+  "generated_at_utc": "2026-12-08T23:44:44.719Z",
   "coverage": "FIVE_EXPLICIT_MISSING_LEAGUES_PARTIAL_NEXT_EVENT_ONLY",
   "competitions": [
     {
       "league": "NIC_1_primera",
       "name": "Nicaraguan Primera División",
       "providerLeagueId": "4806",
-      "status": "NO_NEXT_FIXTURE",
-      "count": 0
+      "status": "OK_NEXT_FIXTURE",
+      "count": 1
     },
     {
       "league": "COL_1_primera-a",
@@ -41,6 +41,19 @@
   ],
   "fixtures": [
     {
+      "id": "tsdb:2646773",
+      "league": "NIC_1_primera",
+      "season": "2026",
+      "date": "2026-12-12",
+      "home": "Real Estelí",
+      "away": "Managua",
+      "kickoffUtc": "2026-12-12T21:00:00Z",
+      "source": "THESPORTSDB_PUBLIC_NEXT_EVENT",
+      "providerStatus": "NS",
+      "coverage": "PARTIAL_NEXT_EVENT_ONLY",
+      "sourceCapturedAtUtc": "2026-12-08T23:44:44.719Z"
+    },
+    {
       "id": "tsdb:2635849",
       "league": "COL_1_primera-a",
       "season": "2026",
@@ -51,7 +64,7 @@
       "source": "THESPORTSDB_PUBLIC_NEXT_EVENT",
       "providerStatus": "NS",
       "coverage": "PARTIAL_NEXT_EVENT_ONLY",
-      "sourceCapturedAtUtc": "2026-12-08T02:30:09.201Z"
+      "sourceCapturedAtUtc": "2026-12-08T23:44:44.719Z"
     },
     {
       "id": "tsdb:2635172",
@@ -64,7 +77,7 @@
       "source": "THESPORTSDB_PUBLIC_NEXT_EVENT",
       "providerStatus": "NS",
       "coverage": "PARTIAL_NEXT_EVENT_ONLY",
-      "sourceCapturedAtUtc": "2026-12-08T02:30:09.201Z"
+      "sourceCapturedAtUtc": "2026-12-08T23:44:44.719Z"
     }
   ],
   "guardrails": {
