@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "6ca01f1015f53bfd4e54cdd9a7a8ea7a",
+  "captured_at_utc": "2026-12-08T04:25:12.151Z",
+  "catalog_generated_at_utc": "2026-12-07T07:11:58Z",
+  "original_code_sha": "017ddc3693d9fac5f1efc85d0f6e2817146a456e",
+  "source_results_sha256": "1fd71f3ca5e0db5e4f8644c14f677b4115f5314461e31b6fe2c5a05408424d64",
+  "source_fixtures_sha256": "ef50569d930d87948d3faf46f417c531520033e236ff5067f7c9b5ade897cb02",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "EGY_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-10",
+    "home": "Abu Qir Semad",
+    "away": "Smouha",
+    "expectedHomeGoals": 0.994,
+    "expectedAwayGoals": 1.1182,
+    "baselineHomeGoals": 1.1742,
+    "baselineAwayGoals": 1.143,
+    "probabilities": {
+      "home": 0.3194,
+      "draw": 0.2977,
+      "away": 0.3829,
+      "over25": 0.3537,
+      "btts": 0.424
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 5.6555,
+    "awayWeightedMatches": 7.0478,
+    "source": "open-matchday/fixture/EGY_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "f3aa6d3af08235a6ac5ce4f983e6d2f5",
+  "captured_at_utc": "2026-12-08T04:25:12.151Z",
+  "catalog_generated_at_utc": "2026-12-07T07:11:58Z",
+  "original_code_sha": "017ddc3693d9fac5f1efc85d0f6e2817146a456e",
+  "source_results_sha256": "aef9a63e893df246ca3d80e92d9d83508491eb8d75a918ef316dfe0c64a83b36",
+  "source_fixtures_sha256": "c24eaf9b61c150df447ceac418c59bbe601aef02e7918f02a91efb9d62a7e585",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "COL_1_primera-a",
+    "season": "2026-27",
+    "date": "2026-12-10",
+    "home": "Independiente Santa Fe",
+    "away": "Independiente Medellín",
+    "expectedHomeGoals": 1.6317,
+    "expectedAwayGoals": 1.0773,
+    "baselineHomeGoals": 1.4479,
+    "baselineAwayGoals": 1.0159,
+    "probabilities": {
+      "home": 0.5028,
+      "draw": 0.2464,
+      "away": 0.2509,
+      "over25": 0.5086,
+      "btts": 0.5305
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 24.0987,
+    "awayWeightedMatches": 23.4301,
+    "source": "open-matchday/fixture/COL_1_primera-a",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

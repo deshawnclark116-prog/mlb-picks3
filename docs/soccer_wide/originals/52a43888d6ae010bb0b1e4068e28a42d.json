@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "52a43888d6ae010bb0b1e4068e28a42d",
+  "captured_at_utc": "2026-12-08T04:25:12.151Z",
+  "catalog_generated_at_utc": "2026-12-07T07:11:58Z",
+  "original_code_sha": "017ddc3693d9fac5f1efc85d0f6e2817146a456e",
+  "source_results_sha256": "aeb3a2dc044253538ebd169be0e35f475abeb0b06bd4a5491e87add1a2878bcc",
+  "source_fixtures_sha256": "328f880a8f8106d22863365180f9b608a89c756ce60dd0901c343c16a823149a",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SAU_1_pro-league",
+    "season": "2026-27",
+    "date": "2026-12-10",
+    "home": "Al Faisaly",
+    "away": "Al Khaleej",
+    "expectedHomeGoals": 1.5754,
+    "expectedAwayGoals": 1.4365,
+    "baselineHomeGoals": 1.5713,
+    "baselineAwayGoals": 1.4188,
+    "probabilities": {
+      "home": 0.4096,
+      "draw": 0.2418,
+      "away": 0.3486,
+      "over25": 0.5795,
+      "btts": 0.6045
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.0467,
+    "awayWeightedMatches": 10.216,
+    "source": "open-matchday/fixture/SAU_1_pro-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

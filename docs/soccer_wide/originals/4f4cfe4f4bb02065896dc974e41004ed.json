@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "4f4cfe4f4bb02065896dc974e41004ed",
+  "captured_at_utc": "2026-12-08T04:25:12.151Z",
+  "catalog_generated_at_utc": "2026-12-07T07:11:58Z",
+  "original_code_sha": "017ddc3693d9fac5f1efc85d0f6e2817146a456e",
+  "source_results_sha256": "d6189bcc0e0ff2ad3c4260e345ceb8a7d7f1138a41bfea7cd2e983c563502fce",
+  "source_fixtures_sha256": "83c56c91b830b8bcc537c26bc269265f10c18c9d22f7dcea59df803b1ec02eaf",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_3_league-one",
+    "season": "2026-27",
+    "date": "2026-12-10",
+    "home": "Leicester City",
+    "away": "Sheffield Wednesday",
+    "expectedHomeGoals": 1.46,
+    "expectedAwayGoals": 1.2674,
+    "baselineHomeGoals": 1.4817,
+    "baselineAwayGoals": 1.2665,
+    "probabilities": {
+      "home": 0.4165,
+      "draw": 0.2553,
+      "away": 0.3282,
+      "over25": 0.5131,
+      "btts": 0.5516
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 12,
+    "awayWeightedMatches": 14.0059,
+    "source": "open-matchday/fixture/ENG_3_league-one",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}
