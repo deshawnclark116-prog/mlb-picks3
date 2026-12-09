@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "fb20f2a49052973d69c5c34155ee8bfc",
+  "captured_at_utc": "2026-12-09T01:20:22.840Z",
+  "catalog_generated_at_utc": "2026-12-08T10:30:47Z",
+  "original_code_sha": "003d3b72751b03d2a54fb32beb5c557df56f68ed",
+  "source_results_sha256": "a90724c8c72c607cbce6536ddf5025274589d3e6c92d2f57f120cde973b128b9",
+  "source_fixtures_sha256": "fe99f75c0b25609105422b1124b9cc00230d896389737517b97481d5d92d42b7",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SCO_2_championship",
+    "season": "2026-27",
+    "date": "2026-12-11",
+    "home": "Arbroath",
+    "away": "Partick Thistle",
+    "expectedHomeGoals": 1.1676,
+    "expectedAwayGoals": 1.1618,
+    "baselineHomeGoals": 1.3418,
+    "baselineAwayGoals": 1.0913,
+    "probabilities": {
+      "home": 0.3606,
+      "draw": 0.2816,
+      "away": 0.3578,
+      "over25": 0.4118,
+      "btts": 0.4733
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.7273,
+    "awayWeightedMatches": 11.7678,
+    "source": "open-matchday/fixture/SCO_2_championship",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

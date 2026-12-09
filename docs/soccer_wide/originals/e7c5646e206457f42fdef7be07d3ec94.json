@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "e7c5646e206457f42fdef7be07d3ec94",
+  "captured_at_utc": "2026-12-09T01:20:22.840Z",
+  "catalog_generated_at_utc": "2026-12-08T10:30:47Z",
+  "original_code_sha": "003d3b72751b03d2a54fb32beb5c557df56f68ed",
+  "source_results_sha256": "f500746844e5459cc125f83e57ca0947babec43db4f4e803766294c19c614edf",
+  "source_fixtures_sha256": "f92680a2b68b21b14b6b57bd0a37748c9482d620d0cb15dd19d3dc35ee9f8e17",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GER_2_2-bundesliga",
+    "season": "2026-27",
+    "date": "2026-12-11",
+    "home": "1. FC Magdeburg",
+    "away": "1. FC Nürnberg",
+    "expectedHomeGoals": 1.9137,
+    "expectedAwayGoals": 1.2927,
+    "baselineHomeGoals": 1.6812,
+    "baselineAwayGoals": 1.1731,
+    "probabilities": {
+      "home": 0.5193,
+      "draw": 0.2226,
+      "away": 0.258,
+      "over25": 0.6214,
+      "btts": 0.6184
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.3977,
+    "awayWeightedMatches": 8.8809,
+    "source": "open-matchday/fixture/GER_2_2-bundesliga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

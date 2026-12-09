@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "1ed2e11547d232f08230bf7c8c34e1f0",
+  "captured_at_utc": "2026-12-09T01:20:22.840Z",
+  "catalog_generated_at_utc": "2026-12-08T10:30:47Z",
+  "original_code_sha": "003d3b72751b03d2a54fb32beb5c557df56f68ed",
+  "source_results_sha256": "1a6035ed80cb7622c97630fead44df0fafafee84fe70ad1efa13fa5fac56707d",
+  "source_fixtures_sha256": "d4e4d1088d6bc3837feace4402bb25aab8f82afbea20b8473ca20887a78950d2",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_2_championship",
+    "season": "2026-27",
+    "date": "2026-12-11",
+    "home": "Bolton Wanderers",
+    "away": "Wrexham",
+    "expectedHomeGoals": 1.4682,
+    "expectedAwayGoals": 1.2824,
+    "baselineHomeGoals": 1.5897,
+    "baselineAwayGoals": 1.225,
+    "probabilities": {
+      "home": 0.4153,
+      "draw": 0.2542,
+      "away": 0.3305,
+      "over25": 0.5187,
+      "btts": 0.5562
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 15.3886,
+    "awayWeightedMatches": 15.3897,
+    "source": "open-matchday/fixture/ENG_2_championship",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "2abd2877ca92727658dbf2e29828f25c",
+  "captured_at_utc": "2026-12-09T01:20:22.840Z",
+  "catalog_generated_at_utc": "2026-12-08T10:30:47Z",
+  "original_code_sha": "003d3b72751b03d2a54fb32beb5c557df56f68ed",
+  "source_results_sha256": "12ef2631ec90d695cd5306d36bbc796a71902ad252cac2930a77d71961f61fa8",
+  "source_fixtures_sha256": "e53ea3fe07dfcc2b304d1965bdfce3423fcacc32a0bc014b1f78ba2e4e213dc2",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "AUT_1_bundesliga",
+    "season": "2026-27",
+    "date": "2026-12-11",
+    "home": "A. Lustenau",
+    "away": "Hartberg",
+    "expectedHomeGoals": 1.594,
+    "expectedAwayGoals": 1.5256,
+    "baselineHomeGoals": 1.786,
+    "baselineAwayGoals": 1.3925,
+    "probabilities": {
+      "home": 0.396,
+      "draw": 0.2375,
+      "away": 0.3665,
+      "over25": 0.6031,
+      "btts": 0.6236
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.9889,
+    "awayWeightedMatches": 10.5166,
+    "source": "open-matchday/fixture/AUT_1_bundesliga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

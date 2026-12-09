@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "35cb36228156898f363ebe2d41af69ae",
+  "captured_at_utc": "2026-12-09T01:20:22.840Z",
+  "catalog_generated_at_utc": "2026-12-08T10:30:47Z",
+  "original_code_sha": "003d3b72751b03d2a54fb32beb5c557df56f68ed",
+  "source_results_sha256": "d48de1a58a9819a23368b317aff2655cb112656c2c2fd03e65f3c83c38b91410",
+  "source_fixtures_sha256": "dd2db89ebd4366ea2f01de964838504283560405d469a4f5b1f6d2353bcf47a6",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ROU_1_liga-1",
+    "season": "2026-27",
+    "date": "2026-12-11",
+    "home": "U. Cluj",
+    "away": "CFR Cluj",
+    "expectedHomeGoals": 1.4385,
+    "expectedAwayGoals": 1.2151,
+    "baselineHomeGoals": 1.4766,
+    "baselineAwayGoals": 1.2055,
+    "probabilities": {
+      "home": 0.4223,
+      "draw": 0.2589,
+      "away": 0.3188,
+      "over25": 0.495,
+      "btts": 0.5364
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.1891,
+    "awayWeightedMatches": 9.1686,
+    "source": "open-matchday/fixture/ROU_1_liga-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

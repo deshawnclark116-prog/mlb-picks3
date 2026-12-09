@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "1c0e0483db24f86bcf9ce0f43c403bf9",
+  "captured_at_utc": "2026-12-09T01:20:22.840Z",
+  "catalog_generated_at_utc": "2026-12-08T10:30:47Z",
+  "original_code_sha": "003d3b72751b03d2a54fb32beb5c557df56f68ed",
+  "source_results_sha256": "6301e1360f3d26cd7ce31fceeaf7f69383da2d1927d4d7f797d344070c94812c",
+  "source_fixtures_sha256": "74633d947811c3947de3adb94dd6a21b4d6c9d09f2cc1251beaf549b6a7245dc",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SAU_1_pro-league",
+    "season": "2026-27",
+    "date": "2026-12-11",
+    "home": "Al Kholood",
+    "away": "Al Hilal",
+    "expectedHomeGoals": 1.4164,
+    "expectedAwayGoals": 1.9162,
+    "baselineHomeGoals": 1.5658,
+    "baselineAwayGoals": 1.4147,
+    "probabilities": {
+      "home": 0.2852,
+      "draw": 0.2219,
+      "away": 0.4929,
+      "over25": 0.6471,
+      "btts": 0.646
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 8.7074,
+    "awayWeightedMatches": 8.4869,
+    "source": "open-matchday/fixture/SAU_1_pro-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

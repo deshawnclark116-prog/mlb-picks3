@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "57b3f95e8a79e6a13c1414d60a6a3a1a",
+  "captured_at_utc": "2026-12-09T01:20:22.840Z",
+  "catalog_generated_at_utc": "2026-12-08T10:30:47Z",
+  "original_code_sha": "003d3b72751b03d2a54fb32beb5c557df56f68ed",
+  "source_results_sha256": "71024d01ee9d82214f378680a0fc8a6dc30f7f732ae300757c50d8d19a365f49",
+  "source_fixtures_sha256": "c3763fde0dc384bfb368c6ef555979448fd650988ba43281f4ebd0269c0cf22f",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GER_3_3-liga",
+    "season": "2026-27",
+    "date": "2026-12-11",
+    "home": "Viktoria Köln",
+    "away": "Fortuna Düsseldorf",
+    "expectedHomeGoals": 2.0251,
+    "expectedAwayGoals": 1.4265,
+    "baselineHomeGoals": 1.7282,
+    "baselineAwayGoals": 1.4126,
+    "probabilities": {
+      "home": 0.5145,
+      "draw": 0.2149,
+      "away": 0.2705,
+      "over25": 0.6701,
+      "btts": 0.6596
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.7667,
+    "awayWeightedMatches": 11.8261,
+    "source": "open-matchday/fixture/GER_3_3-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

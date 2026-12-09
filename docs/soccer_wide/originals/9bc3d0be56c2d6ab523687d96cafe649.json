@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9bc3d0be56c2d6ab523687d96cafe649",
+  "captured_at_utc": "2026-12-09T01:20:22.840Z",
+  "catalog_generated_at_utc": "2026-12-08T10:30:47Z",
+  "original_code_sha": "003d3b72751b03d2a54fb32beb5c557df56f68ed",
+  "source_results_sha256": "daab121ed82a1624b34043be72ae7f672171734d2357a8f931a585ced7d5de1c",
+  "source_fixtures_sha256": "2e265bf55f590d46fb3b784b4307b6693d347897f90703f004a59ec8314fb6ed",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BOL_1_division-profesional",
+    "season": "2026-27",
+    "date": "2026-12-11",
+    "home": "The Strongest",
+    "away": "Guabirá",
+    "expectedHomeGoals": 2.1488,
+    "expectedAwayGoals": 1.1698,
+    "baselineHomeGoals": 1.7821,
+    "baselineAwayGoals": 1.2712,
+    "probabilities": {
+      "home": 0.5971,
+      "draw": 0.2031,
+      "away": 0.1997,
+      "over25": 0.6443,
+      "btts": 0.6091
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 17.0786,
+    "awayWeightedMatches": 16.2372,
+    "source": "open-matchday/fixture/BOL_1_division-profesional",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "315c24cb90f608b429ff532082f75ead",
+  "captured_at_utc": "2026-12-09T01:20:22.840Z",
+  "catalog_generated_at_utc": "2026-12-08T10:30:47Z",
+  "original_code_sha": "003d3b72751b03d2a54fb32beb5c557df56f68ed",
+  "source_results_sha256": "f8c0fe924b9cc80315ddac12341a4f0a64d73516f982e4c5fb176f0b4a346cb6",
+  "source_fixtures_sha256": "204796b26ed5e4adf73799d1baa45dc996be5ada622aa5021d4b0934074d38a7",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_2_segunda-division",
+    "season": "2026-27",
+    "date": "2026-12-11",
+    "home": "Almería",
+    "away": "Albacete",
+    "expectedHomeGoals": 1.7246,
+    "expectedAwayGoals": 0.9307,
+    "baselineHomeGoals": 1.5701,
+    "baselineAwayGoals": 1.1123,
+    "probabilities": {
+      "home": 0.5609,
+      "draw": 0.2373,
+      "away": 0.2019,
+      "over25": 0.4954,
+      "btts": 0.4977
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 12.0451,
+    "awayWeightedMatches": 13.7312,
+    "source": "open-matchday/fixture/ESP_2_segunda-division",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

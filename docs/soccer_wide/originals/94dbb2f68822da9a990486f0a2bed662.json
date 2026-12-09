@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "94dbb2f68822da9a990486f0a2bed662",
+  "captured_at_utc": "2026-12-09T01:20:22.840Z",
+  "catalog_generated_at_utc": "2026-12-08T10:30:47Z",
+  "original_code_sha": "003d3b72751b03d2a54fb32beb5c557df56f68ed",
+  "source_results_sha256": "77ec7be313675df16ac04a8a7b7cb27e97e7c7723607ea7afa8f21e19a67eba1",
+  "source_fixtures_sha256": "60fee980a383e313f4931fdc799940ed4edaf15a4796251fc4f8539e49c704a3",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_1_primeira-liga",
+    "season": "2026-27",
+    "date": "2026-12-11",
+    "home": "Académico",
+    "away": "FC Arouca",
+    "expectedHomeGoals": 1.3238,
+    "expectedAwayGoals": 1.2705,
+    "baselineHomeGoals": 1.3743,
+    "baselineAwayGoals": 1.3251,
+    "probabilities": {
+      "home": 0.3804,
+      "draw": 0.2641,
+      "away": 0.3554,
+      "over25": 0.4801,
+      "btts": 0.5279
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.7634,
+    "awayWeightedMatches": 10.2265,
+    "source": "open-matchday/fixture/POR_1_primeira-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

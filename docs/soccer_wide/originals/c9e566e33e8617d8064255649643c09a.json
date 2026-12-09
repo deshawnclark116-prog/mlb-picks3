@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "c9e566e33e8617d8064255649643c09a",
+  "captured_at_utc": "2026-12-09T01:20:22.840Z",
+  "catalog_generated_at_utc": "2026-12-08T10:30:47Z",
+  "original_code_sha": "003d3b72751b03d2a54fb32beb5c557df56f68ed",
+  "source_results_sha256": "a908c8bbde62825f49c2d547ec2f7281c8547731bc580080110d90954c161ca8",
+  "source_fixtures_sha256": "739bbfdb0afaf527f1b31077a13aeee453c4ff2e4e102c3c42894b680621a73c",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "TUR_2_1-lig",
+    "season": "2026-27",
+    "date": "2026-12-11",
+    "home": "Antalyaspor",
+    "away": "Manisa FK",
+    "expectedHomeGoals": 1.5594,
+    "expectedAwayGoals": 1.2923,
+    "baselineHomeGoals": 1.4829,
+    "baselineAwayGoals": 1.2961,
+    "probabilities": {
+      "home": 0.4361,
+      "draw": 0.2477,
+      "away": 0.3162,
+      "over25": 0.5428,
+      "btts": 0.5728
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.102,
+    "awayWeightedMatches": 8.0283,
+    "source": "open-matchday/fixture/TUR_2_1-lig",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9583bebd96d2c28a2217ad91e234b7b9",
+  "captured_at_utc": "2026-12-09T01:20:22.840Z",
+  "catalog_generated_at_utc": "2026-12-08T10:30:47Z",
+  "original_code_sha": "003d3b72751b03d2a54fb32beb5c557df56f68ed",
+  "source_results_sha256": "93afbaa94180deeff8364ca075a3bc2cb1648fcdea44a98672b1b2cf7b7f05e8",
+  "source_fixtures_sha256": "46e2b552c8f0536e9335d2761dcd1fd5920227190e030017e6ef8b228e34383f",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ISR_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-11",
+    "home": "Hapoel Petah Tikva",
+    "away": "Ironi Tiberias",
+    "expectedHomeGoals": 1.2778,
+    "expectedAwayGoals": 1.211,
+    "baselineHomeGoals": 1.4437,
+    "baselineAwayGoals": 1.3249,
+    "probabilities": {
+      "home": 0.3807,
+      "draw": 0.2706,
+      "away": 0.3488,
+      "over25": 0.4533,
+      "btts": 0.5065
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.0915,
+    "awayWeightedMatches": 10.9119,
+    "source": "open-matchday/fixture/ISR_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "efbe34a8d900f83ec2d69e25e39b109a",
+  "captured_at_utc": "2026-12-09T01:20:22.840Z",
+  "catalog_generated_at_utc": "2026-12-08T10:30:47Z",
+  "original_code_sha": "003d3b72751b03d2a54fb32beb5c557df56f68ed",
+  "source_results_sha256": "ec4b701655c68003571049a178de172a55cd6e2ef057c887dbbfe92d2a1eac4e",
+  "source_fixtures_sha256": "ab8c46afcaadbcfd3e05c6e9da8bc4c96294ee25b79d5d29ed6aa8e35cda8815",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BEL_1_pro-league",
+    "season": "2026-27",
+    "date": "2026-12-11",
+    "home": "Racing Genk",
+    "away": "OH Leuven",
+    "expectedHomeGoals": 1.8631,
+    "expectedAwayGoals": 1.0773,
+    "baselineHomeGoals": 1.7489,
+    "baselineAwayGoals": 1.3105,
+    "probabilities": {
+      "home": 0.5574,
+      "draw": 0.2256,
+      "away": 0.217,
+      "over25": 0.5633,
+      "btts": 0.5571
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.6509,
+    "awayWeightedMatches": 8.6799,
+    "source": "open-matchday/fixture/BEL_1_pro-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

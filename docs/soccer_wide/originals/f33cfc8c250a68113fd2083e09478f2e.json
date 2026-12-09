@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "f33cfc8c250a68113fd2083e09478f2e",
+  "captured_at_utc": "2026-12-09T01:20:22.840Z",
+  "catalog_generated_at_utc": "2026-12-08T10:30:47Z",
+  "original_code_sha": "003d3b72751b03d2a54fb32beb5c557df56f68ed",
+  "source_results_sha256": "e2b6f52eff4b54d26a0b95404c60a5e51bb4cb78873658b800f454199b3c137c",
+  "source_fixtures_sha256": "4cb1a00b9da99d9652d689804b9ab907123f309e12125c5507931fe8a13e45f2",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_1_la-liga",
+    "season": "2026-27",
+    "date": "2026-12-11",
+    "home": "Elche CF",
+    "away": "Sevilla FC",
+    "expectedHomeGoals": 1.5333,
+    "expectedAwayGoals": 1.72,
+    "baselineHomeGoals": 1.6041,
+    "baselineAwayGoals": 1.4096,
+    "probabilities": {
+      "home": 0.3449,
+      "draw": 0.2311,
+      "away": 0.424,
+      "over25": 0.6311,
+      "btts": 0.6438
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 10.6021,
+    "awayWeightedMatches": 10.4537,
+    "source": "open-matchday/fixture/ESP_1_la-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

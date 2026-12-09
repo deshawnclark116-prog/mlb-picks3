@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "1de700d14ce4e71125c39ce73ace8efb",
+  "captured_at_utc": "2026-12-09T01:20:22.840Z",
+  "catalog_generated_at_utc": "2026-12-08T10:30:47Z",
+  "original_code_sha": "003d3b72751b03d2a54fb32beb5c557df56f68ed",
+  "source_results_sha256": "a1efc54c46ab76d350c293f639aba62a3c593bf58dca9d6b49595859a8e9bcb9",
+  "source_fixtures_sha256": "e600693458e5732eed8fdade27c4bdf9507c5ff5ddd5871f8b1b992949d2264c",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GER_1_bundesliga",
+    "season": "2026-27",
+    "date": "2026-12-11",
+    "home": "Hamburger SV",
+    "away": "FC Schalke 04",
+    "expectedHomeGoals": 1.9896,
+    "expectedAwayGoals": 1.2331,
+    "baselineHomeGoals": 1.972,
+    "baselineAwayGoals": 1.3101,
+    "probabilities": {
+      "home": 0.5494,
+      "draw": 0.2167,
+      "away": 0.2339,
+      "over25": 0.6248,
+      "btts": 0.6117
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.7822,
+    "awayWeightedMatches": 9.2674,
+    "source": "open-matchday/fixture/GER_1_bundesliga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

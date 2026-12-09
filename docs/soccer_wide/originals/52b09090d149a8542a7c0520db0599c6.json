@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "52b09090d149a8542a7c0520db0599c6",
+  "captured_at_utc": "2026-12-09T01:20:22.840Z",
+  "catalog_generated_at_utc": "2026-12-08T10:30:47Z",
+  "original_code_sha": "003d3b72751b03d2a54fb32beb5c557df56f68ed",
+  "source_results_sha256": "bf638501ac2c80b85914e8be18cced94388e3650a3a20056b33622aac9a77434",
+  "source_fixtures_sha256": "7e3f081302ffabe503eda87d571415b12620075945823157438810757be5993a",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "NED_2_eerste-divisie",
+    "season": "2026-27",
+    "date": "2026-12-11",
+    "home": "Almere City",
+    "away": "VVV-Venlo",
+    "expectedHomeGoals": 1.9103,
+    "expectedAwayGoals": 1.6442,
+    "baselineHomeGoals": 1.9542,
+    "baselineAwayGoals": 1.4982,
+    "probabilities": {
+      "home": 0.4445,
+      "draw": 0.219,
+      "away": 0.3364,
+      "over25": 0.6891,
+      "btts": 0.6874
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.9063,
+    "awayWeightedMatches": 13.6931,
+    "source": "open-matchday/fixture/NED_2_eerste-divisie",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}
