@@ -7,9 +7,16 @@ function arg(name:string):string{
  if(n<0||!process.argv[n+1])throw Error('NHL_FORWARD_PROBABILITY_MISSING_'+name);
  return process.argv[n+1];
 }
+// Since NHL engine lock v1.2 a ledger is its original file plus numbered continuation
+// segments (<stem>.part-0002<ext>, ...) because GitHub refuses files over 100 MiB.
+export function ledgerSegments(file:string):string[]{
+ const dir=path.dirname(file),ext=path.extname(file),stem=path.basename(file,ext);
+ const parts=existsSync(dir)?readdirSync(dir).filter(n=>n.startsWith(stem+'.part-')&&n.endsWith(ext)).sort():[];
+ return [file,...parts.map(n=>path.join(dir,n))];
+}
 function jsonLines<T>(file:string):T[]{
  if(!existsSync(file))throw Error('NHL_OFFICIAL_FIRSTSEEN_LEDGER_MISSING_'+file);
- return readFileSync(file,'utf8').split('\n').filter(s=>s.trim()).map(x=>JSON.parse(x));
+ return ledgerSegments(file).flatMap(f=>readFileSync(f,'utf8').split('\n').filter(s=>s.trim()).map(x=>JSON.parse(x)));
 }
 const dir='docs/nhl_v2_probability_firstseen';
 const snapshots:FrozenNhlShotDoc[]=(existsSync(dir)?
