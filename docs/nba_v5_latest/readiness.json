@@ -1,14 +1,41 @@
 {
   "schema": "NBA_V5_FORECAST_READINESS_V1",
-  "checked_at_utc": "2026-12-09T02:10:33.473805+00:00",
-  "document_generated_at_utc": "2026-12-09T02:10:22.233567+00:00",
+  "checked_at_utc": "2026-12-10T15:26:01.511855+00:00",
+  "document_generated_at_utc": "2026-12-10T15:25:03.828676+00:00",
   "games": [
     {
-      "game_id": "401937080",
-      "forecast_at_utc": "2026-12-09T02:10:22.233567+00:00",
-      "tipoff_utc": "2026-12-09T02:30:00+00:00",
+      "game_id": "401937107",
+      "forecast_at_utc": "2026-12-10T15:25:03.828676+00:00",
+      "tipoff_utc": "2026-12-11T00:00:00+00:00",
       "player_stat_rows": 189,
       "players_with_v5_rows": 27,
+      "ready": true,
+      "errors": []
+    },
+    {
+      "game_id": "401937108",
+      "forecast_at_utc": "2026-12-10T15:25:03.828676+00:00",
+      "tipoff_utc": "2026-12-11T00:00:00+00:00",
+      "player_stat_rows": 196,
+      "players_with_v5_rows": 28,
+      "ready": true,
+      "errors": []
+    },
+    {
+      "game_id": "401937109",
+      "forecast_at_utc": "2026-12-10T15:25:03.828676+00:00",
+      "tipoff_utc": "2026-12-11T00:00:00+00:00",
+      "player_stat_rows": 203,
+      "players_with_v5_rows": 29,
+      "ready": true,
+      "errors": []
+    },
+    {
+      "game_id": "401938680",
+      "forecast_at_utc": "2026-12-10T15:25:03.828676+00:00",
+      "tipoff_utc": "2026-12-11T00:00:00+00:00",
+      "player_stat_rows": 182,
+      "players_with_v5_rows": 26,
       "ready": true,
       "errors": []
     }
@@ -17,7 +44,7 @@
   "all_games_ready": true,
   "errors": [],
   "data_quality_caveats": {
-    "certified_pregame_source_connected": true,
+    "certified_pregame_source_connected": false,
     "source_audit": "VALIDATED_TEAMWISE_MERGE",
     "optical_tracking_ingested_and_validated": false,
     "forward_accuracy_validated": false,
