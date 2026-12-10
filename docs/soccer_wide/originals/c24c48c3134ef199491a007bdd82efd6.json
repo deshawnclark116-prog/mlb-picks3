@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "c24c48c3134ef199491a007bdd82efd6",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "2f3f9ecc5c184a3a37df90780b4e752694544f679b79bd077adacd133f56998a",
+  "source_fixtures_sha256": "753c4e5ac6a55c78720c1b6e2e6ee7362d143866144b2d89d41bb8374b13d098",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_2_championship",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Sheffield United",
+    "away": "Burnley",
+    "expectedHomeGoals": 1.6959,
+    "expectedAwayGoals": 1.217,
+    "baselineHomeGoals": 1.5794,
+    "baselineAwayGoals": 1.2264,
+    "probabilities": {
+      "home": 0.486,
+      "draw": 0.2394,
+      "away": 0.2746,
+      "over25": 0.557,
+      "btts": 0.5748
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 15.3055,
+    "awayWeightedMatches": 15.3397,
+    "source": "open-matchday/fixture/ENG_2_championship",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "38ef1831b4c2407f75956ebecf966ff3",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "7a4bea7ae7fd80b3f9c303d3c3970f48033648f12a906e19d4f01ec88fb73456",
+  "source_fixtures_sha256": "71c551e758a66a87212b3ca51470cb0a553888268658ec8e4f0cd1653b679d30",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POL_1_ekstraklasa",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Motor Lublin",
+    "away": "Widzew Lodz",
+    "expectedHomeGoals": 1.802,
+    "expectedAwayGoals": 1.3615,
+    "baselineHomeGoals": 1.5483,
+    "baselineAwayGoals": 1.273,
+    "probabilities": {
+      "home": 0.4789,
+      "draw": 0.2299,
+      "away": 0.2912,
+      "over25": 0.6124,
+      "btts": 0.621
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.3895,
+    "awayWeightedMatches": 8.2282,
+    "source": "open-matchday/fixture/POL_1_ekstraklasa",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

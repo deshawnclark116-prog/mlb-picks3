@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "ac418506c8dca9670e2b87776304cc3f",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "daab121ed82a1624b34043be72ae7f672171734d2357a8f931a585ced7d5de1c",
+  "source_fixtures_sha256": "2e265bf55f590d46fb3b784b4307b6693d347897f90703f004a59ec8314fb6ed",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BOL_1_division-profesional",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Real Tomayapo",
+    "away": "Universitario de Vinto",
+    "expectedHomeGoals": 1.5152,
+    "expectedAwayGoals": 1.2479,
+    "baselineHomeGoals": 1.782,
+    "baselineAwayGoals": 1.2712,
+    "probabilities": {
+      "home": 0.4347,
+      "draw": 0.2522,
+      "away": 0.3131,
+      "over25": 0.5217,
+      "btts": 0.5562
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 16.7946,
+    "awayWeightedMatches": 18.4266,
+    "source": "open-matchday/fixture/BOL_1_division-profesional",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "3804c756f174c8ac3eb401b6ff16fb32",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "e617e711fec091a997d63dc980426977a13d987b118240ef9436168c9bbf4085",
+  "source_fixtures_sha256": "5b6156d1738913a23d38e922d616502d49a7e96ac9d7fc2311c6a3772be184dd",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SVK_1_nike-liga",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Skalica",
+    "away": "Komarno",
+    "expectedHomeGoals": 1.4036,
+    "expectedAwayGoals": 1.4867,
+    "baselineHomeGoals": 1.5448,
+    "baselineAwayGoals": 1.4103,
+    "probabilities": {
+      "home": 0.3574,
+      "draw": 0.248,
+      "away": 0.3946,
+      "over25": 0.5518,
+      "btts": 0.5837
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 13.0538,
+    "awayWeightedMatches": 10.8782,
+    "source": "open-matchday/fixture/SVK_1_nike-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "122edf60fb94c56a5890f7a8568fa718",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "a90724c8c72c607cbce6536ddf5025274589d3e6c92d2f57f120cde973b128b9",
+  "source_fixtures_sha256": "fe99f75c0b25609105422b1124b9cc00230d896389737517b97481d5d92d42b7",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SCO_2_championship",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Ayr United",
+    "away": "Livingston",
+    "expectedHomeGoals": 1.2163,
+    "expectedAwayGoals": 1.2881,
+    "baselineHomeGoals": 1.3419,
+    "baselineAwayGoals": 1.0913,
+    "probabilities": {
+      "home": 0.3481,
+      "draw": 0.2696,
+      "away": 0.3823,
+      "over25": 0.4573,
+      "btts": 0.5096
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 11.4572,
+    "awayWeightedMatches": 11.7453,
+    "source": "open-matchday/fixture/SCO_2_championship",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

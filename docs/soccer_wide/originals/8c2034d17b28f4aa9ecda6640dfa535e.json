@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "8c2034d17b28f4aa9ecda6640dfa535e",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "7a4bea7ae7fd80b3f9c303d3c3970f48033648f12a906e19d4f01ec88fb73456",
+  "source_fixtures_sha256": "71c551e758a66a87212b3ca51470cb0a553888268658ec8e4f0cd1653b679d30",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POL_1_ekstraklasa",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Wieczysta Krakow",
+    "away": "Radomiak Radom",
+    "expectedHomeGoals": 1.6539,
+    "expectedAwayGoals": 1.348,
+    "baselineHomeGoals": 1.5483,
+    "baselineAwayGoals": 1.273,
+    "probabilities": {
+      "home": 0.4471,
+      "draw": 0.2399,
+      "away": 0.3131,
+      "over25": 0.5772,
+      "btts": 0.5986
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.7147,
+    "awayWeightedMatches": 9.3723,
+    "source": "open-matchday/fixture/POL_1_ekstraklasa",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "34e2b947854cf8f8e811566735a44ca7",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "523ace32180e790599d17600c6448d54cde587cf0b092cf5adc1a6b3c33b6d0f",
+  "source_fixtures_sha256": "13cb163b431459b50e757adf41d6d0c839c72e3d09a5d830c32abb4f04b03f37",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "HUN_1_nb-i",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Vasas",
+    "away": "Ujpest",
+    "expectedHomeGoals": 1.6423,
+    "expectedAwayGoals": 1.3878,
+    "baselineHomeGoals": 1.6202,
+    "baselineAwayGoals": 1.3462,
+    "probabilities": {
+      "home": 0.4358,
+      "draw": 0.2395,
+      "away": 0.3247,
+      "over25": 0.5835,
+      "btts": 0.6052
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.3081,
+    "awayWeightedMatches": 11.3042,
+    "source": "open-matchday/fixture/HUN_1_nb-i",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

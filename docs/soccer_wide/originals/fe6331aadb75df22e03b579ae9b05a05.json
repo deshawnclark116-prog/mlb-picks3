@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "fe6331aadb75df22e03b579ae9b05a05",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "2e74e3ac9df0e9a2f67243dcfe19072727bb25b883c44020e30baa34d2295235",
+  "source_fixtures_sha256": "f8183811d8339ad5b211f2a4584494c565f75071725349cdd9aa04d29cf56eef",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "MKD_1_1-mfl",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Vardar",
+    "away": "FK Skopje",
+    "expectedHomeGoals": 1.4504,
+    "expectedAwayGoals": 0.9278,
+    "baselineHomeGoals": 1.3791,
+    "baselineAwayGoals": 1.1031,
+    "probabilities": {
+      "home": 0.4926,
+      "draw": 0.2663,
+      "away": 0.2411,
+      "over25": 0.4246,
+      "btts": 0.4628
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.4,
+    "awayWeightedMatches": 11.2992,
+    "source": "open-matchday/fixture/MKD_1_1-mfl",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

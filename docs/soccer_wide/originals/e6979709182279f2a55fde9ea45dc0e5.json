@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "e6979709182279f2a55fde9ea45dc0e5",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "6e6a735612926a36dfbe191dac91575109ba628c80fa7e010fc0ffc887e1b82e",
+  "source_fixtures_sha256": "434ab9746124b32ecf89c77fc3b42e68d960ef3f1520f1444c3bade44d66812f",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ITA_2_serie-b",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Pisa",
+    "away": "Ascoli",
+    "expectedHomeGoals": 1.5798,
+    "expectedAwayGoals": 1.3567,
+    "baselineHomeGoals": 1.5034,
+    "baselineAwayGoals": 1.1929,
+    "probabilities": {
+      "home": 0.4273,
+      "draw": 0.2443,
+      "away": 0.3284,
+      "over25": 0.5624,
+      "btts": 0.5895
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 12.3878,
+    "awayWeightedMatches": 11.032,
+    "source": "open-matchday/fixture/ITA_2_serie-b",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

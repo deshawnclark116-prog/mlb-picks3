@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9cb378468c19abe44a9e91e2fe4d0676",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "71024d01ee9d82214f378680a0fc8a6dc30f7f732ae300757c50d8d19a365f49",
+  "source_fixtures_sha256": "c3763fde0dc384bfb368c6ef555979448fd650988ba43281f4ebd0269c0cf22f",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GER_3_3-liga",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Preußen Münster",
+    "away": "SV Meppen",
+    "expectedHomeGoals": 1.5234,
+    "expectedAwayGoals": 1.3269,
+    "baselineHomeGoals": 1.728,
+    "baselineAwayGoals": 1.4125,
+    "probabilities": {
+      "home": 0.4197,
+      "draw": 0.2489,
+      "away": 0.3314,
+      "over25": 0.5425,
+      "btts": 0.5746
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.9524,
+    "awayWeightedMatches": 11.8722,
+    "source": "open-matchday/fixture/GER_3_3-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "cfd322a38504ba3e64be77d34807e33d",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "f500746844e5459cc125f83e57ca0947babec43db4f4e803766294c19c614edf",
+  "source_fixtures_sha256": "f92680a2b68b21b14b6b57bd0a37748c9482d620d0cb15dd19d3dc35ee9f8e17",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GER_2_2-bundesliga",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Dynamo Dresden",
+    "away": "Energie Cottbus",
+    "expectedHomeGoals": 1.7131,
+    "expectedAwayGoals": 1.1361,
+    "baselineHomeGoals": 1.6811,
+    "baselineAwayGoals": 1.1731,
+    "probabilities": {
+      "home": 0.5087,
+      "draw": 0.2388,
+      "away": 0.2525,
+      "over25": 0.5422,
+      "btts": 0.5565
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.9069,
+    "awayWeightedMatches": 10.417,
+    "source": "open-matchday/fixture/GER_2_2-bundesliga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

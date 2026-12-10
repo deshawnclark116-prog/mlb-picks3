@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "cf87968f88410d867b7194f2f34c044d",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "a102a6c85db76622ec9ad9e41d6136b59f22d1102db664ec325b9fc2c7ed43a7",
+  "source_fixtures_sha256": "86827ad9af37beb9b550dff0eecadca1e94386335e89957e4a9e7e3c965203c2",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BEL_2_challenger-pro-league",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Hasselt",
+    "away": "Anderlecht U23",
+    "expectedHomeGoals": 1.7905,
+    "expectedAwayGoals": 1.4426,
+    "baselineHomeGoals": 1.8419,
+    "baselineAwayGoals": 1.3432,
+    "probabilities": {
+      "home": 0.459,
+      "draw": 0.2293,
+      "away": 0.3117,
+      "over25": 0.627,
+      "btts": 0.6362
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.3077,
+    "awayWeightedMatches": 7.4571,
+    "source": "open-matchday/fixture/BEL_2_challenger-pro-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

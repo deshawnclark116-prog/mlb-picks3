@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "069f7d5c114b7cb6a38d3c25f8b2f3dd",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "693570d5f8f50f79e1834bd2e5878c607f126d40d407a21ffdff8957357c81ca",
+  "source_fixtures_sha256": "54d1980b13988fa43926878d40f3336c2cdb5954606c09b87b684a1988883437",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GRE_2_super-league-2",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Panserraikos",
+    "away": "Niki Volos",
+    "expectedHomeGoals": 1.4173,
+    "expectedAwayGoals": 0.9623,
+    "baselineHomeGoals": 1.4286,
+    "baselineAwayGoals": 0.9775,
+    "probabilities": {
+      "home": 0.4752,
+      "draw": 0.269,
+      "away": 0.2558,
+      "over25": 0.425,
+      "btts": 0.4682
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 13.0954,
+    "awayWeightedMatches": 9.8895,
+    "source": "open-matchday/fixture/GRE_2_super-league-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

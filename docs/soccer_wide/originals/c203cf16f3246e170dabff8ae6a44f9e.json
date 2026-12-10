@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "c203cf16f3246e170dabff8ae6a44f9e",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "300a1fc152377164d81046c9b26bde2db272806dbbdf4ab28f7d9b3a29549cfd",
+  "source_fixtures_sha256": "d1c98210726ecafad22ff91a345ef0ef480572b53dc0468a9c3b50939a787f8c",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "TUR_1_super-lig",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Eyüpspor",
+    "away": "Galatasaray",
+    "expectedHomeGoals": 1.3159,
+    "expectedAwayGoals": 1.6843,
+    "baselineHomeGoals": 1.6724,
+    "baselineAwayGoals": 1.3323,
+    "probabilities": {
+      "home": 0.3001,
+      "draw": 0.2386,
+      "away": 0.4613,
+      "over25": 0.5769,
+      "btts": 0.596
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 10.436,
+    "awayWeightedMatches": 8.8845,
+    "source": "open-matchday/fixture/TUR_1_super-lig",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

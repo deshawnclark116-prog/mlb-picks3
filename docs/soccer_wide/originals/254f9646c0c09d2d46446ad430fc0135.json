@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "254f9646c0c09d2d46446ad430fc0135",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "ebb68deb2993d674e1c9e911bd925070bd2312ef3c580d3cb005c140acce9c55",
+  "source_fixtures_sha256": "008f5f381cbc7dd9224714012f08a81ac366d5fb9b2d635f008816867911db38",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_7_northern-premier-league",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Emley",
+    "away": "Warrington",
+    "expectedHomeGoals": 1.4762,
+    "expectedAwayGoals": 1.5941,
+    "baselineHomeGoals": 1.696,
+    "baselineAwayGoals": 1.6676,
+    "probabilities": {
+      "home": 0.3546,
+      "draw": 0.2394,
+      "away": 0.406,
+      "over25": 0.5924,
+      "btts": 0.6148
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 10.2125,
+    "awayWeightedMatches": 11.7104,
+    "source": "open-matchday/fixture/ENG_7_northern-premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

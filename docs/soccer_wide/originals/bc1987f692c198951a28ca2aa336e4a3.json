@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "bc1987f692c198951a28ca2aa336e4a3",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "693570d5f8f50f79e1834bd2e5878c607f126d40d407a21ffdff8957357c81ca",
+  "source_fixtures_sha256": "54d1980b13988fa43926878d40f3336c2cdb5954606c09b87b684a1988883437",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GRE_2_super-league-2",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Asteras Tripolis B",
+    "away": "Marko",
+    "expectedHomeGoals": 1.3779,
+    "expectedAwayGoals": 0.9828,
+    "baselineHomeGoals": 1.4286,
+    "baselineAwayGoals": 0.9775,
+    "probabilities": {
+      "home": 0.4596,
+      "draw": 0.2725,
+      "away": 0.2679,
+      "over25": 0.42,
+      "btts": 0.468
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.6476,
+    "awayWeightedMatches": 9.9121,
+    "source": "open-matchday/fixture/GRE_2_super-league-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

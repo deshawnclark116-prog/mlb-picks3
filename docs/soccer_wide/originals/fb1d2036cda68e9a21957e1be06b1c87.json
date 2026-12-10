@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "fb1d2036cda68e9a21957e1be06b1c87",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "cc7949a6e5f84f9aabe2d7a2da8aaaa1ed7f6f06764d2b9588bf66d514bd53df",
+  "source_fixtures_sha256": "44a003db5d5263f09ef626986e961756ec0333790d3653bea73605085e3d8ba0",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "UKR_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "LNZ Cherkasy",
+    "away": "Bukovyna",
+    "expectedHomeGoals": 1.5099,
+    "expectedAwayGoals": 0.9627,
+    "baselineHomeGoals": 1.4146,
+    "baselineAwayGoals": 1.002,
+    "probabilities": {
+      "home": 0.4996,
+      "draw": 0.2595,
+      "away": 0.241,
+      "over25": 0.4492,
+      "btts": 0.4816
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.9796,
+    "awayWeightedMatches": 10.805,
+    "source": "open-matchday/fixture/UKR_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

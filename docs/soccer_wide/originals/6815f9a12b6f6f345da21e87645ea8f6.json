@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "6815f9a12b6f6f345da21e87645ea8f6",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "e7f628c54df0922569fa77709343d8aee4543a7e01bc6b4e4c2025c7e05f906c",
+  "source_fixtures_sha256": "9af4aa7046b7f099ad3dcb994b09b01478df5f8d04b34dd7044e1aede4ad7326",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "FRA_1_ligue-1",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Paris Saint-Germain",
+    "away": "Paris FC",
+    "expectedHomeGoals": 1.497,
+    "expectedAwayGoals": 1.104,
+    "baselineHomeGoals": 1.5658,
+    "baselineAwayGoals": 1.3467,
+    "probabilities": {
+      "home": 0.4625,
+      "draw": 0.2578,
+      "away": 0.2796,
+      "over25": 0.4818,
+      "btts": 0.5189
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.9462,
+    "awayWeightedMatches": 9.1265,
+    "source": "open-matchday/fixture/FRA_1_ligue-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

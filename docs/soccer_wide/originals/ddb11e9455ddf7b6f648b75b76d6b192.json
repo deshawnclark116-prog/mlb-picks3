@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "ddb11e9455ddf7b6f648b75b76d6b192",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "1a4a15f0975a62e8453c455053472a5858277514986d292526bac51eb21ddfd9",
+  "source_fixtures_sha256": "755274a782b655f1bbbed27f0e50f596da863f1b067589ed53fdc1d3622bcc59",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "IDN_1_liga-1",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Madura United",
+    "away": "Isenmulang Kalteng",
+    "expectedHomeGoals": 1.8841,
+    "expectedAwayGoals": 1.1088,
+    "baselineHomeGoals": 1.6583,
+    "baselineAwayGoals": 1.2184,
+    "probabilities": {
+      "home": 0.5547,
+      "draw": 0.2241,
+      "away": 0.2212,
+      "over25": 0.5752,
+      "btts": 0.5682
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.9989,
+    "awayWeightedMatches": 9.4905,
+    "source": "open-matchday/fixture/IDN_1_liga-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "0a86e70a435b9f3f8ca3fa0cf2618201",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "2f3f9ecc5c184a3a37df90780b4e752694544f679b79bd077adacd133f56998a",
+  "source_fixtures_sha256": "753c4e5ac6a55c78720c1b6e2e6ee7362d143866144b2d89d41bb8374b13d098",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_2_championship",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Stoke City",
+    "away": "West Bromwich Albion",
+    "expectedHomeGoals": 1.4437,
+    "expectedAwayGoals": 1.1907,
+    "baselineHomeGoals": 1.5794,
+    "baselineAwayGoals": 1.2264,
+    "probabilities": {
+      "home": 0.4291,
+      "draw": 0.2594,
+      "away": 0.3115,
+      "over25": 0.4902,
+      "btts": 0.5317
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 15.3885,
+    "awayWeightedMatches": 15.4013,
+    "source": "open-matchday/fixture/ENG_2_championship",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

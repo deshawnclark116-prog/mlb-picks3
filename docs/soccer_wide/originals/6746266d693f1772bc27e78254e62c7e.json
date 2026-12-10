@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "6746266d693f1772bc27e78254e62c7e",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "f20dad8dc28d701ab75aa5a1462dee0e6dc34897d34584203603a5a1e81cc5a6",
+  "source_fixtures_sha256": "6413b74cc36e77da25e97d6b03158a3357ff3e4a01efdf12af3b4825067d4e15",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "THA_1_thai-league-1",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Port FC",
+    "away": "Ratchaburi",
+    "expectedHomeGoals": 1.6681,
+    "expectedAwayGoals": 1.5247,
+    "baselineHomeGoals": 1.5928,
+    "baselineAwayGoals": 1.453,
+    "probabilities": {
+      "home": 0.4137,
+      "draw": 0.2339,
+      "away": 0.3524,
+      "over25": 0.6186,
+      "btts": 0.6348
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.9886,
+    "awayWeightedMatches": 5.8311,
+    "source": "open-matchday/fixture/THA_1_thai-league-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

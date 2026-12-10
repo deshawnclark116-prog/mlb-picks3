@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "215b0b35d4fba2a3e1da461c7b8a2703",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "6301e1360f3d26cd7ce31fceeaf7f69383da2d1927d4d7f797d344070c94812c",
+  "source_fixtures_sha256": "74633d947811c3947de3adb94dd6a21b4d6c9d09f2cc1251beaf549b6a7245dc",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SAU_1_pro-league",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Al Ettifaq",
+    "away": "Al Hazem",
+    "expectedHomeGoals": 1.5854,
+    "expectedAwayGoals": 1.7183,
+    "baselineHomeGoals": 1.5658,
+    "baselineAwayGoals": 1.4145,
+    "probabilities": {
+      "home": 0.3572,
+      "draw": 0.2296,
+      "away": 0.4132,
+      "over25": 0.6413,
+      "btts": 0.6525
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 9.8129,
+    "awayWeightedMatches": 10.0521,
+    "source": "open-matchday/fixture/SAU_1_pro-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

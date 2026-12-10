@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "8ad6897cebc1364aa8edce0c7a1cb068",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "d97e00d8a0fa52b64f37a265087131a1547dd54d0df9eb355147cd554e4a4418",
+  "source_fixtures_sha256": "3ef9629b8cfb0775c647d0cee84ee0a2c0906b5e264e53c8c0f2d3178ad1be18",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "NED_1_eredivisie",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "FC Utrecht",
+    "away": "Fortuna Sittard",
+    "expectedHomeGoals": 1.6628,
+    "expectedAwayGoals": 2.0194,
+    "baselineHomeGoals": 1.7463,
+    "baselineAwayGoals": 1.8448,
+    "probabilities": {
+      "home": 0.3221,
+      "draw": 0.2135,
+      "away": 0.4644,
+      "over25": 0.7115,
+      "btts": 0.7028
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 10.301,
+    "awayWeightedMatches": 9.9986,
+    "source": "open-matchday/fixture/NED_1_eredivisie",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

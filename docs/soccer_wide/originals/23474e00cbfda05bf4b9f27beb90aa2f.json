@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "23474e00cbfda05bf4b9f27beb90aa2f",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "715ab7033abd52ab9fb7036d0c00b51d1e4e94ff452c6f6869f09776b39f6d29",
+  "source_fixtures_sha256": "ee255864c2488fd4ad205f222bc36771f0c403356e1444751316185530d61b13",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_6_national-league-north",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Macclesfield",
+    "away": "Worksop",
+    "expectedHomeGoals": 1.5559,
+    "expectedAwayGoals": 1.5944,
+    "baselineHomeGoals": 1.5808,
+    "baselineAwayGoals": 1.4197,
+    "probabilities": {
+      "home": 0.3736,
+      "draw": 0.2363,
+      "away": 0.3901,
+      "over25": 0.6096,
+      "btts": 0.6288
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 7.3348,
+    "awayWeightedMatches": 6.8538,
+    "source": "open-matchday/fixture/ENG_6_national-league-north",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

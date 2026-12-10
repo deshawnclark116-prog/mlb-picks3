@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "a696ab94b867b68a2148de678e675225",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "6301e1360f3d26cd7ce31fceeaf7f69383da2d1927d4d7f797d344070c94812c",
+  "source_fixtures_sha256": "74633d947811c3947de3adb94dd6a21b4d6c9d09f2cc1251beaf549b6a7245dc",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SAU_1_pro-league",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Al Nassr",
+    "away": "Al Shabab",
+    "expectedHomeGoals": 1.5764,
+    "expectedAwayGoals": 1.252,
+    "baselineHomeGoals": 1.5658,
+    "baselineAwayGoals": 1.4145,
+    "probabilities": {
+      "home": 0.4491,
+      "draw": 0.2476,
+      "away": 0.3033,
+      "over25": 0.5373,
+      "btts": 0.5665
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.2878,
+    "awayWeightedMatches": 7.1617,
+    "source": "open-matchday/fixture/SAU_1_pro-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "612156393c7a85c946d77ccc59f7e8ae",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "2d82274e8a7f8097c56f93264eb080333b41c8cbb47251c1730b0c5aa93f42b9",
+  "source_fixtures_sha256": "7412f62a30d047ec29de188f0ff334eba252937462c8ea6d63b03a49f2adc228",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "FRA_2_ligue-2",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Red Star FC",
+    "away": "Grenoble Foot 38",
+    "expectedHomeGoals": 1.3812,
+    "expectedAwayGoals": 1.2909,
+    "baselineHomeGoals": 1.4147,
+    "baselineAwayGoals": 1.3028,
+    "probabilities": {
+      "home": 0.3912,
+      "draw": 0.2594,
+      "away": 0.3494,
+      "over25": 0.4995,
+      "btts": 0.5428
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.7186,
+    "awayWeightedMatches": 9.7493,
+    "source": "open-matchday/fixture/FRA_2_ligue-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

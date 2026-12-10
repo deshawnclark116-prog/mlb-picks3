@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "90a2cbfafed282ee02f51a149a9c5af8",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "ec4b701655c68003571049a178de172a55cd6e2ef057c887dbbfe92d2a1eac4e",
+  "source_fixtures_sha256": "ab8c46afcaadbcfd3e05c6e9da8bc4c96294ee25b79d5d29ed6aa8e35cda8815",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BEL_1_pro-league",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "RAAL La Louvière",
+    "away": "Antwerp",
+    "expectedHomeGoals": 1.8146,
+    "expectedAwayGoals": 1.3401,
+    "baselineHomeGoals": 1.7487,
+    "baselineAwayGoals": 1.3104,
+    "probabilities": {
+      "home": 0.4865,
+      "draw": 0.2293,
+      "away": 0.2842,
+      "over25": 0.6106,
+      "btts": 0.6179
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.501,
+    "awayWeightedMatches": 8.7168,
+    "source": "open-matchday/fixture/BEL_1_pro-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

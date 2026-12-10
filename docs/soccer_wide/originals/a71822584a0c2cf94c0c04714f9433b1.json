@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "a71822584a0c2cf94c0c04714f9433b1",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "79a396312aaf75b569851477b5d8d4588578d07365c3ea10edd99fefc30ab2d6",
+  "source_fixtures_sha256": "ac91f2d66df32cec594b2466384258d2a012aa9e3edb128c8b24a54cccb335e6",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ITA_1_serie-a",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Lecce",
+    "away": "Sassuolo",
+    "expectedHomeGoals": 1.6941,
+    "expectedAwayGoals": 1.418,
+    "baselineHomeGoals": 1.6997,
+    "baselineAwayGoals": 1.3501,
+    "probabilities": {
+      "home": 0.4418,
+      "draw": 0.2356,
+      "away": 0.3226,
+      "over25": 0.6015,
+      "btts": 0.6185
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.2129,
+    "awayWeightedMatches": 10.6126,
+    "source": "open-matchday/fixture/ITA_1_serie-a",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

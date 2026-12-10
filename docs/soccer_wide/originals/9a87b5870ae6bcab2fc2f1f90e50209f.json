@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9a87b5870ae6bcab2fc2f1f90e50209f",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "41d7e42935b917c8833560ae48a4fc134fe18789bd432f06dd3fd309cec1d44e",
+  "source_fixtures_sha256": "81c338e02812ac22609ed042b367626ec3af2984c1fe0761093a75a8a97d8c07",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_4_league-two",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Tranmere Rovers",
+    "away": "York City",
+    "expectedHomeGoals": 1.7099,
+    "expectedAwayGoals": 1.1169,
+    "baselineHomeGoals": 1.5447,
+    "baselineAwayGoals": 1.1565,
+    "probabilities": {
+      "home": 0.5124,
+      "draw": 0.2392,
+      "away": 0.2484,
+      "over25": 0.5369,
+      "btts": 0.551
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 13.5126,
+    "awayWeightedMatches": 13.5087,
+    "source": "open-matchday/fixture/ENG_4_league-two",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

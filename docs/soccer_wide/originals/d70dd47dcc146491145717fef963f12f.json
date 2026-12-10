@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "d70dd47dcc146491145717fef963f12f",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "4115bc3c4efdeeef3ad302edabd34ec0ef35efd8b7a9472c91c031f7b36470ca",
+  "source_fixtures_sha256": "a80a0171a703c27641056845890267dd1a3afcc3bec03e6ac7cedb29789fec5c",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "CRO_1_hnl",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Gorica",
+    "away": "Istra 1961",
+    "expectedHomeGoals": 1.4909,
+    "expectedAwayGoals": 1.5053,
+    "baselineHomeGoals": 1.6789,
+    "baselineAwayGoals": 1.272,
+    "probabilities": {
+      "home": 0.3752,
+      "draw": 0.2432,
+      "away": 0.3816,
+      "over25": 0.5759,
+      "btts": 0.6028
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 11.4767,
+    "awayWeightedMatches": 10.0876,
+    "source": "open-matchday/fixture/CRO_1_hnl",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

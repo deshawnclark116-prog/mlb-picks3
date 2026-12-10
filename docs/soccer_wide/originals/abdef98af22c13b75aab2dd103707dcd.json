@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "abdef98af22c13b75aab2dd103707dcd",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "d97e00d8a0fa52b64f37a265087131a1547dd54d0df9eb355147cd554e4a4418",
+  "source_fixtures_sha256": "3ef9629b8cfb0775c647d0cee84ee0a2c0906b5e264e53c8c0f2d3178ad1be18",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "NED_1_eredivisie",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "PEC Zwolle",
+    "away": "Excelsior Rotterdam",
+    "expectedHomeGoals": 1.5949,
+    "expectedAwayGoals": 1.8783,
+    "baselineHomeGoals": 1.7463,
+    "baselineAwayGoals": 1.8448,
+    "probabilities": {
+      "home": 0.331,
+      "draw": 0.2216,
+      "away": 0.4474,
+      "over25": 0.6742,
+      "btts": 0.6753
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 10.2642,
+    "awayWeightedMatches": 9.9838,
+    "source": "open-matchday/fixture/NED_1_eredivisie",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "ab373cf81539c7a9027aaa0ea51f8032",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "d48de1a58a9819a23368b317aff2655cb112656c2c2fd03e65f3c83c38b91410",
+  "source_fixtures_sha256": "96ce6a0508cbc464eb709b633771266d66a98673e2850926d5f9cdfacd3937cc",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ROU_1_liga-1",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Csikszereda M. Ciuc",
+    "away": "Farul Constanta",
+    "expectedHomeGoals": 1.3259,
+    "expectedAwayGoals": 1.1908,
+    "baselineHomeGoals": 1.4766,
+    "baselineAwayGoals": 1.2055,
+    "probabilities": {
+      "home": 0.3979,
+      "draw": 0.2682,
+      "away": 0.3338,
+      "over25": 0.4605,
+      "btts": 0.5112
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.0878,
+    "awayWeightedMatches": 8.9145,
+    "source": "open-matchday/fixture/ROU_1_liga-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

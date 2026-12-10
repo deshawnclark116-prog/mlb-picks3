@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "5e6150446210d6f19f9fd13e1cc6cf93",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "4ec9c08d5a5fbb5818a78d70b908305c3e65add7ee1e7dd9e41d8bca1e8b5676",
+  "source_fixtures_sha256": "c337f43e16965697a9cc5e605f4ae147cb09225b3e97b4b3099825d32414ca3c",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_2_segunda-division",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Leganés",
+    "away": "Ceuta",
+    "expectedHomeGoals": 1.6906,
+    "expectedAwayGoals": 1.02,
+    "baselineHomeGoals": 1.5593,
+    "baselineAwayGoals": 1.1039,
+    "probabilities": {
+      "home": 0.5308,
+      "draw": 0.2412,
+      "away": 0.228,
+      "over25": 0.509,
+      "btts": 0.5215
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 12.4564,
+    "awayWeightedMatches": 12.1045,
+    "source": "open-matchday/fixture/ESP_2_segunda-division",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

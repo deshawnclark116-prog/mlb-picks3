@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "818ba338b1d975a68c6f0c6d8e442042",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "36831c39c3acfd429ea551ea4ce580d8f5a9a37ba9e99422ffdebfb08f65e78f",
+  "source_fixtures_sha256": "87140a3718210333d2cd52890aa23cb2969d253b00a1d1537dbc102498fb6ea1",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Ipswich",
+    "away": "Newcastle",
+    "expectedHomeGoals": 1.4877,
+    "expectedAwayGoals": 1.2666,
+    "baselineHomeGoals": 1.5465,
+    "baselineAwayGoals": 1.1805,
+    "probabilities": {
+      "home": 0.4237,
+      "draw": 0.2534,
+      "away": 0.3229,
+      "over25": 0.5196,
+      "btts": 0.556
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.1239,
+    "awayWeightedMatches": 9.2524,
+    "source": "open-matchday/fixture/ENG_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

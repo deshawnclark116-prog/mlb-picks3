@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9ab105f5ec3178a34f97855b4ef497b0",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "ebb68deb2993d674e1c9e911bd925070bd2312ef3c580d3cb005c140acce9c55",
+  "source_fixtures_sha256": "008f5f381cbc7dd9224714012f08a81ac366d5fb9b2d635f008816867911db38",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_7_northern-premier-league",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Hyde",
+    "away": "Bamber Bridge",
+    "expectedHomeGoals": 1.8116,
+    "expectedAwayGoals": 1.4834,
+    "baselineHomeGoals": 1.696,
+    "baselineAwayGoals": 1.6676,
+    "probabilities": {
+      "home": 0.4552,
+      "draw": 0.2273,
+      "away": 0.3174,
+      "over25": 0.6396,
+      "btts": 0.6468
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.8369,
+    "awayWeightedMatches": 8.412,
+    "source": "open-matchday/fixture/ENG_7_northern-premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

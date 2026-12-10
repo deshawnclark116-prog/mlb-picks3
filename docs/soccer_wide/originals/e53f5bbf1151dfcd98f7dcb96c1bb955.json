@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "e53f5bbf1151dfcd98f7dcb96c1bb955",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "a1efc54c46ab76d350c293f639aba62a3c593bf58dca9d6b49595859a8e9bcb9",
+  "source_fixtures_sha256": "e600693458e5732eed8fdade27c4bdf9507c5ff5ddd5871f8b1b992949d2264c",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GER_1_bundesliga",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "1. FC Köln",
+    "away": "RB Leipzig",
+    "expectedHomeGoals": 2.0404,
+    "expectedAwayGoals": 1.3559,
+    "baselineHomeGoals": 1.9717,
+    "baselineAwayGoals": 1.31,
+    "probabilities": {
+      "home": 0.5331,
+      "draw": 0.2138,
+      "away": 0.2531,
+      "over25": 0.6596,
+      "btts": 0.6458
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.225,
+    "awayWeightedMatches": 9.5241,
+    "source": "open-matchday/fixture/GER_1_bundesliga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

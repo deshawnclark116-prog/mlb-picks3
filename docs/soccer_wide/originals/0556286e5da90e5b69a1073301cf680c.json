@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "0556286e5da90e5b69a1073301cf680c",
+  "captured_at_utc": "2026-12-10T18:11:41.263Z",
+  "catalog_generated_at_utc": "2026-12-10T13:53:13Z",
+  "original_code_sha": "074a999ee0434f8fe158204bf8f84e0778eef059",
+  "source_results_sha256": "b661ef0785ebac2f8d949bfaa65132de677a44f6c366f3e67c0755e59d4d366b",
+  "source_fixtures_sha256": "84cd69e5b6bf075011419d75c99b0ca63ac38e6c75d5b974faca1e47d3bc8716",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_6_national-league-south",
+    "season": "2026-27",
+    "date": "2026-12-12",
+    "home": "Folkestone",
+    "away": "Dorking",
+    "expectedHomeGoals": 1.7961,
+    "expectedAwayGoals": 1.4552,
+    "baselineHomeGoals": 1.7806,
+    "baselineAwayGoals": 1.4025,
+    "probabilities": {
+      "home": 0.4576,
+      "draw": 0.2288,
+      "away": 0.3136,
+      "over25": 0.6307,
+      "btts": 0.6394
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 5.0135,
+    "awayWeightedMatches": 5.4945,
+    "source": "open-matchday/fixture/ENG_6_national-league-south",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}
