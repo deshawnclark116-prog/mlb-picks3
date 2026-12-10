@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_10_15AM.pdf",
-  "published_at_utc": "2026-12-10T15:15:00+00:00",
-  "captured_at_utc": "2026-12-10T15:24:10.675784+00:00",
-  "source_sha256": "d434c7490903c3d859168fc239ac89d9321832792e5bfcd9ca64aab506b01f30",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_01_45PM.pdf",
+  "published_at_utc": "2026-12-10T18:45:00+00:00",
+  "captured_at_utc": "2026-12-10T18:51:53.967605+00:00",
+  "source_sha256": "dea1cea370c27217a0b9225efcfe38aeaa18d3195514ae85cd8d9099e9caf9bc",
   "reports": [
     {
       "matchup": "CHI@ORL",
@@ -19,8 +19,8 @@
       "team_abbr": "CHI",
       "player": "Giddey, Josh",
       "normalized_player": "josh giddey",
-      "status": "PROBABLE",
-      "reason": ""
+      "status": "AVAILABLE",
+      "reason": "-"
     },
     {
       "matchup": "CHI@ORL",
@@ -108,7 +108,7 @@
       "player": "Duren, Jalen",
       "normalized_player": "jalen duren",
       "status": "OUT",
-      "reason": "Injury/Illness - Right Hamstring"
+      "reason": ""
     },
     {
       "matchup": "DET@PHI",
@@ -205,6 +205,14 @@
       "normalized_player": "justin champagnie",
       "status": "OUT",
       "reason": "Injury/Illness - Right Foot Surgery"
+    },
+    {
+      "matchup": "IND@WAS",
+      "team_abbr": "WAS",
+      "player": "Dybantsa, AJ",
+      "normalized_player": "aj dybantsa",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Illness"
     },
     {
       "matchup": "IND@WAS",
@@ -323,7 +331,7 @@
       "team_abbr": "CLE",
       "player": "Thomas, Meleek",
       "normalized_player": "meleek thomas",
-      "status": "QUESTIONABLE",
+      "status": "DOUBTFUL",
       "reason": "Injury/Illness - Illness"
     },
     {
@@ -363,7 +371,7 @@
       "team_abbr": "MIA",
       "player": "Thompson, Klay",
       "normalized_player": "klay thompson",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": "Injury/Illness - Left Ankle Sprain"
     },
     {
@@ -385,6 +393,14 @@
     {
       "matchup": "NOP@BKN",
       "team_abbr": "NOP",
+      "player": "Jordan, DeAndre",
+      "normalized_player": "deandre jordan",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Illness"
+    },
+    {
+      "matchup": "NOP@BKN",
+      "team_abbr": "NOP",
       "player": "Mathurin, Bennedict",
       "normalized_player": "bennedict mathurin",
       "status": "QUESTIONABLE",
@@ -395,7 +411,7 @@
       "team_abbr": "NOP",
       "player": "Matkovic, Karlo",
       "normalized_player": "karlo matkovic",
-      "status": "PROBABLE",
+      "status": "QUESTIONABLE",
       "reason": "Injury/Illness - Left Achilles Soreness"
     },
     {
@@ -908,10 +924,58 @@
       "player": "Niederhauser, Yanic Konan",
       "normalized_player": "yanic konan niederhauser",
       "status": "QUESTIONABLE",
-      "reason": "Injury/Illness - Right Toe Injury"
+      "reason": ""
+    },
+    {
+      "matchup": "SAS@BOS",
+      "team_abbr": "SAS",
+      "player": "Harper, Dylan",
+      "normalized_player": "dylan harper",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Right Ankle Sprain"
+    },
+    {
+      "matchup": "SAS@BOS",
+      "team_abbr": "SAS",
+      "player": "Harris, Tobias",
+      "normalized_player": "tobias harris",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Calf Strain"
+    },
+    {
+      "matchup": "SAS@BOS",
+      "team_abbr": "SAS",
+      "player": "Johnson, Keldon",
+      "normalized_player": "keldon johnson",
+      "status": "OUT",
+      "reason": "Injury/Illness - Right Hamstring Strain"
+    },
+    {
+      "matchup": "SAS@BOS",
+      "team_abbr": "SAS",
+      "player": "Kornet, Luke",
+      "normalized_player": "luke kornet",
+      "status": "OUT",
+      "reason": "Personal Reasons"
+    },
+    {
+      "matchup": "SAS@BOS",
+      "team_abbr": "SAS",
+      "player": "Quaintance, Jayden",
+      "normalized_player": "jayden quaintance",
+      "status": "OUT",
+      "reason": "Injury/Illness - Right Knee Surgery"
+    },
+    {
+      "matchup": "SAS@BOS",
+      "team_abbr": "SAS",
+      "player": "Wembanyama, Victor",
+      "normalized_player": "victor wembanyama",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Left Knee Contusion"
     }
   ],
-  "rows": 113,
+  "rows": 121,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
