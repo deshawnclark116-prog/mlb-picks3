@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "4c7b9c893d3681177ff8f9da9f2ebbd1",
+  "captured_at_utc": "2026-12-11T19:34:20.902Z",
+  "catalog_generated_at_utc": "2026-12-11T14:23:10Z",
+  "original_code_sha": "0739445331f8b54e36864091dfb568879d0241f7",
+  "source_results_sha256": "11c56fc6f55039c8509ae4a72a30fea185fe5bf920bec0eb9adacc27b499188f",
+  "source_fixtures_sha256": "6efc81885220043ddb2e14d280e80bcbdd8f4e86374c2dc9197fdc54b2f080ff",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "COL_1_primera-a",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Independiente Santa Fe",
+    "away": "Atlético Bucaramanga",
+    "expectedHomeGoals": 1.5684,
+    "expectedAwayGoals": 1.0424,
+    "baselineHomeGoals": 1.4532,
+    "baselineAwayGoals": 1.0244,
+    "probabilities": {
+      "home": 0.4953,
+      "draw": 0.2526,
+      "away": 0.2521,
+      "over25": 0.4843,
+      "btts": 0.5125
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 25.7394,
+    "awayWeightedMatches": 23.0001,
+    "source": "open-matchday/fixture/COL_1_primera-a",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

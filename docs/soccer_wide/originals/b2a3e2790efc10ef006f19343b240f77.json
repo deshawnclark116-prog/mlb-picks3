@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "b2a3e2790efc10ef006f19343b240f77",
+  "captured_at_utc": "2026-12-11T19:34:20.902Z",
+  "catalog_generated_at_utc": "2026-12-11T14:23:10Z",
+  "original_code_sha": "0739445331f8b54e36864091dfb568879d0241f7",
+  "source_results_sha256": "3ca5a8fcb4dc95e8f206f5d74b47d19fca128d31cdfb3754cad0d5fe9d746e00",
+  "source_fixtures_sha256": "5dd1454df1b46b9e886b8b3f8cab7488631353b25a529c8e7b2a30d4302af347",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ARG_2_primera-nacional",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Colón (Santa Fe)",
+    "away": "Deportivo Madryn",
+    "expectedHomeGoals": 1.1652,
+    "expectedAwayGoals": 0.7186,
+    "baselineHomeGoals": 1.2029,
+    "baselineAwayGoals": 0.7829,
+    "probabilities": {
+      "home": 0.4644,
+      "draw": 0.3085,
+      "away": 0.2271,
+      "over25": 0.2919,
+      "btts": 0.3527
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 22.8842,
+    "awayWeightedMatches": 21.1422,
+    "source": "open-matchday/fixture/ARG_2_primera-nacional",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

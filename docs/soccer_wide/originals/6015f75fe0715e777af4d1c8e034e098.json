@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "6015f75fe0715e777af4d1c8e034e098",
+  "captured_at_utc": "2026-12-11T19:34:20.902Z",
+  "catalog_generated_at_utc": "2026-12-11T14:23:10Z",
+  "original_code_sha": "0739445331f8b54e36864091dfb568879d0241f7",
+  "source_results_sha256": "d97e00d8a0fa52b64f37a265087131a1547dd54d0df9eb355147cd554e4a4418",
+  "source_fixtures_sha256": "3ef9629b8cfb0775c647d0cee84ee0a2c0906b5e264e53c8c0f2d3178ad1be18",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "NED_1_eredivisie",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "FC Groningen",
+    "away": "Feyenoord",
+    "expectedHomeGoals": 1.7573,
+    "expectedAwayGoals": 2.1469,
+    "baselineHomeGoals": 1.7461,
+    "baselineAwayGoals": 1.8444,
+    "probabilities": {
+      "home": 0.3213,
+      "draw": 0.2063,
+      "away": 0.4725,
+      "over25": 0.7475,
+      "btts": 0.7308
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 11.8082,
+    "awayWeightedMatches": 11.6488,
+    "source": "open-matchday/fixture/NED_1_eredivisie",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

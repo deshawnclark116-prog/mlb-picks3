@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "71a2e3d382bd487bd944877b4e8db91f",
+  "captured_at_utc": "2026-12-11T19:34:20.902Z",
+  "catalog_generated_at_utc": "2026-12-11T14:23:10Z",
+  "original_code_sha": "0739445331f8b54e36864091dfb568879d0241f7",
+  "source_results_sha256": "c4a7e2bf6e392ab55df5a6303f25548c7627335b5c13999562a865fd1641e72b",
+  "source_fixtures_sha256": "e21eb6fae44bce6260d999de231f28cb36227d7c5e884533c3a82eacbb3893ff",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "IND_1_super-league",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Mumbai City FC",
+    "away": "East Bengal FC",
+    "expectedHomeGoals": 1.5452,
+    "expectedAwayGoals": 1.7517,
+    "baselineHomeGoals": 1.4461,
+    "baselineAwayGoals": 1.3918,
+    "probabilities": {
+      "home": 0.342,
+      "draw": 0.2291,
+      "away": 0.4289,
+      "over25": 0.64,
+      "btts": 0.6503
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 1.6472,
+    "awayWeightedMatches": 4.8176,
+    "source": "open-matchday/fixture/IND_1_super-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

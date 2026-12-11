@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "40f5ea99f21b8ab844ef5e4e73fe1213",
+  "captured_at_utc": "2026-12-11T19:34:20.902Z",
+  "catalog_generated_at_utc": "2026-12-11T14:23:10Z",
+  "original_code_sha": "0739445331f8b54e36864091dfb568879d0241f7",
+  "source_results_sha256": "90f4d46a4b6cc53537cde55f4c8a2331833404e3ab4820e099786cc0ae2dafb9",
+  "source_fixtures_sha256": "4778ebf796989e029070257d25111d656739f6bf468d59e388462376fccf18c5",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "CZE_1_chance-liga",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Slavia Prague",
+    "away": "Liberec",
+    "expectedHomeGoals": 1.5011,
+    "expectedAwayGoals": 1.2714,
+    "baselineHomeGoals": 1.4659,
+    "baselineAwayGoals": 1.2771,
+    "probabilities": {
+      "home": 0.426,
+      "draw": 0.2523,
+      "away": 0.3216,
+      "over25": 0.524,
+      "btts": 0.5592
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.5091,
+    "awayWeightedMatches": 10.666,
+    "source": "open-matchday/fixture/CZE_1_chance-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

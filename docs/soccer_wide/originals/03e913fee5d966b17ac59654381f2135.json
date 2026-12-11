@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "03e913fee5d966b17ac59654381f2135",
+  "captured_at_utc": "2026-12-11T19:34:20.902Z",
+  "catalog_generated_at_utc": "2026-12-11T14:23:10Z",
+  "original_code_sha": "0739445331f8b54e36864091dfb568879d0241f7",
+  "source_results_sha256": "a1efc54c46ab76d350c293f639aba62a3c593bf58dca9d6b49595859a8e9bcb9",
+  "source_fixtures_sha256": "e600693458e5732eed8fdade27c4bdf9507c5ff5ddd5871f8b1b992949d2264c",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GER_1_bundesliga",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "SV Werder Bremen",
+    "away": "Bayer 04 Leverkusen",
+    "expectedHomeGoals": 2.1507,
+    "expectedAwayGoals": 1.431,
+    "baselineHomeGoals": 1.9714,
+    "baselineAwayGoals": 1.3099,
+    "probabilities": {
+      "home": 0.5401,
+      "draw": 0.2068,
+      "away": 0.2531,
+      "over25": 0.694,
+      "btts": 0.6724
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.4651,
+    "awayWeightedMatches": 9.1916,
+    "source": "open-matchday/fixture/GER_1_bundesliga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "e759810dd1c20d131b596d4a331d7167",
+  "captured_at_utc": "2026-12-11T19:34:20.902Z",
+  "catalog_generated_at_utc": "2026-12-11T14:23:10Z",
+  "original_code_sha": "0739445331f8b54e36864091dfb568879d0241f7",
+  "source_results_sha256": "2f3f9ecc5c184a3a37df90780b4e752694544f679b79bd077adacd133f56998a",
+  "source_fixtures_sha256": "753c4e5ac6a55c78720c1b6e2e6ee7362d143866144b2d89d41bb8374b13d098",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_2_championship",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Lincoln City",
+    "away": "Norwich City",
+    "expectedHomeGoals": 1.3991,
+    "expectedAwayGoals": 1.5722,
+    "baselineHomeGoals": 1.5793,
+    "baselineAwayGoals": 1.2264,
+    "probabilities": {
+      "home": 0.3402,
+      "draw": 0.2433,
+      "away": 0.4165,
+      "over25": 0.5703,
+      "btts": 0.5968
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 15.424,
+    "awayWeightedMatches": 15.2539,
+    "source": "open-matchday/fixture/ENG_2_championship",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

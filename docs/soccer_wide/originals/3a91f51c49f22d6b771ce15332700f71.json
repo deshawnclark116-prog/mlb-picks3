@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "3a91f51c49f22d6b771ce15332700f71",
+  "captured_at_utc": "2026-12-11T19:34:20.902Z",
+  "catalog_generated_at_utc": "2026-12-11T14:23:10Z",
+  "original_code_sha": "0739445331f8b54e36864091dfb568879d0241f7",
+  "source_results_sha256": "693570d5f8f50f79e1834bd2e5878c607f126d40d407a21ffdff8957357c81ca",
+  "source_fixtures_sha256": "54d1980b13988fa43926878d40f3336c2cdb5954606c09b87b684a1988883437",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GRE_2_super-league-2",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Zakynthos",
+    "away": "Panthrakikos",
+    "expectedHomeGoals": 1.3303,
+    "expectedAwayGoals": 1.3866,
+    "baselineHomeGoals": 1.4286,
+    "baselineAwayGoals": 0.9776,
+    "probabilities": {
+      "home": 0.3585,
+      "draw": 0.2571,
+      "away": 0.3844,
+      "over25": 0.5105,
+      "btts": 0.5518
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 9.8671,
+    "awayWeightedMatches": 8.1591,
+    "source": "open-matchday/fixture/GRE_2_super-league-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

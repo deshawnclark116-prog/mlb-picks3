@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "c19220efca978f87ce94e2c146f90cb1",
+  "captured_at_utc": "2026-12-11T19:34:20.902Z",
+  "catalog_generated_at_utc": "2026-12-11T14:23:10Z",
+  "original_code_sha": "0739445331f8b54e36864091dfb568879d0241f7",
+  "source_results_sha256": "ae4c7cdcc928c9254fec10a391b051e5a4805e1efa5e10d399a78f0a11a766f8",
+  "source_fixtures_sha256": "6b83ea0c9a1f2d016211f059e994663f176af92dceced52890718b61bbfc4958",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "MAR_1_botola-pro",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Union Touarga",
+    "away": "FAR Rabat",
+    "expectedHomeGoals": 1.0636,
+    "expectedAwayGoals": 0.9782,
+    "baselineHomeGoals": 1.1382,
+    "baselineAwayGoals": 1.0882,
+    "probabilities": {
+      "home": 0.37,
+      "draw": 0.3043,
+      "away": 0.3257,
+      "over25": 0.3346,
+      "btts": 0.4086
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.0168,
+    "awayWeightedMatches": 5.1123,
+    "source": "open-matchday/fixture/MAR_1_botola-pro",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "f6c87112c07338d53a69ba1c0c3bd5e2",
+  "captured_at_utc": "2026-12-11T19:34:20.902Z",
+  "catalog_generated_at_utc": "2026-12-11T14:23:10Z",
+  "original_code_sha": "0739445331f8b54e36864091dfb568879d0241f7",
+  "source_results_sha256": "e617e711fec091a997d63dc980426977a13d987b118240ef9436168c9bbf4085",
+  "source_fixtures_sha256": "5b6156d1738913a23d38e922d616502d49a7e96ac9d7fc2311c6a3772be184dd",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SVK_1_nike-liga",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Banska Bystrica",
+    "away": "Kosice",
+    "expectedHomeGoals": 1.6589,
+    "expectedAwayGoals": 1.6817,
+    "baselineHomeGoals": 1.5448,
+    "baselineAwayGoals": 1.4102,
+    "probabilities": {
+      "home": 0.3809,
+      "draw": 0.2287,
+      "away": 0.3904,
+      "over25": 0.6487,
+      "btts": 0.659
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 11.4796,
+    "awayWeightedMatches": 11.472,
+    "source": "open-matchday/fixture/SVK_1_nike-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

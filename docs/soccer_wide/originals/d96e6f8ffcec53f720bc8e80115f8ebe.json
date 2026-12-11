@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "d96e6f8ffcec53f720bc8e80115f8ebe",
+  "captured_at_utc": "2026-12-11T19:34:20.902Z",
+  "catalog_generated_at_utc": "2026-12-11T14:23:10Z",
+  "original_code_sha": "0739445331f8b54e36864091dfb568879d0241f7",
+  "source_results_sha256": "6e6a735612926a36dfbe191dac91575109ba628c80fa7e010fc0ffc887e1b82e",
+  "source_fixtures_sha256": "434ab9746124b32ecf89c77fc3b42e68d960ef3f1520f1444c3bade44d66812f",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ITA_2_serie-b",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Virtus Entella",
+    "away": "Arezzo",
+    "expectedHomeGoals": 1.4891,
+    "expectedAwayGoals": 1.1017,
+    "baselineHomeGoals": 1.5034,
+    "baselineAwayGoals": 1.1929,
+    "probabilities": {
+      "home": 0.461,
+      "draw": 0.2586,
+      "away": 0.2804,
+      "over25": 0.4793,
+      "btts": 0.5171
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 12.6516,
+    "awayWeightedMatches": 12.3817,
+    "source": "open-matchday/fixture/ITA_2_serie-b",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

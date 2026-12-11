@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "45a117cf552052522334e0b509419ab6",
+  "captured_at_utc": "2026-12-11T19:34:20.902Z",
+  "catalog_generated_at_utc": "2026-12-11T14:23:10Z",
+  "original_code_sha": "0739445331f8b54e36864091dfb568879d0241f7",
+  "source_results_sha256": "3a5e533ac586859bd15566135671aa0a66930f66561c9c70eb2aa92074f9caf9",
+  "source_fixtures_sha256": "372e68929d8b402e74bbb207500d684e00394c1ae52c53ba25510cfe852334c6",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "NOR_1_eliteserien",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Brann",
+    "away": "Aalesund",
+    "expectedHomeGoals": 2.1246,
+    "expectedAwayGoals": 1.6362,
+    "baselineHomeGoals": 2.1707,
+    "baselineAwayGoals": 1.6467,
+    "probabilities": {
+      "home": 0.492,
+      "draw": 0.2084,
+      "away": 0.2997,
+      "over25": 0.7247,
+      "btts": 0.7091
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.7794,
+    "awayWeightedMatches": 10.6026,
+    "source": "open-matchday/fixture/NOR_1_eliteserien",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

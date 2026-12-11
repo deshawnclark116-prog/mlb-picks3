@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "b268dccce17995e3631e6d2a8e415145",
+  "captured_at_utc": "2026-12-11T19:34:20.902Z",
+  "catalog_generated_at_utc": "2026-12-11T14:23:10Z",
+  "original_code_sha": "0739445331f8b54e36864091dfb568879d0241f7",
+  "source_results_sha256": "daab121ed82a1624b34043be72ae7f672171734d2357a8f931a585ced7d5de1c",
+  "source_fixtures_sha256": "2e265bf55f590d46fb3b784b4307b6693d347897f90703f004a59ec8314fb6ed",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BOL_1_division-profesional",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "San Antonio Bulo Bulo",
+    "away": "Bolívar",
+    "expectedHomeGoals": 1.4136,
+    "expectedAwayGoals": 1.4715,
+    "baselineHomeGoals": 1.7819,
+    "baselineAwayGoals": 1.2712,
+    "probabilities": {
+      "home": 0.3629,
+      "draw": 0.2484,
+      "away": 0.3888,
+      "over25": 0.5506,
+      "btts": 0.583
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 16.0557,
+    "awayWeightedMatches": 16.7147,
+    "source": "open-matchday/fixture/BOL_1_division-profesional",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

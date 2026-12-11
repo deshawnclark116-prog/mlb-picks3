@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "1827c8c0155436d8e7215abd0d9c11d0",
+  "captured_at_utc": "2026-12-11T19:34:20.902Z",
+  "catalog_generated_at_utc": "2026-12-11T14:23:10Z",
+  "original_code_sha": "0739445331f8b54e36864091dfb568879d0241f7",
+  "source_results_sha256": "f20dad8dc28d701ab75aa5a1462dee0e6dc34897d34584203603a5a1e81cc5a6",
+  "source_fixtures_sha256": "6413b74cc36e77da25e97d6b03158a3357ff3e4a01efdf12af3b4825067d4e15",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "THA_1_thai-league-1",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Rasisalai Utd",
+    "away": "Sisaket United",
+    "expectedHomeGoals": 1.4867,
+    "expectedAwayGoals": 1.7486,
+    "baselineHomeGoals": 1.5926,
+    "baselineAwayGoals": 1.4527,
+    "probabilities": {
+      "home": 0.3291,
+      "draw": 0.2308,
+      "away": 0.4401,
+      "over25": 0.6274,
+      "btts": 0.6392
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 7.7783,
+    "awayWeightedMatches": 7.7623,
+    "source": "open-matchday/fixture/THA_1_thai-league-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

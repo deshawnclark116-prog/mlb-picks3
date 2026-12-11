@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "684a81f58793b138595422c6efe39d4f",
+  "captured_at_utc": "2026-12-11T19:34:20.902Z",
+  "catalog_generated_at_utc": "2026-12-11T14:23:10Z",
+  "original_code_sha": "0739445331f8b54e36864091dfb568879d0241f7",
+  "source_results_sha256": "a1efc54c46ab76d350c293f639aba62a3c593bf58dca9d6b49595859a8e9bcb9",
+  "source_fixtures_sha256": "e600693458e5732eed8fdade27c4bdf9507c5ff5ddd5871f8b1b992949d2264c",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GER_1_bundesliga",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "1. FSV Mainz 05",
+    "away": "SC Freiburg",
+    "expectedHomeGoals": 1.7354,
+    "expectedAwayGoals": 1.473,
+    "baselineHomeGoals": 1.9714,
+    "baselineAwayGoals": 1.3099,
+    "probabilities": {
+      "home": 0.4399,
+      "draw": 0.2319,
+      "away": 0.3282,
+      "over25": 0.6218,
+      "btts": 0.6348
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.1678,
+    "awayWeightedMatches": 7.6064,
+    "source": "open-matchday/fixture/GER_1_bundesliga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

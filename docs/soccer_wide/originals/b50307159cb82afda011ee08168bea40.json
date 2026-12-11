@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "b50307159cb82afda011ee08168bea40",
+  "captured_at_utc": "2026-12-11T19:34:20.902Z",
+  "catalog_generated_at_utc": "2026-12-11T14:23:10Z",
+  "original_code_sha": "0739445331f8b54e36864091dfb568879d0241f7",
+  "source_results_sha256": "71024d01ee9d82214f378680a0fc8a6dc30f7f732ae300757c50d8d19a365f49",
+  "source_fixtures_sha256": "c3763fde0dc384bfb368c6ef555979448fd650988ba43281f4ebd0269c0cf22f",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GER_3_3-liga",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "SG Sonnenhof Großaspach",
+    "away": "Alemannia Aachen",
+    "expectedHomeGoals": 1.4344,
+    "expectedAwayGoals": 1.3777,
+    "baselineHomeGoals": 1.7279,
+    "baselineAwayGoals": 1.4123,
+    "probabilities": {
+      "home": 0.3868,
+      "draw": 0.2521,
+      "away": 0.3611,
+      "over25": 0.5334,
+      "btts": 0.5697
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.4729,
+    "awayWeightedMatches": 10.3969,
+    "source": "open-matchday/fixture/GER_3_3-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "b3ccf56963203ff6b159da20d41641f2",
+  "captured_at_utc": "2026-12-11T19:34:20.902Z",
+  "catalog_generated_at_utc": "2026-12-11T14:23:10Z",
+  "original_code_sha": "0739445331f8b54e36864091dfb568879d0241f7",
+  "source_results_sha256": "ea5754597a53893266553f55b6b19aa22af664b8504628350d0c0451537ba73e",
+  "source_fixtures_sha256": "391c76357482f966467fa51eef365ebdc3366fc8d27b5dd2b004ceb559fc62bc",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_1_la-liga",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "RC Deportivo",
+    "away": "Athletic Club",
+    "expectedHomeGoals": 1.471,
+    "expectedAwayGoals": 1.625,
+    "baselineHomeGoals": 1.5917,
+    "baselineAwayGoals": 1.4368,
+    "probabilities": {
+      "home": 0.3477,
+      "draw": 0.2379,
+      "away": 0.4144,
+      "over25": 0.598,
+      "btts": 0.6186
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 10.1382,
+    "awayWeightedMatches": 11.0707,
+    "source": "open-matchday/fixture/ESP_1_la-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

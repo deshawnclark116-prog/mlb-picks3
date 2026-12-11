@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "f68b6743b25f3975551a322b0935b42a",
+  "captured_at_utc": "2026-12-11T19:34:20.902Z",
+  "catalog_generated_at_utc": "2026-12-11T14:23:10Z",
+  "original_code_sha": "0739445331f8b54e36864091dfb568879d0241f7",
+  "source_results_sha256": "bb89608443f07c0b96d388b66fcaff023620debdf4491193fc4f9fced0c9abc7",
+  "source_fixtures_sha256": "5fd24e4fbcb11e5f4f4fbd2b36760f45d773398ed7685edbdc3835fe9e3897bd",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "CYP_1_first-division",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Apollon",
+    "away": "Aris",
+    "expectedHomeGoals": 1.5011,
+    "expectedAwayGoals": 1.3391,
+    "baselineHomeGoals": 1.4237,
+    "baselineAwayGoals": 1.3213,
+    "probabilities": {
+      "home": 0.4116,
+      "draw": 0.2498,
+      "away": 0.3386,
+      "over25": 0.5401,
+      "btts": 0.5734
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.5085,
+    "awayWeightedMatches": 9.9305,
+    "source": "open-matchday/fixture/CYP_1_first-division",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

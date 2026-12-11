@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "2a5cb1e0c08bdde0f14496232c13f55f",
+  "captured_at_utc": "2026-12-11T19:34:20.902Z",
+  "catalog_generated_at_utc": "2026-12-11T14:23:10Z",
+  "original_code_sha": "0739445331f8b54e36864091dfb568879d0241f7",
+  "source_results_sha256": "79a396312aaf75b569851477b5d8d4588578d07365c3ea10edd99fefc30ab2d6",
+  "source_fixtures_sha256": "ac91f2d66df32cec594b2466384258d2a012aa9e3edb128c8b24a54cccb335e6",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ITA_1_serie-a",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Parma",
+    "away": "Fiorentina",
+    "expectedHomeGoals": 1.5809,
+    "expectedAwayGoals": 1.4747,
+    "baselineHomeGoals": 1.6996,
+    "baselineAwayGoals": 1.35,
+    "probabilities": {
+      "home": 0.4031,
+      "draw": 0.2401,
+      "away": 0.3568,
+      "over25": 0.5891,
+      "btts": 0.6124
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.483,
+    "awayWeightedMatches": 10.9345,
+    "source": "open-matchday/fixture/ITA_1_serie-a",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

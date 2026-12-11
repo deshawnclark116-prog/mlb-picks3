@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "dc0fe2ba72308751f012bd47af7bd5fe",
+  "captured_at_utc": "2026-12-11T19:34:20.902Z",
+  "catalog_generated_at_utc": "2026-12-11T14:23:10Z",
+  "original_code_sha": "0739445331f8b54e36864091dfb568879d0241f7",
+  "source_results_sha256": "b24139f5fd9e7b1aed9ebbd69f3f299d6275e59948968a6487652e3480c0a577",
+  "source_fixtures_sha256": "cb45834fe13f395e02fa13d0164056885091a0094ef186c7ad45dc6b79f56dc7",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "JPN_1_j1-league",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Fagiano Okayama",
+    "away": "Kashiwa Reysol",
+    "expectedHomeGoals": 1.3719,
+    "expectedAwayGoals": 1.3975,
+    "baselineHomeGoals": 1.4778,
+    "baselineAwayGoals": 1.2405,
+    "probabilities": {
+      "home": 0.367,
+      "draw": 0.2544,
+      "away": 0.3786,
+      "over25": 0.5232,
+      "btts": 0.5619
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 18.0874,
+    "awayWeightedMatches": 15.6475,
+    "source": "open-matchday/fixture/JPN_1_j1-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "569fa190761f5fe163dce8df70732d54",
+  "captured_at_utc": "2026-12-11T19:34:20.902Z",
+  "catalog_generated_at_utc": "2026-12-11T14:23:10Z",
+  "original_code_sha": "0739445331f8b54e36864091dfb568879d0241f7",
+  "source_results_sha256": "4115bc3c4efdeeef3ad302edabd34ec0ef35efd8b7a9472c91c031f7b36470ca",
+  "source_fixtures_sha256": "a80a0171a703c27641056845890267dd1a3afcc3bec03e6ac7cedb29789fec5c",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "CRO_1_hnl",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Hajduk Split",
+    "away": "Rijeka",
+    "expectedHomeGoals": 1.9092,
+    "expectedAwayGoals": 1.0009,
+    "baselineHomeGoals": 1.6787,
+    "baselineAwayGoals": 1.2719,
+    "probabilities": {
+      "home": 0.5859,
+      "draw": 0.2202,
+      "away": 0.1939,
+      "over25": 0.5564,
+      "btts": 0.5387
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.4058,
+    "awayWeightedMatches": 11.892,
+    "source": "open-matchday/fixture/CRO_1_hnl",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

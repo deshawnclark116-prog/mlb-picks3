@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "fc33ab57d3d4aae2b40e8920c0225c2a",
+  "captured_at_utc": "2026-12-11T19:34:20.902Z",
+  "catalog_generated_at_utc": "2026-12-11T14:23:10Z",
+  "original_code_sha": "0739445331f8b54e36864091dfb568879d0241f7",
+  "source_results_sha256": "a102a6c85db76622ec9ad9e41d6136b59f22d1102db664ec325b9fc2c7ed43a7",
+  "source_fixtures_sha256": "c9852a179a9b723a2c5a13b3c392e10de92ec2205a9936c850704e623398b2cd",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BEL_2_challenger-pro-league",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Sporting Lokeren",
+    "away": "Club Brugge KV U23",
+    "expectedHomeGoals": 1.9319,
+    "expectedAwayGoals": 1.4143,
+    "baselineHomeGoals": 1.8416,
+    "baselineAwayGoals": 1.3431,
+    "probabilities": {
+      "home": 0.4968,
+      "draw": 0.2209,
+      "away": 0.2822,
+      "over25": 0.6498,
+      "btts": 0.6472
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.9122,
+    "awayWeightedMatches": 7.3009,
+    "source": "open-matchday/fixture/BEL_2_challenger-pro-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

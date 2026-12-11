@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "1ed59beaa72a4b680f9ec8d2ef29abd3",
+  "captured_at_utc": "2026-12-11T19:34:20.902Z",
+  "catalog_generated_at_utc": "2026-12-11T14:23:10Z",
+  "original_code_sha": "0739445331f8b54e36864091dfb568879d0241f7",
+  "source_results_sha256": "482996176968d01146858f195e24e5adff1c38bf70e2c4928d7b0531d056ba78",
+  "source_fixtures_sha256": "249b92708af29a2806f149cbf20d15831a1c0f66fe519a9a29663f6c242a4259",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "MKD_1_1-mfl",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Bregalnica Stip",
+    "away": "Tikves",
+    "expectedHomeGoals": 1.1558,
+    "expectedAwayGoals": 1.1798,
+    "baselineHomeGoals": 1.3792,
+    "baselineAwayGoals": 1.1031,
+    "probabilities": {
+      "home": 0.3536,
+      "draw": 0.2811,
+      "away": 0.3653,
+      "over25": 0.4134,
+      "btts": 0.4746
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 11.8198,
+    "awayWeightedMatches": 11.8031,
+    "source": "open-matchday/fixture/MKD_1_1-mfl",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

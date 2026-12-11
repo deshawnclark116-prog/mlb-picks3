@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "69708d8f31182e6dd48a39ffdbd59abd",
+  "captured_at_utc": "2026-12-11T19:34:20.902Z",
+  "catalog_generated_at_utc": "2026-12-11T14:23:10Z",
+  "original_code_sha": "0739445331f8b54e36864091dfb568879d0241f7",
+  "source_results_sha256": "cc7949a6e5f84f9aabe2d7a2da8aaaa1ed7f6f06764d2b9588bf66d514bd53df",
+  "source_fixtures_sha256": "44a003db5d5263f09ef626986e961756ec0333790d3653bea73605085e3d8ba0",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "UKR_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Veres-Rivne",
+    "away": "FC Kharkiv",
+    "expectedHomeGoals": 1.3611,
+    "expectedAwayGoals": 1.3694,
+    "baselineHomeGoals": 1.4146,
+    "baselineAwayGoals": 1.0021,
+    "probabilities": {
+      "home": 0.3698,
+      "draw": 0.2565,
+      "away": 0.3737,
+      "over25": 0.5138,
+      "btts": 0.5546
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 11.1733,
+    "awayWeightedMatches": 12.9014,
+    "source": "open-matchday/fixture/UKR_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

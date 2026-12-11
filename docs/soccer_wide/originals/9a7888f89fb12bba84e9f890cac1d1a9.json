@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9a7888f89fb12bba84e9f890cac1d1a9",
+  "captured_at_utc": "2026-12-11T19:34:20.902Z",
+  "catalog_generated_at_utc": "2026-12-11T14:23:10Z",
+  "original_code_sha": "0739445331f8b54e36864091dfb568879d0241f7",
+  "source_results_sha256": "33e8d070ba803366ddc1873483ac10ca8db21ece0cb7c41deff21eb25d2513fa",
+  "source_fixtures_sha256": "92cac4faf5eed2f2fce1a5af2e7c019a7cb6f7267ebc8aad9aa80a8222c47793",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "HKG_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Eastern AA",
+    "away": "Kitchee",
+    "expectedHomeGoals": 1.5835,
+    "expectedAwayGoals": 1.705,
+    "baselineHomeGoals": 1.6612,
+    "baselineAwayGoals": 1.4717,
+    "probabilities": {
+      "home": 0.3592,
+      "draw": 0.2303,
+      "away": 0.4105,
+      "over25": 0.6383,
+      "btts": 0.6503
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 3.9278,
+    "awayWeightedMatches": 7.0771,
+    "source": "open-matchday/fixture/HKG_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}
