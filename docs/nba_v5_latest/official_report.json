@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_07_00PM.pdf",
-  "published_at_utc": "2026-12-11T00:00:00+00:00",
-  "captured_at_utc": "2026-12-11T00:12:53.839623+00:00",
-  "source_sha256": "3a2199b0b402ef640d68b29681406e8b3693a46d6a6ddead7d90e3749a811ee4",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-10_09_00PM.pdf",
+  "published_at_utc": "2026-12-11T02:00:00+00:00",
+  "captured_at_utc": "2026-12-11T02:02:05.062160+00:00",
+  "source_sha256": "fcc4878d5523f5b34384e0757e8141369aaab18afb5b711fa8476ea5dbf1f2f3",
   "reports": [
     {
       "matchup": "CHI@ORL",
@@ -633,6 +633,22 @@
     {
       "matchup": "TOR@MIL",
       "team_abbr": "MIL",
+      "player": "Jones, Kam",
+      "normalized_player": "kam jones",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "TOR@MIL",
+      "team_abbr": "MIL",
+      "player": "Ryan, Cormac",
+      "normalized_player": "cormac ryan",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "TOR@MIL",
+      "team_abbr": "MIL",
       "player": "Trent Jr., Gary",
       "normalized_player": "gary trent",
       "status": "OUT",
@@ -691,8 +707,24 @@
       "team_abbr": "PHX",
       "player": "Kennard, Luke",
       "normalized_player": "luke kennard",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": ""
+    },
+    {
+      "matchup": "OKC@PHX",
+      "team_abbr": "PHX",
+      "player": "Reath, Duop",
+      "normalized_player": "duop reath",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "OKC@PHX",
+      "team_abbr": "PHX",
+      "player": "Timme, Drew",
+      "normalized_player": "drew timme",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
     },
     {
       "matchup": "OKC@PHX",
@@ -755,7 +787,7 @@
       "team_abbr": "GSW",
       "player": "Payton II, Gary",
       "normalized_player": "gary payton",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": ""
     },
     {
@@ -899,7 +931,7 @@
       "team_abbr": "UTA",
       "player": "Markkanen, Lauri",
       "normalized_player": "lauri markkanen",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": "Injury/Illness - Right Hand Fracture"
     },
     {
@@ -1007,7 +1039,7 @@
       "reason": "Injury/Illness - Left Knee Contusion"
     }
   ],
-  "rows": 125,
+  "rows": 129,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
