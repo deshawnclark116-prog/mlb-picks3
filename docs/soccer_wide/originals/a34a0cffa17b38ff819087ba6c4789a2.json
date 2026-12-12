@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "a34a0cffa17b38ff819087ba6c4789a2",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "e497520461749cb6072e30897e025fa7718af86353064e8bc8c6ec4f0bc07b5c",
+  "source_fixtures_sha256": "3820ed32c6a624ccb3ff00d94887fdfb9911300505f36cedd8e0de7d7704b500",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_3_campeonato-de-portugal-group-a",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "CDC Montalegre",
+    "away": "AD Limianos",
+    "expectedHomeGoals": 1.3887,
+    "expectedAwayGoals": 1.2987,
+    "baselineHomeGoals": 1.3863,
+    "baselineAwayGoals": 1.2821,
+    "probabilities": {
+      "home": 0.3915,
+      "draw": 0.2586,
+      "away": 0.3499,
+      "over25": 0.5033,
+      "btts": 0.5458
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.6134,
+    "awayWeightedMatches": 7.4717,
+    "source": "open-matchday/fixture/POR_3_campeonato-de-portugal-group-a",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

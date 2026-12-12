@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "4787ce14d0d7556d4c5ae4214ccc5073",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "a513def3188e27204a8985eca5d6dcbebda2539a9d1957e809f7575fdfabe47a",
+  "source_fixtures_sha256": "3b0f97aed8709610e7649389cdd372d31956ef793b01435930e5081fc7ffb5f9",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "EGY_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-14",
+    "home": "Smouha",
+    "away": "Zamalek",
+    "expectedHomeGoals": 0.9548,
+    "expectedAwayGoals": 1.1498,
+    "baselineHomeGoals": 1.1441,
+    "baselineAwayGoals": 1.1272,
+    "probabilities": {
+      "home": 0.3015,
+      "draw": 0.2972,
+      "away": 0.4013,
+      "over25": 0.3516,
+      "btts": 0.4203
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 5.7988,
+    "awayWeightedMatches": 5.8948,
+    "source": "open-matchday/fixture/EGY_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "3a7f765832ef06f4674e964480b33575",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "5accfa981b93e797a6754c1a5211bb81ec34e898b5b727eceab8382d7421b5c8",
+  "source_fixtures_sha256": "4703123a31aaa9c23ade28523cd2c5a49a82496e939bc9b1049b682e07409de7",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GRE_3_gamma-ethniki-group-8",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Diagoras",
+    "away": "Ionikos",
+    "expectedHomeGoals": 1.3224,
+    "expectedAwayGoals": 0.6251,
+    "baselineHomeGoals": 1.2676,
+    "baselineAwayGoals": 0.7709,
+    "probabilities": {
+      "home": 0.5366,
+      "draw": 0.2873,
+      "away": 0.1761,
+      "over25": 0.3091,
+      "btts": 0.3409
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.7454,
+    "awayWeightedMatches": 9.7613,
+    "source": "open-matchday/fixture/GRE_3_gamma-ethniki-group-8",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

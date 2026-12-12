@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9c241f2f8bf3e2314d5fac526423b25a",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "4a9965f77e3073c559965d1add0bd0e431497a043dd16a1c8075d8cee4170a04",
+  "source_fixtures_sha256": "7b4599ea9ff49711ef0e8f2b8b7cc894b8805c221d5773dc357a764e051e77ac",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_4_segunda-federacion-group-5",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Gimnastica Segoviana",
+    "away": "Real Madrid C",
+    "expectedHomeGoals": 1.4598,
+    "expectedAwayGoals": 0.8723,
+    "baselineHomeGoals": 1.6761,
+    "baselineAwayGoals": 1.1553,
+    "probabilities": {
+      "home": 0.509,
+      "draw": 0.2661,
+      "away": 0.2249,
+      "over25": 0.4125,
+      "btts": 0.4468
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.1003,
+    "awayWeightedMatches": 9.7266,
+    "source": "open-matchday/fixture/ESP_4_segunda-federacion-group-5",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "7a6b0d056899e16964ca00c06b5574b0",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "a869df58b6581df17bd1d9cb36860fdb99eb77732a8d70e6096e1913ac48fe6e",
+  "source_fixtures_sha256": "1e3caf8f31f68d2c7677c39c87ad059cf1740ab9bba1f94e56afb0bafcee4d80",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "CRO_1_hnl",
+    "season": "2026-27",
+    "date": "2026-12-14",
+    "home": "Lok. Zagreb",
+    "away": "Din. Zagreb",
+    "expectedHomeGoals": 1.5059,
+    "expectedAwayGoals": 1.4795,
+    "baselineHomeGoals": 1.6785,
+    "baselineAwayGoals": 1.2718,
+    "probabilities": {
+      "home": 0.384,
+      "draw": 0.2437,
+      "away": 0.3724,
+      "over25": 0.5735,
+      "btts": 0.6009
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 12.3994,
+    "awayWeightedMatches": 12.6316,
+    "source": "open-matchday/fixture/CRO_1_hnl",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

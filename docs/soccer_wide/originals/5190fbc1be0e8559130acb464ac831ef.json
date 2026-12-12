@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "5190fbc1be0e8559130acb464ac831ef",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "ca369cb89fd898cfedc6db1428b5733dbfb61f863384a38757683a5fae263175",
+  "source_fixtures_sha256": "88b8045a822c18e0bb80677aa11268d142c2edf02ee444d37f7fad6a0078f132",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "TUR_1_super-lig",
+    "season": "2026-27",
+    "date": "2026-12-14",
+    "home": "Gaziantep",
+    "away": "Besiktas",
+    "expectedHomeGoals": 1.4604,
+    "expectedAwayGoals": 1.5452,
+    "baselineHomeGoals": 1.6571,
+    "baselineAwayGoals": 1.3561,
+    "probabilities": {
+      "home": 0.3601,
+      "draw": 0.2425,
+      "away": 0.3974,
+      "over25": 0.578,
+      "btts": 0.6041
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 10.2801,
+    "awayWeightedMatches": 8.787,
+    "source": "open-matchday/fixture/TUR_1_super-lig",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

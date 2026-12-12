@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "5c730611f6c935f47453c6eb3d409213",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "bcb98edc449b5df28942bb6b87ddae2138207a12d0e22bb6bd72435c08710bf2",
+  "source_fixtures_sha256": "e84a0b4cbe2911a5ea13d35cd6fd5bdb12f751a34a55c977f1a5beb5da33304f",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "NED_2_eerste-divisie",
+    "season": "2026-27",
+    "date": "2026-12-14",
+    "home": "FC Emmen",
+    "away": "Helmond Sport",
+    "expectedHomeGoals": 2.2824,
+    "expectedAwayGoals": 1.4669,
+    "baselineHomeGoals": 2.0143,
+    "baselineAwayGoals": 1.4627,
+    "probabilities": {
+      "home": 0.5592,
+      "draw": 0.1987,
+      "away": 0.2421,
+      "over25": 0.7228,
+      "btts": 0.6908
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 13.0506,
+    "awayWeightedMatches": 11.8392,
+    "source": "open-matchday/fixture/NED_2_eerste-divisie",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

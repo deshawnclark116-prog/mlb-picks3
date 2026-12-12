@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "5a6252bade605521c1f114d328abf76d",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "2e937594182c112e22e4b8324c7625fb867f5aa4294b4ace2657552e327a651e",
+  "source_fixtures_sha256": "6c5fe76be26c78aeb94969bcfbb2c6b7fc742dc339a10a175343db2fcdbcff83",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_3_campeonato-de-portugal-group-b",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Uniao Lamas",
+    "away": "Cinfaes",
+    "expectedHomeGoals": 1.1343,
+    "expectedAwayGoals": 1.0096,
+    "baselineHomeGoals": 1.2006,
+    "baselineAwayGoals": 1.0199,
+    "probabilities": {
+      "home": 0.3842,
+      "draw": 0.2951,
+      "away": 0.3207,
+      "over25": 0.3622,
+      "btts": 0.4312
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.4261,
+    "awayWeightedMatches": 6.1161,
+    "source": "open-matchday/fixture/POR_3_campeonato-de-portugal-group-b",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

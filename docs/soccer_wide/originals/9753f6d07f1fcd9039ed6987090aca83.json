@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9753f6d07f1fcd9039ed6987090aca83",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "567502a118ae01cdd4a07920bd5af92cc018dc9a91e3cbfddb67fea9491d7191",
+  "source_fixtures_sha256": "07cb326b4e12a0570aa6a10508da4351e04640717d300a33b610934e9b8b6c7c",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_3_primera-federacion-group-1",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Racing Club Ferrol",
+    "away": "Cacereno",
+    "expectedHomeGoals": 1.3443,
+    "expectedAwayGoals": 1.0157,
+    "baselineHomeGoals": 1.3385,
+    "baselineAwayGoals": 1.199,
+    "probabilities": {
+      "home": 0.4426,
+      "draw": 0.2746,
+      "away": 0.2828,
+      "over25": 0.4198,
+      "btts": 0.4716
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.1853,
+    "awayWeightedMatches": 9.6392,
+    "source": "open-matchday/fixture/ESP_3_primera-federacion-group-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

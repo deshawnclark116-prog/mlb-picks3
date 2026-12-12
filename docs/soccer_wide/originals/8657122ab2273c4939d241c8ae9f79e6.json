@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "8657122ab2273c4939d241c8ae9f79e6",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "7d6dadc239bcf5c53f4f91b0ef9cb45b39bf63b2c1f380f2e576ae263869a8e5",
+  "source_fixtures_sha256": "c8e9e5aee02daa5ebead9b2d86d2584bcace2b6d319630e395c3baa91c30de40",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ROU_1_liga-1",
+    "season": "2026-27",
+    "date": "2026-12-14",
+    "home": "Otelul",
+    "away": "Petrolul",
+    "expectedHomeGoals": 1.3508,
+    "expectedAwayGoals": 1.2458,
+    "baselineHomeGoals": 1.4821,
+    "baselineAwayGoals": 1.1929,
+    "probabilities": {
+      "home": 0.3928,
+      "draw": 0.2637,
+      "away": 0.3436,
+      "over25": 0.4807,
+      "btts": 0.5278
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.8427,
+    "awayWeightedMatches": 9.0646,
+    "source": "open-matchday/fixture/ROU_1_liga-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

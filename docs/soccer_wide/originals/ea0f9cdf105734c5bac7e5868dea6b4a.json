@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "ea0f9cdf105734c5bac7e5868dea6b4a",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "314804b231a95cf23e0f4d035e04fd254489aadbe1fcefb5a118b9e0c844096d",
+  "source_fixtures_sha256": "f9475923bf95b30942ac4119d049f7224f0097e2951d2b0857abc8d1eecccdd2",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GRE_3_gamma-ethniki-group-9",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "E. Asteras",
+    "away": "Magoulas",
+    "expectedHomeGoals": 1.2303,
+    "expectedAwayGoals": 1.0611,
+    "baselineHomeGoals": 1.2912,
+    "baselineAwayGoals": 0.9411,
+    "probabilities": {
+      "home": 0.4003,
+      "draw": 0.283,
+      "away": 0.3167,
+      "over25": 0.4017,
+      "btts": 0.4628
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.3102,
+    "awayWeightedMatches": 9.7454,
+    "source": "open-matchday/fixture/GRE_3_gamma-ethniki-group-9",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "2ca5284a4e9deee51456cdbf5db6dbd5",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "16714dd8029f215c37d8ef2296c05d659c78757cfc01a875ec46daf71ac1e09c",
+  "source_fixtures_sha256": "51d000db23abba3908fdb91dbc116690dda711bd88313fddb44c6ef9b01e457f",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ITA_3_serie-c-group-b",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Reggiana",
+    "away": "Pescara",
+    "expectedHomeGoals": 1.2207,
+    "expectedAwayGoals": 1.078,
+    "baselineHomeGoals": 1.3898,
+    "baselineAwayGoals": 1.2179,
+    "probabilities": {
+      "home": 0.3938,
+      "draw": 0.2829,
+      "away": 0.3234,
+      "over25": 0.4036,
+      "btts": 0.4651
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.2487,
+    "awayWeightedMatches": 8.4561,
+    "source": "open-matchday/fixture/ITA_3_serie-c-group-b",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

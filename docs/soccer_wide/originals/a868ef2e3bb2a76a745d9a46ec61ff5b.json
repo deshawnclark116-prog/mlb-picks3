@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "a868ef2e3bb2a76a745d9a46ec61ff5b",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "0ba39eadbf6349205db7bc5e9b5f1cd90bf0befe695907aa02b6f15918bafa4e",
+  "source_fixtures_sha256": "9c69d3b30b65235b68001848bdfb288c0decb4ee4337fcb73215d9ac5947e5c5",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "MEX_1_liga-mx",
+    "season": "2026-27",
+    "date": "2026-12-14",
+    "home": "Guadalajara",
+    "away": "Cruz Azul",
+    "expectedHomeGoals": 1.6029,
+    "expectedAwayGoals": 1.4243,
+    "baselineHomeGoals": 1.5334,
+    "baselineAwayGoals": 1.3739,
+    "probabilities": {
+      "home": 0.4187,
+      "draw": 0.2407,
+      "away": 0.3406,
+      "over25": 0.5829,
+      "btts": 0.6065
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 16.2751,
+    "awayWeightedMatches": 16.6339,
+    "source": "open-matchday/fixture/MEX_1_liga-mx",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

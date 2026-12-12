@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "8e95155c2c9b1b8c05f14a35523d5277",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "bafe078c16aaac4286442b904dac5447fb124efffbf3b07d1d53a816bf919b02",
+  "source_fixtures_sha256": "77b2455e56b2fa442a107e71f610d8b7eabb7efd6ba232815968737fad576257",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ITA_3_serie-c-group-a",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Cittadella",
+    "away": "Alcione Milano",
+    "expectedHomeGoals": 1.3322,
+    "expectedAwayGoals": 1.2015,
+    "baselineHomeGoals": 1.3234,
+    "baselineAwayGoals": 1.2698,
+    "probabilities": {
+      "home": 0.3973,
+      "draw": 0.2672,
+      "away": 0.3354,
+      "over25": 0.4648,
+      "btts": 0.5147
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.6656,
+    "awayWeightedMatches": 8.1509,
+    "source": "open-matchday/fixture/ITA_3_serie-c-group-a",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

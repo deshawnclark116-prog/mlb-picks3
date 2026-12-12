@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "d5032e163f96f4f9f590a66d191d035d",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "c4a7e2bf6e392ab55df5a6303f25548c7627335b5c13999562a865fd1641e72b",
+  "source_fixtures_sha256": "e21eb6fae44bce6260d999de231f28cb36227d7c5e884533c3a82eacbb3893ff",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "IND_1_super-league",
+    "season": "2026-27",
+    "date": "2026-12-14",
+    "home": "Kerala Blasters FC",
+    "away": "Punjab FC",
+    "expectedHomeGoals": 1.5096,
+    "expectedAwayGoals": 1.2606,
+    "baselineHomeGoals": 1.4462,
+    "baselineAwayGoals": 1.3915,
+    "probabilities": {
+      "home": 0.4305,
+      "draw": 0.2521,
+      "away": 0.3173,
+      "over25": 0.5234,
+      "btts": 0.5582
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 5.4782,
+    "awayWeightedMatches": 8.8022,
+    "source": "open-matchday/fixture/IND_1_super-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

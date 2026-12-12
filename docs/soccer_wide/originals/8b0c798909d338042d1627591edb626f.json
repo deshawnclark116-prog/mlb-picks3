@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "8b0c798909d338042d1627591edb626f",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "314804b231a95cf23e0f4d035e04fd254489aadbe1fcefb5a118b9e0c844096d",
+  "source_fixtures_sha256": "f9475923bf95b30942ac4119d049f7224f0097e2951d2b0857abc8d1eecccdd2",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GRE_3_gamma-ethniki-group-9",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Kyanos A. V.",
+    "away": "Ilioupoli",
+    "expectedHomeGoals": 1.2929,
+    "expectedAwayGoals": 0.8114,
+    "baselineHomeGoals": 1.2912,
+    "baselineAwayGoals": 0.9411,
+    "probabilities": {
+      "home": 0.4783,
+      "draw": 0.2876,
+      "away": 0.2341,
+      "over25": 0.3515,
+      "btts": 0.4032
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.0072,
+    "awayWeightedMatches": 8.4064,
+    "source": "open-matchday/fixture/GRE_3_gamma-ethniki-group-9",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

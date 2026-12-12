@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "8fe0c8d516636e66c6067a632b97aa6f",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "3ac696552de4302234c1f8e78bdc2998dac13b7dfa9cfc369cddad3e18e9fbd1",
+  "source_fixtures_sha256": "772cf7a6a7a5cfc2ec563d91caf21faa3b7350faec47c466f1d34be2a7af1b4f",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_3_primera-federacion-group-2",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Hercules",
+    "away": "UD Ibiza",
+    "expectedHomeGoals": 1.3545,
+    "expectedAwayGoals": 1.2202,
+    "baselineHomeGoals": 1.5342,
+    "baselineAwayGoals": 1.1469,
+    "probabilities": {
+      "home": 0.3992,
+      "draw": 0.2647,
+      "away": 0.3361,
+      "over25": 0.4752,
+      "btts": 0.5229
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.1962,
+    "awayWeightedMatches": 8.0953,
+    "source": "open-matchday/fixture/ESP_3_primera-federacion-group-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

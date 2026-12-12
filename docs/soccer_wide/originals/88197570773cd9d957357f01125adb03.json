@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "88197570773cd9d957357f01125adb03",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "1be35861203d7ce22deaa99463cd2872f28d8d7eaa31ab4bc0996d73c845ebcc",
+  "source_fixtures_sha256": "896397c406f38950e1f076dbb0ebe485d46dadb859e4fa9e58f2297990ea90ad",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GRE_3_gamma-ethniki-group-5",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Anagennisi Schimatariou",
+    "away": "Katsantonis Agrafon",
+    "expectedHomeGoals": 1.7969,
+    "expectedAwayGoals": 0.95,
+    "baselineHomeGoals": 1.4737,
+    "baselineAwayGoals": 1.0888,
+    "probabilities": {
+      "home": 0.573,
+      "draw": 0.2302,
+      "away": 0.1968,
+      "over25": 0.5178,
+      "btts": 0.5116
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.2665,
+    "awayWeightedMatches": 10.0164,
+    "source": "open-matchday/fixture/GRE_3_gamma-ethniki-group-5",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

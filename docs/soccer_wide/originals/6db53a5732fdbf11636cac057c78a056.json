@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "6db53a5732fdbf11636cac057c78a056",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "6aeedf4cdc626f5141079405af11b0bd3fce46ab4e8a6670e41a054e0c4f20ec",
+  "source_fixtures_sha256": "aaed69508789a2a7149520b32dc5c2af92e444c101462de2a8f2bd20fd677090",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_4_segunda-federacion-group-2",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Terrassa",
+    "away": "Naxara",
+    "expectedHomeGoals": 1.4425,
+    "expectedAwayGoals": 0.8525,
+    "baselineHomeGoals": 1.341,
+    "baselineAwayGoals": 1.0139,
+    "probabilities": {
+      "home": 0.5094,
+      "draw": 0.2684,
+      "away": 0.2222,
+      "over25": 0.4026,
+      "btts": 0.4381
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.329,
+    "awayWeightedMatches": 10.0257,
+    "source": "open-matchday/fixture/ESP_4_segunda-federacion-group-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

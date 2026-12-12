@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "11b741246cac83fd43975b3ece6055f4",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "ff150a014d286a7fc7a79f9877a7730b84ae5a7db58f33978b6a2fc425882a56",
+  "source_fixtures_sha256": "368f8bbc224c9b250f8e62abfd71179357520eb9af3f6b7a9f6cd9ba7a069df7",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GRE_3_gamma-ethniki-group-6",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Lefkimmi",
+    "away": "Atromitos Patras",
+    "expectedHomeGoals": 1.3837,
+    "expectedAwayGoals": 1.6068,
+    "baselineHomeGoals": 1.6116,
+    "baselineAwayGoals": 1.1551,
+    "probabilities": {
+      "home": 0.3301,
+      "draw": 0.2418,
+      "away": 0.4281,
+      "over25": 0.5747,
+      "btts": 0.5991
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 8.0072,
+    "awayWeightedMatches": 10.3506,
+    "source": "open-matchday/fixture/GRE_3_gamma-ethniki-group-6",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

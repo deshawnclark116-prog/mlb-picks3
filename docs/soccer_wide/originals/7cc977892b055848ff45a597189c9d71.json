@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "7cc977892b055848ff45a597189c9d71",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "b2bce3ec3d88bb8a86a35020521eb5f09be58e141e370218ec60029c0649a1bd",
+  "source_fixtures_sha256": "a448a2ee96ab1aa28b479eecd459e1ade7c7f8a7f0ba1fd821084f4c685b488b",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GRE_3_gamma-ethniki-group-2",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Makedonikos",
+    "away": "Kilkisiakos",
+    "expectedHomeGoals": 1.4797,
+    "expectedAwayGoals": 1.0645,
+    "baselineHomeGoals": 1.3648,
+    "baselineAwayGoals": 1.1327,
+    "probabilities": {
+      "home": 0.4673,
+      "draw": 0.2604,
+      "away": 0.2723,
+      "over25": 0.4675,
+      "btts": 0.5059
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.051,
+    "awayWeightedMatches": 8.196,
+    "source": "open-matchday/fixture/GRE_3_gamma-ethniki-group-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

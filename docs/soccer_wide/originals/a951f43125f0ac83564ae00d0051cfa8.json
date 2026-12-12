@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "a951f43125f0ac83564ae00d0051cfa8",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "e75ecf28036fff989236c8c4d00148dbf79a850a56b2b2dce670d966f4d778fb",
+  "source_fixtures_sha256": "206de7e364e49938c3f2b77dbf7d94f4635ff9dc46babe531777f8fc1b841f72",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_2_liga-portugal-2",
+    "season": "2026-27",
+    "date": "2026-12-14",
+    "home": "Chaves",
+    "away": "FC Porto B",
+    "expectedHomeGoals": 1.4907,
+    "expectedAwayGoals": 1.3245,
+    "baselineHomeGoals": 1.3742,
+    "baselineAwayGoals": 1.252,
+    "probabilities": {
+      "home": 0.412,
+      "draw": 0.251,
+      "away": 0.3369,
+      "over25": 0.5342,
+      "btts": 0.5687
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.6098,
+    "awayWeightedMatches": 7.4311,
+    "source": "open-matchday/fixture/POR_2_liga-portugal-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "a26fd24dd3f8841692ba65cc30b3e204",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "b4564e1106d2876672cdef4605cd249607b8293e61d2501cf19bffa28f121983",
+  "source_fixtures_sha256": "3f6722a27cb037556b52f2477325a9209716a8d69d145c73ac97e94bae36283a",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "TUR_2_1-lig",
+    "season": "2026-27",
+    "date": "2026-12-14",
+    "home": "Vanspor FK",
+    "away": "Erokspor",
+    "expectedHomeGoals": 1.3163,
+    "expectedAwayGoals": 1.4402,
+    "baselineHomeGoals": 1.4959,
+    "baselineAwayGoals": 1.3076,
+    "probabilities": {
+      "home": 0.3445,
+      "draw": 0.2545,
+      "away": 0.401,
+      "over25": 0.5201,
+      "btts": 0.5585
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 8.1863,
+    "awayWeightedMatches": 9.4433,
+    "source": "open-matchday/fixture/TUR_2_1-lig",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

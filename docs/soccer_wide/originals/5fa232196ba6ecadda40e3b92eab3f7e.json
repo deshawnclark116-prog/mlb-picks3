@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "5fa232196ba6ecadda40e3b92eab3f7e",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "ffe80f27d0aeca42cf1518201f7173ed2cffa87535899baeae8a22bad7668da5",
+  "source_fixtures_sha256": "fd555442ac2c1bc1f083cc9737f314802875f3041ab3d56daa239e673bde132e",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GRE_3_gamma-ethniki-group-10",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Atsalenios",
+    "away": "AE Neapolis",
+    "expectedHomeGoals": 1.7001,
+    "expectedAwayGoals": 0.8168,
+    "baselineHomeGoals": 1.4466,
+    "baselineAwayGoals": 1.0065,
+    "probabilities": {
+      "home": 0.5838,
+      "draw": 0.2383,
+      "away": 0.1779,
+      "over25": 0.4605,
+      "btts": 0.4562
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.7456,
+    "awayWeightedMatches": 10.0005,
+    "source": "open-matchday/fixture/GRE_3_gamma-ethniki-group-10",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

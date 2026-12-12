@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "6351b2d8d0cee22495b790925fac1c53",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "4efc083ecfb92e8aa5ff34fd0662e317a0dc92de88e7eb6a2b0dd051f8441a92",
+  "source_fixtures_sha256": "82fd7df8e070f74e599fe4f2a61873f2c672fc220aaef799b172e35a7c8ffaef",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ISR_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-14",
+    "home": "Hapoel Haifa",
+    "away": "H. Beer Sheva",
+    "expectedHomeGoals": 1.3736,
+    "expectedAwayGoals": 1.5457,
+    "baselineHomeGoals": 1.4626,
+    "baselineAwayGoals": 1.3448,
+    "probabilities": {
+      "home": 0.3388,
+      "draw": 0.2458,
+      "away": 0.4154,
+      "over25": 0.5585,
+      "btts": 0.5876
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 9.4767,
+    "awayWeightedMatches": 11.0448,
+    "source": "open-matchday/fixture/ISR_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

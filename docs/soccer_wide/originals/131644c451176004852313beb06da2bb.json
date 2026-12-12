@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "131644c451176004852313beb06da2bb",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "b090fec41fef0d304d306cfb7ed77b596b116322beb2a37fa074e30610278f0c",
+  "source_fixtures_sha256": "9a875d12d0850b6e389956b4906d34943882d3505767c068ec61afbe8acb16da",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POL_2_division-1",
+    "season": "2026-27",
+    "date": "2026-12-14",
+    "home": "Chrobry Glogow",
+    "away": "S. Rzeszow",
+    "expectedHomeGoals": 1.2151,
+    "expectedAwayGoals": 1.2677,
+    "baselineHomeGoals": 1.4414,
+    "baselineAwayGoals": 1.1845,
+    "probabilities": {
+      "home": 0.3519,
+      "draw": 0.271,
+      "away": 0.377,
+      "over25": 0.4518,
+      "btts": 0.5053
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 9.3017,
+    "awayWeightedMatches": 9.3267,
+    "source": "open-matchday/fixture/POL_2_division-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

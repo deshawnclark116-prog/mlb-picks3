@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "f518a0dfb09c5dbeb306b702d254c937",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "421d89d6b838a0341b28691f2e3d7627931070c83d39d287ff956a81bd622676",
+  "source_fixtures_sha256": "3f16cad39273c69eac874bbd072a40f593ebc25af43eab3b2507358dcdaa5161",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_4_segunda-federacion-group-4",
+    "season": "2026-27",
+    "date": "2026-12-13",
+    "home": "Antoniano",
+    "away": "Las Palmas B",
+    "expectedHomeGoals": 1.7996,
+    "expectedAwayGoals": 1.1894,
+    "baselineHomeGoals": 1.6306,
+    "baselineAwayGoals": 1.1014,
+    "probabilities": {
+      "home": 0.5167,
+      "draw": 0.2315,
+      "away": 0.2518,
+      "over25": 0.5743,
+      "btts": 0.5806
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.7004,
+    "awayWeightedMatches": 9.2284,
+    "source": "open-matchday/fixture/ESP_4_segunda-federacion-group-4",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

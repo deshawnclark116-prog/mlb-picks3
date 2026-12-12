@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "fa5731e2866ee618499fe3f39a32858f",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "693570d5f8f50f79e1834bd2e5878c607f126d40d407a21ffdff8957357c81ca",
+  "source_fixtures_sha256": "7036f13306343e6fe144b13e7a679a60792d47a0bc1dba7c8ee56ca59861b18d",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GRE_2_super-league-2",
+    "season": "2026-27",
+    "date": "2026-12-14",
+    "home": "Karditsa",
+    "away": "Chrisoupolis",
+    "expectedHomeGoals": 1.3081,
+    "expectedAwayGoals": 0.7884,
+    "baselineHomeGoals": 1.4286,
+    "baselineAwayGoals": 0.9777,
+    "probabilities": {
+      "home": 0.4886,
+      "draw": 0.2863,
+      "away": 0.2251,
+      "over25": 0.3494,
+      "btts": 0.398
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.7926,
+    "awayWeightedMatches": 9.4197,
+    "source": "open-matchday/fixture/GRE_2_super-league-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

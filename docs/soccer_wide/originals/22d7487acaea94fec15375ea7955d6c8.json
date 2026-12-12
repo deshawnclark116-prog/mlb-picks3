@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "22d7487acaea94fec15375ea7955d6c8",
+  "captured_at_utc": "2026-12-12T18:13:45.653Z",
+  "catalog_generated_at_utc": "2026-12-12T14:19:45Z",
+  "original_code_sha": "1b55368a85f57f7c3a1bd40b297142043bbeef29",
+  "source_results_sha256": "c46a982fb4d772f702b049b254f1797678f2ace014a050f079df7efda16d9a57",
+  "source_fixtures_sha256": "0fce50999d65c95631e8a2223e1bb1767c8bd22e2b6ae68c5dd98f76ed001575",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ITA_1_serie-a",
+    "season": "2026-27",
+    "date": "2026-12-14",
+    "home": "Juventus",
+    "away": "Monza",
+    "expectedHomeGoals": 2.0502,
+    "expectedAwayGoals": 1.1418,
+    "baselineHomeGoals": 1.7019,
+    "baselineAwayGoals": 1.3632,
+    "probabilities": {
+      "home": 0.5831,
+      "draw": 0.2106,
+      "away": 0.2063,
+      "over25": 0.6184,
+      "btts": 0.5931
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.7465,
+    "awayWeightedMatches": 10.313,
+    "source": "open-matchday/fixture/ITA_1_serie-a",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}
