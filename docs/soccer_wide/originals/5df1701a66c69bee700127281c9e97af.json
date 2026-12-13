@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "5df1701a66c69bee700127281c9e97af",
+  "captured_at_utc": "2026-12-13T17:42:44.710Z",
+  "catalog_generated_at_utc": "2026-12-13T12:33:41Z",
+  "original_code_sha": "f3d48d891c7c679727677489faa6be7daa167900",
+  "source_results_sha256": "5b28479c21f6e92aee2d856743f94f9fd83583e2adca003876658ede13b27412",
+  "source_fixtures_sha256": "4e9b704aef341628ce271a48af13fe5b90895d8ff90f5eba6b1aef247a5c2afd",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_4_league-two",
+    "season": "2026-27",
+    "date": "2026-12-15",
+    "home": "Colchester United",
+    "away": "Port Vale",
+    "expectedHomeGoals": 1.5119,
+    "expectedAwayGoals": 1.1073,
+    "baselineHomeGoals": 1.5633,
+    "baselineAwayGoals": 1.1625,
+    "probabilities": {
+      "home": 0.4656,
+      "draw": 0.2565,
+      "away": 0.2779,
+      "over25": 0.4864,
+      "btts": 0.5219
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.7522,
+    "awayWeightedMatches": 13.7153,
+    "source": "open-matchday/fixture/ENG_4_league-two",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

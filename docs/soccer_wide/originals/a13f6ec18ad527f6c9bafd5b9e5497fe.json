@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "a13f6ec18ad527f6c9bafd5b9e5497fe",
+  "captured_at_utc": "2026-12-13T17:42:44.710Z",
+  "catalog_generated_at_utc": "2026-12-13T12:33:41Z",
+  "original_code_sha": "f3d48d891c7c679727677489faa6be7daa167900",
+  "source_results_sha256": "b81f7cff993464079d45d7022ddf12e5274933ed71ffbe86a4efa3545e45fd01",
+  "source_fixtures_sha256": "cc352b463914d47fb29288cf4ad4461126706e88164145e8a22551a57f37eec8",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_3_league-one",
+    "season": "2026-27",
+    "date": "2026-12-15",
+    "home": "Peterborough United",
+    "away": "Notts County",
+    "expectedHomeGoals": 1.2275,
+    "expectedAwayGoals": 1.1819,
+    "baselineHomeGoals": 1.4829,
+    "baselineAwayGoals": 1.2597,
+    "probabilities": {
+      "home": 0.3731,
+      "draw": 0.2759,
+      "away": 0.351,
+      "over25": 0.4328,
+      "btts": 0.4902
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 13.877,
+    "awayWeightedMatches": 9.9949,
+    "source": "open-matchday/fixture/ENG_3_league-one",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "0f2cbe8cfc275a971f7c3a7ab5ebaaf3",
+  "captured_at_utc": "2026-12-13T17:42:44.710Z",
+  "catalog_generated_at_utc": "2026-12-13T12:33:41Z",
+  "original_code_sha": "f3d48d891c7c679727677489faa6be7daa167900",
+  "source_results_sha256": "7b7d025c58b1fc380d65bfcd902c7cacf07243ce70df6f8e78d9d64820ab5fda",
+  "source_fixtures_sha256": "62cfa4bffbf7b5fed7deadad8911a8f3145f0f32d50fdf086af11cdcd0998c3b",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "RSA_1_premiership",
+    "season": "2026-27",
+    "date": "2026-12-15",
+    "home": "Kruger United",
+    "away": "Siwelele",
+    "expectedHomeGoals": 1.3581,
+    "expectedAwayGoals": 1.2032,
+    "baselineHomeGoals": 1.3377,
+    "baselineAwayGoals": 1.0121,
+    "probabilities": {
+      "home": 0.4038,
+      "draw": 0.2653,
+      "away": 0.3309,
+      "over25": 0.4718,
+      "btts": 0.5198
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.3013,
+    "awayWeightedMatches": 8.2725,
+    "source": "open-matchday/fixture/RSA_1_premiership",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

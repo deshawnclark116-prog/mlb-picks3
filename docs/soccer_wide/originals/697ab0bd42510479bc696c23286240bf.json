@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "697ab0bd42510479bc696c23286240bf",
+  "captured_at_utc": "2026-12-13T17:42:44.710Z",
+  "catalog_generated_at_utc": "2026-12-13T12:33:41Z",
+  "original_code_sha": "f3d48d891c7c679727677489faa6be7daa167900",
+  "source_results_sha256": "99fa972a2586fcb13fed200980a3aaf2e00329215f0b07b5bf1bb0b868a17ef8",
+  "source_fixtures_sha256": "4a0ba36fbf0e1fe6d017d725bb11f5555ff7c4bc72e5804a4eb732a026892d1c",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "CYP_1_first-division",
+    "season": "2026-27",
+    "date": "2026-12-15",
+    "home": "Omonia Aradippou",
+    "away": "Omonia",
+    "expectedHomeGoals": 1.1415,
+    "expectedAwayGoals": 1.6648,
+    "baselineHomeGoals": 1.403,
+    "baselineAwayGoals": 1.3026,
+    "probabilities": {
+      "home": 0.2613,
+      "draw": 0.2428,
+      "away": 0.4958,
+      "over25": 0.532,
+      "btts": 0.5518
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 9.4775,
+    "awayWeightedMatches": 9.7998,
+    "source": "open-matchday/fixture/CYP_1_first-division",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

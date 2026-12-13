@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "bd6484853f964d2a02e02eca6ee0d71a",
+  "captured_at_utc": "2026-12-13T17:42:44.710Z",
+  "catalog_generated_at_utc": "2026-12-13T12:33:41Z",
+  "original_code_sha": "f3d48d891c7c679727677489faa6be7daa167900",
+  "source_results_sha256": "9eac60d8b71ba92ddf7f64c29c7a8720880b355013c82c8400ef735b6386c502",
+  "source_fixtures_sha256": "5518e4ecdf07c0c2b135a14e0c5a5425e68af435eb1f35cdad26a67b9a0197fa",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SCO_4_league-two",
+    "season": "2026-27",
+    "date": "2026-12-15",
+    "home": "Spartans",
+    "away": "Dumbarton",
+    "expectedHomeGoals": 1.9224,
+    "expectedAwayGoals": 1.4654,
+    "baselineHomeGoals": 1.7285,
+    "baselineAwayGoals": 1.4927,
+    "probabilities": {
+      "home": 0.4839,
+      "draw": 0.2211,
+      "away": 0.295,
+      "over25": 0.6579,
+      "btts": 0.6565
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.334,
+    "awayWeightedMatches": 9.5286,
+    "source": "open-matchday/fixture/SCO_4_league-two",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "84154d504839ead970b49420b84ec327",
+  "captured_at_utc": "2026-12-13T17:42:44.710Z",
+  "catalog_generated_at_utc": "2026-12-13T12:33:41Z",
+  "original_code_sha": "f3d48d891c7c679727677489faa6be7daa167900",
+  "source_results_sha256": "b92cd92ec524d5453047fac27a4fb7eab1a26c60a225074160a3db8e03f2ecc2",
+  "source_fixtures_sha256": "b770328e972c214919417b492b6b4b297d38062545d28eaafde3213f1689c9dc",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_6_national-league-south",
+    "season": "2026-27",
+    "date": "2026-12-15",
+    "home": "Torquay",
+    "away": "Dover",
+    "expectedHomeGoals": 1.6674,
+    "expectedAwayGoals": 1.5421,
+    "baselineHomeGoals": 1.7703,
+    "baselineAwayGoals": 1.4055,
+    "probabilities": {
+      "home": 0.41,
+      "draw": 0.2334,
+      "away": 0.3566,
+      "over25": 0.6221,
+      "btts": 0.6377
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 5.2367,
+    "awayWeightedMatches": 5.2367,
+    "source": "open-matchday/fixture/ENG_6_national-league-south",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

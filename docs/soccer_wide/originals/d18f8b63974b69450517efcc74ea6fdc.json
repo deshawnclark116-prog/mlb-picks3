@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "d18f8b63974b69450517efcc74ea6fdc",
+  "captured_at_utc": "2026-12-13T17:42:44.710Z",
+  "catalog_generated_at_utc": "2026-12-13T12:33:41Z",
+  "original_code_sha": "f3d48d891c7c679727677489faa6be7daa167900",
+  "source_results_sha256": "a513def3188e27204a8985eca5d6dcbebda2539a9d1957e809f7575fdfabe47a",
+  "source_fixtures_sha256": "3b0f97aed8709610e7649389cdd372d31956ef793b01435930e5081fc7ffb5f9",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "EGY_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-15",
+    "home": "Al Qanah",
+    "away": "Al Ittihad",
+    "expectedHomeGoals": 1.0554,
+    "expectedAwayGoals": 1.1952,
+    "baselineHomeGoals": 1.1444,
+    "baselineAwayGoals": 1.1273,
+    "probabilities": {
+      "home": 0.3219,
+      "draw": 0.2865,
+      "away": 0.3916,
+      "over25": 0.3908,
+      "btts": 0.4546
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 5.5725,
+    "awayWeightedMatches": 7.0782,
+    "source": "open-matchday/fixture/EGY_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

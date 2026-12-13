@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "28c141cdb6e65082399f4f30120b7fef",
+  "captured_at_utc": "2026-12-13T17:42:44.710Z",
+  "catalog_generated_at_utc": "2026-12-13T12:33:41Z",
+  "original_code_sha": "f3d48d891c7c679727677489faa6be7daa167900",
+  "source_results_sha256": "531ec99b76063c39f451a62b8418e143d27e80865a3d44dfee5c623f41594024",
+  "source_fixtures_sha256": "85d5953bd5bde38c9fce426bba7b3329628d80655d6de50900f349768fe79b9b",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_7_isthmian-league-premier",
+    "season": "2026-27",
+    "date": "2026-12-15",
+    "home": "St. Albans",
+    "away": "Brentwood",
+    "expectedHomeGoals": 1.6998,
+    "expectedAwayGoals": 1.5058,
+    "baselineHomeGoals": 1.8603,
+    "baselineAwayGoals": 1.4996,
+    "probabilities": {
+      "home": 0.4249,
+      "draw": 0.2329,
+      "away": 0.3422,
+      "over25": 0.6213,
+      "btts": 0.636
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.9087,
+    "awayWeightedMatches": 7.1349,
+    "source": "open-matchday/fixture/ENG_7_isthmian-league-premier",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}
