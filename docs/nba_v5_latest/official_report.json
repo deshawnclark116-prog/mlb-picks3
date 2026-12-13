@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_07_30PM.pdf",
-  "published_at_utc": "2026-12-13T00:30:00+00:00",
-  "captured_at_utc": "2026-12-13T00:42:55.784091+00:00",
-  "source_sha256": "ae99c62789ff50702d496c185fd6bd31cd346643c34040a9fc137fa3822b7680",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_08_00PM.pdf",
+  "published_at_utc": "2026-12-13T01:00:00+00:00",
+  "captured_at_utc": "2026-12-13T01:06:23.244822+00:00",
+  "source_sha256": "311b7b52d57caf98d4f5bac7e03bbd2bcf44326e54bc1354f9e6167d2ba8817e",
   "reports": [
     {
       "matchup": "MIL@MEM",
@@ -403,7 +403,7 @@
       "team_abbr": "MIN",
       "player": "Beringer, Joan",
       "normalized_player": "joan beringer",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Left Knee Soreness"
     },
     {
@@ -451,8 +451,24 @@
       "team_abbr": "PHX",
       "player": "Kennard, Luke",
       "normalized_player": "luke kennard",
-      "status": "DOUBTFUL",
+      "status": "OUT",
       "reason": ""
+    },
+    {
+      "matchup": "MIN@PHX",
+      "team_abbr": "PHX",
+      "player": "Reath, Duop",
+      "normalized_player": "duop reath",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "MIN@PHX",
+      "team_abbr": "PHX",
+      "player": "Timme, Drew",
+      "normalized_player": "drew timme",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
     },
     {
       "matchup": "MIN@PHX",
@@ -555,7 +571,7 @@
       "team_abbr": "ATL",
       "player": "Castro, Rafael",
       "normalized_player": "rafael castro",
-      "status": "DOUBTFUL",
+      "status": "OUT",
       "reason": "G League - Two-Way"
     },
     {
@@ -636,7 +652,7 @@
       "player": "Sharpe, Shaedon",
       "normalized_player": "shaedon sharpe",
       "status": "OUT",
-      "reason": ""
+      "reason": "Injury/Illness - Right Meniscus"
     },
     {
       "matchup": "ATL@POR",
@@ -788,7 +804,7 @@
       "player": "Holmgren, Chet",
       "normalized_player": "chet holmgren",
       "status": "OUT",
-      "reason": "Injury/Illness - Right Knee/ Injury"
+      "reason": ""
     },
     {
       "matchup": "TOR@OKC",
@@ -1077,9 +1093,41 @@
       "normalized_player": "julian reese",
       "status": "OUT",
       "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "NOP@SAC",
+      "team_abbr": "SAC",
+      "player": "Mogbo, Jonathan",
+      "normalized_player": "jonathan mogbo",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "NOP@SAC",
+      "team_abbr": "SAC",
+      "player": "Murray, Keegan",
+      "normalized_player": "keegan murray",
+      "status": "QUESTIONABLE",
+      "reason": ""
+    },
+    {
+      "matchup": "NOP@SAC",
+      "team_abbr": "SAC",
+      "player": "Pedulla, Sean",
+      "normalized_player": "sean pedulla",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "NOP@SAC",
+      "team_abbr": "SAC",
+      "player": "Simmons, Ben",
+      "normalized_player": "ben simmons",
+      "status": "OUT",
+      "reason": ""
     }
   ],
-  "rows": 134,
+  "rows": 140,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
