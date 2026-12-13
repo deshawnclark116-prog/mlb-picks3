@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_09_15AM.pdf",
-  "published_at_utc": "2026-12-13T14:15:00+00:00",
-  "captured_at_utc": "2026-12-13T14:28:04.545426+00:00",
-  "source_sha256": "2826c2807d052f9fe5d02aa3a2645c263a55eb0129740f80b009fbfc113cc438",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_09_45AM.pdf",
+  "published_at_utc": "2026-12-13T14:45:00+00:00",
+  "captured_at_utc": "2026-12-13T14:58:50.519499+00:00",
+  "source_sha256": "94230b51b76a3977771b187cb72b429b037a96e7fd30885ed2b6938130254b66",
   "reports": [
     {
       "matchup": "BOS@BKN",
@@ -13,6 +13,14 @@
       "normalized_player": "paul george",
       "status": "QUESTIONABLE",
       "reason": "Rest"
+    },
+    {
+      "matchup": "BOS@BKN",
+      "team_abbr": "BOS",
+      "player": "Pritchard, Payton",
+      "normalized_player": "payton pritchard",
+      "status": "OUT",
+      "reason": "Personal Reasons"
     },
     {
       "matchup": "BOS@BKN",
@@ -252,7 +260,7 @@
       "player": "Jackson, Quenton",
       "normalized_player": "quenton jackson",
       "status": "OUT",
-      "reason": ""
+      "reason": "Injury/Illness - Left 5th Metatarsal"
     },
     {
       "matchup": "DET@IND",
@@ -471,7 +479,7 @@
       "reason": ""
     }
   ],
-  "rows": 58,
+  "rows": 59,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
