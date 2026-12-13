@@ -1,26 +1,26 @@
 {
-  "all_original_four_market_stat_forecasts_accounted": 34472,
+  "all_original_four_market_stat_forecasts_accounted": 34684,
   "conditional_stat_mae": {
     "assists": {
-      "mae": 1.3943,
-      "n": 6130
+      "mae": 1.3976,
+      "n": 6291
     },
     "points": {
-      "mae": 4.7877,
-      "n": 6130
+      "mae": 4.7885,
+      "n": 6291
     },
     "rebounds": {
-      "mae": 1.9471,
-      "n": 6130
+      "mae": 1.9488,
+      "n": 6291
     },
     "three_pointers_made": {
-      "mae": 0.9295,
-      "n": 6130
+      "mae": 0.9318,
+      "n": 6291
     }
   },
   "expected_minutes_mae": {
-    "mae": 7.5048,
-    "n": 7885
+    "mae": 7.4801,
+    "n": 8087
   },
   "games": [
     {
@@ -7471,16 +7471,21 @@
     },
     {
       "away": "Milwaukee Bucks",
-      "box_verified": false,
-      "final_away_points": null,
-      "final_complete": false,
-      "final_home_points": null,
+      "box_verified": true,
+      "final_away_points": 103,
+      "final_complete": true,
+      "final_home_points": 136,
       "game_id": "401910090",
       "home": "Memphis Grizzlies",
       "original_player_forecasts": 28,
       "original_unmodeled_roster_players": 9,
       "player_status_counts": {
-        "WAITING_FOR_FINAL_COMPLETE_PLAYER_BOX": 28
+        "VERIFIED_DID_NOT_PLAY": 6,
+        "VERIFIED_PLAYED": 22,
+        "assists_VERIFIED": 22,
+        "points_VERIFIED": 22,
+        "rebounds_VERIFIED": 22,
+        "three_pointers_made_VERIFIED": 22
       },
       "source_error": null,
       "stat_forecasts_accounted": 112,
@@ -7488,16 +7493,21 @@
     },
     {
       "away": "Charlotte Hornets",
-      "box_verified": false,
-      "final_away_points": null,
-      "final_complete": false,
-      "final_home_points": null,
+      "box_verified": true,
+      "final_away_points": 96,
+      "final_complete": true,
+      "final_home_points": 90,
       "game_id": "401910091",
       "home": "Washington Wizards",
       "original_player_forecasts": 26,
       "original_unmodeled_roster_players": 10,
       "player_status_counts": {
-        "WAITING_FOR_FINAL_COMPLETE_PLAYER_BOX": 26
+        "VERIFIED_DID_NOT_PLAY": 7,
+        "VERIFIED_PLAYED": 19,
+        "assists_VERIFIED": 19,
+        "points_VERIFIED": 19,
+        "rebounds_VERIFIED": 19,
+        "three_pointers_made_VERIFIED": 19
       },
       "source_error": null,
       "stat_forecasts_accounted": 104,
@@ -7505,16 +7515,21 @@
     },
     {
       "away": "Orlando Magic",
-      "box_verified": false,
-      "final_away_points": null,
-      "final_complete": false,
-      "final_home_points": null,
+      "box_verified": true,
+      "final_away_points": 118,
+      "final_complete": true,
+      "final_home_points": 100,
       "game_id": "401910092",
       "home": "Philadelphia 76ers",
       "original_player_forecasts": 24,
       "original_unmodeled_roster_players": 11,
       "player_status_counts": {
-        "WAITING_FOR_FINAL_COMPLETE_PLAYER_BOX": 24
+        "VERIFIED_DID_NOT_PLAY": 1,
+        "VERIFIED_PLAYED": 23,
+        "assists_VERIFIED": 23,
+        "points_VERIFIED": 23,
+        "rebounds_VERIFIED": 23,
+        "three_pointers_made_VERIFIED": 23
       },
       "source_error": null,
       "stat_forecasts_accounted": 96,
@@ -7522,16 +7537,21 @@
     },
     {
       "away": "Golden State Warriors",
-      "box_verified": false,
-      "final_away_points": null,
-      "final_complete": false,
-      "final_home_points": null,
+      "box_verified": true,
+      "final_away_points": 116,
+      "final_complete": true,
+      "final_home_points": 106,
       "game_id": "401910093",
       "home": "Cleveland Cavaliers",
       "original_player_forecasts": 26,
       "original_unmodeled_roster_players": 9,
       "player_status_counts": {
-        "WAITING_FOR_FINAL_COMPLETE_PLAYER_BOX": 26
+        "VERIFIED_DID_NOT_PLAY": 8,
+        "VERIFIED_PLAYED": 18,
+        "assists_VERIFIED": 18,
+        "points_VERIFIED": 18,
+        "rebounds_VERIFIED": 18,
+        "three_pointers_made_VERIFIED": 18
       },
       "source_error": null,
       "stat_forecasts_accounted": 104,
@@ -7539,16 +7559,21 @@
     },
     {
       "away": "New York Knicks",
-      "box_verified": false,
-      "final_away_points": null,
-      "final_complete": false,
-      "final_home_points": null,
+      "box_verified": true,
+      "final_away_points": 98,
+      "final_complete": true,
+      "final_home_points": 104,
       "game_id": "401910094",
       "home": "Miami Heat",
       "original_player_forecasts": 28,
       "original_unmodeled_roster_players": 6,
       "player_status_counts": {
-        "WAITING_FOR_FINAL_COMPLETE_PLAYER_BOX": 28
+        "VERIFIED_DID_NOT_PLAY": 7,
+        "VERIFIED_PLAYED": 21,
+        "assists_VERIFIED": 21,
+        "points_VERIFIED": 21,
+        "rebounds_VERIFIED": 21,
+        "three_pointers_made_VERIFIED": 21
       },
       "source_error": null,
       "stat_forecasts_accounted": 112,
@@ -7556,16 +7581,21 @@
     },
     {
       "away": "Minnesota Timberwolves",
-      "box_verified": false,
-      "final_away_points": null,
-      "final_complete": false,
-      "final_home_points": null,
+      "box_verified": true,
+      "final_away_points": 131,
+      "final_complete": true,
+      "final_home_points": 119,
       "game_id": "401910095",
       "home": "Phoenix Suns",
       "original_player_forecasts": 23,
       "original_unmodeled_roster_players": 11,
       "player_status_counts": {
-        "WAITING_FOR_FINAL_COMPLETE_PLAYER_BOX": 23
+        "VERIFIED_DID_NOT_PLAY": 4,
+        "VERIFIED_PLAYED": 19,
+        "assists_VERIFIED": 19,
+        "points_VERIFIED": 19,
+        "rebounds_VERIFIED": 19,
+        "three_pointers_made_VERIFIED": 19
       },
       "source_error": null,
       "stat_forecasts_accounted": 92,
@@ -7573,16 +7603,21 @@
     },
     {
       "away": "Denver Nuggets",
-      "box_verified": false,
-      "final_away_points": null,
-      "final_complete": false,
-      "final_home_points": null,
+      "box_verified": true,
+      "final_away_points": 137,
+      "final_complete": true,
+      "final_home_points": 123,
       "game_id": "401910096",
       "home": "Utah Jazz",
       "original_player_forecasts": 25,
       "original_unmodeled_roster_players": 10,
       "player_status_counts": {
-        "WAITING_FOR_FINAL_COMPLETE_PLAYER_BOX": 25
+        "VERIFIED_DID_NOT_PLAY": 3,
+        "VERIFIED_PLAYED": 22,
+        "assists_VERIFIED": 22,
+        "points_VERIFIED": 22,
+        "rebounds_VERIFIED": 22,
+        "three_pointers_made_VERIFIED": 22
       },
       "source_error": null,
       "stat_forecasts_accounted": 100,
@@ -7590,16 +7625,21 @@
     },
     {
       "away": "Atlanta Hawks",
-      "box_verified": false,
-      "final_away_points": null,
-      "final_complete": false,
-      "final_home_points": null,
+      "box_verified": true,
+      "final_away_points": 121,
+      "final_complete": true,
+      "final_home_points": 114,
       "game_id": "401910097",
       "home": "Portland Trail Blazers",
       "original_player_forecasts": 22,
       "original_unmodeled_roster_players": 13,
       "player_status_counts": {
-        "WAITING_FOR_FINAL_COMPLETE_PLAYER_BOX": 22
+        "VERIFIED_DID_NOT_PLAY": 5,
+        "VERIFIED_PLAYED": 17,
+        "assists_VERIFIED": 17,
+        "points_VERIFIED": 17,
+        "rebounds_VERIFIED": 17,
+        "three_pointers_made_VERIFIED": 17
       },
       "source_error": null,
       "stat_forecasts_accounted": 88,
@@ -7893,22 +7933,56 @@
       "source_error": null,
       "stat_forecasts_accounted": 76,
       "tipoff_original_utc": "2026-12-15T03:00:00+00:00"
+    },
+    {
+      "away": "San Antonio Spurs",
+      "box_verified": false,
+      "final_away_points": null,
+      "final_complete": false,
+      "final_home_points": null,
+      "game_id": "401910115",
+      "home": "Cleveland Cavaliers",
+      "original_player_forecasts": 26,
+      "original_unmodeled_roster_players": 8,
+      "player_status_counts": {
+        "WAITING_FOR_FINAL_COMPLETE_PLAYER_BOX": 26
+      },
+      "source_error": null,
+      "stat_forecasts_accounted": 104,
+      "tipoff_original_utc": "2026-12-16T01:00:00+00:00"
+    },
+    {
+      "away": "Denver Nuggets",
+      "box_verified": false,
+      "final_away_points": null,
+      "final_complete": false,
+      "final_home_points": null,
+      "game_id": "401910116",
+      "home": "Portland Trail Blazers",
+      "original_player_forecasts": 27,
+      "original_unmodeled_roster_players": 7,
+      "player_status_counts": {
+        "WAITING_FOR_FINAL_COMPLETE_PLAYER_BOX": 27
+      },
+      "source_error": null,
+      "stat_forecasts_accounted": 108,
+      "tipoff_original_utc": "2026-12-16T04:00:00+00:00"
     }
   ],
-  "graded_at_utc": "2026-12-12T07:46:51.480132+00:00",
+  "graded_at_utc": "2026-12-13T06:00:57.478754+00:00",
   "official_bets": 0,
-  "original_player_forecasts": 8618,
-  "original_rolling_games": 364,
+  "original_player_forecasts": 8671,
+  "original_rolling_games": 366,
   "originals_immutable": true,
   "play_probability_brier": {
-    "mae": 0.157,
-    "n": 7885
+    "mae": 0.1567,
+    "n": 8087
   },
-  "player_status_unverified": 733,
-  "player_status_verified": 7885,
+  "player_status_unverified": 584,
+  "player_status_verified": 8087,
   "schema": "NBA_V2_ALL_IMMUTABLE_ROLLING_PLAYER_STATS_ACTUAL_GRADES_V1",
   "status": "ALL_ORIGINALS_ACCOUNTED_PARTIAL_ACTUAL_VERIFICATION",
-  "unverified_conditional_stats": 2932,
-  "verified_DNP_conditional_stats_not_applicable": 7020,
-  "verified_played_stat_outcomes": 24520
+  "unverified_conditional_stats": 2336,
+  "verified_DNP_conditional_stats_not_applicable": 7184,
+  "verified_played_stat_outcomes": 25164
 }
