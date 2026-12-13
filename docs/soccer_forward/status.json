@@ -1,21 +1,21 @@
 {
   "schema": "soccer-forward-scorecard-v1",
   "status": "RESEARCH_FIRSTSEEN_NEEDS_GITHUB_COMMIT_TIME_PROOF",
-  "originallyFrozen": 299,
-  "graded": 141,
-  "ungraded": 158,
-  "gradedTeamScores": 282,
-  "modelGoalMAE": 1.0343,
-  "baselineGoalMAE": 1.0524,
-  "exactRoundedGoalRate": 0.3085,
-  "withinOneGoalRate": 0.5603,
-  "model3wayBrier": 0.6342,
-  "baseline3wayBrier": 0.652,
+  "originallyFrozen": 302,
+  "graded": 154,
+  "ungraded": 148,
+  "gradedTeamScores": 308,
+  "modelGoalMAE": 1.035,
+  "baselineGoalMAE": 1.0547,
+  "exactRoundedGoalRate": 0.3052,
+  "withinOneGoalRate": 0.5552,
+  "model3wayBrier": 0.6328,
+  "baseline3wayBrier": 0.6504,
   "byLeague": {
     "Ligue1": {
-      "n": 32,
-      "modelGoalMAE": 0.9613,
-      "baselineGoalMAE": 0.9562
+      "n": 36,
+      "modelGoalMAE": 0.9457,
+      "baselineGoalMAE": 0.9434
     },
     "LaLiga": {
       "n": 17,
@@ -23,14 +23,14 @@
       "baselineGoalMAE": 1.2832
     },
     "Bundesliga": {
-      "n": 33,
-      "modelGoalMAE": 1.0859,
-      "baselineGoalMAE": 1.0989
+      "n": 38,
+      "modelGoalMAE": 1.0654,
+      "baselineGoalMAE": 1.0829
     },
     "EPL": {
-      "n": 30,
-      "modelGoalMAE": 0.899,
-      "baselineGoalMAE": 0.9041
+      "n": 34,
+      "modelGoalMAE": 0.9589,
+      "baselineGoalMAE": 0.9677
     },
     "SerieA": {
       "n": 29,
@@ -38,45 +38,45 @@
       "baselineGoalMAE": 1.1239
     }
   },
-  "asofDateUTC": "2026-12-12",
+  "asofDateUTC": "2026-12-13",
   "evidence": "Github earliest original commit BEFORE fixture date; no same-day freeze. Independent result source matches exact names/date/league and records source SHA",
   "finalSourceAudit": {
     "providerAudit": {
       "EPL": {
         "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ENG_1_premier-league/results_2627.csv",
-        "sha256": "36831c39c3acfd429ea551ea4ce580d8f5a9a37ba9e99422ffdebfb08f65e78f",
-        "rows": 140,
-        "latest": "2026-12-06"
+        "sha256": "d2e7c894ba9c80a938570e7d79b146f35b2e684764c079114a525557edf96dda",
+        "rows": 144,
+        "latest": "2026-12-12"
       },
       "LaLiga": {
         "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ESP_1_la-liga/results_2627.csv",
-        "sha256": "ff89a85394070773bacc70399c25c5ea36eb59e27c7c0e52bae0ca1977169b4c",
-        "rows": 153,
-        "latest": "2026-12-11"
+        "sha256": "0a0cb9494d507fbccc34f1b2bab4e85e49e49d578e8a729be425aba8f37f4dad",
+        "rows": 157,
+        "latest": "2026-12-12"
       },
       "SerieA": {
         "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ITA_1_serie-a/results_2627.csv",
-        "sha256": "c46a982fb4d772f702b049b254f1797678f2ace014a050f079df7efda16d9a57",
-        "rows": 141,
-        "latest": "2026-12-11"
+        "sha256": "82e3c93dc2ccb7c7b809ae2e91a55df398124432e99bf1d6915334630d4db594",
+        "rows": 144,
+        "latest": "2026-12-12"
       },
       "Bundesliga": {
         "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/GER_1_bundesliga/results_2627.csv",
-        "sha256": "4d4c96d7a5b3b1193679b12428ebb2b0ee465d0cef54eddb38da7f36aa6fb911",
-        "rows": 109,
-        "latest": "2026-12-11"
+        "sha256": "0a256c48fb13fb59b5eb381402c572f5a1fd8ba8f9f3ccbd6aa4d36273867728",
+        "rows": 114,
+        "latest": "2026-12-12"
       },
       "Ligue1": {
         "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/FRA_1_ligue-1/results_2627.csv",
-        "sha256": "0771a83caeffa4df1ac8907bf43eebb41a8e5e9de3ece02ddc4a339ff05e1539",
-        "rows": 105,
-        "latest": "2026-12-11"
+        "sha256": "43b2bef20d348b201cb1efcde65d56ce13f5a49c1ca06ce9b8e7e042835710fa",
+        "rows": 109,
+        "latest": "2026-12-12"
       }
     },
-    "independentGraded": 0,
+    "independentGraded": 13,
     "primaryGraded": 0,
     "conflicted": 0,
-    "unresolved": 64,
+    "unresolved": 78,
     "independentRawSourceIsNotOriginalForecastData": true
   }
 }

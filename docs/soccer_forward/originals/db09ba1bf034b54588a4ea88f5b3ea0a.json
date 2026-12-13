@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-forward-original-v1",
+  "id": "db09ba1bf034b54588a4ea88f5b3ea0a",
+  "captured_at_utc": "2026-12-13T15:53:37.403Z",
+  "capture_code_sha": "c4e5dace12043982c1b2eb59e21154ffc5f032ed",
+  "source_set_sha256": "5ac72c08bc46bcdba605381067081113c32c233edadba15daae1e52b8d82a28a",
+  "fixture_source_sha256": "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2",
+  "source_receipts_count": 20,
+  "model_version": "soccer-v1-raw-goal-poisson-historical-walkforward-20261018",
+  "forecast": {
+    "league": "EPL",
+    "season": "2026-27",
+    "date": "2026-12-27",
+    "home": "Manchester United FC",
+    "away": "Nottingham Forest FC",
+    "expectedHomeGoals": 1.6824,
+    "expectedAwayGoals": 1.443,
+    "baselineHomeGoals": 1.6183,
+    "baselineAwayGoals": 1.34,
+    "probabilities": {
+      "home": 0.4337,
+      "draw": 0.2356,
+      "away": 0.3306,
+      "over25": 0.6043,
+      "btts": 0.6218
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.9821,
+    "awayWeightedMatches": 11.8423,
+    "source": "openfootball/football.json/2026-27/en.1.json",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  },
+  "eligibility": "FROZEN_ON_PRIOR_UTC_CALENDAR_DAY_NO_VERIFIED_KICKOFF"
+}
