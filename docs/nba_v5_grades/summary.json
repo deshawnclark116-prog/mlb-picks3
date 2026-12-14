@@ -1,54 +1,54 @@
 {
  "first": {
-  "games_graded": 243,
+  "games_graded": 249,
   "cause_counts": {
-   "shot_volume_off": 11389,
-   "minutes_off_by_6_plus": 11193,
-   "did_not_play_as_flagged": 8421,
-   "outside_stated_80_percent_range": 3585,
-   "did_not_play": 2569,
-   "foul_trouble": 1925,
+   "shot_volume_off": 11592,
+   "minutes_off_by_6_plus": 11445,
+   "did_not_play_as_flagged": 8652,
+   "outside_stated_80_percent_range": 3676,
+   "did_not_play": 2639,
+   "foul_trouble": 2016,
    "blowout_cut_minutes": 1365,
-   "shooting_unusually_bad": 1112,
-   "shooting_unusually_good": 988,
-   "overtime_extra_minutes": 560,
+   "shooting_unusually_bad": 1140,
+   "shooting_unusually_good": 1011,
+   "overtime_extra_minutes": 616,
    "role_wrong_starter_vs_bench": 329
   },
   "stated_80_percent_range_coverage": {
    "points": {
-    "n": 5034,
+    "n": 5156,
     "covered": 0.805
    },
    "rebounds": {
-    "n": 5034,
-    "covered": 0.863
+    "n": 5156,
+    "covered": 0.862
    },
    "assists": {
-    "n": 5034,
+    "n": 5156,
     "covered": 0.897
    },
    "three_pointers_made": {
-    "n": 5034,
-    "covered": 0.916
+    "n": 5156,
+    "covered": 0.915
    },
    "steals": {
-    "n": 5034,
-    "covered": 0.935
+    "n": 5156,
+    "covered": 0.936
    },
    "blocks": {
-    "n": 5034,
-    "covered": 0.942
+    "n": 5156,
+    "covered": 0.941
    },
    "turnovers": {
-    "n": 5034,
+    "n": 5156,
     "covered": 0.931
    }
   },
   "stated_chance_vs_actual": {
    "all_ranked": {
-    "n": 15236,
+    "n": 15612,
     "mean_stated": 0.556,
-    "actual_reach_rate": 0.55,
+    "actual_reach_rate": 0.551,
     "brier": 0.2459
    },
    "role_likely_starter": {
@@ -58,46 +58,46 @@
     "brier": 0.2474
    },
    "opportunity_minutes_28_plus": {
-    "n": 7633,
+    "n": 7808,
     "mean_stated": 0.565,
     "actual_reach_rate": 0.552,
-    "brier": 0.2445
+    "brier": 0.2447
    },
    "stat_points": {
-    "n": 3135,
+    "n": 3210,
     "mean_stated": 0.499,
     "actual_reach_rate": 0.497,
-    "brier": 0.2506
+    "brier": 0.2508
    },
    "stat_rebounds": {
-    "n": 2946,
+    "n": 3018,
     "mean_stated": 0.553,
-    "actual_reach_rate": 0.546,
-    "brier": 0.247
+    "actual_reach_rate": 0.549,
+    "brier": 0.2466
    },
    "stat_assists": {
-    "n": 2452,
+    "n": 2512,
     "mean_stated": 0.57,
     "actual_reach_rate": 0.57,
-    "brier": 0.2446
+    "brier": 0.2447
    },
    "stat_three_pointers_made": {
-    "n": 2896,
+    "n": 2969,
     "mean_stated": 0.595,
-    "actual_reach_rate": 0.598,
-    "brier": 0.2377
+    "actual_reach_rate": 0.597,
+    "brier": 0.2378
    },
    "stat_steals": {
-    "n": 2549,
+    "n": 2615,
     "mean_stated": 0.574,
     "actual_reach_rate": 0.563,
-    "brier": 0.2474
+    "brier": 0.248
    },
    "stat_blocks": {
-    "n": 1157,
-    "mean_stated": 0.548,
-    "actual_reach_rate": 0.523,
-    "brier": 0.2497
+    "n": 1187,
+    "mean_stated": 0.547,
+    "actual_reach_rate": 0.522,
+    "brier": 0.2492
    },
    "stat_turnovers": {
     "n": 101,
@@ -106,32 +106,32 @@
     "brier": 0.2479
    },
    "frontend_top4": {
-    "n": 939,
-    "mean_stated": 0.748,
-    "actual_reach_rate": 0.676,
-    "brier": 0.2253
+    "n": 963,
+    "mean_stated": 0.747,
+    "actual_reach_rate": 0.675,
+    "brier": 0.2262
    },
    "role_bench": {
-    "n": 13945,
+    "n": 14321,
     "mean_stated": 0.555,
     "actual_reach_rate": 0.555,
-    "brier": 0.2457
+    "brier": 0.2458
    },
    "opportunity_minutes_under_28": {
-    "n": 7603,
+    "n": 7804,
     "mean_stated": 0.546,
-    "actual_reach_rate": 0.549,
+    "actual_reach_rate": 0.55,
     "brier": 0.2472
    }
   },
   "mean_abs_error": {
-   "points": 4.627,
-   "rebounds": 1.878,
-   "assists": 1.356,
-   "three_pointers_made": 0.91,
+   "points": 4.621,
+   "rebounds": 1.877,
+   "assists": 1.354,
+   "three_pointers_made": 0.911,
    "steals": 0.718,
-   "blocks": 0.502,
-   "turnovers": 0.92
+   "blocks": 0.504,
+   "turnovers": 0.917
   },
   "mean_abs_error_by_role_change": {
    "points|UNKNOWN": {
@@ -163,88 +163,88 @@
     "mae": 1.072
    },
    "points|NO_STRONG_CHANGE": {
-    "n": 2599,
-    "mae": 4.541
+    "n": 2667,
+    "mae": 4.546
    },
    "rebounds|NO_STRONG_CHANGE": {
-    "n": 2599,
-    "mae": 1.853
+    "n": 2667,
+    "mae": 1.85
    },
    "assists|NO_STRONG_CHANGE": {
-    "n": 2599,
-    "mae": 1.356
+    "n": 2667,
+    "mae": 1.354
    },
    "three_pointers_made|NO_STRONG_CHANGE": {
-    "n": 2599,
-    "mae": 0.908
+    "n": 2667,
+    "mae": 0.91
    },
    "steals|NO_STRONG_CHANGE": {
-    "n": 2599,
+    "n": 2667,
     "mae": 0.735
    },
    "blocks|NO_STRONG_CHANGE": {
-    "n": 2599,
-    "mae": 0.528
+    "n": 2667,
+    "mae": 0.53
    },
    "turnovers|NO_STRONG_CHANGE": {
-    "n": 2599,
+    "n": 2667,
     "mae": 0.925
    },
    "points|ROLE_CHANGE_CANDIDATE": {
-    "n": 1789,
-    "mae": 4.746
+    "n": 1836,
+    "mae": 4.722
    },
    "rebounds|ROLE_CHANGE_CANDIDATE": {
-    "n": 1789,
-    "mae": 1.94
+    "n": 1836,
+    "mae": 1.942
    },
    "assists|ROLE_CHANGE_CANDIDATE": {
-    "n": 1789,
-    "mae": 1.376
+    "n": 1836,
+    "mae": 1.371
    },
    "three_pointers_made|ROLE_CHANGE_CANDIDATE": {
-    "n": 1789,
-    "mae": 0.947
+    "n": 1836,
+    "mae": 0.944
    },
    "steals|ROLE_CHANGE_CANDIDATE": {
-    "n": 1789,
-    "mae": 0.717
+    "n": 1836,
+    "mae": 0.716
    },
    "blocks|ROLE_CHANGE_CANDIDATE": {
-    "n": 1789,
-    "mae": 0.492
+    "n": 1836,
+    "mae": 0.495
    },
    "turnovers|ROLE_CHANGE_CANDIDATE": {
-    "n": 1789,
-    "mae": 0.917
+    "n": 1836,
+    "mae": 0.91
    },
    "points|INSUFFICIENT_HISTORY": {
-    "n": 440,
-    "mae": 3.994
+    "n": 447,
+    "mae": 4.0
    },
    "rebounds|INSUFFICIENT_HISTORY": {
-    "n": 440,
-    "mae": 1.644
+    "n": 447,
+    "mae": 1.643
    },
    "assists|INSUFFICIENT_HISTORY": {
-    "n": 440,
-    "mae": 1.098
+    "n": 447,
+    "mae": 1.104
    },
    "three_pointers_made|INSUFFICIENT_HISTORY": {
-    "n": 440,
-    "mae": 0.689
+    "n": 447,
+    "mae": 0.69
    },
    "steals|INSUFFICIENT_HISTORY": {
-    "n": 440,
-    "mae": 0.541
+    "n": 447,
+    "mae": 0.547
    },
    "blocks|INSUFFICIENT_HISTORY": {
-    "n": 440,
-    "mae": 0.359
+    "n": 447,
+    "mae": 0.36
    },
    "turnovers|INSUFFICIENT_HISTORY": {
-    "n": 440,
-    "mae": 0.829
+    "n": 447,
+    "mae": 0.828
    }
   },
   "mean_abs_error_by_archetype": {
@@ -277,452 +277,452 @@
     "mae": 1.072
    },
    "points|PRIMARY_FACILITATOR": {
-    "n": 427,
-    "mae": 4.775
+    "n": 439,
+    "mae": 4.744
    },
    "rebounds|PRIMARY_FACILITATOR": {
-    "n": 427,
-    "mae": 1.666
+    "n": 439,
+    "mae": 1.66
    },
    "assists|PRIMARY_FACILITATOR": {
-    "n": 427,
-    "mae": 2.178
+    "n": 439,
+    "mae": 2.185
    },
    "three_pointers_made|PRIMARY_FACILITATOR": {
-    "n": 427,
-    "mae": 0.896
+    "n": 439,
+    "mae": 0.89
    },
    "steals|PRIMARY_FACILITATOR": {
-    "n": 427,
-    "mae": 0.785
+    "n": 439,
+    "mae": 0.786
    },
    "blocks|PRIMARY_FACILITATOR": {
-    "n": 427,
-    "mae": 0.405
+    "n": 439,
+    "mae": 0.411
    },
    "turnovers|PRIMARY_FACILITATOR": {
-    "n": 427,
-    "mae": 1.03
+    "n": 439,
+    "mae": 1.043
    },
    "points|PERIMETER_SPACER": {
-    "n": 988,
-    "mae": 4.317
+    "n": 1023,
+    "mae": 4.297
    },
    "rebounds|PERIMETER_SPACER": {
-    "n": 988,
-    "mae": 1.613
+    "n": 1023,
+    "mae": 1.612
    },
    "assists|PERIMETER_SPACER": {
-    "n": 988,
-    "mae": 1.124
+    "n": 1023,
+    "mae": 1.12
    },
    "three_pointers_made|PERIMETER_SPACER": {
-    "n": 988,
-    "mae": 1.085
+    "n": 1023,
+    "mae": 1.082
    },
    "steals|PERIMETER_SPACER": {
-    "n": 988,
-    "mae": 0.665
+    "n": 1023,
+    "mae": 0.662
    },
    "blocks|PERIMETER_SPACER": {
-    "n": 988,
-    "mae": 0.378
+    "n": 1023,
+    "mae": 0.38
    },
    "turnovers|PERIMETER_SPACER": {
-    "n": 988,
+    "n": 1023,
     "mae": 0.763
    },
    "points|BALANCED_OR_LOW_USAGE": {
-    "n": 1224,
-    "mae": 4.217
+    "n": 1250,
+    "mae": 4.222
    },
    "rebounds|BALANCED_OR_LOW_USAGE": {
-    "n": 1224,
-    "mae": 1.841
+    "n": 1250,
+    "mae": 1.84
    },
    "assists|BALANCED_OR_LOW_USAGE": {
-    "n": 1224,
-    "mae": 1.117
+    "n": 1250,
+    "mae": 1.113
    },
    "three_pointers_made|BALANCED_OR_LOW_USAGE": {
-    "n": 1224,
-    "mae": 0.822
+    "n": 1250,
+    "mae": 0.826
    },
    "steals|BALANCED_OR_LOW_USAGE": {
-    "n": 1224,
-    "mae": 0.726
+    "n": 1250,
+    "mae": 0.724
    },
    "blocks|BALANCED_OR_LOW_USAGE": {
-    "n": 1224,
+    "n": 1250,
     "mae": 0.52
    },
    "turnovers|BALANCED_OR_LOW_USAGE": {
-    "n": 1224,
-    "mae": 0.8
+    "n": 1250,
+    "mae": 0.795
    },
    "points|VOLUME_SCORER": {
-    "n": 938,
-    "mae": 5.281
+    "n": 961,
+    "mae": 5.273
    },
    "rebounds|VOLUME_SCORER": {
-    "n": 938,
-    "mae": 1.897
+    "n": 961,
+    "mae": 1.894
    },
    "assists|VOLUME_SCORER": {
-    "n": 938,
-    "mae": 1.372
+    "n": 961,
+    "mae": 1.365
    },
    "three_pointers_made|VOLUME_SCORER": {
-    "n": 938,
-    "mae": 1.134
+    "n": 961,
+    "mae": 1.128
    },
    "steals|VOLUME_SCORER": {
-    "n": 938,
-    "mae": 0.705
+    "n": 961,
+    "mae": 0.711
    },
    "blocks|VOLUME_SCORER": {
-    "n": 938,
-    "mae": 0.518
+    "n": 961,
+    "mae": 0.521
    },
    "turnovers|VOLUME_SCORER": {
-    "n": 938,
-    "mae": 1.022
+    "n": 961,
+    "mae": 1.018
    },
    "points|INTERIOR_REBOUNDER": {
-    "n": 419,
-    "mae": 3.486
+    "n": 430,
+    "mae": 3.504
    },
    "rebounds|INTERIOR_REBOUNDER": {
-    "n": 419,
-    "mae": 2.638
+    "n": 430,
+    "mae": 2.662
    },
    "assists|INTERIOR_REBOUNDER": {
-    "n": 419,
-    "mae": 1.02
+    "n": 430,
+    "mae": 1.029
    },
    "three_pointers_made|INTERIOR_REBOUNDER": {
-    "n": 419,
-    "mae": 0.157
+    "n": 430,
+    "mae": 0.154
    },
    "steals|INTERIOR_REBOUNDER": {
-    "n": 419,
-    "mae": 0.558
+    "n": 430,
+    "mae": 0.553
    },
    "blocks|INTERIOR_REBOUNDER": {
-    "n": 419,
-    "mae": 0.727
+    "n": 430,
+    "mae": 0.737
    },
    "turnovers|INTERIOR_REBOUNDER": {
-    "n": 419,
-    "mae": 0.85
+    "n": 430,
+    "mae": 0.845
    },
    "points|CONNECTOR_REBOUNDER": {
-    "n": 246,
-    "mae": 3.891
+    "n": 250,
+    "mae": 3.853
    },
    "rebounds|CONNECTOR_REBOUNDER": {
-    "n": 246,
-    "mae": 2.096
+    "n": 250,
+    "mae": 2.085
    },
    "assists|CONNECTOR_REBOUNDER": {
-    "n": 246,
-    "mae": 1.278
+    "n": 250,
+    "mae": 1.267
    },
    "three_pointers_made|CONNECTOR_REBOUNDER": {
-    "n": 246,
-    "mae": 0.614
+    "n": 250,
+    "mae": 0.613
    },
    "steals|CONNECTOR_REBOUNDER": {
-    "n": 246,
-    "mae": 0.678
+    "n": 250,
+    "mae": 0.674
    },
    "blocks|CONNECTOR_REBOUNDER": {
-    "n": 246,
+    "n": 250,
     "mae": 0.559
    },
    "turnovers|CONNECTOR_REBOUNDER": {
-    "n": 246,
-    "mae": 0.924
+    "n": 250,
+    "mae": 0.916
    },
    "points|HIGH_USAGE_CREATOR": {
-    "n": 449,
-    "mae": 6.086
+    "n": 457,
+    "mae": 6.066
    },
    "rebounds|HIGH_USAGE_CREATOR": {
-    "n": 449,
-    "mae": 1.871
+    "n": 457,
+    "mae": 1.879
    },
    "assists|HIGH_USAGE_CREATOR": {
-    "n": 449,
-    "mae": 2.025
+    "n": 457,
+    "mae": 2.026
    },
    "three_pointers_made|HIGH_USAGE_CREATOR": {
-    "n": 449,
-    "mae": 1.247
+    "n": 457,
+    "mae": 1.256
    },
    "steals|HIGH_USAGE_CREATOR": {
-    "n": 449,
-    "mae": 0.933
+    "n": 457,
+    "mae": 0.932
    },
    "blocks|HIGH_USAGE_CREATOR": {
-    "n": 449,
-    "mae": 0.545
+    "n": 457,
+    "mae": 0.546
    },
    "turnovers|HIGH_USAGE_CREATOR": {
-    "n": 449,
-    "mae": 1.319
+    "n": 457,
+    "mae": 1.316
    },
    "points|RIM_PRESSURE_SCORER": {
-    "n": 63,
-    "mae": 4.495
+    "n": 64,
+    "mae": 4.653
    },
    "rebounds|RIM_PRESSURE_SCORER": {
-    "n": 63,
-    "mae": 2.101
+    "n": 64,
+    "mae": 2.08
    },
    "assists|RIM_PRESSURE_SCORER": {
-    "n": 63,
-    "mae": 1.24
+    "n": 64,
+    "mae": 1.251
    },
    "three_pointers_made|RIM_PRESSURE_SCORER": {
-    "n": 63,
-    "mae": 0.535
+    "n": 64,
+    "mae": 0.552
    },
    "steals|RIM_PRESSURE_SCORER": {
-    "n": 63,
-    "mae": 0.752
+    "n": 64,
+    "mae": 0.755
    },
    "blocks|RIM_PRESSURE_SCORER": {
-    "n": 63,
-    "mae": 0.633
+    "n": 64,
+    "mae": 0.631
    },
    "turnovers|RIM_PRESSURE_SCORER": {
-    "n": 63,
-    "mae": 0.968
+    "n": 64,
+    "mae": 0.976
    },
    "points|INSUFFICIENT_HISTORY": {
-    "n": 74,
-    "mae": 2.639
+    "n": 76,
+    "mae": 2.881
    },
    "rebounds|INSUFFICIENT_HISTORY": {
-    "n": 74,
-    "mae": 1.047
+    "n": 76,
+    "mae": 1.031
    },
    "assists|INSUFFICIENT_HISTORY": {
-    "n": 74,
-    "mae": 0.628
+    "n": 76,
+    "mae": 0.633
    },
    "three_pointers_made|INSUFFICIENT_HISTORY": {
-    "n": 74,
-    "mae": 0.289
+    "n": 76,
+    "mae": 0.341
    },
    "steals|INSUFFICIENT_HISTORY": {
-    "n": 74,
-    "mae": 0.309
+    "n": 76,
+    "mae": 0.373
    },
    "blocks|INSUFFICIENT_HISTORY": {
-    "n": 74,
-    "mae": 0.225
+    "n": 76,
+    "mae": 0.233
    },
    "turnovers|INSUFFICIENT_HISTORY": {
-    "n": 74,
-    "mae": 0.546
+    "n": 76,
+    "mae": 0.556
    }
   },
   "stated_unconditional_chance_vs_actual": {
    "all_original_projections": {
-    "n": 30370,
+    "n": 31150,
     "mean_stated": 0.412,
-    "actual_reach_rate": 0.46,
-    "brier": 0.2321
+    "actual_reach_rate": 0.461,
+    "brier": 0.2323
    },
    "stat_points": {
-    "n": 6279,
+    "n": 6440,
     "mean_stated": 0.354,
-    "actual_reach_rate": 0.376,
-    "brier": 0.2214
+    "actual_reach_rate": 0.378,
+    "brier": 0.2221
    },
    "archetype_PRIMARY_FACILITATOR": {
-    "n": 2876,
-    "mean_stated": 0.398,
-    "actual_reach_rate": 0.436,
-    "brier": 0.2287
+    "n": 2952,
+    "mean_stated": 0.399,
+    "actual_reach_rate": 0.438,
+    "brier": 0.2292
    },
    "opportunity_minutes_UNDER_28": {
-    "n": 20047,
-    "mean_stated": 0.39,
-    "actual_reach_rate": 0.428,
-    "brier": 0.2252
+    "n": 20556,
+    "mean_stated": 0.389,
+    "actual_reach_rate": 0.43,
+    "brier": 0.2255
    },
    "participation_band_MEDIUM": {
-    "n": 17054,
+    "n": 17762,
     "mean_stated": 0.415,
-    "actual_reach_rate": 0.472,
-    "brier": 0.2403
+    "actual_reach_rate": 0.474,
+    "brier": 0.2406
    },
    "role_change_NO_STRONG_CHANGE": {
-    "n": 16085,
+    "n": 16516,
     "mean_stated": 0.421,
-    "actual_reach_rate": 0.478,
-    "brier": 0.2378
+    "actual_reach_rate": 0.48,
+    "brier": 0.238
    },
    "stat_rebounds": {
-    "n": 6096,
+    "n": 6256,
     "mean_stated": 0.405,
-    "actual_reach_rate": 0.444,
-    "brier": 0.2285
+    "actual_reach_rate": 0.445,
+    "brier": 0.2286
    },
    "stat_assists": {
-    "n": 5202,
-    "mean_stated": 0.422,
-    "actual_reach_rate": 0.477,
-    "brier": 0.2335
+    "n": 5336,
+    "mean_stated": 0.421,
+    "actual_reach_rate": 0.478,
+    "brier": 0.2337
    },
    "stat_turnovers": {
-    "n": 4354,
+    "n": 4464,
     "mean_stated": 0.44,
-    "actual_reach_rate": 0.494,
-    "brier": 0.2335
+    "actual_reach_rate": 0.497,
+    "brier": 0.2337
    },
    "archetype_PERIMETER_SPACER": {
-    "n": 5754,
-    "mean_stated": 0.42,
-    "actual_reach_rate": 0.481,
-    "brier": 0.2393
+    "n": 5943,
+    "mean_stated": 0.419,
+    "actual_reach_rate": 0.483,
+    "brier": 0.2399
    },
    "participation_band_HIGH": {
-    "n": 9838,
+    "n": 9849,
     "mean_stated": 0.49,
     "actual_reach_rate": 0.533,
     "brier": 0.2474
    },
    "stat_three_pointers_made": {
-    "n": 3817,
-    "mean_stated": 0.449,
+    "n": 3911,
+    "mean_stated": 0.448,
     "actual_reach_rate": 0.524,
     "brier": 0.2392
    },
    "stat_steals": {
-    "n": 3178,
+    "n": 3263,
     "mean_stated": 0.442,
     "actual_reach_rate": 0.503,
-    "brier": 0.243
+    "brier": 0.2434
    },
    "archetype_BALANCED_OR_LOW_USAGE": {
-    "n": 7816,
+    "n": 8012,
     "mean_stated": 0.408,
     "actual_reach_rate": 0.441,
     "brier": 0.228
    },
    "archetype_VOLUME_SCORER": {
-    "n": 5965,
+    "n": 6104,
     "mean_stated": 0.433,
-    "actual_reach_rate": 0.51,
-    "brier": 0.2406
+    "actual_reach_rate": 0.513,
+    "brier": 0.2409
    },
    "opportunity_minutes_28_PLUS": {
-    "n": 10323,
-    "mean_stated": 0.457,
+    "n": 10594,
+    "mean_stated": 0.456,
     "actual_reach_rate": 0.523,
-    "brier": 0.2453
+    "brier": 0.2454
    },
    "archetype_INTERIOR_REBOUNDER": {
-    "n": 2441,
+    "n": 2508,
     "mean_stated": 0.391,
     "actual_reach_rate": 0.42,
-    "brier": 0.2182
+    "brier": 0.2183
    },
    "stat_blocks": {
-    "n": 1444,
-    "mean_stated": 0.421,
-    "actual_reach_rate": 0.471,
-    "brier": 0.2411
+    "n": 1480,
+    "mean_stated": 0.42,
+    "actual_reach_rate": 0.47,
+    "brier": 0.2404
    },
    "participation_band_LOW": {
-    "n": 3478,
+    "n": 3539,
     "mean_stated": 0.183,
     "actual_reach_rate": 0.198,
-    "brier": 0.1483
+    "brier": 0.1485
    },
    "archetype_INSUFFICIENT_HISTORY": {
-    "n": 723,
-    "mean_stated": 0.21,
-    "actual_reach_rate": 0.122,
-    "brier": 0.1136
+    "n": 737,
+    "mean_stated": 0.209,
+    "actual_reach_rate": 0.125,
+    "brier": 0.1156
    },
    "role_change_INSUFFICIENT_HISTORY": {
-    "n": 3174,
-    "mean_stated": 0.328,
-    "actual_reach_rate": 0.302,
-    "brier": 0.1775
+    "n": 3241,
+    "mean_stated": 0.326,
+    "actual_reach_rate": 0.3,
+    "brier": 0.1771
    },
    "archetype_CONNECTOR_REBOUNDER": {
-    "n": 1466,
-    "mean_stated": 0.422,
-    "actual_reach_rate": 0.433,
-    "brier": 0.2379
+    "n": 1490,
+    "mean_stated": 0.421,
+    "actual_reach_rate": 0.432,
+    "brier": 0.2374
    },
    "role_change_ROLE_CHANGE_CANDIDATE": {
-    "n": 11111,
+    "n": 11393,
     "mean_stated": 0.424,
-    "actual_reach_rate": 0.479,
-    "brier": 0.2393
+    "actual_reach_rate": 0.481,
+    "brier": 0.2397
    },
    "frontend_top4": {
-    "n": 933,
-    "mean_stated": 0.634,
-    "actual_reach_rate": 0.652,
-    "brier": 0.2297
+    "n": 957,
+    "mean_stated": 0.633,
+    "actual_reach_rate": 0.651,
+    "brier": 0.23
    },
    "archetype_HIGH_USAGE_CREATOR": {
-    "n": 2951,
-    "mean_stated": 0.445,
-    "actual_reach_rate": 0.529,
-    "brier": 0.2521
+    "n": 3015,
+    "mean_stated": 0.444,
+    "actual_reach_rate": 0.527,
+    "brier": 0.2516
    },
    "archetype_RIM_PRESSURE_SCORER": {
-    "n": 378,
-    "mean_stated": 0.417,
-    "actual_reach_rate": 0.429,
-    "brier": 0.235
+    "n": 389,
+    "mean_stated": 0.416,
+    "actual_reach_rate": 0.422,
+    "brier": 0.2334
    }
   },
   "source_reliability": {
    "none|UNLISTED": {
-    "played": 4765,
-    "did_not_play": 1162
+    "played": 4884,
+    "did_not_play": 1195
    },
    "league_feed|OUT": {
-    "did_not_play": 1105,
-    "played": 52
+    "did_not_play": 1138,
+    "played": 53
    },
    "game_feed|OUT": {
-    "did_not_play": 1080,
-    "played": 52
+    "did_not_play": 1114,
+    "played": 53
    },
    "official_nba_injury_report|OUT": {
-    "did_not_play": 6119,
+    "did_not_play": 6280,
     "played": 10
    },
    "league_feed|QUESTIONABLE": {
-    "did_not_play": 244,
-    "played": 249
+    "did_not_play": 251,
+    "played": 250
    },
    "game_feed|QUESTIONABLE": {
-    "did_not_play": 247,
-    "played": 242
+    "did_not_play": 254,
+    "played": 243
    },
    "official_nba_injury_report|AVAILABLE": {
-    "played": 707,
+    "played": 715,
     "did_not_play": 64
    },
    "official_nba_injury_report|QUESTIONABLE": {
-    "did_not_play": 504,
-    "played": 648
+    "did_not_play": 526,
+    "played": 658
    },
    "official_nba_injury_report|PROBABLE": {
     "played": 317,
-    "did_not_play": 24
+    "did_not_play": 29
    },
    "official_nba_injury_report|DOUBTFUL": {
     "did_not_play": 124,
@@ -731,24 +731,24 @@
   },
   "play_by_status": {
    "UNLISTED": {
-    "played": 191,
-    "did_not_play": 52
+    "played": 196,
+    "did_not_play": 53
    },
    "OUT": {
-    "did_not_play": 744,
+    "did_not_play": 763,
     "played": 24
    },
    "QUESTIONABLE": {
-    "did_not_play": 237,
-    "played": 249
+    "did_not_play": 247,
+    "played": 251
    },
    "AVAILABLE": {
-    "played": 132,
+    "played": 134,
     "did_not_play": 14
    },
    "PROBABLE": {
     "played": 55,
-    "did_not_play": 4
+    "did_not_play": 5
    },
    "DOUBTFUL": {
     "did_not_play": 35
@@ -756,19 +756,19 @@
   },
   "play_by_status_body": {
    "OUT|Leg": {
-    "did_not_play": 209,
+    "did_not_play": 215,
     "played": 3
    },
    "OUT|Torso": {
-    "did_not_play": 101,
+    "did_not_play": 102,
     "played": 8
    },
    "QUESTIONABLE|Other": {
-    "did_not_play": 38,
+    "did_not_play": 40,
     "played": 27
    },
    "QUESTIONABLE|Leg": {
-    "did_not_play": 65,
+    "did_not_play": 69,
     "played": 69
    },
    "QUESTIONABLE|Groin": {
@@ -780,15 +780,15 @@
     "did_not_play": 19
    },
    "OUT|Arm": {
-    "did_not_play": 86,
+    "did_not_play": 89,
     "played": 2
    },
    "OUT|Other": {
-    "did_not_play": 70,
+    "did_not_play": 72,
     "played": 4
    },
    "QUESTIONABLE|Torso": {
-    "played": 28,
+    "played": 29,
     "did_not_play": 25
    },
    "OUT|Head": {
@@ -800,7 +800,7 @@
     "did_not_play": 2
    },
    "OUT|Groin": {
-    "did_not_play": 24,
+    "did_not_play": 25,
     "played": 2
    },
    "OUT|Fracture": {
@@ -822,56 +822,56 @@
   "note": "stated_chance_vs_actual is CONDITIONAL_ON_PLAYING, excludes DNP, and is NOT the V5 UI's displayed probability. stated_unconditional_chance_vs_actual includes DNP and is closer to the displayed chance, but its frontend_top4 still does not apply the live confirmed-starter filter. Use exact_card_summary.json for true verified-starter Top 4/10; frozen original grades are never rewritten."
  },
  "last": {
-  "games_graded": 243,
+  "games_graded": 249,
   "cause_counts": {
-   "shot_volume_off": 11123,
-   "minutes_off_by_6_plus": 10843,
-   "did_not_play_as_flagged": 7364,
-   "outside_stated_80_percent_range": 3648,
-   "did_not_play": 2058,
-   "foul_trouble": 1939,
+   "shot_volume_off": 11326,
+   "minutes_off_by_6_plus": 11102,
+   "did_not_play_as_flagged": 7546,
+   "outside_stated_80_percent_range": 3734,
+   "did_not_play": 2114,
+   "foul_trouble": 2030,
    "blowout_cut_minutes": 1323,
-   "shooting_unusually_bad": 1146,
-   "shooting_unusually_good": 980,
-   "overtime_extra_minutes": 581,
+   "shooting_unusually_bad": 1174,
+   "shooting_unusually_good": 1003,
+   "overtime_extra_minutes": 644,
    "role_wrong_starter_vs_bench": 196
   },
   "stated_80_percent_range_coverage": {
    "points": {
-    "n": 5115,
+    "n": 5238,
     "covered": 0.808
    },
    "rebounds": {
-    "n": 5115,
+    "n": 5238,
     "covered": 0.862
    },
    "assists": {
-    "n": 5115,
-    "covered": 0.893
+    "n": 5238,
+    "covered": 0.894
    },
    "three_pointers_made": {
-    "n": 5115,
+    "n": 5238,
     "covered": 0.917
    },
    "steals": {
-    "n": 5115,
-    "covered": 0.935
+    "n": 5238,
+    "covered": 0.936
    },
    "blocks": {
-    "n": 5115,
-    "covered": 0.941
+    "n": 5238,
+    "covered": 0.94
    },
    "turnovers": {
-    "n": 5115,
-    "covered": 0.93
+    "n": 5238,
+    "covered": 0.931
    }
   },
   "stated_chance_vs_actual": {
    "all_ranked": {
-    "n": 16312,
+    "n": 16720,
     "mean_stated": 0.556,
-    "actual_reach_rate": 0.554,
-    "brier": 0.2456
+    "actual_reach_rate": 0.555,
+    "brier": 0.2457
    },
    "role_likely_starter": {
     "n": 1122,
@@ -880,52 +880,52 @@
     "brier": 0.2487
    },
    "opportunity_minutes_28_plus": {
-    "n": 7982,
-    "mean_stated": 0.565,
-    "actual_reach_rate": 0.555,
+    "n": 8177,
+    "mean_stated": 0.566,
+    "actual_reach_rate": 0.556,
     "brier": 0.2447
    },
    "stat_points": {
-    "n": 3365,
+    "n": 3448,
     "mean_stated": 0.499,
-    "actual_reach_rate": 0.503,
-    "brier": 0.2505
+    "actual_reach_rate": 0.504,
+    "brier": 0.2507
    },
    "stat_rebounds": {
-    "n": 3155,
+    "n": 3232,
     "mean_stated": 0.552,
-    "actual_reach_rate": 0.551,
-    "brier": 0.2464
+    "actual_reach_rate": 0.553,
+    "brier": 0.2461
    },
    "stat_assists": {
-    "n": 2643,
+    "n": 2709,
     "mean_stated": 0.569,
     "actual_reach_rate": 0.568,
-    "brier": 0.2454
+    "brier": 0.2453
    },
    "stat_three_pointers_made": {
-    "n": 3112,
+    "n": 3190,
     "mean_stated": 0.596,
     "actual_reach_rate": 0.599,
     "brier": 0.239
    },
    "stat_steals": {
-    "n": 2741,
+    "n": 2812,
     "mean_stated": 0.573,
     "actual_reach_rate": 0.564,
-    "brier": 0.2462
+    "brier": 0.2465
    },
    "frontend_top4": {
-    "n": 970,
+    "n": 994,
     "mean_stated": 0.745,
-    "actual_reach_rate": 0.658,
-    "brier": 0.2336
+    "actual_reach_rate": 0.659,
+    "brier": 0.2334
    },
    "stat_blocks": {
-    "n": 1232,
-    "mean_stated": 0.549,
-    "actual_reach_rate": 0.532,
-    "brier": 0.2481
+    "n": 1265,
+    "mean_stated": 0.548,
+    "actual_reach_rate": 0.53,
+    "brier": 0.2478
    },
    "stat_turnovers": {
     "n": 64,
@@ -934,111 +934,111 @@
     "brier": 0.2169
    },
    "role_bench": {
-    "n": 15190,
+    "n": 15598,
     "mean_stated": 0.555,
-    "actual_reach_rate": 0.557,
+    "actual_reach_rate": 0.558,
     "brier": 0.2454
    },
    "opportunity_minutes_under_28": {
-    "n": 8330,
+    "n": 8543,
     "mean_stated": 0.546,
-    "actual_reach_rate": 0.553,
+    "actual_reach_rate": 0.554,
     "brier": 0.2466
    }
   },
   "mean_abs_error": {
-   "points": 4.548,
-   "rebounds": 1.856,
-   "assists": 1.342,
+   "points": 4.542,
+   "rebounds": 1.855,
+   "assists": 1.34,
    "three_pointers_made": 0.902,
    "steals": 0.711,
-   "blocks": 0.499,
-   "turnovers": 0.911
+   "blocks": 0.5,
+   "turnovers": 0.909
   },
   "mean_abs_error_by_role_change": {
    "points|NO_STRONG_CHANGE": {
-    "n": 2703,
-    "mae": 4.526
+    "n": 2772,
+    "mae": 4.53
    },
    "rebounds|NO_STRONG_CHANGE": {
-    "n": 2703,
-    "mae": 1.828
+    "n": 2772,
+    "mae": 1.826
    },
    "assists|NO_STRONG_CHANGE": {
-    "n": 2703,
-    "mae": 1.348
+    "n": 2772,
+    "mae": 1.346
    },
    "three_pointers_made|NO_STRONG_CHANGE": {
-    "n": 2703,
-    "mae": 0.91
+    "n": 2772,
+    "mae": 0.911
    },
    "steals|NO_STRONG_CHANGE": {
-    "n": 2703,
+    "n": 2772,
     "mae": 0.733
    },
    "blocks|NO_STRONG_CHANGE": {
-    "n": 2703,
-    "mae": 0.526
+    "n": 2772,
+    "mae": 0.528
    },
    "turnovers|NO_STRONG_CHANGE": {
-    "n": 2703,
+    "n": 2772,
     "mae": 0.919
    },
    "points|ROLE_CHANGE_CANDIDATE": {
-    "n": 1888,
-    "mae": 4.733
+    "n": 1935,
+    "mae": 4.709
    },
    "rebounds|ROLE_CHANGE_CANDIDATE": {
-    "n": 1888,
-    "mae": 1.933
+    "n": 1935,
+    "mae": 1.936
    },
    "assists|ROLE_CHANGE_CANDIDATE": {
-    "n": 1888,
-    "mae": 1.387
+    "n": 1935,
+    "mae": 1.382
    },
    "three_pointers_made|ROLE_CHANGE_CANDIDATE": {
-    "n": 1888,
-    "mae": 0.943
+    "n": 1935,
+    "mae": 0.941
    },
    "steals|ROLE_CHANGE_CANDIDATE": {
-    "n": 1888,
-    "mae": 0.716
+    "n": 1935,
+    "mae": 0.714
    },
    "blocks|ROLE_CHANGE_CANDIDATE": {
-    "n": 1888,
-    "mae": 0.491
+    "n": 1935,
+    "mae": 0.493
    },
    "turnovers|ROLE_CHANGE_CANDIDATE": {
-    "n": 1888,
-    "mae": 0.919
+    "n": 1935,
+    "mae": 0.913
    },
    "points|INSUFFICIENT_HISTORY": {
-    "n": 478,
-    "mae": 3.854
+    "n": 485,
+    "mae": 3.863
    },
    "rebounds|INSUFFICIENT_HISTORY": {
-    "n": 478,
-    "mae": 1.676
+    "n": 485,
+    "mae": 1.675
    },
    "assists|INSUFFICIENT_HISTORY": {
-    "n": 478,
-    "mae": 1.086
+    "n": 485,
+    "mae": 1.093
    },
    "three_pointers_made|INSUFFICIENT_HISTORY": {
-    "n": 478,
-    "mae": 0.68
+    "n": 485,
+    "mae": 0.681
    },
    "steals|INSUFFICIENT_HISTORY": {
-    "n": 478,
-    "mae": 0.545
+    "n": 485,
+    "mae": 0.55
    },
    "blocks|INSUFFICIENT_HISTORY": {
-    "n": 478,
+    "n": 485,
     "mae": 0.369
    },
    "turnovers|INSUFFICIENT_HISTORY": {
-    "n": 478,
-    "mae": 0.821
+    "n": 485,
+    "mae": 0.82
    },
    "points|UNKNOWN": {
     "n": 46,
@@ -1071,256 +1071,256 @@
   },
   "mean_abs_error_by_archetype": {
    "points|HIGH_USAGE_CREATOR": {
-    "n": 473,
-    "mae": 6.156
+    "n": 481,
+    "mae": 6.127
    },
    "rebounds|HIGH_USAGE_CREATOR": {
-    "n": 473,
-    "mae": 1.886
+    "n": 481,
+    "mae": 1.894
    },
    "assists|HIGH_USAGE_CREATOR": {
-    "n": 473,
-    "mae": 2.025
+    "n": 481,
+    "mae": 2.026
    },
    "three_pointers_made|HIGH_USAGE_CREATOR": {
-    "n": 473,
-    "mae": 1.255
+    "n": 481,
+    "mae": 1.263
    },
    "steals|HIGH_USAGE_CREATOR": {
-    "n": 473,
-    "mae": 0.929
+    "n": 481,
+    "mae": 0.928
    },
    "blocks|HIGH_USAGE_CREATOR": {
-    "n": 473,
-    "mae": 0.546
+    "n": 481,
+    "mae": 0.547
    },
    "turnovers|HIGH_USAGE_CREATOR": {
-    "n": 473,
-    "mae": 1.33
+    "n": 481,
+    "mae": 1.327
    },
    "points|VOLUME_SCORER": {
-    "n": 986,
-    "mae": 5.27
+    "n": 1009,
+    "mae": 5.263
    },
    "rebounds|VOLUME_SCORER": {
-    "n": 986,
-    "mae": 1.878
+    "n": 1009,
+    "mae": 1.874
    },
    "assists|VOLUME_SCORER": {
-    "n": 986,
-    "mae": 1.387
+    "n": 1009,
+    "mae": 1.381
    },
    "three_pointers_made|VOLUME_SCORER": {
-    "n": 986,
-    "mae": 1.134
+    "n": 1009,
+    "mae": 1.128
    },
    "steals|VOLUME_SCORER": {
-    "n": 986,
-    "mae": 0.704
+    "n": 1009,
+    "mae": 0.709
    },
    "blocks|VOLUME_SCORER": {
-    "n": 986,
-    "mae": 0.525
+    "n": 1009,
+    "mae": 0.527
    },
    "turnovers|VOLUME_SCORER": {
-    "n": 986,
-    "mae": 1.008
+    "n": 1009,
+    "mae": 1.004
    },
    "points|PERIMETER_SPACER": {
-    "n": 1027,
-    "mae": 4.312
+    "n": 1062,
+    "mae": 4.29
    },
    "rebounds|PERIMETER_SPACER": {
-    "n": 1027,
-    "mae": 1.587
+    "n": 1062,
+    "mae": 1.586
    },
    "assists|PERIMETER_SPACER": {
-    "n": 1027,
-    "mae": 1.104
+    "n": 1062,
+    "mae": 1.101
    },
    "three_pointers_made|PERIMETER_SPACER": {
-    "n": 1027,
-    "mae": 1.084
+    "n": 1062,
+    "mae": 1.081
    },
    "steals|PERIMETER_SPACER": {
-    "n": 1027,
-    "mae": 0.667
+    "n": 1062,
+    "mae": 0.664
    },
    "blocks|PERIMETER_SPACER": {
-    "n": 1027,
-    "mae": 0.376
+    "n": 1062,
+    "mae": 0.378
    },
    "turnovers|PERIMETER_SPACER": {
-    "n": 1027,
+    "n": 1062,
     "mae": 0.754
    },
    "points|BALANCED_OR_LOW_USAGE": {
-    "n": 1286,
-    "mae": 4.18
+    "n": 1313,
+    "mae": 4.186
    },
    "rebounds|BALANCED_OR_LOW_USAGE": {
-    "n": 1286,
-    "mae": 1.815
+    "n": 1313,
+    "mae": 1.813
    },
    "assists|BALANCED_OR_LOW_USAGE": {
-    "n": 1286,
-    "mae": 1.116
+    "n": 1313,
+    "mae": 1.113
    },
    "three_pointers_made|BALANCED_OR_LOW_USAGE": {
-    "n": 1286,
-    "mae": 0.825
+    "n": 1313,
+    "mae": 0.828
    },
    "steals|BALANCED_OR_LOW_USAGE": {
-    "n": 1286,
-    "mae": 0.728
+    "n": 1313,
+    "mae": 0.727
    },
    "blocks|BALANCED_OR_LOW_USAGE": {
-    "n": 1286,
+    "n": 1313,
     "mae": 0.515
    },
    "turnovers|BALANCED_OR_LOW_USAGE": {
-    "n": 1286,
-    "mae": 0.799
+    "n": 1313,
+    "mae": 0.794
    },
    "points|CONNECTOR_REBOUNDER": {
-    "n": 256,
-    "mae": 3.88
+    "n": 260,
+    "mae": 3.843
    },
    "rebounds|CONNECTOR_REBOUNDER": {
-    "n": 256,
-    "mae": 2.094
+    "n": 260,
+    "mae": 2.083
    },
    "assists|CONNECTOR_REBOUNDER": {
-    "n": 256,
-    "mae": 1.308
+    "n": 260,
+    "mae": 1.297
    },
    "three_pointers_made|CONNECTOR_REBOUNDER": {
-    "n": 256,
-    "mae": 0.623
+    "n": 260,
+    "mae": 0.622
    },
    "steals|CONNECTOR_REBOUNDER": {
-    "n": 256,
-    "mae": 0.678
+    "n": 260,
+    "mae": 0.674
    },
    "blocks|CONNECTOR_REBOUNDER": {
-    "n": 256,
+    "n": 260,
     "mae": 0.558
    },
    "turnovers|CONNECTOR_REBOUNDER": {
-    "n": 256,
-    "mae": 0.928
+    "n": 260,
+    "mae": 0.919
    },
    "points|PRIMARY_FACILITATOR": {
-    "n": 447,
-    "mae": 4.646
+    "n": 459,
+    "mae": 4.62
    },
    "rebounds|PRIMARY_FACILITATOR": {
-    "n": 447,
-    "mae": 1.682
+    "n": 459,
+    "mae": 1.676
    },
    "assists|PRIMARY_FACILITATOR": {
-    "n": 447,
-    "mae": 2.174
+    "n": 459,
+    "mae": 2.183
    },
    "three_pointers_made|PRIMARY_FACILITATOR": {
-    "n": 447,
-    "mae": 0.878
+    "n": 459,
+    "mae": 0.873
    },
    "steals|PRIMARY_FACILITATOR": {
-    "n": 447,
-    "mae": 0.778
+    "n": 459,
+    "mae": 0.779
    },
    "blocks|PRIMARY_FACILITATOR": {
-    "n": 447,
-    "mae": 0.402
+    "n": 459,
+    "mae": 0.407
    },
    "turnovers|PRIMARY_FACILITATOR": {
-    "n": 447,
-    "mae": 1.047
+    "n": 459,
+    "mae": 1.059
    },
    "points|INTERIOR_REBOUNDER": {
-    "n": 438,
-    "mae": 3.444
+    "n": 449,
+    "mae": 3.456
    },
    "rebounds|INTERIOR_REBOUNDER": {
-    "n": 438,
-    "mae": 2.627
+    "n": 449,
+    "mae": 2.654
    },
    "assists|INTERIOR_REBOUNDER": {
-    "n": 438,
-    "mae": 1.01
+    "n": 449,
+    "mae": 1.018
    },
    "three_pointers_made|INTERIOR_REBOUNDER": {
-    "n": 438,
-    "mae": 0.157
+    "n": 449,
+    "mae": 0.154
    },
    "steals|INTERIOR_REBOUNDER": {
-    "n": 438,
-    "mae": 0.552
+    "n": 449,
+    "mae": 0.547
    },
    "blocks|INTERIOR_REBOUNDER": {
-    "n": 438,
-    "mae": 0.724
+    "n": 449,
+    "mae": 0.732
    },
    "turnovers|INTERIOR_REBOUNDER": {
-    "n": 438,
-    "mae": 0.839
+    "n": 449,
+    "mae": 0.834
    },
    "points|INSUFFICIENT_HISTORY": {
-    "n": 88,
-    "mae": 2.452
+    "n": 90,
+    "mae": 2.66
    },
    "rebounds|INSUFFICIENT_HISTORY": {
-    "n": 88,
-    "mae": 1.007
+    "n": 90,
+    "mae": 0.994
    },
    "assists|INSUFFICIENT_HISTORY": {
-    "n": 88,
-    "mae": 0.629
+    "n": 90,
+    "mae": 0.634
    },
    "three_pointers_made|INSUFFICIENT_HISTORY": {
-    "n": 88,
-    "mae": 0.249
-   },
-   "steals|INSUFFICIENT_HISTORY": {
-    "n": 88,
+    "n": 90,
     "mae": 0.293
    },
+   "steals|INSUFFICIENT_HISTORY": {
+    "n": 90,
+    "mae": 0.348
+   },
    "blocks|INSUFFICIENT_HISTORY": {
-    "n": 88,
-    "mae": 0.211
+    "n": 90,
+    "mae": 0.218
    },
    "turnovers|INSUFFICIENT_HISTORY": {
-    "n": 88,
-    "mae": 0.533
+    "n": 90,
+    "mae": 0.542
    },
    "points|RIM_PRESSURE_SCORER": {
-    "n": 68,
-    "mae": 4.493
+    "n": 69,
+    "mae": 4.651
    },
    "rebounds|RIM_PRESSURE_SCORER": {
-    "n": 68,
-    "mae": 2.329
+    "n": 69,
+    "mae": 2.31
    },
    "assists|RIM_PRESSURE_SCORER": {
-    "n": 68,
-    "mae": 1.215
+    "n": 69,
+    "mae": 1.224
    },
    "three_pointers_made|RIM_PRESSURE_SCORER": {
-    "n": 68,
-    "mae": 0.514
+    "n": 69,
+    "mae": 0.53
    },
    "steals|RIM_PRESSURE_SCORER": {
-    "n": 68,
-    "mae": 0.735
+    "n": 69,
+    "mae": 0.738
    },
    "blocks|RIM_PRESSURE_SCORER": {
-    "n": 68,
-    "mae": 0.636
+    "n": 69,
+    "mae": 0.634
    },
    "turnovers|RIM_PRESSURE_SCORER": {
-    "n": 68,
-    "mae": 0.984
+    "n": 69,
+    "mae": 0.99
    },
    "points|UNCLASSIFIED": {
     "n": 46,
@@ -1353,198 +1353,198 @@
   },
   "stated_unconditional_chance_vs_actual": {
    "all_original_projections": {
-    "n": 30524,
-    "mean_stated": 0.443,
-    "actual_reach_rate": 0.482,
+    "n": 31254,
+    "mean_stated": 0.444,
+    "actual_reach_rate": 0.483,
     "brier": 0.2323
    },
    "stat_points": {
-    "n": 6329,
-    "mean_stated": 0.376,
-    "actual_reach_rate": 0.395,
-    "brier": 0.224
+    "n": 6481,
+    "mean_stated": 0.377,
+    "actual_reach_rate": 0.397,
+    "brier": 0.2246
    },
    "archetype_HIGH_USAGE_CREATOR": {
-    "n": 2979,
-    "mean_stated": 0.492,
-    "actual_reach_rate": 0.547,
-    "brier": 0.2484
+    "n": 3031,
+    "mean_stated": 0.493,
+    "actual_reach_rate": 0.548,
+    "brier": 0.2485
    },
    "opportunity_minutes_28_PLUS": {
-    "n": 10096,
-    "mean_stated": 0.511,
-    "actual_reach_rate": 0.555,
-    "brier": 0.244
+    "n": 10335,
+    "mean_stated": 0.513,
+    "actual_reach_rate": 0.556,
+    "brier": 0.2438
    },
    "participation_band_HIGH": {
-    "n": 15146,
-    "mean_stated": 0.523,
-    "actual_reach_rate": 0.553,
-    "brier": 0.2445
+    "n": 15508,
+    "mean_stated": 0.524,
+    "actual_reach_rate": 0.555,
+    "brier": 0.2443
    },
    "role_change_NO_STRONG_CHANGE": {
-    "n": 16118,
-    "mean_stated": 0.455,
-    "actual_reach_rate": 0.5,
-    "brier": 0.237
+    "n": 16521,
+    "mean_stated": 0.456,
+    "actual_reach_rate": 0.501,
+    "brier": 0.2372
    },
    "stat_rebounds": {
-    "n": 6140,
+    "n": 6291,
     "mean_stated": 0.431,
-    "actual_reach_rate": 0.464,
-    "brier": 0.2289
+    "actual_reach_rate": 0.465,
+    "brier": 0.2287
    },
    "stat_assists": {
-    "n": 5243,
-    "mean_stated": 0.452,
-    "actual_reach_rate": 0.496,
-    "brier": 0.2342
+    "n": 5369,
+    "mean_stated": 0.453,
+    "actual_reach_rate": 0.498,
+    "brier": 0.2341
    },
    "stat_three_pointers_made": {
-    "n": 3839,
-    "mean_stated": 0.485,
-    "actual_reach_rate": 0.547,
-    "brier": 0.2381
+    "n": 3928,
+    "mean_stated": 0.486,
+    "actual_reach_rate": 0.548,
+    "brier": 0.238
    },
    "stat_steals": {
-    "n": 3173,
-    "mean_stated": 0.483,
-    "actual_reach_rate": 0.527,
-    "brier": 0.2422
+    "n": 3250,
+    "mean_stated": 0.484,
+    "actual_reach_rate": 0.528,
+    "brier": 0.2424
    },
    "frontend_top4": {
-    "n": 969,
-    "mean_stated": 0.69,
-    "actual_reach_rate": 0.654,
-    "brier": 0.2277
+    "n": 993,
+    "mean_stated": 0.691,
+    "actual_reach_rate": 0.656,
+    "brier": 0.2276
    },
    "stat_blocks": {
-    "n": 1431,
-    "mean_stated": 0.461,
-    "actual_reach_rate": 0.492,
-    "brier": 0.239
+    "n": 1465,
+    "mean_stated": 0.462,
+    "actual_reach_rate": 0.491,
+    "brier": 0.2388
    },
    "stat_turnovers": {
-    "n": 4369,
-    "mean_stated": 0.477,
-    "actual_reach_rate": 0.522,
-    "brier": 0.2322
+    "n": 4470,
+    "mean_stated": 0.478,
+    "actual_reach_rate": 0.526,
+    "brier": 0.2318
    },
    "archetype_VOLUME_SCORER": {
-    "n": 6072,
-    "mean_stated": 0.465,
-    "actual_reach_rate": 0.529,
-    "brier": 0.2366
+    "n": 6202,
+    "mean_stated": 0.466,
+    "actual_reach_rate": 0.531,
+    "brier": 0.2364
    },
    "role_change_ROLE_CHANGE_CANDIDATE": {
-    "n": 11154,
+    "n": 11421,
     "mean_stated": 0.457,
-    "actual_reach_rate": 0.504,
-    "brier": 0.2399
+    "actual_reach_rate": 0.506,
+    "brier": 0.2398
    },
    "opportunity_minutes_UNDER_28": {
-    "n": 20428,
+    "n": 20919,
     "mean_stated": 0.41,
-    "actual_reach_rate": 0.446,
-    "brier": 0.2265
+    "actual_reach_rate": 0.447,
+    "brier": 0.2266
    },
    "participation_band_MEDIUM": {
-    "n": 12740,
+    "n": 13048,
     "mean_stated": 0.407,
     "actual_reach_rate": 0.462,
-    "brier": 0.2385
+    "brier": 0.2387
    },
    "archetype_PERIMETER_SPACER": {
-    "n": 5788,
+    "n": 5976,
     "mean_stated": 0.444,
-    "actual_reach_rate": 0.502,
-    "brier": 0.239
+    "actual_reach_rate": 0.504,
+    "brier": 0.2391
    },
    "archetype_BALANCED_OR_LOW_USAGE": {
-    "n": 7767,
-    "mean_stated": 0.44,
-    "actual_reach_rate": 0.467,
+    "n": 7945,
+    "mean_stated": 0.441,
+    "actual_reach_rate": 0.469,
     "brier": 0.2316
    },
    "archetype_CONNECTOR_REBOUNDER": {
-    "n": 1484,
+    "n": 1508,
     "mean_stated": 0.439,
-    "actual_reach_rate": 0.445,
-    "brier": 0.2375
+    "actual_reach_rate": 0.444,
+    "brier": 0.237
    },
    "archetype_PRIMARY_FACILITATOR": {
-    "n": 2855,
-    "mean_stated": 0.437,
-    "actual_reach_rate": 0.457,
+    "n": 2931,
+    "mean_stated": 0.438,
+    "actual_reach_rate": 0.459,
     "brier": 0.2317
    },
    "role_change_INSUFFICIENT_HISTORY": {
-    "n": 3252,
-    "mean_stated": 0.341,
-    "actual_reach_rate": 0.319,
-    "brier": 0.1827
+    "n": 3312,
+    "mean_stated": 0.339,
+    "actual_reach_rate": 0.316,
+    "brier": 0.1823
    },
    "participation_band_LOW": {
-    "n": 2638,
-    "mean_stated": 0.162,
-    "actual_reach_rate": 0.17,
-    "brier": 0.132
+    "n": 2698,
+    "mean_stated": 0.163,
+    "actual_reach_rate": 0.171,
+    "brier": 0.1327
    },
    "archetype_INTERIOR_REBOUNDER": {
-    "n": 2447,
+    "n": 2504,
     "mean_stated": 0.419,
-    "actual_reach_rate": 0.443,
-    "brier": 0.2187
+    "actual_reach_rate": 0.444,
+    "brier": 0.2186
    },
    "archetype_INSUFFICIENT_HISTORY": {
-    "n": 744,
-    "mean_stated": 0.217,
-    "actual_reach_rate": 0.14,
-    "brier": 0.1205
+    "n": 758,
+    "mean_stated": 0.216,
+    "actual_reach_rate": 0.142,
+    "brier": 0.1224
    },
    "archetype_RIM_PRESSURE_SCORER": {
-    "n": 388,
-    "mean_stated": 0.448,
-    "actual_reach_rate": 0.469,
-    "brier": 0.2401
+    "n": 399,
+    "mean_stated": 0.447,
+    "actual_reach_rate": 0.461,
+    "brier": 0.2392
    }
   },
   "source_reliability": {
    "none|UNLISTED": {
-    "played": 4806,
-    "did_not_play": 1162
+    "played": 4925,
+    "did_not_play": 1195
    },
    "league_feed|OUT": {
-    "did_not_play": 1095,
-    "played": 60
+    "did_not_play": 1126,
+    "played": 61
    },
    "game_feed|OUT": {
-    "did_not_play": 1068,
-    "played": 60
+    "did_not_play": 1099,
+    "played": 61
    },
    "official_nba_injury_report|OUT": {
-    "did_not_play": 6168,
+    "did_not_play": 6329,
     "played": 10
    },
    "league_feed|QUESTIONABLE": {
-    "did_not_play": 234,
-    "played": 250
+    "did_not_play": 239,
+    "played": 251
    },
    "game_feed|QUESTIONABLE": {
-    "did_not_play": 237,
-    "played": 243
+    "did_not_play": 242,
+    "played": 244
    },
    "official_nba_injury_report|AVAILABLE": {
-    "played": 707,
+    "played": 715,
     "did_not_play": 65
    },
    "official_nba_injury_report|QUESTIONABLE": {
-    "played": 649,
-    "did_not_play": 507
+    "played": 659,
+    "did_not_play": 529
    },
    "official_nba_injury_report|PROBABLE": {
     "played": 318,
-    "did_not_play": 24
+    "did_not_play": 29
    },
    "official_nba_injury_report|DOUBTFUL": {
     "did_not_play": 124,
@@ -1553,24 +1553,24 @@
   },
   "play_by_status": {
    "UNLISTED": {
-    "played": 190,
-    "did_not_play": 53
+    "played": 195,
+    "did_not_play": 54
    },
    "OUT": {
-    "did_not_play": 740,
+    "did_not_play": 759,
     "played": 25
    },
    "QUESTIONABLE": {
-    "did_not_play": 232,
-    "played": 250
+    "did_not_play": 240,
+    "played": 252
    },
    "AVAILABLE": {
-    "played": 131,
+    "played": 133,
     "did_not_play": 15
    },
    "PROBABLE": {
     "played": 55,
-    "did_not_play": 4
+    "did_not_play": 5
    },
    "DOUBTFUL": {
     "did_not_play": 35
@@ -1578,15 +1578,15 @@
   },
   "play_by_status_body": {
    "OUT|Leg": {
-    "did_not_play": 206,
+    "did_not_play": 212,
     "played": 4
    },
    "OUT|Torso": {
-    "did_not_play": 103,
+    "did_not_play": 104,
     "played": 8
    },
    "QUESTIONABLE|Other": {
-    "did_not_play": 38,
+    "did_not_play": 40,
     "played": 27
    },
    "QUESTIONABLE|Groin": {
@@ -1594,7 +1594,7 @@
     "played": 3
    },
    "QUESTIONABLE|Leg": {
-    "did_not_play": 61,
+    "did_not_play": 63,
     "played": 70
    },
    "QUESTIONABLE|Arm": {
@@ -1602,15 +1602,15 @@
     "did_not_play": 17
    },
    "OUT|Arm": {
-    "did_not_play": 86,
+    "did_not_play": 89,
     "played": 2
    },
    "OUT|Other": {
-    "did_not_play": 68,
+    "did_not_play": 70,
     "played": 4
    },
    "QUESTIONABLE|Torso": {
-    "played": 28,
+    "played": 29,
     "did_not_play": 25
    },
    "OUT|Head": {
@@ -1622,7 +1622,7 @@
     "did_not_play": 2
    },
    "OUT|Groin": {
-    "did_not_play": 24,
+    "did_not_play": 25,
     "played": 2
    },
    "OUT|Fracture": {

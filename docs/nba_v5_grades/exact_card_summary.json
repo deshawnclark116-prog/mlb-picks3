@@ -1,77 +1,77 @@
 {
   "schema": "NBA_V5_IMMUTABLE_EXACT_CONFIRMED_CARD_AUDIT_V1",
   "kind": "last",
-  "games_with_archives_and_grades": 243,
+  "games_with_archives_and_grades": 249,
   "games_without_eligible_confirmed_starters": 129,
   "files_missing_final_grade": 0,
   "post_tip_forecasts_rejected": 0,
-  "confirmed_starters_missing_dnp_contract": 879,
+  "confirmed_starters_missing_dnp_contract": 948,
   "top4": {
-    "n": 456,
-    "hits": 316,
-    "hit_rate": 0.693,
-    "average_probability": 0.7318,
-    "gap": 0.0389,
-    "brier": 0.215173
+    "n": 480,
+    "hits": 333,
+    "hit_rate": 0.6937,
+    "average_probability": 0.7325,
+    "gap": 0.0388,
+    "brier": 0.215652
   },
   "top10": {
-    "n": 1140,
-    "hits": 749,
-    "hit_rate": 0.657,
-    "average_probability": 0.6775,
-    "gap": 0.0204,
-    "brier": 0.225715
+    "n": 1200,
+    "hits": 790,
+    "hit_rate": 0.6583,
+    "average_probability": 0.6785,
+    "gap": 0.0201,
+    "brier": 0.225422
   },
   "top4_by_market": {
     "assists": {
-      "n": 57,
-      "hits": 34,
-      "hit_rate": 0.5965,
-      "average_probability": 0.7191,
-      "gap": 0.1226,
-      "brier": 0.261467
+      "n": 59,
+      "hits": 35,
+      "hit_rate": 0.5932,
+      "average_probability": 0.7196,
+      "gap": 0.1263,
+      "brier": 0.260993
     },
     "blocks": {
-      "n": 34,
-      "hits": 20,
-      "hit_rate": 0.5882,
-      "average_probability": 0.7028,
-      "gap": 0.1146,
-      "brier": 0.268464
+      "n": 35,
+      "hits": 21,
+      "hit_rate": 0.6,
+      "average_probability": 0.7043,
+      "gap": 0.1043,
+      "brier": 0.262517
     },
     "rebounds": {
-      "n": 45,
-      "hits": 32,
-      "hit_rate": 0.7111,
-      "average_probability": 0.6953,
-      "gap": -0.0158,
-      "brier": 0.206234
+      "n": 49,
+      "hits": 36,
+      "hit_rate": 0.7347,
+      "average_probability": 0.6959,
+      "gap": -0.0388,
+      "brier": 0.196649
     },
     "steals": {
-      "n": 143,
-      "hits": 102,
-      "hit_rate": 0.7133,
-      "average_probability": 0.7481,
-      "gap": 0.0348,
-      "brier": 0.205179
+      "n": 152,
+      "hits": 107,
+      "hit_rate": 0.7039,
+      "average_probability": 0.7493,
+      "gap": 0.0453,
+      "brier": 0.211055
     },
     "three_pointers_made": {
-      "n": 177,
-      "hits": 128,
-      "hit_rate": 0.7232,
-      "average_probability": 0.7377,
-      "gap": 0.0145,
-      "brier": 0.200376
+      "n": 185,
+      "hits": 134,
+      "hit_rate": 0.7243,
+      "average_probability": 0.7379,
+      "gap": 0.0136,
+      "brier": 0.201137
     }
   },
   "top4_miss_causes": [
     [
       "shot_volume_off",
-      46
+      48
     ],
     [
       "minutes_off_by_6_plus",
-      32
+      34
     ],
     [
       "blowout_cut_minutes",
@@ -92,12 +92,12 @@
   ],
   "top4_by_probability_contract": {
     "DNP_INCLUSIVE": {
-      "n": 456,
-      "hits": 316,
-      "hit_rate": 0.693,
-      "average_probability": 0.7318,
-      "gap": 0.0389,
-      "brier": 0.215173
+      "n": 480,
+      "hits": 333,
+      "hit_rate": 0.6937,
+      "average_probability": 0.7325,
+      "gap": 0.0388,
+      "brier": 0.215652
     }
   },
   "repeat_selected": [
@@ -118,6 +118,13 @@
     [
       [
         "Nikola Jokic",
+        "steals"
+      ],
+      7
+    ],
+    [
+      [
+        "Victor Wembanyama",
         "steals"
       ],
       7
@@ -145,14 +152,14 @@
     ],
     [
       [
-        "Christian Braun",
-        "steals"
+        "Ausar Thompson",
+        "blocks"
       ],
       6
     ],
     [
       [
-        "Victor Wembanyama",
+        "Christian Braun",
         "steals"
       ],
       6
@@ -177,40 +184,33 @@
         "three_pointers_made"
       ],
       6
-    ],
-    [
-      [
-        "Peyton Watson",
-        "three_pointers_made"
-      ],
-      5
     ]
   ],
   "shadow_candidate": {
     "status": "RESEARCH_ONLY_DO_NOT_PROMOTE",
-    "distinct_dates": 36,
-    "holdout_from": "2026-11-27",
-    "holdout_games": 64,
+    "distinct_dates": 37,
+    "holdout_from": "2026-11-28",
+    "holdout_games": 65,
     "baseline": {
-      "n": 256,
-      "hits": 175,
-      "hit_rate": 0.6836,
-      "average_probability": 0.7436,
-      "gap": 0.06,
-      "brier": 0.218431
+      "n": 260,
+      "hits": 177,
+      "hit_rate": 0.6808,
+      "average_probability": 0.7447,
+      "gap": 0.064,
+      "brier": 0.222744
     },
     "shadow": {
-      "n": 256,
-      "hits": 173,
-      "hit_rate": 0.6758,
-      "average_probability": 0.7612,
-      "gap": 0.0854,
-      "brier": 0.225728
+      "n": 260,
+      "hits": 175,
+      "hit_rate": 0.6731,
+      "average_probability": 0.762,
+      "gap": 0.089,
+      "brier": 0.230001
     },
-    "brier_reduction": -0.007297,
+    "brier_reduction": -0.007257,
     "brier_reduction_95pct_game_cluster_ci": [
-      -0.018388,
-      0.003238
+      -0.018153,
+      0.003247
     ],
     "different_selection_count": 24,
     "by_market": {
@@ -218,41 +218,41 @@
         "n": 46,
         "hits": 28,
         "hit_rate": 0.6087,
-        "average_probability": 0.7396,
-        "gap": 0.1309,
-        "brier": 0.262158
+        "average_probability": 0.7404,
+        "gap": 0.1317,
+        "brier": 0.260283
       },
       "blocks": {
-        "n": 9,
-        "hits": 6,
-        "hit_rate": 0.6667,
-        "average_probability": 0.7429,
-        "gap": 0.0762,
-        "brier": 0.242236
+        "n": 10,
+        "hits": 7,
+        "hit_rate": 0.7,
+        "average_probability": 0.7441,
+        "gap": 0.0441,
+        "brier": 0.223991
       },
       "rebounds": {
-        "n": 31,
-        "hits": 18,
-        "hit_rate": 0.5806,
-        "average_probability": 0.7401,
-        "gap": 0.1594,
-        "brier": 0.264121
+        "n": 34,
+        "hits": 21,
+        "hit_rate": 0.6176,
+        "average_probability": 0.7394,
+        "gap": 0.1218,
+        "brier": 0.247152
       },
       "steals": {
-        "n": 66,
+        "n": 68,
         "hits": 47,
-        "hit_rate": 0.7121,
-        "average_probability": 0.7738,
-        "gap": 0.0617,
-        "brier": 0.210971
+        "hit_rate": 0.6912,
+        "average_probability": 0.7768,
+        "gap": 0.0856,
+        "brier": 0.227856
       },
       "three_pointers_made": {
-        "n": 104,
-        "hits": 74,
-        "hit_rate": 0.7115,
-        "average_probability": 0.7706,
-        "gap": 0.0591,
-        "brier": 0.206107
+        "n": 102,
+        "hits": 72,
+        "hit_rate": 0.7059,
+        "average_probability": 0.7713,
+        "gap": 0.0654,
+        "brier": 0.212646
       }
     },
     "promotion_allowed": false,
