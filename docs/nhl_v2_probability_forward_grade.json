@@ -1,64 +1,64 @@
 {
   "schema": "NHL_V2_PROSPECTIVE_SHOT_PROBABILITY_GRADE_V1",
-  "graded_at_utc": "2026-12-13T14:27:21.607Z",
+  "graded_at_utc": "2026-12-14T05:42:06.699Z",
   "firstseen_independent_player_forecasts": 3191,
   "original_milestone_predictions": 15955,
-  "verified_milestone_outcomes": 14815,
-  "unverified_milestone_outcomes": 1140,
+  "verified_milestone_outcomes": 14990,
+  "unverified_milestone_outcomes": 965,
   "historical_market_promotion_claimed": false,
-  "distinct_official_original_forecasts": 27897,
+  "distinct_official_original_forecasts": 28168,
   "repeated_original_event_keys": 51,
   "redundant_byte_identical_original_copies": 0,
   "redundant_byte_identical_final_copies": 0,
   "unverified_players_no_exact_frozen_source": 0,
   "unverified_players_ambiguous_exact_source": 0,
-  "unverified_players_no_independent_final": 228,
+  "unverified_players_no_independent_final": 193,
   "notes": "Prospective only; exact original source/horizon matched to independently verified official final. No retroactive original probability repair. Book lines not used. Forward promotion requires future preregistered reliable independent samples.",
   "official_bets": 0,
   "by_milestone": {
     "1": {
-      "n_verified": 2963,
-      "hits": 2053,
-      "average_model_probability": 0.704456,
-      "observed_event_frequency": 0.692879,
-      "brier": 0.184665,
-      "ece_10bins": 0.031725,
+      "n_verified": 2998,
+      "hits": 2074,
+      "average_model_probability": 0.704465,
+      "observed_event_frequency": 0.691795,
+      "brier": 0.185409,
+      "ece_10bins": 0.031399,
       "current_season_market_certified": false
     },
     "2": {
-      "n_verified": 2963,
-      "hits": 1213,
-      "average_model_probability": 0.408568,
-      "observed_event_frequency": 0.409382,
-      "brier": 0.204286,
-      "ece_10bins": 0.02925,
+      "n_verified": 2998,
+      "hits": 1226,
+      "average_model_probability": 0.40858,
+      "observed_event_frequency": 0.408939,
+      "brier": 0.204547,
+      "ece_10bins": 0.029134,
       "current_season_market_certified": false
     },
     "3": {
-      "n_verified": 2963,
-      "hits": 634,
-      "average_model_probability": 0.213559,
-      "observed_event_frequency": 0.213972,
-      "brier": 0.144088,
-      "ece_10bins": 0.011773,
+      "n_verified": 2998,
+      "hits": 642,
+      "average_model_probability": 0.213551,
+      "observed_event_frequency": 0.214143,
+      "brier": 0.144092,
+      "ece_10bins": 0.011939,
       "current_season_market_certified": false
     },
     "4": {
-      "n_verified": 2963,
-      "hits": 270,
-      "average_model_probability": 0.105733,
-      "observed_event_frequency": 0.091124,
-      "brier": 0.074945,
-      "ece_10bins": 0.015102,
+      "n_verified": 2998,
+      "hits": 273,
+      "average_model_probability": 0.105707,
+      "observed_event_frequency": 0.091061,
+      "brier": 0.075145,
+      "ece_10bins": 0.015134,
       "current_season_market_certified": false
     },
     "5": {
-      "n_verified": 2963,
+      "n_verified": 2998,
       "hits": 122,
-      "average_model_probability": 0.05092,
-      "observed_event_frequency": 0.041174,
-      "brier": 0.037246,
-      "ece_10bins": 0.009746,
+      "average_model_probability": 0.050891,
+      "observed_event_frequency": 0.040694,
+      "brier": 0.036873,
+      "ece_10bins": 0.010197,
       "current_season_market_certified": false
     }
   },
@@ -171945,9 +171945,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.9048,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 3,
+      "result": "HIT",
+      "brier": 0.009063
     },
     {
       "game_id": "2026020527",
@@ -171956,9 +171956,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.7179,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 3,
+      "result": "HIT",
+      "brier": 0.0795804
     },
     {
       "game_id": "2026020527",
@@ -171967,9 +171967,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.5054,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 3,
+      "result": "HIT",
+      "brier": 0.2446292
     },
     {
       "game_id": "2026020527",
@@ -171978,9 +171978,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.3222,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 3,
+      "result": "MISS",
+      "brier": 0.1038128
     },
     {
       "game_id": "2026020527",
@@ -171989,9 +171989,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.1896,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 3,
+      "result": "MISS",
+      "brier": 0.0359482
     },
     {
       "game_id": "2026020527",
@@ -172000,9 +172000,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.9033,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "HIT",
+      "brier": 0.0093509
     },
     {
       "game_id": "2026020527",
@@ -172011,9 +172011,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.7145,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.5105103
     },
     {
       "game_id": "2026020527",
@@ -172022,9 +172022,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.501,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.251001
     },
     {
       "game_id": "2026020527",
@@ -172033,9 +172033,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.318,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.101124
     },
     {
       "game_id": "2026020527",
@@ -172044,9 +172044,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.1862,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.0346704
     },
     {
       "game_id": "2026020530",
@@ -172110,9 +172110,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.8968,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 3,
+      "result": "HIT",
+      "brier": 0.0106502
     },
     {
       "game_id": "2026020527",
@@ -172121,9 +172121,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.6999,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 3,
+      "result": "HIT",
+      "brier": 0.09006
     },
     {
       "game_id": "2026020527",
@@ -172132,9 +172132,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.4824,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 3,
+      "result": "HIT",
+      "brier": 0.2679098
     },
     {
       "game_id": "2026020527",
@@ -172143,9 +172143,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.3004,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 3,
+      "result": "MISS",
+      "brier": 0.0902402
     },
     {
       "game_id": "2026020527",
@@ -172154,9 +172154,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.1723,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 3,
+      "result": "MISS",
+      "brier": 0.0296873
     },
     {
       "game_id": "2026020527",
@@ -172165,9 +172165,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.8857,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 3,
+      "result": "HIT",
+      "brier": 0.0130645
     },
     {
       "game_id": "2026020527",
@@ -172176,9 +172176,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.6759,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 3,
+      "result": "HIT",
+      "brier": 0.1050408
     },
     {
       "game_id": "2026020527",
@@ -172187,9 +172187,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.4529,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 3,
+      "result": "HIT",
+      "brier": 0.2993184
     },
     {
       "game_id": "2026020527",
@@ -172198,9 +172198,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.2732,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 3,
+      "result": "MISS",
+      "brier": 0.0746382
     },
     {
       "game_id": "2026020527",
@@ -172209,9 +172209,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.1515,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 3,
+      "result": "MISS",
+      "brier": 0.0229523
     },
     {
       "game_id": "2026020530",
@@ -172275,9 +172275,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.8676,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "HIT",
+      "brier": 0.0175298
     },
     {
       "game_id": "2026020527",
@@ -172286,9 +172286,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.6386,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.40781
     },
     {
       "game_id": "2026020527",
@@ -172297,9 +172297,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.4091,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.1673628
     },
     {
       "game_id": "2026020527",
@@ -172308,9 +172308,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.2348,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.055131
     },
     {
       "game_id": "2026020527",
@@ -172319,9 +172319,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.1236,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.015277
     },
     {
       "game_id": "2026020530",
@@ -172385,9 +172385,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.8421,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.7091324
     },
     {
       "game_id": "2026020527",
@@ -172396,9 +172396,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.5895,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.3475103
     },
     {
       "game_id": "2026020527",
@@ -172407,9 +172407,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.3553,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.1262381
     },
     {
       "game_id": "2026020527",
@@ -172418,9 +172418,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.1907,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0363665
     },
     {
       "game_id": "2026020527",
@@ -172429,9 +172429,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0935,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0087423
     },
     {
       "game_id": "2026020527",
@@ -172440,9 +172440,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.8418,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 3,
+      "result": "HIT",
+      "brier": 0.0250272
     },
     {
       "game_id": "2026020527",
@@ -172451,9 +172451,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.5889,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 3,
+      "result": "HIT",
+      "brier": 0.1690032
     },
     {
       "game_id": "2026020527",
@@ -172462,9 +172462,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.3547,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 3,
+      "result": "HIT",
+      "brier": 0.4164121
     },
     {
       "game_id": "2026020527",
@@ -172473,9 +172473,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.1902,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 3,
+      "result": "MISS",
+      "brier": 0.036176
     },
     {
       "game_id": "2026020527",
@@ -172484,9 +172484,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0932,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 3,
+      "result": "MISS",
+      "brier": 0.0086862
     },
     {
       "game_id": "2026020527",
@@ -172495,9 +172495,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.8345,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.6963902
     },
     {
       "game_id": "2026020527",
@@ -172506,9 +172506,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.5755,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.3312003
     },
     {
       "game_id": "2026020527",
@@ -172517,9 +172517,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.3407,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.1160765
     },
     {
       "game_id": "2026020527",
@@ -172528,9 +172528,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.1794,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0321844
     },
     {
       "game_id": "2026020527",
@@ -172539,9 +172539,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0862,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0074304
     },
     {
       "game_id": "2026020530",
@@ -172770,9 +172770,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.8001,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.64016
     },
     {
       "game_id": "2026020527",
@@ -172781,9 +172781,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.5161,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.2663592
     },
     {
       "game_id": "2026020527",
@@ -172792,9 +172792,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.2823,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0796933
     },
     {
       "game_id": "2026020527",
@@ -172803,9 +172803,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.1364,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.018605
     },
     {
       "game_id": "2026020527",
@@ -172814,9 +172814,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.06,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0036
     },
     {
       "game_id": "2026020530",
@@ -172880,9 +172880,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.7796,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 3,
+      "result": "HIT",
+      "brier": 0.0485762
     },
     {
       "game_id": "2026020527",
@@ -172891,9 +172891,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.4832,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 3,
+      "result": "HIT",
+      "brier": 0.2670822
     },
     {
       "game_id": "2026020527",
@@ -172902,9 +172902,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.2524,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 3,
+      "result": "HIT",
+      "brier": 0.5589058
     },
     {
       "game_id": "2026020527",
@@ -172913,9 +172913,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.1161,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 3,
+      "result": "MISS",
+      "brier": 0.0134792
     },
     {
       "game_id": "2026020527",
@@ -172924,9 +172924,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0485,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 3,
+      "result": "MISS",
+      "brier": 0.0023523
     },
     {
       "game_id": "2026020527",
@@ -172935,9 +172935,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.7752,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 2,
+      "result": "HIT",
+      "brier": 0.050535
     },
     {
       "game_id": "2026020527",
@@ -172946,9 +172946,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.4764,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 2,
+      "result": "HIT",
+      "brier": 0.274157
     },
     {
       "game_id": "2026020527",
@@ -172957,9 +172957,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.2464,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 2,
+      "result": "MISS",
+      "brier": 0.060713
     },
     {
       "game_id": "2026020527",
@@ -172968,9 +172968,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.1122,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 2,
+      "result": "MISS",
+      "brier": 0.0125888
     },
     {
       "game_id": "2026020527",
@@ -172979,9 +172979,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0464,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 2,
+      "result": "MISS",
+      "brier": 0.002153
     },
     {
       "game_id": "2026020527",
@@ -172990,9 +172990,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.7729,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 2,
+      "result": "HIT",
+      "brier": 0.0515744
     },
     {
       "game_id": "2026020527",
@@ -173001,9 +173001,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.4728,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 2,
+      "result": "HIT",
+      "brier": 0.2779398
     },
     {
       "game_id": "2026020527",
@@ -173012,9 +173012,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.2433,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 2,
+      "result": "MISS",
+      "brier": 0.0591949
     },
     {
       "game_id": "2026020527",
@@ -173023,9 +173023,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.1101,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 2,
+      "result": "MISS",
+      "brier": 0.012122
     },
     {
       "game_id": "2026020527",
@@ -173034,9 +173034,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0452,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 2,
+      "result": "MISS",
+      "brier": 0.002043
     },
     {
       "game_id": "2026020530",
@@ -173155,9 +173155,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.7561,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 4,
+      "result": "HIT",
+      "brier": 0.0594872
     },
     {
       "game_id": "2026020527",
@@ -173166,9 +173166,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.4477,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 4,
+      "result": "HIT",
+      "brier": 0.3050353
     },
     {
       "game_id": "2026020527",
@@ -173177,9 +173177,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.2219,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 4,
+      "result": "HIT",
+      "brier": 0.6054396
     },
     {
       "game_id": "2026020527",
@@ -173188,9 +173188,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.0965,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 4,
+      "result": "HIT",
+      "brier": 0.8163122
     },
     {
       "game_id": "2026020527",
@@ -173199,9 +173199,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0381,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 4,
+      "result": "MISS",
+      "brier": 0.0014516
     },
     {
       "game_id": "2026020527",
@@ -173210,9 +173210,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.7561,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.5716872
     },
     {
       "game_id": "2026020527",
@@ -173221,9 +173221,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.4477,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.2004353
     },
     {
       "game_id": "2026020527",
@@ -173232,9 +173232,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.2219,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0492396
     },
     {
       "game_id": "2026020527",
@@ -173243,9 +173243,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.0965,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0093123
     },
     {
       "game_id": "2026020527",
@@ -173254,9 +173254,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0381,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0014516
     },
     {
       "game_id": "2026020527",
@@ -173265,9 +173265,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.7444,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.5541314
     },
     {
       "game_id": "2026020527",
@@ -173276,9 +173276,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.4309,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.1856748
     },
     {
       "game_id": "2026020527",
@@ -173287,9 +173287,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.2081,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0433056
     },
     {
       "game_id": "2026020527",
@@ -173298,9 +173298,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.0881,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0077616
     },
     {
       "game_id": "2026020527",
@@ -173309,9 +173309,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0338,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0011424
     },
     {
       "game_id": "2026020530",
@@ -173375,9 +173375,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.7317,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "HIT",
+      "brier": 0.0719849
     },
     {
       "game_id": "2026020527",
@@ -173386,9 +173386,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.413,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.170569
     },
     {
       "game_id": "2026020527",
@@ -173397,9 +173397,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.1939,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.0375972
     },
     {
       "game_id": "2026020527",
@@ -173408,9 +173408,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.0796,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.0063362
     },
     {
       "game_id": "2026020527",
@@ -173419,9 +173419,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0296,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.0008762
     },
     {
       "game_id": "2026020527",
@@ -173430,9 +173430,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.7316,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "HIT",
+      "brier": 0.0720386
     },
     {
       "game_id": "2026020527",
@@ -173441,9 +173441,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.4129,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.1704864
     },
     {
       "game_id": "2026020527",
@@ -173452,9 +173452,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.1938,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.0375584
     },
     {
       "game_id": "2026020527",
@@ -173463,9 +173463,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.0796,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.0063362
     },
     {
       "game_id": "2026020527",
@@ -173474,9 +173474,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0296,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.0008762
     },
     {
       "game_id": "2026020530",
@@ -173540,9 +173540,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.7291,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 4,
+      "result": "HIT",
+      "brier": 0.0733868
     },
     {
       "game_id": "2026020527",
@@ -173551,9 +173551,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.4096,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 4,
+      "result": "HIT",
+      "brier": 0.3485722
     },
     {
       "game_id": "2026020527",
@@ -173562,9 +173562,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.1912,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 4,
+      "result": "HIT",
+      "brier": 0.6541574
     },
     {
       "game_id": "2026020527",
@@ -173573,9 +173573,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.0781,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 4,
+      "result": "HIT",
+      "brier": 0.8498996
     },
     {
       "game_id": "2026020527",
@@ -173584,9 +173584,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0288,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 4,
+      "result": "MISS",
+      "brier": 0.0008294
     },
     {
       "game_id": "2026020527",
@@ -173595,9 +173595,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.7232,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "HIT",
+      "brier": 0.0766182
     },
     {
       "game_id": "2026020527",
@@ -173606,9 +173606,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.4016,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.1612826
     },
     {
       "game_id": "2026020527",
@@ -173617,9 +173617,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.185,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.034225
     },
     {
       "game_id": "2026020527",
@@ -173628,9 +173628,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.0745,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.0055502
     },
     {
       "game_id": "2026020527",
@@ -173639,9 +173639,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0271,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.0007344
     },
     {
       "game_id": "2026020527",
@@ -173650,9 +173650,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.7231,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 2,
+      "result": "HIT",
+      "brier": 0.0766736
     },
     {
       "game_id": "2026020527",
@@ -173661,9 +173661,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.4014,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 2,
+      "result": "HIT",
+      "brier": 0.358322
     },
     {
       "game_id": "2026020527",
@@ -173672,9 +173672,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.1849,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 2,
+      "result": "MISS",
+      "brier": 0.034188
     },
     {
       "game_id": "2026020527",
@@ -173683,9 +173683,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.0744,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 2,
+      "result": "MISS",
+      "brier": 0.0055354
     },
     {
       "game_id": "2026020527",
@@ -173694,9 +173694,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0271,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 2,
+      "result": "MISS",
+      "brier": 0.0007344
     },
     {
       "game_id": "2026020527",
@@ -173705,9 +173705,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.7161,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "HIT",
+      "brier": 0.0805992
     },
     {
       "game_id": "2026020527",
@@ -173716,9 +173716,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.392,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.153664
     },
     {
       "game_id": "2026020527",
@@ -173727,9 +173727,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.1778,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.0316128
     },
     {
       "game_id": "2026020527",
@@ -173738,9 +173738,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.0704,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.0049562
     },
     {
       "game_id": "2026020527",
@@ -173749,9 +173749,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0252,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.000635
     },
     {
       "game_id": "2026020530",
@@ -173815,9 +173815,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.7053,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.4974481
     },
     {
       "game_id": "2026020527",
@@ -173826,9 +173826,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.378,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.142884
     },
     {
       "game_id": "2026020527",
@@ -173837,9 +173837,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.1674,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0280228
     },
     {
       "game_id": "2026020527",
@@ -173848,9 +173848,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.0647,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0041861
     },
     {
       "game_id": "2026020527",
@@ -173859,9 +173859,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0226,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0005108
     },
     {
       "game_id": "2026020530",
@@ -174145,9 +174145,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.661,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 4,
+      "result": "HIT",
+      "brier": 0.114921
     },
     {
       "game_id": "2026020527",
@@ -174156,9 +174156,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.324,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 4,
+      "result": "HIT",
+      "brier": 0.456976
     },
     {
       "game_id": "2026020527",
@@ -174167,9 +174167,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.13,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 4,
+      "result": "HIT",
+      "brier": 0.7569
     },
     {
       "game_id": "2026020527",
@@ -174178,9 +174178,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.0453,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 4,
+      "result": "HIT",
+      "brier": 0.9114521
     },
     {
       "game_id": "2026020527",
@@ -174189,9 +174189,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0142,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 4,
+      "result": "MISS",
+      "brier": 0.0002016
     },
     {
       "game_id": "2026020527",
@@ -174200,9 +174200,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.661,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.436921
     },
     {
       "game_id": "2026020527",
@@ -174211,9 +174211,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.324,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.104976
     },
     {
       "game_id": "2026020527",
@@ -174222,9 +174222,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.1299,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.016874
     },
     {
       "game_id": "2026020527",
@@ -174233,9 +174233,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.0453,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0020521
     },
     {
       "game_id": "2026020527",
@@ -174244,9 +174244,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0142,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0002016
     },
     {
       "game_id": "2026020527",
@@ -174255,9 +174255,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.6568,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.4313862
     },
     {
       "game_id": "2026020527",
@@ -174266,9 +174266,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.3192,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.1018886
     },
     {
       "game_id": "2026020527",
@@ -174277,9 +174277,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.1268,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0160782
     },
     {
       "game_id": "2026020527",
@@ -174288,9 +174288,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.0438,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0019184
     },
     {
       "game_id": "2026020527",
@@ -174299,9 +174299,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0136,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.000185
     },
     {
       "game_id": "2026020527",
@@ -174310,9 +174310,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.6527,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "HIT",
+      "brier": 0.1206173
     },
     {
       "game_id": "2026020527",
@@ -174321,9 +174321,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.3145,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.0989103
     },
     {
       "game_id": "2026020527",
@@ -174332,9 +174332,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.1238,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.0153264
     },
     {
       "game_id": "2026020527",
@@ -174343,9 +174343,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.0423,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.0017893
     },
     {
       "game_id": "2026020527",
@@ -174354,9 +174354,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.013,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.000169
     },
     {
       "game_id": "2026020530",
@@ -174420,9 +174420,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.6398,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.409344
     },
     {
       "game_id": "2026020527",
@@ -174431,9 +174431,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.3003,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0901801
     },
     {
       "game_id": "2026020527",
@@ -174442,9 +174442,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.1148,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.013179
     },
     {
       "game_id": "2026020527",
@@ -174453,9 +174453,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.0381,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0014516
     },
     {
       "game_id": "2026020527",
@@ -174464,9 +174464,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0114,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.00013
     },
     {
       "game_id": "2026020530",
@@ -174640,9 +174640,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.6115,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.3739323
     },
     {
       "game_id": "2026020527",
@@ -174651,9 +174651,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.2704,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0731162
     },
     {
       "game_id": "2026020527",
@@ -174662,9 +174662,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.0969,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0093896
     },
     {
       "game_id": "2026020527",
@@ -174673,9 +174673,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.03,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0009
     },
     {
       "game_id": "2026020527",
@@ -174684,9 +174684,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0084,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0000706
     },
     {
       "game_id": "2026020530",
@@ -175080,9 +175080,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.5875,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.3451563
     },
     {
       "game_id": "2026020527",
@@ -175091,9 +175091,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.2467,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0608609
     },
     {
       "game_id": "2026020527",
@@ -175102,9 +175102,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.0836,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.006989
     },
     {
       "game_id": "2026020527",
@@ -175113,9 +175113,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.0244,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0005954
     },
     {
       "game_id": "2026020527",
@@ -175124,9 +175124,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0064,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.000041
     },
     {
       "game_id": "2026020527",
@@ -175135,9 +175135,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.5828,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.3396558
     },
     {
       "game_id": "2026020527",
@@ -175146,9 +175146,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.2423,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0587093
     },
     {
       "game_id": "2026020527",
@@ -175157,9 +175157,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.0812,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0065934
     },
     {
       "game_id": "2026020527",
@@ -175168,9 +175168,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.0235,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0005523
     },
     {
       "game_id": "2026020527",
@@ -175179,9 +175179,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0061,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0000372
     },
     {
       "game_id": "2026020530",
@@ -175245,9 +175245,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.5465,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.2986622
     },
     {
       "game_id": "2026020527",
@@ -175256,9 +175256,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.2095,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0438902
     },
     {
       "game_id": "2026020527",
@@ -175267,9 +175267,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.0644,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0041474
     },
     {
       "game_id": "2026020527",
@@ -175278,9 +175278,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.017,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.000289
     },
     {
       "game_id": "2026020527",
@@ -175289,9 +175289,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.004,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.000016
     },
     {
       "game_id": "2026020527",
@@ -175300,9 +175300,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.5341,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 2,
+      "result": "HIT",
+      "brier": 0.2170628
     },
     {
       "game_id": "2026020527",
@@ -175311,9 +175311,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.199,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 2,
+      "result": "HIT",
+      "brier": 0.641601
     },
     {
       "game_id": "2026020527",
@@ -175322,9 +175322,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.0593,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 2,
+      "result": "MISS",
+      "brier": 0.0035165
     },
     {
       "game_id": "2026020527",
@@ -175333,9 +175333,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.0152,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 2,
+      "result": "MISS",
+      "brier": 0.000231
     },
     {
       "game_id": "2026020527",
@@ -175344,9 +175344,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0035,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 2,
+      "result": "MISS",
+      "brier": 0.0000123
     },
     {
       "game_id": "2026020530",
@@ -175410,9 +175410,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.4995,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.2495003
     },
     {
       "game_id": "2026020527",
@@ -175421,9 +175421,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.1714,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.029378
     },
     {
       "game_id": "2026020527",
@@ -175432,9 +175432,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.0468,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0021902
     },
     {
       "game_id": "2026020527",
@@ -175443,9 +175443,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.011,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.000121
     },
     {
       "game_id": "2026020527",
@@ -175454,9 +175454,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0023,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 0,
+      "result": "MISS",
+      "brier": 0.0000053
     },
     {
       "game_id": "2026020527",
@@ -175465,9 +175465,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.3521,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 2,
+      "result": "HIT",
+      "brier": 0.4197744
     },
     {
       "game_id": "2026020527",
@@ -175476,9 +175476,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.0804,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 2,
+      "result": "HIT",
+      "brier": 0.8456642
     },
     {
       "game_id": "2026020527",
@@ -175487,9 +175487,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.0143,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 2,
+      "result": "MISS",
+      "brier": 0.0002045
     },
     {
       "game_id": "2026020527",
@@ -175498,9 +175498,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.0022,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 2,
+      "result": "MISS",
+      "brier": 0.0000048
     },
     {
       "game_id": "2026020527",
@@ -175509,9 +175509,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0003,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 2,
+      "result": "MISS",
+      "brier": 1e-7
     },
     {
       "game_id": "2026020527",
@@ -175520,9 +175520,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 1,
       "probability_pre_tip": 0.2784,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "HIT",
+      "brier": 0.5207066
     },
     {
       "game_id": "2026020527",
@@ -175531,9 +175531,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 2,
       "probability_pre_tip": 0.0489,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.0023912
     },
     {
       "game_id": "2026020527",
@@ -175542,9 +175542,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 3,
       "probability_pre_tip": 0.0067,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0.0000449
     },
     {
       "game_id": "2026020527",
@@ -175553,9 +175553,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 4,
       "probability_pre_tip": 0.0008,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 6e-7
     },
     {
       "game_id": "2026020527",
@@ -175564,9 +175564,9 @@
       "source_horizon": "T24H",
       "milestone_shots": 5,
       "probability_pre_tip": 0.0001,
-      "actual_sog": null,
-      "result": "UNVERIFIED",
-      "brier": null
+      "actual_sog": 1,
+      "result": "MISS",
+      "brier": 0
     }
   ]
 }
