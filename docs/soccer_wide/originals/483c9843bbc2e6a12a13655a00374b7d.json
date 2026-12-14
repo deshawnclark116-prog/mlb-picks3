@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "483c9843bbc2e6a12a13655a00374b7d",
+  "captured_at_utc": "2026-12-14T19:15:31.954Z",
+  "catalog_generated_at_utc": "2026-12-13T17:40:36Z",
+  "original_code_sha": "af09116d16b3ce00e9e142105f479037d9db08bd",
+  "source_results_sha256": "49d7f03001ef822951140c720498f973a29d53035ee5f01a8ab943cc6cef7264",
+  "source_fixtures_sha256": "8b5c43262b4a55d70a2cf776a2f8c835048f14e17739832e52077ed6dab11085",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "IDN_1_liga-1",
+    "season": "2026-27",
+    "date": "2026-12-16",
+    "home": "Persija Jakarta",
+    "away": "Madura United",
+    "expectedHomeGoals": 1.7916,
+    "expectedAwayGoals": 0.9881,
+    "baselineHomeGoals": 1.6063,
+    "baselineAwayGoals": 1.2368,
+    "probabilities": {
+      "home": 0.5624,
+      "draw": 0.2312,
+      "away": 0.2063,
+      "over25": 0.5257,
+      "btts": 0.5231
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.9298,
+    "awayWeightedMatches": 8.3235,
+    "source": "open-matchday/fixture/IDN_1_liga-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9836b62aa0e08ca9137851777d1077ad",
+  "captured_at_utc": "2026-12-14T19:15:31.954Z",
+  "catalog_generated_at_utc": "2026-12-13T17:40:36Z",
+  "original_code_sha": "af09116d16b3ce00e9e142105f479037d9db08bd",
+  "source_results_sha256": "7b7d025c58b1fc380d65bfcd902c7cacf07243ce70df6f8e78d9d64820ab5fda",
+  "source_fixtures_sha256": "62cfa4bffbf7b5fed7deadad8911a8f3145f0f32d50fdf086af11cdcd0998c3b",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "RSA_1_premiership",
+    "season": "2026-27",
+    "date": "2026-12-16",
+    "home": "Richards Bay FC",
+    "away": "Orlando Pirates",
+    "expectedHomeGoals": 1.2108,
+    "expectedAwayGoals": 1.4209,
+    "baselineHomeGoals": 1.3378,
+    "baselineAwayGoals": 1.0122,
+    "probabilities": {
+      "home": 0.321,
+      "draw": 0.2603,
+      "away": 0.4187,
+      "over25": 0.4895,
+      "btts": 0.5325
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 6.3211,
+    "awayWeightedMatches": 4.8188,
+    "source": "open-matchday/fixture/RSA_1_premiership",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

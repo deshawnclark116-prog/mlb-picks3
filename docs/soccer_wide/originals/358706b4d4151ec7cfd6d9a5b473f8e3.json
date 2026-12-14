@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "358706b4d4151ec7cfd6d9a5b473f8e3",
+  "captured_at_utc": "2026-12-14T19:15:31.954Z",
+  "catalog_generated_at_utc": "2026-12-13T17:40:36Z",
+  "original_code_sha": "af09116d16b3ce00e9e142105f479037d9db08bd",
+  "source_results_sha256": "a1fef20974b9f0c4e4c8a3bfdd996598d3ee69b42c7284687e6ca8985ac8b876",
+  "source_fixtures_sha256": "f1e542aac068809f09492334bf489041b2a82825dd74f25072487b82d28aa6f5",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POL_1_ekstraklasa",
+    "season": "2026-27",
+    "date": "2026-12-16",
+    "home": "Jagiellonia",
+    "away": "Pogon Szczecin",
+    "expectedHomeGoals": 1.4569,
+    "expectedAwayGoals": 1.3106,
+    "baselineHomeGoals": 1.5316,
+    "baselineAwayGoals": 1.3178,
+    "probabilities": {
+      "home": 0.4065,
+      "draw": 0.2537,
+      "away": 0.3398,
+      "over25": 0.5228,
+      "btts": 0.5602
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.1591,
+    "awayWeightedMatches": 9.9591,
+    "source": "open-matchday/fixture/POL_1_ekstraklasa",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}
