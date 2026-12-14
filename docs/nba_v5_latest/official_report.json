@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_07_30PM.pdf",
-  "published_at_utc": "2026-12-14T00:30:00+00:00",
-  "captured_at_utc": "2026-12-14T00:46:37.958686+00:00",
-  "source_sha256": "247f5f1d53e54262e67c28cd4dfbfa7a1f0d20b0b08af46b5aa5755a07e48719",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_08_30PM.pdf",
+  "published_at_utc": "2026-12-14T01:30:00+00:00",
+  "captured_at_utc": "2026-12-14T01:42:45.200722+00:00",
+  "source_sha256": "f35fafa2663eae985dc02318ece9417e2ed24251f25d260673f94cc830eb68bd",
   "reports": [
     {
       "matchup": "BOS@BKN",
@@ -435,7 +435,7 @@
       "team_abbr": "NOP",
       "player": "Mathurin, Bennedict",
       "normalized_player": "bennedict mathurin",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Left Plantar Fasciitis"
     },
     {
@@ -443,7 +443,7 @@
       "team_abbr": "NOP",
       "player": "Matkovic, Karlo",
       "normalized_player": "karlo matkovic",
-      "status": "PROBABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Left Achilles Tendinitis"
     },
     {
@@ -1053,9 +1053,25 @@
       "normalized_player": "jaren jackson",
       "status": "QUESTIONABLE",
       "reason": "Injury/Illness - Right MCL Tear"
+    },
+    {
+      "matchup": "NOP@LAL",
+      "team_abbr": "LAL",
+      "player": "Doncic, Luka",
+      "normalized_player": "luka doncic",
+      "status": "OUT",
+      "reason": "Injury/Illness - Right Calf Contusion"
+    },
+    {
+      "matchup": "NOP@LAL",
+      "team_abbr": "LAL",
+      "player": "Grimes, Quentin",
+      "normalized_player": "quentin grimes",
+      "status": "AVAILABLE",
+      "reason": "Injury/Illness - Right Finger Splint"
     }
   ],
-  "rows": 131,
+  "rows": 133,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
