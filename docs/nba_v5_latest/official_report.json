@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_07_00PM.pdf",
-  "published_at_utc": "2026-12-15T00:00:00+00:00",
-  "captured_at_utc": "2026-12-15T00:12:54.365741+00:00",
-  "source_sha256": "074ea3755e5d11dcfe2bd306d5d106759067750c0171defdbe33a27af04f2de7",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_07_30PM.pdf",
+  "published_at_utc": "2026-12-15T00:30:00+00:00",
+  "captured_at_utc": "2026-12-15T00:42:49.772633+00:00",
+  "source_sha256": "02a5546002ec0d3dbf8025f0cb098ead81e767fe780c2fe8f19da33524dd6e1e",
   "reports": [
     {
       "matchup": "BKN@DET",
@@ -347,7 +347,7 @@
       "team_abbr": "GSW",
       "player": "Green, Draymond",
       "normalized_player": "draymond green",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": ""
     },
     {
@@ -635,7 +635,7 @@
       "team_abbr": "HOU",
       "player": "Sengun, Alperen",
       "normalized_player": "alperen sengun",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Illness"
     },
     {
@@ -659,7 +659,7 @@
       "team_abbr": "ATL",
       "player": "Dort, Luguentz",
       "normalized_player": "luguentz dort",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": ""
     },
     {
@@ -965,9 +965,41 @@
       "normalized_player": "ernest udeh",
       "status": "OUT",
       "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "DEN@POR",
+      "team_abbr": "DEN",
+      "player": "Holmes II, DaRon",
+      "normalized_player": "daron holmes",
+      "status": "OUT",
+      "reason": "G League - On Assignment"
+    },
+    {
+      "matchup": "DEN@POR",
+      "team_abbr": "DEN",
+      "player": "Hopkins, Bryce",
+      "normalized_player": "bryce hopkins",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "DEN@POR",
+      "team_abbr": "DEN",
+      "player": "Jones, Spencer",
+      "normalized_player": "spencer jones",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Thumb Sprain"
+    },
+    {
+      "matchup": "DEN@POR",
+      "team_abbr": "DEN",
+      "player": "Whitmore, Cam",
+      "normalized_player": "cam whitmore",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
     }
   ],
-  "rows": 120,
+  "rows": 124,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
