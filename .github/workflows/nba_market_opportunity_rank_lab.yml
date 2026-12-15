@@ -1,0 +1,161 @@
+name: NBA market opportunity and independent target reliability lab
+on:
+  push:
+    branches: ['research/nba-top4-independent-20261202']
+    paths: ['.github/workflows/nba_market_opportunity_rank_lab.yml']
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 88cfe85355323227b5c9bc94ebc5d242ea8fa8b6
+      - run: pip install numpy scikit-learn
+      - name: Compare market-specific reliability and independent target models
+        run: |
+          python -u - <<'PY'
+          import sys,json,math,random
+          from pathlib import Path
+          from datetime import datetime
+          from collections import defaultdict,Counter
+          from statistics import mean
+          sys.path.insert(0,'nba')
+          from nba_v5_exact_card_audit import select,load_archive,date_et,paired_metrics
+          archive=Path('docs/nba_v5_archive/last');grade=Path('docs/nba_v5_grades/last')
+          cards=[];seen=set();skip=Counter()
+          for fp in sorted(list(archive.glob('*.json'))+list(archive.glob('*.json.gz'))):
+              for g in load_archive(fp).get('games',[]):
+                  gid=str(g['game_id']);gp=grade/(gid+'.json')
+                  assert gid not in seen;seen.add(gid)
+                  if not gp.exists():skip['missing_grade']+=1;continue
+                  ts=g.get('forecast_at_utc');tip=g.get('tipoff_utc')
+                  if not ts or not tip or datetime.fromisoformat(ts.replace('Z','+00:00'))>=datetime.fromisoformat(tip.replace('Z','+00:00')):skip['invalid_time']+=1;continue
+                  gr=json.loads(gp.read_text());rows=select(g,gr.get('rows',[]),require_confirmed=True)
+                  rows=[r for r in rows if r['probability_contract']=='DNP_INCLUSIVE']
+                  if not rows:skip['no_eligible']+=1;continue
+                  raw={(str(r['player_id']),r['market']):r for r in g['rows']}
+                  finals={(str(r['player_id']),r['market']):r for r in gr['rows']}
+                  for r in rows:
+                      k=(r['player_id'],r['market']);a=raw[k];b=finals[k]
+                      assert abs(a['mean']-b['projection'])<.001
+                      r['mean']=a['mean'];r['actual']=b.get('actual');r['played']=bool(b.get('played'))
+                      r['fga_actual']=b.get('fga_actual');r['fga_forecast']=b.get('fga_forecast')
+                      r['three_actual']=b.get('three_attempts_actual');r['three_forecast']=b.get('three_attempts_forecast')
+                      r['role']=(a.get('archetype') or {}).get('role_class','UNKNOWN')
+                      r['opp']=(a.get('archetype') or {}).get('opportunity_features') or {}
+                      u=a.get('uncertainty_audit') or {}
+                      r['sd']=u.get('simulation_sd');r['minutes_low']=u.get('minutes_p10');r['minutes_high']=u.get('minutes_p90')
+                      r['date']=date_et(tip);r['game']=gid
+                  cards.append((gid,date_et(tip),rows))
+          import numpy as np
+          from sklearn.linear_model import LogisticRegression
+          from sklearn.pipeline import make_pipeline
+          from sklearn.preprocessing import StandardScaler
+          from sklearn.impute import SimpleImputer
+          from datetime import date
+          use={'points','rebounds','assists','three_pointers_made'}
+          focus={'rebounds','assists','three_pointers_made'}
+          cards=[(g,d,[r for r in rs if r['market'] in use]) for g,d,rs in cards]
+          cards=[c for c in cards if len(c[2])>=4]
+          def groups(rs,fn):
+              z=defaultdict(list)
+              for r in rs:z[fn(r)].append(r)
+              return {str(k):paired_metrics(v) for k,v in sorted(z.items(),key=lambda t:str(t[0]))}
+          bands=lambda r:f"{int(r['p']*20)*5:02d}-{int(r['p']*20)*5+5:02d}"
+          allrows=[r for g,d,rs in cards for r in rs]
+          selected=[r for g,d,rs in cards for r in rs[:4]]
+          omitted=[r for g,d,rs in cards for r in rs[4:]]
+          diagnostics={'all':groups(allrows,lambda r:r['market']),'selected':groups(selected,lambda r:r['market']),'outside_top4':groups(omitted,lambda r:r['market']),'market_band':groups(allrows,lambda r:r['market']+':'+bands(r)),'outside_band':groups(omitted,lambda r:r['market']+':'+bands(r)),'selected_band':groups(selected,lambda r:r['market']+':'+bands(r))}
+          print('MARKET_DIAGNOSTICS '+json.dumps(diagnostics),flush=True)
+          # Fit an independent probability head directly to realized original
+          # targets using only archived pregame role/opportunity information.
+          # No V5 probability, actual current-game counts, minutes or miss causes.
+          oppkeys=['fga_per36','three_attempts_per36','three_attempt_share','assists_per36','rebounds_per36','fta_per36','turnovers_per36','recent_minutes_per_game']
+          roles=sorted(['BALANCED_OR_LOW_USAGE','CONNECTOR_REBOUNDER','HIGH_USAGE_CREATOR','INSUFFICIENT_HISTORY','INTERIOR_REBOUNDER','PERIMETER_SPACER','PRIMARY_FACILITATOR','VOLUME_SCORER'])
+          markets=sorted(use)
+          def num(v):return float(v) if isinstance(v,(int,float)) and math.isfinite(v) else np.nan
+          def feats(r):
+              m=r['market'];t=r['target'];op=r['opp'];minutes=num(r['minutes_forecast'])
+              key={'three_pointers_made':'three_attempts_per36','assists':'assists_per36','rebounds':'rebounds_per36','points':'fga_per36'}[m]
+              exposure=num(op.get(key))*minutes/36
+              base=[math.log1p(t),minutes,num(r['minutes_high'])-num(r['minutes_low']),num(r['p_active']),exposure,exposure/max(t,1)]
+              # interactions allow each market to learn different opportunity slopes
+              x=base+[num(op.get(k)) for k in oppkeys]
+              return np.r_[x,[int(m==k) for k in markets],[int(r['role']==k) for k in roles],*[np.asarray(base)*int(m==k) for k in markets]]
+          def matrix(rs):return np.stack([feats(r) for r in rs])
+          # Exact target survival from past observed player game counts,
+          # not merely his previous predictions' successes. Historical records
+          # are restricted to archived eligible confirmed-starter candidates.
+          def empirical(r,history,day,prior):
+              prev=history.get((r['player_id'],r['market']),[])
+              n=s=0.
+              for old in prev:
+                  delta=(date.fromisoformat(day)-date.fromisoformat(old['date'])).days
+                  assert delta>0
+                  if not old['played'] or old['actual'] is None:continue
+                  if old['minutes_actual'] is None or r['minutes_forecast'] is None:continue
+                  w=math.exp(-delta/45)*math.exp(-abs(old['minutes_actual']-r['minutes_forecast'])/10)
+                  n+=w;s+=w*int(old['actual']>=r['target'])
+              return (s+5*prior)/(n+5),n
+          def walk(cs):
+              days=defaultdict(list)
+              for g,d,rs in cs:days[d].append((g,rs))
+              dates=sorted(days);cutoff=dates[len(dates)//2]
+              past=[];history=defaultdict(list);matched=[];allp=defaultdict(list);counts=defaultdict(Counter);rank=defaultdict(lambda:defaultdict(list))
+              modes=['original','three_only','opportunity','hybrid','empirical_hybrid']
+              for day in dates:
+                  if day>=cutoff:
+                      model=make_pipeline(SimpleImputer(strategy='median',keep_empty_features=True),StandardScaler(),LogisticRegression(C=.05,max_iter=500)).fit(matrix(past),[r['y'] for r in past])
+                      for gid,rs in days[day]:
+                          if sum(r['market'] in focus for r in rs)<4:continue
+                          pred=model.predict_proba(matrix(rs))[:,1];ps={}
+                          for mode in modes:
+                              zz=[]
+                              for r,q in zip(rs,pred):
+                                  if mode!='original' and r['market'] not in focus:continue
+                                  if mode in ('original','three_only'):v=r['p']
+                                  elif mode=='opportunity':v=q
+                                  elif mode=='hybrid':v=.5*r['p']+.5*q
+                                  else:
+                                      e,n=empirical(r,history,day,float(q))
+                                      v=.5*r['p']+.5*e
+                                  zz.append({**r,'p':float(v),'raw_p':r['p']})
+                              # stable ties preserve original archived selection order
+                              zz.sort(key=lambda r:-r['p']);ps[mode]=zz[:4];allp[mode].extend(zz)
+                              counts[mode].update(r['market'] for r in zz[:4])
+                              for i,r in enumerate(zz[:4]):rank[mode][i+1].append(r)
+                          matched.append((day,ps))
+                  for g,rs in days[day]:
+                      past.extend(rs)
+                      for r in rs:history[(r['player_id'],r['market'])].append(r)
+              result={}
+              for mode in modes:
+                  rr=[r for d,p in matched for r in p[mode]]
+                  result[mode]={'top4':paired_metrics(rr),'rank':{i:paired_metrics(v) for i,v in rank[mode].items()},'by_market':groups(rr,lambda r:r['market']),'market_count':dict(counts[mode]),'perfect_cards':sum(all(r['y'] for r in p[mode]) for d,p in matched),'changed_picks':sum(len({(r['player_id'],r['market']) for r in p[mode]}-{(r['player_id'],r['market']) for r in p['original']}) for d,p in matched)}
+              blocks=defaultdict(list)
+              for d,p in matched:blocks[d].append(p)
+              rng=random.Random(97)
+              for mode in modes[1:]:
+                  totals=[]
+                  for ps in blocks.values():
+                      old=[r for p in ps for r in p['original']];new=[r for p in ps for r in p[mode]]
+                      totals.append((sum(r['y'] for r in new)-sum(r['y'] for r in old),sum((r['p']-r['y'])**2 for r in new)-sum((r['p']-r['y'])**2 for r in old),len(old)))
+                  diffs=[];bs=[]
+                  for _ in range(2000):
+                      z=rng.choices(totals,k=len(totals));n=sum(r[2] for r in z)
+                      diffs.append(sum(r[0] for r in z)/n);bs.append(sum(r[1] for r in z)/n)
+                  result[mode]['paired_hit_ci95']=np.quantile(diffs,[.025,.975]).tolist();result[mode]['paired_brier_ci95']=np.quantile(bs,[.025,.975]).tolist()
+              return {'cutoff':cutoff,'games':len(matched),'dates':len(blocks),'models':result}
+          result=walk(cards)
+          print('OPPORTUNITY_WALK '+json.dumps(result),flush=True)
+          Path('/tmp/nba-market-opportunity.json').write_text(json.dumps({'diagnostics':diagnostics,'walk':result},indent=2))
+
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-market-opportunity
+          path: /tmp/nba-market-opportunity.json
