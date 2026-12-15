@@ -1,0 +1,155 @@
+name: Soccer shot quality distribution lab
+on:
+  push:
+    branches: ['research/soccer-moneyline-audit-20261215']
+    paths: ['.github/workflows/soccer_shot_distribution_lab.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4d57002255086b453e8f41311ebf892ad738f6c4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scikit-learn
+      - name: Chronological shot volume and chance-distribution ablation
+        run: |
+          python -u - <<'PY'
+          import io,json,hashlib,math,re
+          from pathlib import Path
+          from collections import defaultdict,Counter
+          from datetime import date,timedelta
+          from urllib.request import Request,urlopen
+          from concurrent.futures import ThreadPoolExecutor
+          import numpy as np,pandas as pd
+          from sklearn.linear_model import LogisticRegression
+          from sklearn.preprocessing import StandardScaler
+          from sklearn.pipeline import make_pipeline
+          leagues=['epl','la-liga','serie-a','bundesliga','ligue-1']
+          years=range(2019,2026)
+          def fetch(task):
+              l,y=task;frames={};hashes={}
+              try:
+                  for name,cols in [('fixtures',['fixture_id','date','home','away','score','home_xg','away_xg','totals_unreliable']),('shots',['fixture_id','side','understat_xg','x','y','situation','shot_type','result'])]:
+                      u=f'https://www.xgtables.io/history/{l}/{y}/{name}.csv'
+                      with urlopen(Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=30) as f:raw=f.read(20000000)
+                      frames[name]=pd.read_csv(io.BytesIO(raw),usecols=cols,dtype={'fixture_id':str,'player_id':str})
+                      hashes[name]=hashlib.sha256(raw).hexdigest()
+                  return task,frames,hashes,None
+              except Exception as e:return task,frames,hashes,str(e)[:160]
+          with ThreadPoolExecutor(max_workers=8) as ex:results=list(ex.map(fetch,[(l,y) for l in leagues for y in years]))
+          print('XG_SOURCE '+json.dumps({str(t):{'counts':{k:len(v) for k,v in f.items()},'error':e,'hashes':h} for t,f,h,e in results}),flush=True)
+          games=defaultdict(list);counts=Counter()
+          for (l,y),f,hashes,e in results:
+              if e:continue
+              a=f['shots'];a['side']=a.side.astype(str).str.lower()
+              by={k:g for k,g in a.groupby('fixture_id')}
+              for r in f['fixtures'].itertuples(index=False):
+                  m=re.fullmatch(r'\s*(\d+)\s*[-:–—]\s*(\d+)\s*',str(r.score))
+                  if not m:counts['bad_score']+=1;continue
+                  h,aw=map(int,m.groups());d=pd.to_datetime(r.date).date().isoformat()
+                  if str(r.totals_unreliable).lower() in ['true','1','yes']:counts['flagged']+=1;continue
+                  if not np.isfinite([r.home_xg,r.away_xg]).all() or min(r.home_xg,r.away_xg)<0:counts['bad_xg']+=1;continue
+                  g=by.get(r.fixture_id);players={}
+                  if g is not None:
+                      for side in ['h','a']:
+                          z=g[g.side==side]
+                          if len(z)<11 or z.player_id.duplicated().any():continue
+                          if z[['minutes','xg','xa']].isna().any().any() or (z[['minutes','xg','xa']]<0).any().any():continue
+                          if not 920<=z.minutes.sum()<=1030 or (z.minutes>100).any():continue
+                          if abs(z.xg.sum()-(r.home_xg if side=='h' else r.away_xg))>.15:continue
+                          players[side]=[(str(p.player_id),float(p.minutes),float(p.xg),float(p.xa),str(p.position)) for p in z.itertuples()]
+                  counts['matches']+=1;counts['shot_complete']+=int(len(players)==2)
+                  games[l].append(dict(id=str(r.fixture_id),year=y,date=d,home=r.home,away=r.away,h=h,a=aw,hx=float(r.home_xg),ax=float(r.away_xg),players=players))
+          print('XG_RECONCILIATION '+json.dumps(counts),flush=True)
+          assert counts['matches']>7000 and counts['shot_complete']>4000
+          rows=[]
+          for l,rs in games.items():
+              assert len({(r['date'],r['home'],r['away']) for r in rs})==len(rs)
+              teams=defaultdict(lambda:{'n':0,'year':None,'rating':0.,'g':np.zeros((2,3)),'x':np.zeros((2,4)),'rotation':{},'coverage':0,'shot':np.zeros((2,18))})
+              players=defaultdict(lambda:np.zeros(3));days=defaultdict(list)
+              for r in rs:days[r['date']].append(r)
+              def get(t,y):
+                  s=teams[t]
+                  if s['year']!=y:
+                      if s['year'] is not None:
+                          s['rating']*=.6;s['g']*=.6;s['x']*=.6;s['shot']*=.6
+                          s['rotation']={k:v*.5 for k,v in s['rotation'].items()}
+                      s['year']=y;s['n']=0
+                  return s
+              def estimate(s):
+                  # Expected player minutes from prior appearances only.
+                  # Never use this game's actual roster, minutes or player stats.
+                  z=sorted(s['rotation'].items(),key=lambda p:-p[1])[:18]
+                  weight=sum(w for k,w in z)
+                  vals=[(w,players[k]) for k,w in z]
+                  if not weight:return np.zeros(6)
+                  a=sum(w*(p[1]+.15*6)/(p[0]+6) for w,p in vals)/weight*11
+                  b=sum(w*(p[2]+.10*6)/(p[0]+6) for w,p in vals)/weight*11
+                  return np.array([a,b,weight/990,max((w/90 for k,w in z),default=0),sum((w/weight)**2 for k,w in z),min(1,s['coverage']/10)])
+              for d in sorted(days):
+                  batch=days[d];pending=[]
+                  for r in batch:
+                      H,A=get(r['home'],r['year']),get(r['away'],r['year'])
+                      h,a,hx,ax=r['h'],r['a'],r['hx'],r['ax']
+                      y=0 if h>a else 2 if a>h else 1
+                      if min(H['n'],A['n'])>=4 and min(H['coverage'],A['coverage'])>=4:
+                          base=np.r_[H['rating'],A['rating'],H['rating']-A['rating'],H['g'].ravel(),A['g'].ravel(),np.log1p(H['n']),np.log1p(A['n'])]
+                          xg=np.r_[H['x'].ravel(),A['x'].ravel(),H['x'][1]-A['x'][1]]
+                          hp,ap=estimate(H),estimate(A);pv=np.r_[hp,ap,hp-ap]
+                          rows.append((r['year'],d,l,base,xg,pv,y))
+                      e=1/(1+math.exp(-np.clip(H['rating']-A['rating']+.25,-8,8)))
+                      result=1. if h>a else .5 if h==a else 0.
+                      delta=.18*(result-e)*(1+.3*min(3,abs(h-a)))
+                      # Opponent-conditioned xG creation/suppression and finishing
+                      # residual (not a clean goalkeeper-specific statistic).
+                      hv=np.array([hx-1.4,ax-1.2,h-hx,a-ax]);av=np.array([ax-1.2,hx-1.4,a-ax,h-hx])
+                      hv[:2]-=.5*A['x'][1][[1,0]];av[:2]-=.5*H['x'][1][[1,0]]
+                      pending.extend([(r['home'],r['year'],np.array([h-1.4,a-1.2,result-.5]),hv,delta,(r['players']['h'],r['players']['a']) if len(r['players'])==2 else None),
+                                      (r['away'],r['year'],np.array([a-1.2,h-1.4,.5-result]),av,-delta,(r['players']['a'],r['players']['h']) if len(r['players'])==2 else None)])
+                  for t,year,g,x,delta,roster in pending:
+                      s=get(t,year);s['n']+=1;s['rating']+=delta
+                      for j,lr in enumerate([.24,.08]):s['g'][j]=(1-lr)*s['g'][j]+lr*g;s['x'][j]=(1-lr)*s['x'][j]+lr*x
+                      if roster:
+                          s['coverage']+=1;s['rotation']={k:v*.8 for k,v in s['rotation'].items() if v>1}
+                          for pid,m,xg,xa,pos in roster:
+                              s['rotation'][pid]=s['rotation'].get(pid,0)+.2*m
+                              players[pid]=players[pid]*.98+np.array([m/90,xg,xa])
+          def mat(rs,k):
+              return np.stack([np.concatenate(r[3:4+k]) for r in rs])
+          def metrics(p,y):
+              side=np.where(p[:,0]>=p[:,2],0,2);c=p[np.arange(len(y)),side];hit=side==y
+              return {'n':len(y),'wins':int(hit.sum()),'rate':float(hit.mean()),'brier':float(np.mean(np.sum((p-np.eye(3)[y])**2,axis=1))),'logloss':float(-np.log(np.maximum(p[np.arange(len(y)),y],1e-10)).mean()),'thresholds':{str(v):{'n':int((c>=v).sum()),'wins':int((hit&(c>=v)).sum())} for v in [.6,.7,.8,.9]}}
+          result={}
+          for year in [2022,2023,2024,2025]:
+              tr=[r for r in rows if r[0]<year];te=[r for r in rows if r[0]==year]
+              if len(tr)<1000 or not te:continue
+              y=np.array([r[-1] for r in te]);p=[]
+              for k in range(3):
+                  model=make_pipeline(StandardScaler(),LogisticRegression(C=.2,max_iter=500)).fit(mat(tr,k),[r[-1] for r in tr])
+                  p.append(model.predict_proba(mat(te,k)))
+              days=defaultdict(list)
+              for i,r in enumerate(te):days[r[1]].append(i)
+              blocks=list(days.values());rng=np.random.default_rng(71)
+              def ci(a,b):
+                  e=np.sum((a-np.eye(3)[y])**2-(b-np.eye(3)[y])**2,axis=1)
+                  v=[e[np.concatenate([blocks[i] for i in rng.integers(len(blocks),size=len(blocks))])].mean() for _ in range(2000)]
+                  return np.quantile(v,[.025,.975]).tolist()
+              out={'train':len(tr),'xg_only':metrics(p[0],y),'xg_volume':metrics(p[1],y),'xg_volume_quality':metrics(p[2],y),'volume_vs_xg_ci95':ci(p[1],p[0]),'quality_vs_volume_ci95':ci(p[2],p[1])}
+              result[str(year)]=out;print('SHOT_DIST_YEAR '+str(year)+' '+json.dumps(out),flush=True)
+          assert result
+          Path('soccer-shot-distribution-audit.json').write_text(json.dumps({'status':'HISTORICAL_ONLY','coverage':counts,'results':result},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soccer-shot-distribution-audit
+          path: soccer-shot-distribution-audit.json
