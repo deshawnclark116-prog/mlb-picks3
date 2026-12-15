@@ -63,11 +63,19 @@ jobs:
                   if g is not None:
                       for side in ['h','a']:
                           z=g[g.side==side]
-                          if len(z)<11 or z.player_id.duplicated().any():continue
-                          if z[['minutes','xg','xa']].isna().any().any() or (z[['minutes','xg','xa']]<0).any().any():continue
-                          if not 920<=z.minutes.sum()<=1030 or (z.minutes>100).any():continue
-                          if abs(z.xg.sum()-(r.home_xg if side=='h' else r.away_xg))>.15:continue
-                          players[side]=[(str(p.player_id),float(p.minutes),float(p.xg),float(p.xa),str(p.position)) for p in z.itertuples()]
+                          if z[['understat_xg','x','y']].isna().any().any():continue
+                          if not ((z[['understat_xg','x','y']]>=0)&(z[['understat_xg','x','y']]<=1)).all().all():continue
+                          if abs(z.understat_xg.sum()-(r.home_xg if side=='h' else r.away_xg))>.15:continue
+                          sit=z.situation.astype(str).str.lower().str.replace(r'[^a-z]','',regex=True)
+                          typ=z.shot_type.astype(str).str.lower().str.replace(r'[^a-z]','',regex=True)
+                          xg=z.understat_xg
+                          nonpen=sit!='penalty'
+                          op=sit=='openplay'
+                          central=(z.x>=.84)&((z.y-.5).abs()<=.22)
+                          players[side]=np.array([len(z)/10,((z.result=='Goal')|(z.result=='SavedShot')).sum()/5,
+                             xg[nonpen&op].sum(),xg[nonpen&~op].sum(),xg[nonpen&(xg>=.20)].sum(),
+                             xg[nonpen&central].sum(),xg[nonpen&(typ=='head')].sum(),
+                             xg[~nonpen].sum(),(nonpen&(xg>=.20)).sum()/3])
                   counts['matches']+=1;counts['shot_complete']+=int(len(players)==2)
                   games[l].append(dict(id=str(r.fixture_id),year=y,date=d,home=r.home,away=r.away,h=h,a=aw,hx=float(r.home_xg),ax=float(r.away_xg),players=players))
           print('XG_RECONCILIATION '+json.dumps(counts),flush=True)
@@ -105,8 +113,10 @@ jobs:
                       if min(H['n'],A['n'])>=4 and min(H['coverage'],A['coverage'])>=4:
                           base=np.r_[H['rating'],A['rating'],H['rating']-A['rating'],H['g'].ravel(),A['g'].ravel(),np.log1p(H['n']),np.log1p(A['n'])]
                           xg=np.r_[H['x'].ravel(),A['x'].ravel(),H['x'][1]-A['x'][1]]
-                          hp,ap=estimate(H),estimate(A);pv=np.r_[hp,ap,hp-ap]
-                          rows.append((r['year'],d,l,base,xg,pv,y))
+                          idx=[0,1,9,10]
+                          volume=np.r_[H['shot'][:,idx].ravel(),A['shot'][:,idx].ravel()]
+                          detail=np.r_[H['shot'].ravel(),A['shot'].ravel()]
+                          rows.append((r['year'],d,l,np.r_[base,xg],volume,detail,y))
                       e=1/(1+math.exp(-np.clip(H['rating']-A['rating']+.25,-8,8)))
                       result=1. if h>a else .5 if h==a else 0.
                       delta=.18*(result-e)*(1+.3*min(3,abs(h-a)))
@@ -119,11 +129,10 @@ jobs:
                   for t,year,g,x,delta,roster in pending:
                       s=get(t,year);s['n']+=1;s['rating']+=delta
                       for j,lr in enumerate([.24,.08]):s['g'][j]=(1-lr)*s['g'][j]+lr*g;s['x'][j]=(1-lr)*s['x'][j]+lr*x
-                      if roster:
-                          s['coverage']+=1;s['rotation']={k:v*.8 for k,v in s['rotation'].items() if v>1}
-                          for pid,m,xg,xa,pos in roster:
-                              s['rotation'][pid]=s['rotation'].get(pid,0)+.2*m
-                              players[pid]=players[pid]*.98+np.array([m/90,xg,xa])
+                      if roster is not None:
+                          s['coverage']+=1
+                          v=np.r_[roster[0],roster[1]]
+                          for j,lr in enumerate([.24,.08]):s['shot'][j]=(1-lr)*s['shot'][j]+lr*v
           def mat(rs,k):
               return np.stack([np.concatenate(r[3:4+k]) for r in rs])
           def metrics(p,y):
