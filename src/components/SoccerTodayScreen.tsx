@@ -11,8 +11,20 @@ import {namedSoccerOutcomes} from '../soccer/matchLabels';
 import {usableEspnPlayerBoard} from '../soccer/espnPlayerBoard';
 import {soccerPlayerWindow} from '../soccer/playerDisplayWindow';
 import {wholeStatProjection} from '../lib/wholeStatProjection';
-import {groupSoccerGameProjections,type GameMatch,type GamePlayer,
+import {groupSoccerGameProjections,soccerTeamKey,type GameMatch,type GamePlayer,
  type SoccerGameGroup} from '../soccer/gameBoard';
+
+// Vite resolves the independently published V2 board when it exists. The original
+// remains available as a labelled fallback when the fresh source is unavailable.
+const liveMoneylineModules=import.meta.glob('../../docs/soccer_moneyline_v2/board.json',{eager:true,import:'default'});
+type V2Forecast=Forecast & {moneylineModelVersion?:string;moneylineCapturedAt?:string};
+function currentMoneylineV2(asof:string):V2Forecast[]{
+ const b=Object.values(liveMoneylineModules)[0] as {schema?:string;model_version?:string;generated_at_utc?:string;forecast_count?:number;forecasts?:V2Forecast[];guardrails?:{official_bets:number;calibrated:boolean}}|undefined;
+ if(!b||b.schema!=='soccer-moneyline-live-v2'||b.model_version!=='SOCCER_ML_ENSEMBLE_V2'||!b.generated_at_utc||!Array.isArray(b.forecasts)||b.forecast_count!==b.forecasts.length||b.guardrails?.official_bets!==0||b.guardrails?.calibrated!==false)return [];
+ const age=Date.parse(asof)-Date.parse(b.generated_at_utc);
+ if(!Number.isFinite(age)||age<0||age>48*3600000)return [];
+ return b.forecasts.filter(f=>f.moneylineModelVersion==='SOCCER_ML_ENSEMBLE_V2'&&f.moneylineCapturedAt===b.generated_at_utc&&f.date>asof.slice(0,10)&&[f.probabilities.home,f.probabilities.draw,f.probabilities.away].every(v=>Number.isFinite(v)&&v>=0&&v<=1)&&Math.abs(f.probabilities.home+f.probabilities.draw+f.probabilities.away-1)<.0003);
+}
 
 type MatchDoc={schema:string;status:string;asof_calendar_day_utc:string;
  forecast_count:number;forecasts:Forecast[];guardrails:{
@@ -98,7 +110,7 @@ function PlayerRow({p}:{p:GamePlayer}){
 function MatchCard({game,expanded,onToggle}:{
  game:SoccerGameGroup;expanded:boolean;onToggle:()=>void
 }){
- const f=game.match?.forecast;
+ const f=game.match?.forecast as V2Forecast|undefined;
  const best=f?bestSoccerEvent(f):null;
  const count=(f?5:0)+game.players.length*3;
  const detailsId='soccer-game-'+game.id.replace(/[^a-z0-9]/ig,'-');
@@ -134,6 +146,7 @@ function MatchCard({game,expanded,onToggle}:{
   {expanded&&<div id={detailsId} data-testid="soccer-game-details" className="space-y-4 border-t border-white/10 bg-[#11191b] px-4 py-4">
     {f?<section data-testid="soccer-game-outcomes">
       <h3 className="text-[13px] font-extrabold text-white">Match predictions</h3>
+      <p className="text-[10px] text-slate-400">{f.moneylineModelVersion==='SOCCER_ML_ENSEMBLE_V2'?'Moneyline: V2 three-model ensemble · Goal markets: original model':'Moneyline: original model (V2 unavailable)'}</p>
       <div className="mt-2 flex flex-wrap gap-3 rounded-lg bg-[#1b2a26] px-3 py-2 text-[12px]">
        <span className="text-slate-300">{f.home}: <strong className="text-white">{f.expectedHomeGoals.toFixed(2)} projected goals</strong></span>
        <span className="text-slate-300">{f.away}: <strong className="text-white">{f.expectedAwayGoals.toFixed(2)} projected goals</strong></span>
@@ -230,6 +243,19 @@ export default function SoccerTodayScreen(){
  for(const f of doc?.forecasts??[]){
   if(f.date>=today&&!matches.has(matchId(f)))matches.set(matchId(f),{
    id:matchId(f),forecast:f,origin:'LIVE'});
+ }
+ // V2 takes priority for exact source identities, including mapped core leagues.
+ // Do not attach probabilities to a reversed or ambiguous fixture.
+ for(const f of currentMoneylineV2(asof)){
+  const league=WIDE_TO_CORE[f.league]??f.league;
+  const mapped={...f,league};
+  const same=[...matches].filter(([,m])=>m.forecast.league===league&&m.forecast.date===f.date&&soccerTeamKey(m.forecast.home)===soccerTeamKey(f.home)&&soccerTeamKey(m.forecast.away)===soccerTeamKey(f.away));
+  if(same.length>1)continue;
+  const key=same[0]?.[0]??matchId(mapped);
+  if(same.length===1){
+   const old=same[0][1];
+   matches.set(key,{...old,origin:'LIVE',forecast:{...old.forecast,probabilities:{...old.forecast.probabilities,home:f.probabilities.home,draw:f.probabilities.draw,away:f.probabilities.away},mostLikely:f.mostLikely,moneylineModelVersion:f.moneylineModelVersion,moneylineCapturedAt:f.moneylineCapturedAt} as V2Forecast});
+  }else matches.set(key,{id:key,forecast:mapped,origin:'LIVE'});
  }
  const start=Date.parse(asof);
  const cutoff=range==='ALL'?null:start+(range==='48H'?48:168)*3600000;
