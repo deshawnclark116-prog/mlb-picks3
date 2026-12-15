@@ -1,0 +1,421 @@
+name: Soccer combined model experiment
+on:
+  push:
+    branches: ['research/soccer-moneyline-audit-20261215']
+    paths: ['.github/workflows/soccer_combined_moneyline_lab.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wide_ensemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4d57002255086b453e8f41311ebf892ad738f6c4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scikit-learn
+      - name: Direct win draw loss forecasting on frozen match cohort
+        run: |
+          python -u - <<'PY'
+          import json,csv,io,math,hashlib
+          from pathlib import Path
+          from urllib.request import urlopen,Request
+          from concurrent.futures import ThreadPoolExecutor
+          from collections import defaultdict,Counter
+          from datetime import date,timedelta
+          import numpy as np
+          from sklearn.linear_model import LogisticRegression
+          from sklearn.ensemble import HistGradientBoostingClassifier
+          from sklearn.preprocessing import StandardScaler
+          from sklearn.pipeline import make_pipeline
+          ROOT=Path('docs/soccer_wide')
+          board=json.loads((ROOT/'board.json').read_text())
+          grades={p.stem:json.loads(p.read_text()) for p in (ROOT/'grades').glob('*.json')}
+          orig={p.stem:json.loads(p.read_text()) for p in (ROOT/'originals').glob('*.json') if p.stem in grades}
+          assert len(grades)==len(orig)==1982
+          def outcome(h,a):return 0 if h>a else 2 if h<a else 1
+          def key(r):return (r['league'],r['date'],r['home'],r['away'])
+          queries=defaultdict(list);official={};checks=Counter()
+          for k,o in orig.items():
+              g=grades[k];f=o['forecast'];d=o['captured_at_utc'][:10]
+              assert d<f['date']==g['date'] and o['captured_at_utc']==g['original_captured_at_utc']
+              assert f['league']==g['league'] and k==g['id']==o['id']
+              p=np.array([f['probabilities'][s] for s in ('home','draw','away')])
+              y=outcome(g['final_home_goals'],g['final_away_goals'])
+              assert abs(np.sum((p-np.eye(3)[y])**2)-g['model_three_way_brier'])<1e-5
+              official[k]={'f':f,'d':d,'p':p,'y':y,'score':(g['final_home_goals'],g['final_away_goals'])}
+              queries[f['league']].append((d,k,f))
+          cutoff=min(v['d'] for v in official.values())
+          print('FIXED_EVALUATION_CUTOFF',cutoff,flush=True)
+          sources={r['competition']:r['resultsUrl'] for r in board['source_receipts']}
+          def fetch(l):
+              try:
+                  u=sources[l]
+                  assert u.startswith('https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/')
+                  with urlopen(Request(u,headers={'User-Agent':'soccer-research'}),timeout=35) as f:raw=f.read(1500001)
+                  assert len(raw)<1500001
+                  rs=[];seen=set()
+                  for r in csv.DictReader(io.StringIO(raw.decode('utf-8-sig'))):
+                      assert r['source'] and r['home']!=r['away']
+                      h,a=int(r['ft_home']),int(r['ft_away']);assert 0<=h<=35 and 0<=a<=35
+                      d=date.fromisoformat(r['date']).isoformat();k=(l,d,r['home'],r['away'])
+                      assert k not in seen;seen.add(k)
+                      rs.append({'league':l,'date':d,'home':r['home'],'away':r['away'],'h':h,'a':a})
+                  return l,rs,hashlib.sha256(raw).hexdigest(),None
+              except Exception as e:return l,[],None,str(e)[:120]
+          with ThreadPoolExecutor(max_workers=8) as pool:data=list(pool.map(fetch,sorted(queries)))
+          raw={l:r for l,r,sha,e in data if not e}
+          print('SOURCE_AUDIT',json.dumps({'leagues':len(raw),'games':sum(map(len,raw.values())),'errors':{l:e for l,r,s,e in data if e}}),flush=True)
+          # Independent causal team state. Direct multiclass labels, not score
+          # probabilities, no incumbent forecasts as features. Opponent strength
+          # updates both attack and defense using surprise in actual goals.
+          def design(rs,qs):
+              state=defaultdict(lambda:{'n':0,'rating':0.,'atk':0.,'def':0.,'form':np.zeros(3),'long':np.zeros(3),'var':0.,'last':None})
+              league=np.array([14*1.46,14*1.16,14.,14.])
+              dates=defaultdict(list);requests=defaultdict(list)
+              for r in rs:
+                  dates[r['date']].append(r)
+                  asof=(date.fromisoformat(r['date'])-timedelta(days=1)).isoformat()
+                  if r['date']<cutoff:requests[asof].append(('train',r,r))
+              for d,k,f in qs:requests[d].append(('test',k,f))
+              out=[]
+              def features(r,d):
+                  H,A=state[r['home']],state[r['away']]
+                  mh,ma=league[:2]/league[2:]
+                  x=[]
+                  for z in (H,A):
+                      rest=min(40,(date.fromisoformat(d)-date.fromisoformat(z['last'])).days) if z['last'] else 40
+                      x.extend([z['rating'],z['atk'],z['def'],*z['form'],*z['long'],z['var'],math.log1p(z['n']),rest])
+                  return np.r_[x,H['rating']-A['rating'],H['atk']-A['def'],A['atk']-H['def'],mh,ma]
+              for d in sorted(set(dates)|set(requests)):
+                  for typ,k,r in requests[d]:
+                      H,A=state[r['home']],state[r['away']]
+                      if typ=='train' and (H['n']<4 or A['n']<4 or league[2]<59):continue
+                      out.append((typ,k,features(r,d)))
+                  pending=[]
+                  mh,ma=league[:2]/league[2:]
+                  for r in dates[d]:
+                      H,A=state[r['home']],state[r['away']]
+                      h,a=r['h'],r['a'];gd=h-a
+                      # Elo result expectation with venue, learning from score
+                      # margin only in step magnitude; attack/defense separately.
+                      pr=1/(1+math.exp(-np.clip(H['rating']-A['rating']+.25,-10,10)))
+                      result=1. if gd>0 else .5 if gd==0 else 0.
+                      change=.18*(result-pr)*(1+.3*min(3,abs(gd)))
+                      he=math.exp(np.clip(math.log(mh)+H['atk']-A['def'],-2,2))
+                      ae=math.exp(np.clip(math.log(ma)+A['atk']-H['def'],-2,2))
+                      hr=np.clip((h-he)/max(.7,he),-2,3);ar=np.clip((a-ae)/max(.7,ae),-2,3)
+                      for t,own,opp,delta,off,allowed in [(r['home'],h,a,change,hr,ar),(r['away'],a,h,-change,ar,hr)]:
+                          pending.append((t,np.array([own,opp,1. if own>opp else .5 if own==opp else 0.]),delta,off,allowed))
+                      league+=np.array([h,a,1,1])
+                  for t,obs,delta,off,allowed in pending:
+                      s=state[t];s['n']+=1;s['rating']+=delta
+                      s['atk']=np.clip(.997*s['atk']+.075*off,-1.5,1.5)
+                      s['def']=np.clip(.997*s['def']-.075*allowed,-1.5,1.5)
+                      s['var']=.85*s['var']+.15*(obs[0]-obs[1])**2
+                      s['form']=.72*s['form']+.28*obs;s['long']=.92*s['long']+.08*obs;s['last']=d
+              return out
+          train=[];labels=[];test=[];ids=[]
+          for l,rs in raw.items():
+              lookup={key(r):(r['h'],r['a']) for r in rs}
+              valid=[]
+              for d,k,f in queries[l]:
+                  if lookup.get(key(f))!=official[k]['score']:
+                      checks['source_final_mismatch_or_missing']+=1;continue
+                  valid.append((d,k,f))
+              for typ,k,x in design(rs,valid):
+                  if typ=='train':train.append(x);labels.append(outcome(k['h'],k['a']))
+                  else:ids.append(k);test.append(x)
+          X=np.array(train);y=np.array(labels);T=np.array(test);actual=np.array([official[k]['y'] for k in ids]);base=np.array([official[k]['p'] for k in ids])
+          assert len(X)>2000 and len(T)>1500 and np.isfinite(X).all() and np.isfinite(T).all()
+          print('COHORT',json.dumps({'train':len(X),'test':len(T),'excluded':dict(checks),'class_counts':np.bincount(y).tolist()}),flush=True)
+          lr=make_pipeline(StandardScaler(),LogisticRegression(C=.2,max_iter=500)).fit(X,y)
+          tree=HistGradientBoostingClassifier(max_iter=140,max_leaf_nodes=12,min_samples_leaf=70,l2_regularization=8,learning_rate=.05,random_state=12).fit(X,y)
+          def stat(p,mask=None):
+              if mask is None:mask=np.ones(len(actual),bool)
+              z=p[mask];a=actual[mask];n=len(a)
+              if not n:return {'n':0,'wins':0}
+              side=np.where(z[:,0]>=z[:,2],0,2);conf=z[np.arange(n),side]
+              return {'n':n,'wins':int((side==a).sum()),'rate':float((side==a).mean()),'draw_losses':int((a==1).sum()),'three_way_accuracy':float((z.argmax(1)==a).mean()),'brier':float(np.mean(np.sum((z-np.eye(3)[a])**2,axis=1))),'logloss':float(-np.log(np.maximum(z[np.arange(n),a],1e-10)).mean()),'mean_team_conf':float(conf.mean())}
+          def evaluate(p):
+              conf=p[:,[0,2]].max(1)
+              return {'all':stat(p),'thresholds':{str(c):stat(p,conf>=c) for c in [.5,.6,.7,.8,.9]}}
+          def paired(p,reference=None):
+              if reference is None:reference=base
+              err=np.sum((p-np.eye(3)[actual])**2,axis=1)-np.sum((reference-np.eye(3)[actual])**2,axis=1)
+              days=defaultdict(list)
+              for i,k in enumerate(ids):days[official[k]['f']['date']].append(i)
+              blocks=list(days.values());rng=np.random.default_rng(16);v=[]
+              for _ in range(2000):
+                  ix=np.concatenate([blocks[i] for i in rng.integers(len(blocks),size=len(blocks))]);v.append(err[ix].mean())
+              return {'brier_delta_ci95':np.quantile(v,[.025,.975]).tolist(),'dates':len(blocks)}
+          # Factorize H/D/A into P(draw) and P(home | decisive).
+          # Team-win ordering then comes from a model trained specifically
+          # to distinguish the winner among decisive matches. Draws remain
+          # losses for selected-team moneylines in the full evaluation.
+          decisive=y!=1
+          outcome_head=make_pipeline(StandardScaler(),LogisticRegression(C=.2,max_iter=500)).fit(X[decisive],(y[decisive]==0).astype(int))
+          def draw_features(z):
+              # Symmetric mismatch and total attacking/defensive conditions;
+              # the historical input vector has 12 features per side.
+              assert z.shape[1]==29
+              H,A=z[:,:12],z[:,12:24]
+              return np.c_[z,np.abs(H-A),H+A,np.abs(z[:,25]-z[:,26]),z[:,25]+z[:,26]]
+          draw_head=make_pipeline(StandardScaler(),LogisticRegression(C=.2,max_iter=500)).fit(draw_features(X),(y==1).astype(int))
+          d=draw_head.predict_proba(draw_features(T))[:,1]
+          w=outcome_head.predict_proba(T)[:,1]
+          p=np.c_[(1-d)*w,d,(1-d)*(1-w)]
+          assert np.isfinite(p).all() and np.max(np.abs(p.sum(1)-1))<1e-10
+          models={'frozen_incumbent':base,'direct_logistic':lr.predict_proba(T),'direct_nonlinear':tree.predict_proba(T),'draw_hurdle':p}
+          members=['direct_logistic','direct_nonlinear','draw_hurdle']
+          models['equal_combination']=np.mean([models[k] for k in members],axis=0)
+          models['logistic_hurdle_pair']=.5*(models['direct_logistic']+models['draw_hurdle'])
+          for v in models.values():assert np.max(np.abs(v.sum(1)-1))<.00031
+          votes=np.stack([np.where(models[k][:,0]>=models[k][:,2],0,2) for k in members])
+          agree=np.all(votes==votes[:1],axis=0)
+          comb=models['equal_combination'];conf=comb[:,[0,2]].max(1)
+          result={'status':'RETROSPECTIVE_MATCHED_FROZEN_RECEIPTS_NOT_NEW_HOLDOUT','train_cutoff':cutoff,'n_train':len(X),'n_test':len(T),'models':{k:{**evaluate(p),**paired(p)} for k,p in models.items()},'sources':{l:s for l,r,s,e in data if not e}}
+          result['ensemble_vs_members']={k:{m:paired(models[k],models[m]) for m in members} for k in ['equal_combination','logistic_hurdle_pair']}
+          result['agreement']={'all_agree':stat(comb,agree),'disagree':stat(comb,~agree),'all_agree_thresholds':{str(c):stat(comb,agree&(conf>=c)) for c in [.5,.6,.7,.8]}}
+          result['disagreement_pairs']={m+':'+n:int((votes[i]!=votes[j]).sum()) for i,m in enumerate(members) for j,n in enumerate(members) if i<j}
+          result['draw_binary_brier']={k:float(np.mean((v[:,1]-(actual==1))**2)) for k,v in models.items()}
+          result['decisive_winner_accuracy']={k:float(np.mean(np.where(v[actual!=1,0]>=v[actual!=1,2],0,2)==actual[actual!=1])) for k,v in models.items()}
+          print('WIDE_ENSEMBLE_RESULT '+json.dumps({k:v for k,v in result.items() if k!='sources'}),flush=True)
+          Path('soccer-wide-ensemble.json').write_text(json.dumps(result,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soccer-wide-ensemble
+          path: soccer-wide-ensemble.json
+
+  archive_ensemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4d57002255086b453e8f41311ebf892ad738f6c4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scikit-learn
+      - name: Test historical starting XI versus genuinely projected XI with opponent-adjusted player effects
+        run: |
+          python -u - <<'PY'
+          import io,json,hashlib,math,re
+          from pathlib import Path
+          from collections import defaultdict,Counter
+          from datetime import date,timedelta
+          from urllib.request import Request,urlopen
+          from concurrent.futures import ThreadPoolExecutor
+          import numpy as np,pandas as pd
+          from sklearn.linear_model import LogisticRegression
+          from sklearn.ensemble import HistGradientBoostingClassifier
+          from sklearn.preprocessing import StandardScaler
+          from sklearn.pipeline import make_pipeline
+          leagues=['epl','la-liga','serie-a','bundesliga','ligue-1']
+          years=range(2019,2026)
+          def fetch(task):
+              l,y=task;frames={};hashes={}
+              try:
+                  for name,cols in [('fixtures',['fixture_id','date','home','away','score','home_xg','away_xg','totals_unreliable']),('appearances',['fixture_id','player_id','side','minutes','xg','xa','position'])]:
+                      u=f'https://www.xgtables.io/history/{l}/{y}/{name}.csv'
+                      with urlopen(Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=30) as f:raw=f.read(20000000)
+                      frames[name]=pd.read_csv(io.BytesIO(raw),usecols=cols,dtype={'fixture_id':str,'player_id':str})
+                      hashes[name]=hashlib.sha256(raw).hexdigest()
+                  return task,frames,hashes,None
+              except Exception as e:return task,frames,hashes,str(e)[:160]
+          with ThreadPoolExecutor(max_workers=8) as ex:results=list(ex.map(fetch,[(l,y) for l in leagues for y in years]))
+          print('XG_SOURCE '+json.dumps({str(t):{'counts':{k:len(v) for k,v in f.items()},'error':e,'hashes':h} for t,f,h,e in results}),flush=True)
+          games=defaultdict(list);counts=Counter();position_counts=Counter()
+          for (l,y),f,hashes,e in results:
+              if e:continue
+              a=f['appearances'];a['side']=a.side.astype(str).str.lower()
+              by={k:g for k,g in a.groupby('fixture_id')}
+              for r in f['fixtures'].itertuples(index=False):
+                  m=re.fullmatch(r'\s*(\d+)\s*[-:–—]\s*(\d+)\s*',str(r.score))
+                  if not m:counts['bad_score']+=1;continue
+                  h,aw=map(int,m.groups());d=pd.to_datetime(r.date).date().isoformat()
+                  if str(r.totals_unreliable).lower() in ['true','1','yes']:counts['flagged']+=1;continue
+                  if not np.isfinite([r.home_xg,r.away_xg]).all() or min(r.home_xg,r.away_xg)<0:counts['bad_xg']+=1;continue
+                  g=by.get(r.fixture_id);players={};starters={}
+                  if g is not None:
+                      for side in ['h','a']:
+                          z=g[g.side==side]
+                          if len(z)<11 or z.player_id.duplicated().any():continue
+                          if z[['minutes','xg','xa']].isna().any().any() or (z[['minutes','xg','xa']]<0).any().any():continue
+                          if not 920<=z.minutes.sum()<=1030 or (z.minutes>100).any():continue
+                          if abs(z.xg.sum()-(r.home_xg if side=='h' else r.away_xg))>.15:continue
+                          players[side]=[(str(p.player_id),float(p.minutes),float(p.xg),float(p.xa),str(p.position)) for p in z.itertuples()]
+                          pos=z.position.fillna('').astype(str).str.strip().str.lower()
+                          position_counts.update(pos)
+                          first=z[~pos.isin(['sub','substitute'])]
+                          # Do not infer starts from final minutes. Only explicit position/bench labels.
+                          if len(first)==11 and not (pos=='').any() and (first.minutes>0).all():
+                              starters[side]=set(first.player_id.astype(str))
+                  counts['matches']+=1;counts['player_complete']+=int(len(players)==2);counts['starter_complete']+=int(len(starters)==2)
+                  games[l].append(dict(id=str(r.fixture_id),year=y,date=d,home=r.home,away=r.away,h=h,a=aw,hx=float(r.home_xg),ax=float(r.away_xg),players=players,starters=starters))
+          print('XG_RECONCILIATION '+json.dumps(counts),flush=True)
+          print('XI_POSITION_QA '+json.dumps(position_counts),flush=True)
+          assert counts['matches']>7000 and counts['starter_complete']>4000, 'insufficient explicitly identified starting XIs'
+          # A player's adjusted effect is learned from prior games where his
+          # presence differs from the team's expected XI. No current-game
+          # minutes, goals, xG or xA are inputs to either forecasting arm.
+          from collections import deque
+          def lineup_prob(history):
+              if not history:return {}
+              w=.72**np.arange(len(history)-1,-1,-1);w/=w.sum()
+              return {p:float(sum(q for q,z in zip(w,history) if p in z)) for p in set().union(*history)}
+          def effect(state,p):
+              z=state.get(p,np.zeros(3))
+              return z[:2]/(8.+z[2])
+          def lineup_features(prob,expected,career,adjusted):
+              if not prob:return np.zeros(8)
+              n=sum(prob.values())
+              rate=np.zeros(2);impact=np.zeros(2);support=0.;retained=0.;variance=0.
+              for p,w in prob.items():
+                  t=career.get(p,np.zeros(3));r=t[1:]/(t[0]+6)
+                  e=effect(adjusted,p);rate+=w*r;impact+=w*e
+                  support+=w*t[0];retained+=w*expected.get(p,0.);variance+=w*w/(8.+adjusted.get(p,np.zeros(3))[2])
+              return np.r_[rate,impact,np.log1p(support/max(n,1.)),retained/max(n,1.),variance,n/11.]
+          def adjust(adjusted,expected,actual,residual):
+              ids=set(expected)|set(actual);d={p:float(p in actual)-expected.get(p,0.) for p in ids}
+              pred=sum((v*effect(adjusted,p) for p,v in d.items()),start=np.zeros(2))
+              error=np.clip(residual-pred,-3.,3.)
+              # Regularized diagonal online least-squares, approximate rather
+              # than causal player impact. Conserve strength of each update.
+              norm=1.+sum(v*v for v in d.values())
+              for p,v in d.items():
+                  a=adjusted[p];a[:2]=.997*a[:2]+v*(error+v*effect(adjusted,p))/norm
+                  a[2]=.997*a[2]+v*v/norm
+          def self_test():
+              history=deque([set(map(str,range(11))),set(map(str,range(1,12)))],maxlen=6)
+              q=lineup_prob(history);assert abs(sum(q.values())-11)<1e-10
+              p=defaultdict(lambda:np.zeros(3));a=defaultdict(lambda:np.zeros(3))
+              old=lineup_features(q,q,p,a)
+              x=set(map(str,range(1,12)));adjust(a,q,x,np.array([1.,-.5]))
+              assert np.isfinite(lineup_features(q,q,p,a)).all()
+              assert effect(a,'11')[0]>0 and effect(a,'0')[0]<0
+              assert np.array_equal(old,lineup_features(q,q,p,{}))
+              print('PASS XI exposure conservation and past-only effect update',flush=True)
+          self_test()
+          rows=[]
+          for l,rs in games.items():
+              assert len({(r['date'],r['home'],r['away']) for r in rs})==len(rs)
+              teams=defaultdict(lambda:{'n':0,'year':None,'rating':0.,'g':np.zeros((2,3)),'x':np.zeros((2,4)),'rotation':{},'coverage':0,'starts':deque(maxlen=6),'rawx':np.zeros(2)})
+              players=defaultdict(lambda:np.zeros(3));adj=defaultdict(lambda:np.zeros(3));days=defaultdict(list)
+              for r in rs:days[r['date']].append(r)
+              def get(t,y):
+                  s=teams[t]
+                  if s['year']!=y:
+                      if s['year'] is not None:
+                          s['rating']*=.6;s['g']*=.6;s['x']*=.6;s['rawx']*=.6
+                          s['rotation']={k:v*.5 for k,v in s['rotation'].items()}
+                          s['starts'].clear()
+                      s['year']=y;s['n']=0
+                  return s
+              def estimate(s):
+                  z=sorted(s['rotation'].items(),key=lambda p:-p[1])[:18]
+                  weight=sum(w for k,w in z)
+                  vals=[(w,players[k]) for k,w in z]
+                  if not weight:return np.zeros(6)
+                  a=sum(w*(p[1]+.15*6)/(p[0]+6) for w,p in vals)/weight*11
+                  b=sum(w*(p[2]+.10*6)/(p[0]+6) for w,p in vals)/weight*11
+                  return np.array([a,b,weight/990,max((w/90 for k,w in z),default=0),sum((w/weight)**2 for k,w in z),min(1,s['coverage']/10)])
+              for d in sorted(days):
+                  batch=days[d];pending=[]
+                  for r in batch:
+                      H,A=get(r['home'],r['year']),get(r['away'],r['year'])
+                      h,a,hx,ax=r['h'],r['a'],r['hx'],r['ax']
+                      y=0 if h>a else 2 if a>h else 1
+                      eh,ea=lineup_prob(H['starts']),lineup_prob(A['starts'])
+                      hh,aa=r['starters'].get('h'),r['starters'].get('a')
+                      # Actual XI is an explicitly separate historical oracle
+                      # diagnostic. Both models use identical evaluated matches.
+                      if min(H['n'],A['n'])>=4 and min(H['coverage'],A['coverage'])>=4 and min(len(H['starts']),len(A['starts']))>=4 and hh and aa:
+                          base=np.r_[H['rating'],A['rating'],H['rating']-A['rating'],H['g'].ravel(),A['g'].ravel(),np.log1p(H['n']),np.log1p(A['n'])]
+                          xg=np.r_[H['x'].ravel(),A['x'].ravel(),H['x'][1]-A['x'][1]]
+                          hp,ap=estimate(H),estimate(A);pv=np.r_[hp,ap,hp-ap]
+                          def combine(x,z):return np.r_[x,z,x-z]
+                          predicted=combine(lineup_features(eh,eh,players,adj),lineup_features(ea,ea,players,adj))
+                          actual=combine(lineup_features(dict.fromkeys(hh,1.),eh,players,adj),lineup_features(dict.fromkeys(aa,1.),ea,players,adj))
+                          rows.append((r['year'],d,l,base,xg,pv,predicted,actual,y))
+                      e=1/(1+math.exp(-np.clip(H['rating']-A['rating']+.25,-8,8)))
+                      result=1. if h>a else .5 if h==a else 0.
+                      delta=.18*(result-e)*(1+.3*min(3,abs(h-a)))
+                      hv=np.array([hx-1.4,ax-1.2,h-hx,a-ax]);av=np.array([ax-1.2,hx-1.4,a-ax,h-hx])
+                      hv[:2]-=.5*A['x'][1][[1,0]];av[:2]-=.5*H['x'][1][[1,0]]
+                      ph=np.clip(1.4+.5*(H['rawx'][0]+A['rawx'][1]),.2,4.)
+                      pa=np.clip(1.2+.5*(A['rawx'][0]+H['rawx'][1]),.2,4.)
+                      pending.extend([(r['home'],r['year'],np.array([h-1.4,a-1.2,result-.5]),hv,delta,r['players'].get('h'),hh,eh,np.array([hx-ph,pa-ax]),np.array([hx-1.4,ax-1.2])),
+                                      (r['away'],r['year'],np.array([a-1.2,h-1.4,.5-result]),av,-delta,r['players'].get('a'),aa,ea,np.array([ax-pa,ph-hx]),np.array([ax-1.2,hx-1.4]))])
+                  # All current-date feature generation has completed.
+                  for t,year,g,x,delta,roster,first,expected,resid,raw in pending:
+                      s=get(t,year);s['n']+=1;s['rating']+=delta;s['rawx']=.90*s['rawx']+.10*raw
+                      for j,lr in enumerate([.24,.08]):s['g'][j]=(1-lr)*s['g'][j]+lr*g;s['x'][j]=(1-lr)*s['x'][j]+lr*x
+                      if roster:
+                          s['coverage']+=1;s['rotation']={k:v*.8 for k,v in s['rotation'].items() if v>1}
+                          for pid,m,xg,xa,pos in roster:
+                              s['rotation'][pid]=s['rotation'].get(pid,0)+.2*m
+                              players[pid]=players[pid]*.98+np.array([m/90,xg,xa])
+                      if first:
+                          if len(s['starts'])>=4:adjust(adj,expected,first,resid)
+                          s['starts'].append(first)
+          def mat(rs,k):
+              indices={'score':[3],'xg':[3,4],'old_players':[3,4,5],'projected_xi':[3,4,5,6],'actual_xi_oracle':[3,4,5,7]}[k]
+              return np.stack([np.concatenate([r[i] for i in indices]) for r in rs])
+          def metrics(p,y):
+              side=np.where(p[:,0]>=p[:,2],0,2);c=p[np.arange(len(y)),side];hit=side==y
+              return {'n':len(y),'wins':int(hit.sum()),'rate':float(hit.mean()),'brier':float(np.mean(np.sum((p-np.eye(3)[y])**2,axis=1))),'logloss':float(-np.log(np.maximum(p[np.arange(len(y)),y],1e-10)).mean()),'thresholds':{str(v):{'n':int((c>=v).sum()),'wins':int((hit&(c>=v)).sum())} for v in [.6,.7,.8,.9]}}
+          result={}
+          for year in [2022,2023,2024,2025]:
+              tr=[r for r in rows if r[0]<year];te=[r for r in rows if r[0]==year]
+              if len(tr)<1000 or not te:continue
+              y=np.array([r[-1] for r in te]);p={}
+              for k in ['score','xg','old_players','projected_xi','actual_xi_oracle']:
+                  model=make_pipeline(StandardScaler(),LogisticRegression(C=.2,max_iter=500)).fit(mat(tr,k),[r[-1] for r in tr])
+                  p[k]=model.predict_proba(mat(te,k))
+              # Direct classifier, independent nonlinear classifier, and
+              # separate draw/decisive heads. Each fit only on earlier seasons.
+              X,T=mat(tr,'xg'),mat(te,'xg');yt=np.array([r[-1] for r in tr])
+              nonlinear=HistGradientBoostingClassifier(max_iter=140,max_leaf_nodes=12,min_samples_leaf=70,l2_regularization=8,learning_rate=.05,random_state=12).fit(X,yt)
+              p['xg_nonlinear']=nonlinear.predict_proba(T)
+              decisive=yt!=1
+              win=make_pipeline(StandardScaler(),LogisticRegression(C=.2,max_iter=500)).fit(X[decisive],(yt[decisive]==0).astype(int)).predict_proba(T)[:,1]
+              draw=make_pipeline(StandardScaler(),LogisticRegression(C=.2,max_iter=500)).fit(X,(yt==1).astype(int)).predict_proba(T)[:,1]
+              p['xg_hurdle']=np.c_[(1-draw)*win,draw,(1-draw)*(1-win)]
+              members=['score','xg','xg_nonlinear','xg_hurdle','projected_xi']
+              p['combined_all']=np.mean([p[k] for k in members],axis=0)
+              p['combined_without_xi']=np.mean([p[k] for k in members if k!='projected_xi'],axis=0)
+              for v in p.values():assert np.max(np.abs(v.sum(1)-1))<1e-10
+              votes=np.stack([np.where(p[k][:,0]>=p[k][:,2],0,2) for k in members])
+              agree=np.all(votes==votes[:1],axis=0)
+              comb=p['combined_all'];conf=comb[:,[0,2]].max(1)
+              def selection(mask):
+                  return metrics(comb[mask],y[mask]) if mask.any() else {'n':0,'wins':0}
+              days=defaultdict(list)
+              for i,r in enumerate(te):days[r[1]].append(i)
+              blocks=list(days.values());rng=np.random.default_rng(71)
+              def ci(a,b):
+                  e=np.sum((a-np.eye(3)[y])**2-(b-np.eye(3)[y])**2,axis=1)
+                  v=[e[np.concatenate([blocks[i] for i in rng.integers(len(blocks),size=len(blocks))])].mean() for _ in range(2000)]
+                  return np.quantile(v,[.025,.975]).tolist()
+              out={'train':len(tr),'models':{k:metrics(v,y) for k,v in p.items()},'combined_vs_xg_ci95':ci(p['combined_all'],p['xg']),'combined_vs_nonlinear_ci95':ci(p['combined_all'],p['xg_nonlinear']),'combined_vs_no_xi_ci95':ci(p['combined_all'],p['combined_without_xi']),'agreement':{'agree':selection(agree),'disagree':selection(~agree),'agree_thresholds':{str(c):selection(agree&(conf>=c)) for c in [.6,.7,.8]}}}
+              result[str(year)]=out;print('ARCHIVE_ENSEMBLE_YEAR '+str(year)+' '+json.dumps(out),flush=True)
+          assert result
+          Path('soccer-archive-ensemble.json').write_text(json.dumps({'status':'HISTORICAL_ONLY_ACTUAL_XI_IS_ORACLE_NOT_PREGAME_RECEIPT','coverage':counts,'results':result},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soccer-archive-ensemble
+          path: soccer-archive-ensemble.json
