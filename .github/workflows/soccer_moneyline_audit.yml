@@ -1,0 +1,63 @@
+name: Soccer actual moneyline hit-rate audit
+on:
+  push:
+    branches: ['research/soccer-moneyline-audit-20261215']
+    paths: ['.github/workflows/soccer_moneyline_audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4d57002255086b453e8f41311ebf892ad738f6c4
+      - name: Grade saved original probabilities against stored finals
+        run: |
+          python -u - <<'PY'
+          import json, math, hashlib
+          from pathlib import Path
+          from collections import Counter,defaultdict
+          def stats(rs):
+              n=len(rs);w=sum(r['hit'] for r in rs)
+              if not n:return {'n':0,'wins':0,'losses':0,'rate':None}
+              p=w/n;z=1.96;den=1+z*z/n;mid=(p+z*z/(2*n))/den;rad=z*math.sqrt(p*(1-p)/n+z*z/(4*n*n))/den
+              return {'n':n,'wins':w,'losses':n-w,'draw_losses':sum(r['actual']=='draw' and not r['hit'] for r in rs),'rate':round(p,6),'mean_p':round(sum(r['p'] for r in rs)/n,6),'wilson95':[round(mid-rad,6),round(mid+rad,6)]}
+          def audit(root):
+              root=Path(root)
+              rows=[];all3=[];base=[];reject=Counter();bad=[];seen=set()
+              for gp in sorted((root/'grades').glob('*.json')):
+                  g=json.loads(gp.read_text())
+                  try:
+                      o=json.loads((root/'originals'/gp.name).read_text());f=o['forecast']
+                      assert gp.stem==g['id']==o['id'] and g['id'] not in seen
+                      assert o['captured_at_utc'][:10]<f['date']==g['date']
+                      assert o['captured_at_utc']==g['original_captured_at_utc'] and g['league']==f['league']
+                      assert g['match_result_source']
+                      h,a=g['final_home_goals'],g['final_away_goals']
+                      assert type(h)==type(a)==int and min(h,a)>=0
+                      p={k:f['probabilities'][k] for k in ('home','draw','away')}
+                      assert all(0<=v<=1 and math.isfinite(v) for v in p.values()) and abs(sum(p.values())-1)<.00031
+                      y='home' if h>a else 'away' if a>h else 'draw'
+                      assert abs(sum((v-(k==y))**2 for k,v in p.items())-g['model_three_way_brier'])<1e-5
+                      seen.add(g['id'])
+                  except Exception as e:
+                      reject[type(e).__name__]+=1;bad.append(gp.name);continue
+                  k=max(('home','away'),key=lambda k:p[k]);t=max(p,key=p.get)
+                  rec={'date':f['date'],'league':f['league'],'home':f['home'],'away':f['away'],'p':p[k],'side':k,'hit':k==y,'actual':y,'score':[h,a],'team':f[k]}
+                  rows.append(rec);all3.append(dict(rec,p=p[t],side=t,hit=t==y))
+                  b='home' if f['baselineHomeGoals']>=f['baselineAwayGoals'] else 'away'
+                  base.append(b==y)
+              cut=[.5,.6,.7,.8,.9,.95]
+              summary={'grade_files':len(list((root/'grades').glob('*.json'))),'verified':len(rows),'rejected':dict(reject),'bad_examples':bad[:5],'dates':[min(r['date'] for r in rows),max(r['date'] for r in rows)],'all_team_wins':stats(rows),'all_3way':stats(all3),'baseline_team_wins':sum(base),'thresholds':{str(t):stats([r for r in rows if r['p']>=t]) for t in cut},'bands':{str(lo)+'-'+str(hi):stats([r for r in rows if lo<=r['p']<hi or hi==1 and r['p']==1]) for lo,hi in zip([0]+cut,cut+[1])},'recent':{d:stats([r for r in rows if r['date']>=d]) for d in ['2026-12-10','2026-12-12']},'recent_60plus':{d:stats([r for r in rows if r['date']>=d and r['p']>=.6]) for d in ['2026-12-10','2026-12-12']},'by_day':{d:stats([r for r in rows if r['date']==d]) for d in sorted(set(r['date'] for r in rows)) if d>='2026-12-10'},'top_leagues':{l:stats([r for r in rows if r['league']==l]) for l in ['ENG_1_premier-league','ESP_1_la-liga','GER_1_bundesliga','ITA_1_serie-a','FRA_1_ligue-1']},'high_confidence_losses':sorted([r for r in rows if r['p']>=.8 and not r['hit']],key=lambda r:-r['p'])[:12]}
+              return summary
+          result=audit('docs/soccer_wide')
+          print('MONEYLINE_AUDIT '+json.dumps(result,allow_nan=False),flush=True)
+          Path('soccer-moneyline-audit.json').write_text(json.dumps(result,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soccer-moneyline-audit
+          path: soccer-moneyline-audit.json
