@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_07_30PM.pdf",
-  "published_at_utc": "2026-12-15T00:30:00+00:00",
-  "captured_at_utc": "2026-12-15T00:42:49.772633+00:00",
-  "source_sha256": "02a5546002ec0d3dbf8025f0cb098ead81e767fe780c2fe8f19da33524dd6e1e",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_08_00PM.pdf",
+  "published_at_utc": "2026-12-15T01:00:00+00:00",
+  "captured_at_utc": "2026-12-15T01:12:57.261961+00:00",
+  "source_sha256": "9d66e7a7526d366be1c7e63fb3f1a1846b96a8be60e1aaff6be21a95215ad03f",
   "reports": [
     {
       "matchup": "BKN@DET",
@@ -715,7 +715,7 @@
       "team_abbr": "PHX",
       "player": "Maluach, Khaman",
       "normalized_player": "khaman maluach",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": "Injury/Illness - Left Ankle Sprain"
     },
     {
@@ -723,8 +723,24 @@
       "team_abbr": "PHX",
       "player": "Peat, Koa",
       "normalized_player": "koa peat",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Left Ankle Soreness"
+    },
+    {
+      "matchup": "ATL@PHX",
+      "team_abbr": "PHX",
+      "player": "Reath, Duop",
+      "normalized_player": "duop reath",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "ATL@PHX",
+      "team_abbr": "PHX",
+      "player": "Spencer, Pat",
+      "normalized_player": "pat spencer",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
     },
     {
       "matchup": "ATL@PHX",
@@ -739,7 +755,7 @@
       "team_abbr": "MIN",
       "player": "Ball, LaMelo",
       "normalized_player": "lamelo ball",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": "Injury/Illness - Left Ankle Sprain"
     },
     {
@@ -747,7 +763,7 @@
       "team_abbr": "MIN",
       "player": "Beringer, Joan",
       "normalized_player": "joan beringer",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": "Injury/Illness - Left Knee Sprain"
     },
     {
@@ -997,9 +1013,57 @@
       "normalized_player": "cam whitmore",
       "status": "OUT",
       "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "DEN@POR",
+      "team_abbr": "POR",
+      "player": "Camara, Toumani",
+      "normalized_player": "toumani camara",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Illness"
+    },
+    {
+      "matchup": "DEN@POR",
+      "team_abbr": "POR",
+      "player": "Holiday, Jrue",
+      "normalized_player": "jrue holiday",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Shoulder Strain"
+    },
+    {
+      "matchup": "DEN@POR",
+      "team_abbr": "POR",
+      "player": "Krejci, Vit",
+      "normalized_player": "vit krejci",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Ankle Fracture"
+    },
+    {
+      "matchup": "DEN@POR",
+      "team_abbr": "POR",
+      "player": "Lillard, Damian",
+      "normalized_player": "damian lillard",
+      "status": "DOUBTFUL",
+      "reason": ""
+    },
+    {
+      "matchup": "DEN@POR",
+      "team_abbr": "POR",
+      "player": "Sharpe, Shaedon",
+      "normalized_player": "shaedon sharpe",
+      "status": "OUT",
+      "reason": ""
+    },
+    {
+      "matchup": "DEN@POR",
+      "team_abbr": "POR",
+      "player": "Yang, Hansen",
+      "normalized_player": "hansen yang",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Ankle Sprain"
     }
   ],
-  "rows": 124,
+  "rows": 132,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
