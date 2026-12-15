@@ -1,0 +1,66 @@
+name: Soccer live moneyline ensemble V2
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/soccerMoneylineV2.py
+      - .github/workflows/soccer_moneyline_live_v2.yml
+  schedule:
+    - cron: '47 3,15 * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: soccer-live-moneyline-v2
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          ref: 4d57002255086b453e8f41311ebf892ad738f6c4
+          path: frozen_audit
+          persist-credentials: false
+          sparse-checkout: |
+            docs/soccer_wide
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: pip install numpy==2.5.5 scikit-learn==1.10.0 scipy==1.18.1
+      - name: Fresh source-verified current fixture board
+        run: |
+          node --import tsx --input-type=module -e "import {computeWideResearch} from './src/soccer/wideResearch.ts';import {writeFileSync} from 'node:fs';const {board}=await computeWideResearch();writeFileSync('/tmp/soccer-current.json',JSON.stringify(board));"
+      - name: Reproduce historical champion and generate genuine live forecasts
+        run: python -u scripts/soccerMoneylineV2.py
+      - name: Publish separately from immutable original forecasts
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- docs/soccer_moneyline_v2
+          if git diff --cached --quiet; then exit 0; fi
+          git diff --cached --check
+          git commit -m 'Publish soccer live V2 moneyline forecasts and prospective results [skip ci]'
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soccer-moneyline-live-v2
+          path: docs/soccer_moneyline_v2/board.json
