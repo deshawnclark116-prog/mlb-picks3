@@ -1,0 +1,164 @@
+name: Soccer new shot creation evidence challenger
+on:
+  push:
+    branches: ['research/soccer-moneyline-audit-20261215']
+    paths: ['.github/workflows/soccer_shot_creation_moneyline.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4d57002255086b453e8f41311ebf892ad738f6c4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scikit-learn
+      - name: Test opponent-adjusted shots and shots on target as genuine new inputs
+        run: |
+          python -u - <<'PY'
+          import io,json,hashlib,math
+          from datetime import date,timedelta
+          from pathlib import Path
+          from collections import defaultdict
+          from urllib.request import urlopen,Request
+          from concurrent.futures import ThreadPoolExecutor
+          import numpy as np
+          import pandas as pd
+          from sklearn.pipeline import make_pipeline
+          from sklearn.preprocessing import StandardScaler
+          from sklearn.linear_model import LogisticRegression
+          leagues=['E0','SP1','D1','I1','F1']
+          seasons=['2122','2223','2324','2425','2526','2627']
+          def fetch(task):
+              s,l=task;u=f'https://www.football-data.co.uk/mmz4281/{s}/{l}.csv'
+              try:
+                  with urlopen(Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=30) as f:raw=f.read(3000000)
+                  # Explicit allowlist; no market prices or odds in feature data.
+                  cols=['Date','HomeTeam','AwayTeam','FTHG','FTAG','FTR','HS','AS','HST','AST','HC','AC']
+                  z=pd.read_csv(io.BytesIO(raw),encoding='latin1',usecols=cols)
+                  z['date']=pd.to_datetime(z.Date,dayfirst=True,format='mixed',errors='coerce')
+                  z=z.dropna(subset=['date','FTHG','FTAG'])
+                  z=z[z.date<pd.Timestamp('2026-12-15')].copy()
+                  assert len(z)>0
+                  assert not z.duplicated(['date','HomeTeam','AwayTeam']).any()
+                  truth=np.where(z.FTHG>z.FTAG,'H',np.where(z.FTHG<z.FTAG,'A','D'))
+                  assert np.all(truth==z.FTR)
+                  valid=z[['HS','AS','HST','AST','HC','AC']].notna().all(axis=1)&(z.HST<=z.HS)&(z.AST<=z.AS)&(z[['HS','AS','HST','AST','HC','AC']]>=0).all(axis=1)
+                  z['shot_valid']=valid
+                  z['season']=s;z['league']=l;z['date']=z.date.dt.strftime('%Y-%m-%d')
+                  return task,z,{'n':len(z),'shot_valid':int(valid.sum()),'sha256':hashlib.sha256(raw).hexdigest()},None
+              except Exception as e:return task,None,None,str(e)[:120]
+          with ThreadPoolExecutor(max_workers=6) as ex:raw=list(ex.map(fetch,[(s,l) for s in seasons for l in leagues]))
+          source={s+'_'+l:{'info':a,'error':e} for (s,l),z,a,e in raw}
+          print('SHOT_SOURCES '+json.dumps(source),flush=True)
+          frames=[z for _,z,_,e in raw if e is None]
+          assert len(frames)>=20
+          data=pd.concat(frames,ignore_index=True)
+          assert not data.duplicated(['league','date','HomeTeam','AwayTeam']).any()
+          def poisson(h,a):
+              def mass(x):
+                  v=[math.exp(-x)]
+                  for i in range(1,14):v.append(v[-1]*x/i)
+                  return np.array(v)/sum(v)
+              p=np.outer(mass(h),mass(a))
+              return np.array([np.tril(p,-1).sum(),np.trace(p),np.triu(p,1).sum()])
+          def incumbent(hist,r,day):
+              old=[q for q in hist if q.season==r.season]
+              w=np.array([2**(-(date.fromisoformat(r.date)-date.fromisoformat(q.date)).days/150) for q in old])
+              hg=np.array([q.FTHG for q in old]);ag=np.array([q.FTAG for q in old])
+              mh=(14*1.46+w@hg)/(14+w.sum());ma=(14*1.16+w@ag)/(14+w.sum())
+              def team(t,home,scored,prior):
+                  k=np.array([(q.HomeTeam if home else q.AwayTeam)==t for q in old],bool)
+                  v=hg if home==scored else ag
+                  return (8*prior+w[k]@v[k])/(8+w[k].sum())
+              h=np.clip(mh*np.sqrt(team(r.HomeTeam,True,True,mh)*team(r.AwayTeam,False,False,mh)/mh**2),.35,3.3)
+              a=np.clip(ma*np.sqrt(team(r.AwayTeam,False,True,ma)*team(r.HomeTeam,True,False,ma)/ma**2),.25,3.1)
+              return poisson(h,a)
+          def features(frame):
+              team=defaultdict(lambda:{'goal':np.zeros((2,3)),'shot':np.zeros((2,6)),'rating':0.,'n':0.,'sn':0.,'sy':None,'last':None})
+              history=[];seen=defaultdict(int);dayrows=defaultdict(list);requests=defaultdict(list);out=[]
+              for r in frame.sort_values('date').itertuples(index=False):
+                  dayrows[r.date].append(r);requests[(date.fromisoformat(r.date)-timedelta(days=1)).isoformat()].append(r)
+              def get(t,sy):
+                  q=team[t]
+                  if q['sy']!=sy:
+                      if q['sy'] is not None:
+                          for k in ('goal','shot'):q[k]*=.5
+                          for k in ('rating','n','sn'):q[k]*=.5
+                      q['sy']=sy
+                  return q
+              def vector(q,d,k):
+                  v=q[k].ravel();n=q['n'] if k=='goal' else q['sn']
+                  return np.r_[v,math.log1p(n)]
+              for d in sorted(set(dayrows)|set(requests)):
+                  for r in requests[d]:
+                      H,A=get(r.HomeTeam,r.season),get(r.AwayTeam,r.season)
+                      if seen[r.season,r.HomeTeam]<4 or seen[r.season,r.AwayTeam]<4:continue
+                      x=np.r_[H['rating'],A['rating'],H['rating']-A['rating'],vector(H,d,'goal'),vector(A,d,'goal')]
+                      s=np.r_[vector(H,d,'shot'),vector(A,d,'shot'),H['shot'][1]-A['shot'][1]]
+                      p=incumbent(history,r,d)
+                      y=0 if r.FTHG>r.FTAG else 2 if r.FTHG<r.FTAG else 1
+                      out.append((r.season,r.date,r.league,x,s,p,y))
+                  pending=[]
+                  for r in dayrows[d]:
+                      H,A=get(r.HomeTeam,r.season),get(r.AwayTeam,r.season)
+                      diff=r.FTHG-r.FTAG;result=1. if diff>0 else .5 if diff==0 else 0.
+                      e=1/(1+math.exp(-np.clip(H['rating']-A['rating']+.25,-8,8)))
+                      ch=.18*(result-e)*(1+.3*min(3,abs(diff)))
+                      if r.shot_valid:
+                          h=np.array([r.HS,r.HST,r.HC,r.AS,r.AST,r.AC]);a=h[[3,4,5,0,1,2]]
+                          # Pressure creation & suppression residuals relative to prior opponent.
+                          scale=np.array([5,2.5,3,5,2.5,3.]);prior=np.array([12,4,5,12,4,5])
+                          h=(h-prior)/scale;a=(a-prior)/scale
+                          hs=h-.5*A['shot'][1][[3,4,5,0,1,2]]
+                          ass=a-.5*H['shot'][1][[3,4,5,0,1,2]]
+                      else:hs=ass=None
+                      pending.extend([(r.HomeTeam,r.season,np.array([r.FTHG-1.4,r.FTAG-1.2,result-.5]),ch,hs),
+                                      (r.AwayTeam,r.season,np.array([r.FTAG-1.2,r.FTHG-1.4,.5-result]),-ch,ass)])
+                  for t,sy,v,ch,shot in pending:
+                      q=get(t,sy);q['rating']+=ch;q['n']+=1;seen[sy,t]+=1
+                      for j,lr in enumerate([.24,.08]):q['goal'][j]=(1-lr)*q['goal'][j]+lr*v
+                      if shot is not None:
+                          q['sn']+=1
+                          for j,lr in enumerate([.24,.08]):q['shot'][j]=(1-lr)*q['shot'][j]+lr*shot
+                  history.extend(dayrows[d])
+              return out
+          rows=[]
+          for l,z in data.groupby('league'):rows.extend(features(z))
+          def metrics(p,y):
+              n=len(y);k=np.where(p[:,0]>=p[:,2],0,2);c=p[np.arange(n),k]
+              return {'n':n,'wins':int((k==y).sum()),'hit_rate':float((k==y).mean()),'brier':float(np.mean(np.sum((p-np.eye(3)[y])**2,axis=1))),'logloss':float(-np.log(np.maximum(p[np.arange(n),y],1e-10)).mean()),'thresholds':{str(v):{'n':int((c>=v).sum()),'wins':int(((c>=v)&(k==y)).sum())} for v in [.5,.6,.7,.8,.9]}}
+          def fit(tr,te,shot):
+              def xx(rs):return np.stack([np.r_[r[3],r[4]] if shot else r[3] for r in rs])
+              return make_pipeline(StandardScaler(),LogisticRegression(C=.2,max_iter=500)).fit(xx(tr),[r[-1] for r in tr]).predict_proba(xx(te))
+          out={}
+          for sy in ['2324','2425','2526','2627']:
+              tr=[r for r in rows if r[0]<sy];te=[r for r in rows if r[0]==sy]
+              if not te or len(tr)<1000:continue
+              y=np.array([r[-1] for r in te]);b=np.stack([r[5] for r in te]);c=fit(tr,te,False);p=fit(tr,te,True)
+              # Whole-date paired block bootstrap.
+              days=defaultdict(list)
+              for i,r in enumerate(te):days[r[1]].append(i)
+              blocks=list(days.values());rng=np.random.default_rng(91)
+              def ci(q):
+                  e=np.sum((p-np.eye(3)[y])**2-(q-np.eye(3)[y])**2,axis=1)
+                  v=[]
+                  for _ in range(1500):
+                      ix=np.concatenate([blocks[i] for i in rng.integers(len(blocks),size=len(blocks))]);v.append(e[ix].mean())
+                  return np.quantile(v,[.025,.975]).tolist()
+              rec={'train':len(tr),'incumbent_reconstructed':metrics(b,y),'score_only_classifier':metrics(c,y),'shot_creation_classifier':metrics(p,y),'shot_vs_score_ci95':ci(c),'shot_vs_incumbent_ci95':ci(b)}
+              out[sy]=rec;print('SHOT_YEAR '+sy+' '+json.dumps(rec),flush=True)
+          Path('soccer-shot-creation.json').write_text(json.dumps({'status':'HISTORICAL_RECONSTRUCTION_NOT_PROSPECTIVE','sources':source,'cohorts':out},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soccer-shot-creation
+          path: soccer-shot-creation.json
