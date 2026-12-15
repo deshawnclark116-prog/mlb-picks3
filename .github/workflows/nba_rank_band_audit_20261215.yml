@@ -1,0 +1,80 @@
+name: NBA V5 actual rank and confidence band audit
+on:
+  push:
+    branches: ['research/nba-top4-independent-20261202']
+    paths: ['.github/workflows/nba_rank_band_audit_20261215.yml']
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 88cfe85355323227b5c9bc94ebc5d242ea8fa8b6
+      - name: Reconstruct original confirmed pregame cards and grade unchanged targets
+        run: |
+          python -u - <<'PY'
+          import sys,json,math,random
+          from pathlib import Path
+          from datetime import datetime
+          from collections import defaultdict,Counter
+          sys.path.insert(0,'nba')
+          from nba_v5_exact_card_audit import select,load_archive,date_et,paired_metrics
+          archive=Path('docs/nba_v5_archive/last');grade=Path('docs/nba_v5_grades/last')
+          cards=[];seen=set();skip=Counter()
+          for fp in sorted(list(archive.glob('*.json'))+list(archive.glob('*.json.gz'))):
+              for g in load_archive(fp).get('games',[]):
+                  gid=str(g['game_id']); gp=grade/(gid+'.json')
+                  if gid in seen:raise ValueError('duplicate archived game '+gid)
+                  seen.add(gid)
+                  if not gp.exists():skip['missing_grade']+=1;continue
+                  ts=g.get('forecast_at_utc');tip=g.get('tipoff_utc')
+                  if not ts or not tip or datetime.fromisoformat(ts.replace('Z','+00:00'))>=datetime.fromisoformat(tip.replace('Z','+00:00')):skip['posttip_or_missing_time']+=1;continue
+                  gr=json.loads(gp.read_text())
+                  rows=select(g,gr.get('rows',[]),require_confirmed=True)
+                  if not rows:skip['no_confirmed_candidates']+=1;continue
+                  cards.append((gid,date_et(tip),rows))
+          def metrics(rs):
+              z=paired_metrics(rs)
+              if not rs:return z
+              n=z['n'];p=z['hits']/n;v=1+1.96**2/n
+              mid=(p+1.96**2/(2*n))/v;rad=1.96*math.sqrt(p*(1-p)/n+1.96**2/(4*n*n))/v
+              return dict(z,wilson95=[round(mid-rad,4),round(mid+rad,4)])
+          def summary(cs):
+              top=[r for g,d,rs in cs for r in rs[:4]]
+              allr=[r for g,d,rs in cs for r in rs]
+              bounds=[0,.5,.55,.6,.65,.7,.75,.8,.85,.9,.95,1.000001]
+              def bands(rows):
+                  return {f'{lo*100:.0f}-{min(100,hi*100):.0f}':metrics([r for r in rows if lo<=r['p']<hi]) for lo,hi in zip(bounds,bounds[1:])}
+              def ranks(cs,n=10):
+                  return {str(i+1):metrics([rs[i] for g,d,rs in cs if len(rs)>i]) for i in range(n)}
+              # Paired comparison on identical full cards, date-block bootstrap.
+              full=[(g,d,rs) for g,d,rs in cs if len(rs)>=4]
+              days=defaultdict(list)
+              for g,d,rs in full:days[d].append(rs)
+              blocks=list(days.values());rng=random.Random(711)
+              pairs={}
+              for i,j in [(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)]:
+                  if not full:continue
+                  obs=sum(rs[i]['y']-rs[j]['y'] for g,d,rs in full)/len(full)
+                  block=[(sum(rs[i]['y']-rs[j]['y'] for rs in b),len(b)) for b in blocks]
+                  vals=[]
+                  for _ in range(2000):
+                      z=rng.choices(block,k=len(block));vals.append(sum(v for v,n in z)/sum(n for v,n in z))
+                  vals.sort();pairs[f'{i+1}_minus_{j+1}']={'difference':obs,'date_block_ci95':[vals[50],vals[1949]]}
+              return {'cards':len(cs),'full_cards':len(full),'dates':sorted(days),'top4':metrics(top),'rank':ranks(cs),'paired_full_card_rank':ranks(full,4),'rank_differences':pairs,'top4_bands':bands(top),'all_candidate_bands':bands(allr),'top4_market':{k:metrics([r for r in top if r['market']==k]) for k in sorted({r['market'] for r in top})},'top4_band_by_market':{k:bands([r for r in top if r['market']==k]) for k in sorted({r['market'] for r in top})},'card_hits':dict(Counter(sum(r['y'] for r in rs[:4]) for g,d,rs in full)),'recent_rank':ranks([c for c in cs if c[1]>='2026-12-08'],4),'recent_bands':bands([r for g,d,rs in cs if d>='2026-12-08' for r in rs[:4]]),'contracts':dict(Counter(r['probability_contract'] for r in top))}
+          # User's four main markets versus full six-market frontend contract.
+          use={'points','rebounds','assists','three_pointers_made'}
+          four=[(g,d,[r for r in rs if r['market'] in use and r['probability_contract']=='DNP_INCLUSIVE']) for g,d,rs in cards]
+          four=[c for c in four if c[2]]
+          result={'archive_games':len(seen),'skipped':dict(skip),'full_frontend':summary(cards),'four_main_markets':summary(four)}
+          print('RANK_BAND_RESULT '+json.dumps(result),flush=True)
+          Path('/tmp/rank-band.json').write_text(json.dumps(result,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-rank-band-audit
+          path: /tmp/rank-band.json
