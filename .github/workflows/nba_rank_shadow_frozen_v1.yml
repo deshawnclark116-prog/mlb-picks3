@@ -73,3 +73,5 @@ jobs:
           git diff --cached --name-only | grep -v '^nba_research_forward/rank_shadow_v1/' && exit 1 || true
           git commit -m 'Record prospective NBA ranking research [skip ci]'
           git push origin HEAD:nba-rank-shadow-state-v1
+
+# Dec 15 Denver-Portland: recheck frozen rank challengers with latest confirmed player evidence.
