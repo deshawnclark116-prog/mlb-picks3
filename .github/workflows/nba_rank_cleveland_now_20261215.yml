@@ -1,0 +1,54 @@
+name: NBA Cleveland frozen rank challengers on demand
+on:
+  push:
+    branches: ['research/nba-top4-independent-20261202']
+    paths: ['.github/workflows/nba_rank_cleveland_now_20261215.yml']
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: live
+          sparse-checkout: |
+            docs/nba_v5_latest
+            docs/nba_v5_grades/last
+            nba/data
+      - uses: actions/checkout@v4
+        with:
+          ref: 5dbc7859233d88b04fa3459a4dcbe0eaa8bef623
+          path: frozen
+          sparse-checkout: |
+            nba
+            docs/nba_v5_archive
+            docs/nba_v5_grades
+            docs/nba_v5_lineup_archive
+            docs/nba_v5_lineup_grades
+      - uses: actions/checkout@v4
+        with:
+          ref: 785d0e47a6114eac3466802d280add1e79e24003
+          path: research
+          sparse-checkout: |
+            nba/nba_rank_shadow_frozen_20261215.py
+          sparse-checkout-cone-mode: false
+      - run: pip install numpy scipy scikit-learn
+      - working-directory: frozen
+        run: |
+          test "$(git hash-object ../research/nba/nba_rank_shadow_frozen_20261215.py)" = 07e4c45093613f7a3681437bcb5548b9909f8745
+          python -u ../research/nba/nba_rank_shadow_frozen_20261215.py --live ../live --ledger ../rank-card
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('../rank-card/originals/401910115.json')
+          if not p.exists():raise SystemExit('Cleveland confirmed pretip card not captured')
+          print('CLEVELAND_RANK_CHALLENGERS '+json.dumps(json.loads(p.read_text())),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cleveland-pretip-ranking-challengers
+          path: rank-card
