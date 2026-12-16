@@ -1,0 +1,56 @@
+name: Soccer winner draw prospective shadow V1
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/soccerWinnerDrawShadowV1.py
+      - .github/workflows/soccer_winner_draw_shadow_v1.yml
+  workflow_run:
+    workflows: ["Soccer live moneyline ensemble V2"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: soccer-winner-draw-shadow-v1
+  cancel-in-progress: false
+jobs:
+  shadow:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          ref: 4d57002255086b453e8f41311ebf892ad738f6c4
+          path: frozen_audit
+          persist-credentials: false
+          sparse-checkout: |
+            docs/soccer_wide
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.5.5 scikit-learn==1.10.0 scipy==1.18.1
+      - run: python -u scripts/soccerWinnerDrawShadowV1.py
+      - name: Persist separate shadow records only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- docs/soccer_winner_draw_shadow_v1
+          if git diff --cached --quiet; then exit 0; fi
+          git diff --cached --check
+          git commit -m 'Record prospective soccer draw risk ablation [skip ci]'
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+          done
+          exit 1
