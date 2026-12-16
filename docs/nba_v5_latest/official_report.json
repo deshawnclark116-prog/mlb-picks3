@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_05_45PM.pdf",
-  "published_at_utc": "2026-12-16T22:45:00+00:00",
-  "captured_at_utc": "2026-12-16T22:49:25.118988+00:00",
-  "source_sha256": "8b6f15a637c01d1106361915d05658b4f31a36be84552c324c4920ffc812be19",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_06_30PM.pdf",
+  "published_at_utc": "2026-12-16T23:30:00+00:00",
+  "captured_at_utc": "2026-12-16T23:33:01.055796+00:00",
+  "source_sha256": "f5cce0065b57179dd32203468ea48cc7fbcb0759b1fd1a2810407e877dcd0948",
   "reports": [
     {
       "matchup": "CLE@ORL",
@@ -99,8 +99,16 @@
       "team_abbr": "GSW",
       "player": "Green, Draymond",
       "normalized_player": "draymond green",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": ""
+    },
+    {
+      "matchup": "GSW@IND",
+      "team_abbr": "GSW",
+      "player": "Melton, De'Anthony",
+      "normalized_player": "de anthony melton",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Knee Soreness"
     },
     {
       "matchup": "GSW@IND",
@@ -121,6 +129,14 @@
     {
       "matchup": "GSW@IND",
       "team_abbr": "IND",
+      "player": "Brown, Kobe",
+      "normalized_player": "kobe brown",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "GSW@IND",
+      "team_abbr": "IND",
       "player": "Furphy, Johnny",
       "normalized_player": "johnny furphy",
       "status": "OUT",
@@ -131,7 +147,7 @@
       "team_abbr": "IND",
       "player": "Haliburton, Tyrese",
       "normalized_player": "tyrese haliburton",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": ""
     },
     {
@@ -151,6 +167,14 @@
       "reason": "Injury/Illness - Left Meniscus Surgery"
     },
     {
+      "matchup": "GSW@IND",
+      "team_abbr": "IND",
+      "player": "Smith, Braden",
+      "normalized_player": "braden smith",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
       "matchup": "LAC@CHA",
       "team_abbr": "LAC",
       "player": "Beal, Bradley",
@@ -163,7 +187,7 @@
       "team_abbr": "LAC",
       "player": "Christie, Cam",
       "normalized_player": "cam christie",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": "G League - Two-Way"
     },
     {
@@ -171,7 +195,7 @@
       "team_abbr": "LAC",
       "player": "Martinelli, Nick",
       "normalized_player": "nick martinelli",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": "G League - Two-Way"
     },
     {
@@ -251,7 +275,7 @@
       "team_abbr": "PHX",
       "player": "Kennard, Luke",
       "normalized_player": "luke kennard",
-      "status": "DOUBTFUL",
+      "status": "OUT",
       "reason": ""
     },
     {
@@ -261,6 +285,14 @@
       "normalized_player": "koa peat",
       "status": "OUT",
       "reason": ""
+    },
+    {
+      "matchup": "PHX@DET",
+      "team_abbr": "PHX",
+      "player": "Timme, Drew",
+      "normalized_player": "drew timme",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
     },
     {
       "matchup": "PHX@DET",
@@ -283,7 +315,7 @@
       "team_abbr": "DET",
       "player": "Duren, Jalen",
       "normalized_player": "jalen duren",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": ""
     },
     {
@@ -299,7 +331,7 @@
       "team_abbr": "DET",
       "player": "Joe, Isaiah",
       "normalized_player": "isaiah joe",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Illness"
     },
     {
@@ -563,7 +595,7 @@
       "team_abbr": "TOR",
       "player": "Battle, Jamison",
       "normalized_player": "jamison battle",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Low Back Tightness"
     },
     {
@@ -603,15 +635,15 @@
       "team_abbr": "TOR",
       "player": "Murray-Boyles, Collin",
       "normalized_player": "collin murray boyles",
-      "status": "QUESTIONABLE",
-      "reason": ""
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Shin / Tibia"
     },
     {
       "matchup": "SAS@TOR",
       "team_abbr": "TOR",
       "player": "Smith, Malachi",
       "normalized_player": "malachi smith",
-      "status": "QUESTIONABLE",
+      "status": "PROBABLE",
       "reason": "G League - Two-Way"
     },
     {
@@ -1127,7 +1159,7 @@
       "reason": "Injury/Illness - Left Ankle Sprain"
     }
   ],
-  "rows": 140,
+  "rows": 144,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
