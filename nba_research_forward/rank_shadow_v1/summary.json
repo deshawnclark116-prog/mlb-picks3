@@ -1,7 +1,7 @@
 {
   "schema": "NBA_RANK_SHADOW_V1",
   "captured_total": 1,
-  "graded_games": 0,
+  "graded_games": 1,
   "new_captures": 0,
   "skipped": {
     "already_frozen": 1
@@ -9,121 +9,286 @@
   "promotion_allowed": false,
   "models": {
     "original": {
-      "top10_concordance": null,
-      "top4_concordance": null,
+      "top10_concordance": 0.2857142857142857,
+      "top4_concordance": 0.0,
       "top4": {
-        "n": 0
+        "n": 4,
+        "hits": 3,
+        "hit_rate": 0.75,
+        "average_probability": 0.7836,
+        "gap": 0.0336,
+        "brier": 0.208979
       },
       "ranks": {
         "1": {
-          "n": 0
+          "n": 1,
+          "hits": 0,
+          "hit_rate": 0.0,
+          "average_probability": 0.8225,
+          "gap": 0.8225,
+          "brier": 0.676506
         },
         "2": {
-          "n": 0
+          "n": 1,
+          "hits": 1,
+          "hit_rate": 1.0,
+          "average_probability": 0.7943,
+          "gap": -0.2057,
+          "brier": 0.042312
         },
         "3": {
-          "n": 0
+          "n": 1,
+          "hits": 1,
+          "hit_rate": 1.0,
+          "average_probability": 0.7794,
+          "gap": -0.2206,
+          "brier": 0.048664
         },
         "4": {
-          "n": 0
+          "n": 1,
+          "hits": 1,
+          "hit_rate": 1.0,
+          "average_probability": 0.7384,
+          "gap": -0.2616,
+          "brier": 0.068435
         },
         "5": {
-          "n": 0
+          "n": 1,
+          "hits": 0,
+          "hit_rate": 0.0,
+          "average_probability": 0.7082,
+          "gap": 0.7082,
+          "brier": 0.501547
         },
         "6": {
-          "n": 0
+          "n": 1,
+          "hits": 0,
+          "hit_rate": 0.0,
+          "average_probability": 0.621,
+          "gap": 0.621,
+          "brier": 0.385641
         },
         "7": {
-          "n": 0
+          "n": 1,
+          "hits": 1,
+          "hit_rate": 1.0,
+          "average_probability": 0.6189,
+          "gap": -0.3811,
+          "brier": 0.145237
         },
         "8": {
-          "n": 0
+          "n": 1,
+          "hits": 1,
+          "hit_rate": 1.0,
+          "average_probability": 0.6069,
+          "gap": -0.3931,
+          "brier": 0.154528
         },
         "9": {
-          "n": 0
+          "n": 1,
+          "hits": 1,
+          "hit_rate": 1.0,
+          "average_probability": 0.5913,
+          "gap": -0.4087,
+          "brier": 0.167036
         },
         "10": {
-          "n": 0
+          "n": 1,
+          "hits": 1,
+          "hit_rate": 1.0,
+          "average_probability": 0.5899,
+          "gap": -0.4101,
+          "brier": 0.168182
         }
       },
       "perfect_cards": 0
     },
     "raw_v5_pool": {
-      "top10_concordance": null,
-      "top4_concordance": null,
+      "top10_concordance": 0.2857142857142857,
+      "top4_concordance": 0.0,
       "top4": {
-        "n": 0
+        "n": 4,
+        "hits": 3,
+        "hit_rate": 0.75,
+        "average_probability": 0.7644,
+        "gap": 0.0144,
+        "brier": 0.218713
       },
       "ranks": {
         "1": {
-          "n": 0
+          "n": 1,
+          "hits": 0,
+          "hit_rate": 0.0,
+          "average_probability": 0.8226,
+          "gap": 0.8226,
+          "brier": 0.676591
         },
         "2": {
-          "n": 0
+          "n": 1,
+          "hits": 1,
+          "hit_rate": 1.0,
+          "average_probability": 0.7911,
+          "gap": -0.2089,
+          "brier": 0.043629
         },
         "3": {
-          "n": 0
+          "n": 1,
+          "hits": 1,
+          "hit_rate": 1.0,
+          "average_probability": 0.7259,
+          "gap": -0.2741,
+          "brier": 0.075114
         },
         "4": {
-          "n": 0
+          "n": 1,
+          "hits": 1,
+          "hit_rate": 1.0,
+          "average_probability": 0.718,
+          "gap": -0.282,
+          "brier": 0.079518
         },
         "5": {
-          "n": 0
+          "n": 1,
+          "hits": 0,
+          "hit_rate": 0.0,
+          "average_probability": 0.6931,
+          "gap": 0.6931,
+          "brier": 0.480443
         },
         "6": {
-          "n": 0
+          "n": 1,
+          "hits": 0,
+          "hit_rate": 0.0,
+          "average_probability": 0.6547,
+          "gap": 0.6547,
+          "brier": 0.428633
         },
         "7": {
-          "n": 0
+          "n": 1,
+          "hits": 1,
+          "hit_rate": 1.0,
+          "average_probability": 0.6364,
+          "gap": -0.3636,
+          "brier": 0.132204
         },
         "8": {
-          "n": 0
+          "n": 1,
+          "hits": 1,
+          "hit_rate": 1.0,
+          "average_probability": 0.6222,
+          "gap": -0.3778,
+          "brier": 0.142743
         },
         "9": {
-          "n": 0
+          "n": 1,
+          "hits": 1,
+          "hit_rate": 1.0,
+          "average_probability": 0.6176,
+          "gap": -0.3824,
+          "brier": 0.146228
         },
         "10": {
-          "n": 0
+          "n": 1,
+          "hits": 1,
+          "hit_rate": 1.0,
+          "average_probability": 0.6046,
+          "gap": -0.3954,
+          "brier": 0.156306
         }
       },
       "perfect_cards": 0
     },
     "raw_direct_pool": {
-      "top10_concordance": null,
-      "top4_concordance": null,
+      "top10_concordance": 0.14285714285714285,
+      "top4_concordance": 1.0,
       "top4": {
-        "n": 0
+        "n": 4,
+        "hits": 1,
+        "hit_rate": 0.25,
+        "average_probability": 0.7244,
+        "gap": 0.4744,
+        "brier": 0.390184
       },
       "ranks": {
         "1": {
-          "n": 0
+          "n": 1,
+          "hits": 1,
+          "hit_rate": 1.0,
+          "average_probability": 0.7711,
+          "gap": -0.2289,
+          "brier": 0.052378
         },
         "2": {
-          "n": 0
+          "n": 1,
+          "hits": 0,
+          "hit_rate": 0.0,
+          "average_probability": 0.7379,
+          "gap": 0.7379,
+          "brier": 0.544495
         },
         "3": {
-          "n": 0
+          "n": 1,
+          "hits": 0,
+          "hit_rate": 0.0,
+          "average_probability": 0.6962,
+          "gap": 0.6962,
+          "brier": 0.48472
         },
         "4": {
-          "n": 0
+          "n": 1,
+          "hits": 0,
+          "hit_rate": 0.0,
+          "average_probability": 0.6922,
+          "gap": 0.6922,
+          "brier": 0.479142
         },
         "5": {
-          "n": 0
+          "n": 1,
+          "hits": 1,
+          "hit_rate": 1.0,
+          "average_probability": 0.6914,
+          "gap": -0.3086,
+          "brier": 0.095226
         },
         "6": {
-          "n": 0
+          "n": 1,
+          "hits": 1,
+          "hit_rate": 1.0,
+          "average_probability": 0.6728,
+          "gap": -0.3272,
+          "brier": 0.107067
         },
         "7": {
-          "n": 0
+          "n": 1,
+          "hits": 1,
+          "hit_rate": 1.0,
+          "average_probability": 0.6677,
+          "gap": -0.3323,
+          "brier": 0.110419
         },
         "8": {
-          "n": 0
+          "n": 1,
+          "hits": 1,
+          "hit_rate": 1.0,
+          "average_probability": 0.6112,
+          "gap": -0.3888,
+          "brier": 0.151189
         },
         "9": {
-          "n": 0
+          "n": 1,
+          "hits": 1,
+          "hit_rate": 1.0,
+          "average_probability": 0.6055,
+          "gap": -0.3945,
+          "brier": 0.155663
         },
         "10": {
-          "n": 0
+          "n": 1,
+          "hits": 1,
+          "hit_rate": 1.0,
+          "average_probability": 0.6053,
+          "gap": -0.3947,
+          "brier": 0.155766
         }
       },
       "perfect_cards": 0
