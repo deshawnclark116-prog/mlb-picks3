@@ -127,3 +127,19 @@ test('same UTC day forecast is emitted only for a source-listed future kickoff w
  assert.equal(board.forecast_count,5);
  assert(board.forecasts.every(f=>f.date==='2026-11-20'&&f.sourceListedKickoffUtc==='2026-11-20T14:00:00.000Z'));
 });
+
+import {easternDay,inEasternScheduleRange,scheduleDisplayDay} from '../src/soccer/easternSchedule';
+test('Eastern calendar rolls at Virginia midnight, including daylight saving time',()=>{
+ const now='2026-12-16T03:12:00Z';
+ assert.equal(easternDay(now),'2026-12-15');
+ assert.equal(easternDay('2026-12-16T05:00:00Z'),'2026-12-16');
+ assert.equal(easternDay('2026-07-16T03:59:59Z'),'2026-07-15');
+ assert.equal(easternDay('2026-07-16T04:00:00Z'),'2026-07-16');
+ assert.equal(scheduleDisplayDay('2026-12-16','2026-12-16T04:30:00Z'),'2026-12-15');
+ assert.equal(inEasternScheduleRange('2026-12-16','2026-12-16T04:30:00Z',now,'TODAY'),true);
+ assert.equal(inEasternScheduleRange('2026-12-16','2026-12-16T12:30:00Z',now,'TOMORROW'),true);
+ assert.equal(inEasternScheduleRange('2026-12-16','2026-12-16T12:30:00Z',now,'TODAY'),false);
+ assert.equal(inEasternScheduleRange('2026-12-17',null,now,'TOMORROW'),false);
+ assert.equal(inEasternScheduleRange('2026-12-17',null,now,'48H'),true);
+ assert.equal(inEasternScheduleRange('2026-12-16','2026-12-16T02:00:00Z',now,'TODAY'),false);
+});

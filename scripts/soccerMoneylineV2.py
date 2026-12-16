@@ -4,6 +4,7 @@ from urllib.request import urlopen,Request
 from concurrent.futures import ThreadPoolExecutor
 from collections import defaultdict,Counter
 from datetime import date,timedelta,datetime
+from zoneinfo import ZoneInfo
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import HistGradientBoostingClassifier
@@ -227,6 +228,9 @@ forecast_lookup={key(f):f for f in forecasts}
 g=[json.loads(p.read_text()) for p in gradesdir.glob('*.json')]
 def summary(k):
     return {'n':len(g),'wins':sum(x[k]['hit'] for x in g),'thresholds':{str(t):{'n':sum(x[k]['p']>=t for x in g),'wins':sum(x[k]['p']>=t and x[k]['hit'] for x in g)} for t in [.6,.7,.8,.9]}}
-out={'schema':'soccer-moneyline-live-v2','model_version':'SOCCER_ML_ENSEMBLE_V2','generated_at_utc':now,'training_cutoff':cutoff,'training_n':len(X),'historical_parity_n':len(T),'forecast_count':len(forecasts),'same_utc_day_source_listed_count':sum(f['date']==today for f in forecasts),'same_day_excluded_from_prospective_grading':True,'source_forecast_count':current['forecast_count'],'forecasts':forecasts,'prospective':{'model':summary('model'),'incumbent':summary('incumbent')},'guardrails':{'official_bets':0,'calibrated':False,'goal_markets_unchanged':True}}
+def eastern_day(t):return datetime.fromisoformat(t.replace('Z','+00:00')).astimezone(ZoneInfo('America/New_York')).date().isoformat()
+et_dates=Counter(eastern_day(f['sourceListedKickoffUtc']) for f in forecasts if f.get('sourceListedKickoffUtc'))
+unknown_dates=Counter(f['date'] for f in forecasts if not f.get('sourceListedKickoffUtc'))
+out={'display_time_zone':'America/New_York','asof_calendar_day_et':eastern_day(now),'forecast_counts_by_eastern_day':dict(sorted(et_dates.items())),'kickoff_unknown_counts_by_utc_source_date':dict(sorted(unknown_dates.items())),'schema':'soccer-moneyline-live-v2','model_version':'SOCCER_ML_ENSEMBLE_V2','generated_at_utc':now,'training_cutoff':cutoff,'training_n':len(X),'historical_parity_n':len(T),'forecast_count':len(forecasts),'same_utc_day_source_listed_count':sum(f['date']==today for f in forecasts),'same_day_excluded_from_prospective_grading':True,'source_forecast_count':current['forecast_count'],'forecasts':forecasts,'prospective':{'model':summary('model'),'incumbent':summary('incumbent')},'guardrails':{'official_bets':0,'calibrated':False,'goal_markets_unchanged':True}}
 (LIVE/'board.json').write_text(json.dumps(out,indent=2)+'\n')
 print('LIVE_MONEYLINE_V2',json.dumps({k:v for k,v in out.items() if k!='forecasts'}),flush=True)

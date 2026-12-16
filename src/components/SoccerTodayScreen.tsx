@@ -3,6 +3,7 @@ import {RefreshCw,Search,SlidersHorizontal,ChevronDown,ChevronUp} from 'lucide-r
 import type {Forecast,League} from '../soccer/model';
 import {SOCCER_SCHEMA} from '../soccer/model';
 import {wideFixtureEligible} from '../soccer/wideKickoff';
+import {SPORTS_TIME_ZONE,easternDay,scheduleDisplayDay,inEasternScheduleRange,type ScheduleRange} from '../soccer/easternSchedule';
 import {frozenSoccerBoard} from '../soccer/frozenBoardAssets';
 import {wideSoccerBoard,wideSoccerOriginals,wideLeagueNames,WIDE_TO_CORE} from '../soccer/wideBoardAssets';
 import {supplementalUpcoming,supplementaryLeagueNames} from '../soccer/supplementalAssets';
@@ -31,7 +32,7 @@ type MatchDoc={schema:string;status:string;asof_calendar_day_utc:string;
  forecast_count:number;forecasts:Forecast[];guardrails:{
   official_bets:number;calibrated:boolean;verified_live_book_lines:number;
   player_prop_predictions:number}};
-type Range='48H'|'7D'|'ALL';
+type Range=ScheduleRange;
 const coreLeagues:League[]=['EPL','LaLiga','SerieA','Bundesliga','Ligue1'];
 const wideNames=wideLeagueNames();
 const leagues:League[]=[...coreLeagues,...Object.keys(wideNames),
@@ -40,15 +41,13 @@ const leagueNames:Record<string,string>={EPL:'Premier League',LaLiga:'La Liga',
  SerieA:'Serie A',Bundesliga:'Bundesliga',Ligue1:'Ligue 1',
  ...wideNames,...supplementaryLeagueNames};
 const pct=(x:number)=>(x*100).toFixed(1)+'%';
-const nextDay=(d:string,n:number)=>new Date(Date.parse(d+'T00:00:00Z')+
- n*86400000).toISOString().slice(0,10);
 const matchId=(f:Forecast)=>[f.league,f.season,f.date,f.home,f.away].join('|');
 const dateLabel=(s:string)=>new Intl.DateTimeFormat('en-US',{
  weekday:'short',month:'short',day:'numeric',timeZone:'UTC'
 }).format(new Date(s+'T12:00:00Z'));
 const kickoffLabel=(s:string)=>new Intl.DateTimeFormat('en-US',{
  weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',
- timeZone:'America/New_York',timeZoneName:'short'
+ timeZone:SPORTS_TIME_ZONE,timeZoneName:'short'
 }).format(new Date(s));
 function validMatches(d:unknown):d is MatchDoc {
  const x=d as MatchDoc;
@@ -122,7 +121,7 @@ function MatchCard({game,expanded,onToggle}:{
     <span className="min-w-0 truncate">{game.league?leagueNames[game.league]:'Soccer'}</span>
     <span className="shrink-0">{game.kickoffUtc?
       kickoffLabel(game.kickoffUtc)+((game.sourceListedKickoff||game.id.startsWith('supplemental|'))?' · source-listed':''):
-      dateLabel(game.fixtureDate)+' · kickoff unverified'}</span>
+      dateLabel(game.fixtureDate)+' UTC date · kickoff unverified'}</span>
    </div>
    <p className="mt-3 break-words text-[15px] font-extrabold leading-snug text-white">
     {game.home} <span className="font-normal text-slate-400">vs</span> {game.away}
@@ -189,7 +188,7 @@ export default function SoccerTodayScreen(){
  const [limit,setLimit]=useState(12);
  const [expanded,setExpanded]=useState<string|null>(null);
  const [asof,setAsof]=useState(()=>new Date().toISOString());
- const today=asof.slice(0,10);
+ const today=easternDay(asof);
  async function refresh(){
   setLoading(true);
   // Saved first-seen forecasts are RESEARCH ARCHIVE, not current availability.
@@ -258,12 +257,8 @@ export default function SoccerTodayScreen(){
    matches.set(key,{...old,origin:'LIVE',forecast:{...old.forecast,probabilities:{...old.forecast.probabilities,home:f.probabilities.home,draw:f.probabilities.draw,away:f.probabilities.away},mostLikely:f.mostLikely,moneylineModelVersion:f.moneylineModelVersion,moneylineCapturedAt:f.moneylineCapturedAt,sourceListedKickoffUtc:f.sourceListedKickoffUtc} as V2Forecast});
   }else matches.set(key,{id:key,forecast:mapped,origin:'LIVE'});
  }
- const start=Date.parse(asof);
- const cutoff=range==='ALL'?null:start+(range==='48H'?48:168)*3600000;
- const maxDate=range==='ALL'?null:nextDay(today,range==='48H'?2:7);
- const dateMatches=[...matches.values()].filter(m=>
-  m.forecast.date>=today&&(!maxDate||m.forecast.date<=maxDate));
- const eligiblePlayers=soccerPlayerWindow(players,asof,range==='48H'?'48H':'7D');
+ const dateMatches=[...matches.values()].filter(m=>m.forecast.date>=today);
+ const eligiblePlayers=soccerPlayerWindow(players,asof,range==='48H'||range==='TODAY'||range==='TOMORROW'?'48H':'7D');
  const verifiedFixtures=verifiedSoccerFixtures(asof);
  const grouped=groupSoccerGameProjections(dateMatches,eligiblePlayers,asof,verifiedFixtures);
  // Date-only source fixture identities are useful, but their local kickoff
@@ -277,8 +272,7 @@ export default function SoccerTodayScreen(){
  const present=new Set(grouped.map(g=>[
   g.league,g.fixtureDate,g.home,g.away].join('|')));
  for(const f of wide.fixtures){
-  if(WIDE_TO_CORE[f.league]||!wideFixtureEligible(f,asof)||
-     maxDate&&f.date>maxDate)continue;
+  if(WIDE_TO_CORE[f.league]||!wideFixtureEligible(f,asof))continue;
   const key=[f.league,f.date,f.home,f.away].join('|');
   if(present.has(key))continue;
   present.add(key);
@@ -289,7 +283,6 @@ export default function SoccerTodayScreen(){
  // Supplements carry a source-listed UTC kickoff. Show these near-term
  // games ahead of date-only fixtures, which must not imply an exact time.
  for(const f of supplementalUpcoming(asof)){
-  if(maxDate&&f.date>maxDate)continue;
   const id='supplemental|'+f.id;
   if(grouped.some(g=>g.id===id))continue;
   grouped.push({id,fixtureDate:f.date,league:f.league,home:f.home,
@@ -301,14 +294,13 @@ export default function SoccerTodayScreen(){
  // Keep genuine model predictions visible before fixture-only discovery
  // cards. Users can select a specific competition to inspect those fixtures.
  grouped.sort((a,b)=>Number(!!b.match)-Number(!!a.match)||
-  a.fixtureDate.localeCompare(b.fixtureDate)||
-  (a.kickoffUtc??'').localeCompare(b.kickoffUtc??'')||
+  scheduleDisplayDay(a.fixtureDate,a.kickoffUtc).localeCompare(scheduleDisplayDay(b.fixtureDate,b.kickoffUtc))||
+  (a.kickoffUtc??'9999').localeCompare(b.kickoffUtc??'9999')||
   (a.league??'').localeCompare(b.league??'')||a.home.localeCompare(b.home));
  const q=search.trim().toLowerCase();
  const filtered=grouped.filter(g=>
-  (!g.kickoffUtc||Date.parse(g.kickoffUtc)>start)&&
+  inEasternScheduleRange(g.fixtureDate,g.kickoffUtc,asof,range)&&
   (league==='ALL'||g.league===league)&&
-  (!cutoff||!g.kickoffUtc||Date.parse(g.kickoffUtc)<=cutoff)&&
   (!q||[g.home,g.away,g.league?leagueNames[g.league]:'',...g.players.map(p=>p.playerName)]
     .some(s=>s.toLowerCase().includes(q))));
  const reset=()=>{setExpanded(null);setLimit(12);};
@@ -316,7 +308,7 @@ export default function SoccerTodayScreen(){
    className="h-full min-h-0 min-w-0 overflow-y-auto overscroll-y-contain bg-[#0b1215] px-4 pb-24 pt-4 text-slate-100 [scrollbar-width:none]">
   <div className="mb-4 flex items-center justify-between gap-3">
    <div className="min-w-0">
-    <p className="text-[10px] font-bold uppercase tracking-[.15em] text-[#79FF48]">Soccer · All available projections</p>
+    <p className="text-[10px] font-bold uppercase tracking-[.15em] text-[#79FF48]">Soccer · All available projections · Eastern Time</p>
     <h1 className="mt-1 text-[24px] font-black tracking-tight text-white">Games</h1>
    </div>
    <button type="button" aria-label="Refresh soccer forecasts" onClick={()=>void refresh()} disabled={loading}
@@ -325,7 +317,7 @@ export default function SoccerTodayScreen(){
    </button>
   </div>
   <div role="group" aria-label="Soccer game schedule range" className="mb-3 flex gap-1 rounded-xl bg-[#1a2528] p-1">
-   {([['48H','Next 48 hours'],['7D','7 days'],['ALL','All matches']] as const)
+   {([['TODAY','Today'],['TOMORROW','Tomorrow'],['48H','48 hours'],['7D','7 days'],['ALL','All']] as const)
     .map(([id,label])=><button key={id} type="button" aria-pressed={range===id}
      onClick={()=>{setRange(id);reset();}}
      className={'min-h-11 min-w-0 flex-1 rounded-lg px-1 text-[11px] font-bold '+
@@ -333,6 +325,7 @@ export default function SoccerTodayScreen(){
        {label}
     </button>)}
   </div>
+  {(range==='TODAY'||range==='TOMORROW')&&<p className="mb-3 text-[11px] text-slate-400">Eastern calendar day. Matches without a usable kickoff are listed in the extended views.</p>}
   <div className="mb-3 rounded-xl border border-white/10 bg-[#182225] px-3 py-2">
    <label className="block text-[11px] text-slate-300">Competition
     <select aria-label="Soccer competition" value={league}
