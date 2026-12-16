@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "96f9834c5d7b7dc2f1dfc5dfce5c94f7",
+  "captured_at_utc": "2026-12-16T01:13:36.787Z",
+  "catalog_generated_at_utc": "2026-12-15T19:10:41Z",
+  "original_code_sha": "638be4102aff023d3f5f430210284c5c354b08de",
+  "source_results_sha256": "f5daf522504030fef072a6f22ca82b5a7a5d5416801b9fec0d522345020569ec",
+  "source_fixtures_sha256": "1dc39ca5b7059dc7114b645fb70eeafd66dc638aa0cecc8778b5ad60a83f9627",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ROU_1_liga-1",
+    "season": "2026-27",
+    "date": "2026-12-18",
+    "home": "Farul Constanta",
+    "away": "FC Arges",
+    "expectedHomeGoals": 1.5304,
+    "expectedAwayGoals": 1.2081,
+    "baselineHomeGoals": 1.5017,
+    "baselineAwayGoals": 1.2138,
+    "probabilities": {
+      "home": 0.4474,
+      "draw": 0.2523,
+      "away": 0.3004,
+      "over25": 0.5157,
+      "btts": 0.5494
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.7805,
+    "awayWeightedMatches": 9.378,
+    "source": "open-matchday/fixture/ROU_1_liga-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

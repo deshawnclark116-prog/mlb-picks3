@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "357a7ec4a4afd015b8cbaff045a997cd",
+  "captured_at_utc": "2026-12-16T01:13:36.787Z",
+  "catalog_generated_at_utc": "2026-12-15T19:10:41Z",
+  "original_code_sha": "638be4102aff023d3f5f430210284c5c354b08de",
+  "source_results_sha256": "4a7659e6e9863ddac71ac54205c8bbab4d69ef4c1e3a35b9aa4e0b4b11ca37ac",
+  "source_fixtures_sha256": "1a9a02217bc04a1f0302dc30b10e1cc90a2adb72c10f20fafc5a4043f43339b1",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "WAL_2_cymru-north",
+    "season": "2026-27",
+    "date": "2026-12-18",
+    "home": "Ruthin",
+    "away": "Brickfield",
+    "expectedHomeGoals": 1.3088,
+    "expectedAwayGoals": 1.5411,
+    "baselineHomeGoals": 1.6274,
+    "baselineAwayGoals": 1.4663,
+    "probabilities": {
+      "home": 0.3237,
+      "draw": 0.2484,
+      "away": 0.428,
+      "over25": 0.5423,
+      "btts": 0.5736
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 8.6976,
+    "awayWeightedMatches": 8.8982,
+    "source": "open-matchday/fixture/WAL_2_cymru-north",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

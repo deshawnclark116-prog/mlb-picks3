@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "3a383dd7825aef4ba923b71ec961f132",
+  "captured_at_utc": "2026-12-16T01:13:36.787Z",
+  "catalog_generated_at_utc": "2026-12-15T19:10:41Z",
+  "original_code_sha": "638be4102aff023d3f5f430210284c5c354b08de",
+  "source_results_sha256": "91fece8ae8664e2d1bb4e1e795ef20719249a0b381acc5c7310a7438a4f5cbdf",
+  "source_fixtures_sha256": "b8f62524b9b14785d2ec5cc31ad777af7d5e171d5022255c01c9b690bf43fafa",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "WAL_1_cymru-premier",
+    "season": "2026-27",
+    "date": "2026-12-18",
+    "home": "Flint",
+    "away": "Trefelin",
+    "expectedHomeGoals": 1.7586,
+    "expectedAwayGoals": 1.3302,
+    "baselineHomeGoals": 1.7812,
+    "baselineAwayGoals": 1.4548,
+    "probabilities": {
+      "home": 0.4757,
+      "draw": 0.2333,
+      "away": 0.291,
+      "over25": 0.5964,
+      "btts": 0.6089
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.4641,
+    "awayWeightedMatches": 11.7752,
+    "source": "open-matchday/fixture/WAL_1_cymru-premier",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

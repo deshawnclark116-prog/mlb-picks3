@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "d536f193a36d0abc4fa8be3de9fd1bef",
+  "captured_at_utc": "2026-12-16T01:13:36.787Z",
+  "catalog_generated_at_utc": "2026-12-15T19:10:41Z",
+  "original_code_sha": "638be4102aff023d3f5f430210284c5c354b08de",
+  "source_results_sha256": "f1f2f19e9773fe63197fd1c0dfd8e3e206153875e74e01a42e42e68bc7807790",
+  "source_fixtures_sha256": "b115bc1ee22dd00df376bde5ce11b17973dbfdc5f52619e86580194512d3a7af",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_5_national-league",
+    "season": "2026-27",
+    "date": "2026-12-18",
+    "home": "AFC Fylde",
+    "away": "Southend United",
+    "expectedHomeGoals": 1.5733,
+    "expectedAwayGoals": 1.6058,
+    "baselineHomeGoals": 1.733,
+    "baselineAwayGoals": 1.4096,
+    "probabilities": {
+      "home": 0.3755,
+      "draw": 0.2351,
+      "away": 0.3894,
+      "over25": 0.6157,
+      "btts": 0.6335
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 14.452,
+    "awayWeightedMatches": 15.6824,
+    "source": "open-matchday/fixture/ENG_5_national-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

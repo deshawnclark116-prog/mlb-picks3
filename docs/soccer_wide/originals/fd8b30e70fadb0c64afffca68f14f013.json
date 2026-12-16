@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "fd8b30e70fadb0c64afffca68f14f013",
+  "captured_at_utc": "2026-12-16T01:13:36.787Z",
+  "catalog_generated_at_utc": "2026-12-15T19:10:41Z",
+  "original_code_sha": "638be4102aff023d3f5f430210284c5c354b08de",
+  "source_results_sha256": "9f61202c911587d4538cfeb517343979ad67670929bfe6323a1b32e308a18937",
+  "source_fixtures_sha256": "d0427d0f32da47fb44d569ea65bc833470887aacb546124306d3114af18a3ecc",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SAU_1_pro-league",
+    "season": "2026-27",
+    "date": "2026-12-17",
+    "home": "Al Hilal",
+    "away": "Abha",
+    "expectedHomeGoals": 1.8022,
+    "expectedAwayGoals": 1.1522,
+    "baselineHomeGoals": 1.5637,
+    "baselineAwayGoals": 1.4096,
+    "probabilities": {
+      "home": 0.5259,
+      "draw": 0.2313,
+      "away": 0.2428,
+      "over25": 0.5665,
+      "btts": 0.5712
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.0641,
+    "awayWeightedMatches": 9.8522,
+    "source": "open-matchday/fixture/SAU_1_pro-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "3e07b70893847fbefb7a10f8e417ad76",
+  "captured_at_utc": "2026-12-16T01:13:36.787Z",
+  "catalog_generated_at_utc": "2026-12-15T19:10:41Z",
+  "original_code_sha": "638be4102aff023d3f5f430210284c5c354b08de",
+  "source_results_sha256": "41eaaba4de8bc6cdb646f2167115db3d21115c8170cf40bac5d424471bbea8a4",
+  "source_fixtures_sha256": "977e88a07b97f4aa283141901684aadc2f01888ce46d94c49eb830d498014b74",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_2_championship",
+    "season": "2026-27",
+    "date": "2026-12-18",
+    "home": "West Bromwich Albion",
+    "away": "Sheffield United",
+    "expectedHomeGoals": 1.5459,
+    "expectedAwayGoals": 1.173,
+    "baselineHomeGoals": 1.5794,
+    "baselineAwayGoals": 1.2134,
+    "probabilities": {
+      "home": 0.4592,
+      "draw": 0.252,
+      "away": 0.2888,
+      "over25": 0.511,
+      "btts": 0.5434
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 14.8671,
+    "awayWeightedMatches": 14.9258,
+    "source": "open-matchday/fixture/ENG_2_championship",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

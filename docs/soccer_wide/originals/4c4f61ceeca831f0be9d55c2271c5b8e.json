@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "4c4f61ceeca831f0be9d55c2271c5b8e",
+  "captured_at_utc": "2026-12-16T01:13:36.787Z",
+  "catalog_generated_at_utc": "2026-12-15T19:10:41Z",
+  "original_code_sha": "638be4102aff023d3f5f430210284c5c354b08de",
+  "source_results_sha256": "ac7766caa241a2493621e3c3af2917da68d97acf7c92f82285b888422901fc3b",
+  "source_fixtures_sha256": "f0d77e72981f2f10aa68f8422fb95153b7b805f26189794c8de053f031cc5613",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BEL_1_pro-league",
+    "season": "2026-27",
+    "date": "2026-12-18",
+    "home": "Antwerp",
+    "away": "OH Leuven",
+    "expectedHomeGoals": 1.6357,
+    "expectedAwayGoals": 1.3423,
+    "baselineHomeGoals": 1.7594,
+    "baselineAwayGoals": 1.3303,
+    "probabilities": {
+      "home": 0.4439,
+      "draw": 0.2412,
+      "away": 0.3149,
+      "over25": 0.5719,
+      "btts": 0.5948
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.8176,
+    "awayWeightedMatches": 10.34,
+    "source": "open-matchday/fixture/BEL_1_pro-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

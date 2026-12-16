@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "ef3da36e36e4f37c8e805706d552ac8e",
+  "captured_at_utc": "2026-12-16T01:13:36.787Z",
+  "catalog_generated_at_utc": "2026-12-15T19:10:41Z",
+  "original_code_sha": "638be4102aff023d3f5f430210284c5c354b08de",
+  "source_results_sha256": "e3b9b54fb9772b6d73fa7fe0bca3591821329d7bb669a6123f9ec96f71607abe",
+  "source_fixtures_sha256": "561abbdd981ab4e7423a9ef0c731ccebcd5f2a3589f388f55f1c3ca85e9d2682",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "TUR_1_super-lig",
+    "season": "2026-27",
+    "date": "2026-12-18",
+    "home": "Kasimpasa",
+    "away": "Fenerbahçe",
+    "expectedHomeGoals": 1.5345,
+    "expectedAwayGoals": 1.4703,
+    "baselineHomeGoals": 1.6462,
+    "baselineAwayGoals": 1.3739,
+    "probabilities": {
+      "home": 0.3928,
+      "draw": 0.2426,
+      "away": 0.3646,
+      "over25": 0.5779,
+      "btts": 0.6041
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.4712,
+    "awayWeightedMatches": 11.9457,
+    "source": "open-matchday/fixture/TUR_1_super-lig",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

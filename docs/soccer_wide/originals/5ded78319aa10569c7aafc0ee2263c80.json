@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "5ded78319aa10569c7aafc0ee2263c80",
+  "captured_at_utc": "2026-12-16T01:13:36.787Z",
+  "catalog_generated_at_utc": "2026-12-15T19:10:41Z",
+  "original_code_sha": "638be4102aff023d3f5f430210284c5c354b08de",
+  "source_results_sha256": "af9f2743dc5e9c05be0e0c2f3c3f857cdd85a4fc9b9795b5fd7ade7a25d4c390",
+  "source_fixtures_sha256": "c3cf085eb1860ea5b12ae0c3dfb6a47cb8874dcd5296293a64bf55e726469297",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "IDN_1_liga-1",
+    "season": "2026-27",
+    "date": "2026-12-18",
+    "home": "Persik Kediri",
+    "away": "Java United",
+    "expectedHomeGoals": 1.6735,
+    "expectedAwayGoals": 1.3737,
+    "baselineHomeGoals": 1.6402,
+    "baselineAwayGoals": 1.2083,
+    "probabilities": {
+      "home": 0.4463,
+      "draw": 0.238,
+      "away": 0.3158,
+      "over25": 0.5873,
+      "btts": 0.6067
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.1898,
+    "awayWeightedMatches": 9.9008,
+    "source": "open-matchday/fixture/IDN_1_liga-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

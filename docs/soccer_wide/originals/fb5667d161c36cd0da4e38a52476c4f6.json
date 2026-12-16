@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "fb5667d161c36cd0da4e38a52476c4f6",
+  "captured_at_utc": "2026-12-16T01:13:36.787Z",
+  "catalog_generated_at_utc": "2026-12-15T19:10:41Z",
+  "original_code_sha": "638be4102aff023d3f5f430210284c5c354b08de",
+  "source_results_sha256": "b76d9641a48811fe52746c1e5025fa12fc912de49540d8f5041f821ebce28ed3",
+  "source_fixtures_sha256": "b4c4e1d2a54d34e42752375a4f56955e6addf45c1989ff90bdef7fb8fb3ca85e",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ITA_1_serie-a",
+    "season": "2026-27",
+    "date": "2026-12-18",
+    "home": "Lecce",
+    "away": "Internazionale",
+    "expectedHomeGoals": 1.5797,
+    "expectedAwayGoals": 1.7237,
+    "baselineHomeGoals": 1.684,
+    "baselineAwayGoals": 1.3381,
+    "probabilities": {
+      "home": 0.355,
+      "draw": 0.2295,
+      "away": 0.4155,
+      "over25": 0.6413,
+      "btts": 0.6523
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 10.9063,
+    "awayWeightedMatches": 10.8635,
+    "source": "open-matchday/fixture/ITA_1_serie-a",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}

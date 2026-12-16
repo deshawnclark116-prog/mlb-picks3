@@ -1,0 +1,33 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "2d80df1927f85e20026f3885aa163183",
+  "captured_at_utc": "2026-12-16T01:13:36.787Z",
+  "catalog_generated_at_utc": "2026-12-15T19:10:41Z",
+  "original_code_sha": "638be4102aff023d3f5f430210284c5c354b08de",
+  "source_results_sha256": "91fece8ae8664e2d1bb4e1e795ef20719249a0b381acc5c7310a7438a4f5cbdf",
+  "source_fixtures_sha256": "b8f62524b9b14785d2ec5cc31ad777af7d5e171d5022255c01c9b690bf43fafa",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "WAL_1_cymru-premier",
+    "season": "2026-27",
+    "date": "2026-12-18",
+    "home": "Colwyn Bay",
+    "away": "TNS",
+    "expectedHomeGoals": 1.6648,
+    "expectedAwayGoals": 1.5472,
+    "baselineHomeGoals": 1.7812,
+    "baselineAwayGoals": 1.4548,
+    "probabilities": {
+      "home": 0.4084,
+      "draw": 0.2334,
+      "away": 0.3583,
+      "over25": 0.6226,
+      "btts": 0.6382
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.1162,
+    "awayWeightedMatches": 8.7526,
+    "source": "open-matchday/fixture/WAL_1_cymru-premier",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  }
+}
