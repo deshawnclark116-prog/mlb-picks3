@@ -47,11 +47,11 @@ export function readWideCatalog(raw:unknown):WideCatalog{
    if(!folderOK(folder)||seen.has(folder)||!name||
       !count(l.results)||!count(l.fixtures)||
       !Array.isArray(l.errors)||l.errors.some(e=>typeof e!=='string')||
-      !(l.latest===null||typeof l.latest==='string'&&dateOK(l.latest)))
+      !(l.latest===null||(l.results===0&&l.latest==='')||typeof l.latest==='string'&&dateOK(l.latest)))
      throw Error('SOCCER_WIDE_INVALID_OR_DUPLICATED_COMPETITION');
    seen.add(folder);
    return {id:folder.slice(5),name,folder,
-           results:l.results,fixtures:l.fixtures,latest:l.latest,errors:l.errors};
+           results:l.results,fixtures:l.fixtures,latest:l.latest===''?null:l.latest,errors:l.errors};
  });
  return {season:'2627',generated_at_utc:generated,leagues};
 }
