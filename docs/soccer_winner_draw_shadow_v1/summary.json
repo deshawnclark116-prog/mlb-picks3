@@ -1,7 +1,7 @@
 {
   "schema": "soccer-winner-draw-shadow-v1",
-  "generated_at_utc": "2026-12-16T02:57:51.070430+00:00",
-  "new_captures": 82,
+  "generated_at_utc": "2026-12-16T03:01:51.983667+00:00",
+  "new_captures": 0,
   "captured": 82,
   "graded": 0,
   "graded_dates": 0,
@@ -205,5 +205,142 @@
   "promotion_minimum": {
     "graded_matches": 1000,
     "distinct_match_dates": 30
+  },
+  "capture_coverage": {
+    "competitions": 39,
+    "dates": {
+      "2026-12-17": 12,
+      "2026-12-18": 70
+    }
+  },
+  "sealed_daily_validation": {
+    "complete_dates": 0,
+    "complete_matches": 0,
+    "waiting_slates": [],
+    "daily_comparisons": {
+      "winner_only": {
+        "0.1": {
+          "n": 0,
+          "wins": 0,
+          "draw_losses": 0,
+          "other_losses": 0
+        },
+        "0.25": {
+          "n": 0,
+          "wins": 0,
+          "draw_losses": 0,
+          "other_losses": 0
+        },
+        "0.5": {
+          "n": 0,
+          "wins": 0,
+          "draw_losses": 0,
+          "other_losses": 0
+        }
+      },
+      "live_ensemble": {
+        "0.1": {
+          "n": 0,
+          "wins": 0,
+          "draw_losses": 0,
+          "other_losses": 0
+        },
+        "0.25": {
+          "n": 0,
+          "wins": 0,
+          "draw_losses": 0,
+          "other_losses": 0
+        },
+        "0.5": {
+          "n": 0,
+          "wins": 0,
+          "draw_losses": 0,
+          "other_losses": 0
+        }
+      },
+      "original_draw_risk": {
+        "0.1": {
+          "n": 0,
+          "wins": 0,
+          "draw_losses": 0,
+          "other_losses": 0
+        },
+        "0.25": {
+          "n": 0,
+          "wins": 0,
+          "draw_losses": 0,
+          "other_losses": 0
+        },
+        "0.5": {
+          "n": 0,
+          "wins": 0,
+          "draw_losses": 0,
+          "other_losses": 0
+        }
+      },
+      "structural_draw_risk": {
+        "0.1": {
+          "n": 0,
+          "wins": 0,
+          "draw_losses": 0,
+          "other_losses": 0
+        },
+        "0.25": {
+          "n": 0,
+          "wins": 0,
+          "draw_losses": 0,
+          "other_losses": 0
+        },
+        "0.5": {
+          "n": 0,
+          "wins": 0,
+          "draw_losses": 0,
+          "other_losses": 0
+        }
+      },
+      "score_collision": {
+        "0.1": {
+          "n": 0,
+          "wins": 0,
+          "draw_losses": 0,
+          "other_losses": 0
+        },
+        "0.25": {
+          "n": 0,
+          "wins": 0,
+          "draw_losses": 0,
+          "other_losses": 0
+        },
+        "0.5": {
+          "n": 0,
+          "wins": 0,
+          "draw_losses": 0,
+          "other_losses": 0
+        }
+      },
+      "structural_plus_live": {
+        "0.1": {
+          "n": 0,
+          "wins": 0,
+          "draw_losses": 0,
+          "other_losses": 0
+        },
+        "0.25": {
+          "n": 0,
+          "wins": 0,
+          "draw_losses": 0,
+          "other_losses": 0
+        },
+        "0.5": {
+          "n": 0,
+          "wins": 0,
+          "draw_losses": 0,
+          "other_losses": 0
+        }
+      }
+    },
+    "primary_comparison": "structural_draw_risk vs winner_only, daily top 25%",
+    "secondary_checks": "daily top 10%, daily top 50%, draw-loss delta, live ensemble comparator",
+    "gate_status": "COLLECTING"
   }
 }
