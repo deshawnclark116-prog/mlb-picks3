@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_01_45PM.pdf",
-  "published_at_utc": "2026-12-16T18:45:00+00:00",
-  "captured_at_utc": "2026-12-16T18:52:14.087573+00:00",
-  "source_sha256": "2cc37add82d0358b2453a93eaf7f18942acdc43f19b4c64691c9cd86651122a1",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_02_15PM.pdf",
+  "published_at_utc": "2026-12-16T19:15:00+00:00",
+  "captured_at_utc": "2026-12-16T19:25:30.167262+00:00",
+  "source_sha256": "0b0d753681fca6cf7259274b258610fbac44efdabbb7bc43fc242c62c5790890",
   "reports": [
     {
       "matchup": "CLE@ORL",
@@ -1025,9 +1025,17 @@
     {
       "matchup": "LAL@MIN",
       "team_abbr": "MIN",
+      "player": "Hyland, Bones",
+      "normalized_player": "bones hyland",
+      "status": "QUESTIONABLE",
+      "reason": ""
+    },
+    {
+      "matchup": "LAL@MIN",
+      "team_abbr": "MIN",
       "player": "Shannon Jr, Terrence",
       "normalized_player": "terrence shannon",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Left Wrist Contusion"
     },
     {
@@ -1035,11 +1043,11 @@
       "team_abbr": "MIN",
       "player": "Zikarsky, Rocco",
       "normalized_player": "rocco zikarsky",
-      "status": "OUT",
+      "status": "AVAILABLE",
       "reason": "G League - Two-Way"
     }
   ],
-  "rows": 129,
+  "rows": 130,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
