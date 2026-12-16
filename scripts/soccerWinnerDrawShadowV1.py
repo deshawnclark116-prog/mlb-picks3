@@ -159,5 +159,69 @@ def compare(rows):
             res[name][str(share)]={'n':n,'wins':sum(r['winner_side']==r['actual'] for r in z),'draw_losses':sum(r['actual']==1 for r in z),'other_losses':sum(r['actual']!=1 and r['winner_side']!=r['actual'] for r in z)}
     return res
 summary={'schema':'soccer-winner-draw-shadow-v1','generated_at_utc':NOW,'new_captures':new,'captured':len(list(ORIG.glob('*.json'))),'graded':len(rows),'graded_dates':len(set(r['date'] for r in rows)),'graded_competitions':len(set(r['league'] for r in rows)),'skipped':dict(skipped),'comparisons':compare(rows),'status':'RESEARCH_ONLY_NOT_PROMOTED','promotion_minimum':{'graded_matches':1000,'distinct_match_dates':30}}
+# Evaluate daily ranked slates, not just whichever results arrived first.
+# Every member was captured before its match date; seal membership after
+# the date starts and never admit retrospective or newly discovered matches.
+SLATES=OUT/'daily_slates'
+SLATES.mkdir(exist_ok=True)
+methods=['winner_only','live_ensemble','original_draw_risk','structural_draw_risk','score_collision','structural_plus_live']
+byday=defaultdict(list)
+for p in sorted(ORIG.glob('*.json')):
+    r=read(p);assert r['captured_at_utc'][:10]<r['date']
+    byday[r['date']].append(r)
+def seal(day,rs):
+    n=len(rs)
+    result={'date':day,'members':sorted(r['id'] for r in rs),'selections':{}}
+    for method in methods:
+        ordered=sorted(rs,key=lambda r:(-r['scores'][method],r['id']))
+        result['selections'][method]={str(f):[r['id'] for r in ordered[:max(1,math.ceil(n*f))]] for f in [.1,.25,.5]}
+    return result
+def tally(ids,results,records):
+    return np.array([len(ids),sum(records[k]['winner_side']==results[k] for k in ids),sum(results[k]==1 for k in ids)],dtype=int)
+completed=[]
+waiting=[]
+for day,rs in sorted(byday.items()):
+    if day>TODAY:continue
+    path=SLATES/(day+'.json')
+    fresh=seal(day,rs)
+    if path.exists():
+        slate=read(path)
+        assert slate==fresh,'sealed slate membership or ranking changed'
+    else:
+        slate=fresh
+        with path.open('x') as fp:json.dump(slate,fp,indent=2);fp.write('\n')
+    records={r['id']:r for r in rs};results={}
+    for k in slate['members']:
+        p=V2/'grades'/(k+'.json')
+        if not p.exists():continue
+        g=read(p);assert g['date']==day and g['id']==k and g['actual'] in [0,1,2]
+        results[k]=g['actual']
+    if len(results)!=len(records):
+        waiting.append({'date':day,'n':len(records),'graded':len(results)})
+        continue
+    completed.append({'date':day,'n':len(records),'competitions':sorted({r['league'] for r in rs}),'counts':{m:{f:tally(ids,results,records).tolist() for f,ids in slate['selections'][m].items()} for m in methods}})
+# Synthetic guard: an unavailable result must not shrink the ranked slate.
+example=[{'id':'a','winner_side':0,'scores':dict.fromkeys(methods,.8)},{'id':'b','winner_side':2,'scores':dict.fromkeys(methods,.5)}]
+assert seal('test',example)['selections']['winner_only']['0.25']==['a']
+def aggregate_daily(days):
+    out={}
+    for method in methods:
+        out[method]={}
+        for f in ['0.1','0.25','0.5']:
+            v=np.array([d['counts'][method][f] for d in days],dtype=int).reshape(-1,3)
+            n,w,d=map(int,v.sum(axis=0))
+            item={'n':n,'wins':w,'draw_losses':d,'other_losses':n-w-d}
+            if len(days)>=10:
+                base=np.array([d['counts']['winner_only'][f] for d in days])
+                assert np.array_equal(v[:,0],base[:,0])
+                rng=np.random.default_rng(731)
+                ix=rng.integers(0,len(days),size=(2000,len(days)))
+                denominators=v[ix,0].sum(axis=1)
+                diff=(v[ix,1:]-base[ix,1:]).sum(axis=1)/denominators[:,None]
+                item['vs_winner_only_delta_ci95']=np.quantile(diff,[.025,.975],axis=0).tolist()
+            out[method][f]=item
+    return out
+summary['capture_coverage']={'competitions':len({r['league'] for rs in byday.values() for r in rs}),'dates':{d:len(rs) for d,rs in sorted(byday.items())}}
+summary['sealed_daily_validation']={'complete_dates':len(completed),'complete_matches':sum(x['n'] for x in completed),'waiting_slates':waiting,'daily_comparisons':aggregate_daily(completed),'primary_comparison':'structural_draw_risk vs winner_only, daily top 25%','secondary_checks':'daily top 10%, daily top 50%, draw-loss delta, live ensemble comparator','gate_status':'COLLECTING' if len(completed)<30 or sum(x['n'] for x in completed)<1000 else 'READY_FOR_REVIEW_NOT_AUTOPROMOTED'}
 (OUT/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
 print('SHADOW_RESULT '+json.dumps(summary),flush=True)
