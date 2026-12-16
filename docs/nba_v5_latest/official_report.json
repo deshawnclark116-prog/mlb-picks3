@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_06_30PM.pdf",
-  "published_at_utc": "2026-12-16T23:30:00+00:00",
-  "captured_at_utc": "2026-12-16T23:43:10.925222+00:00",
-  "source_sha256": "f5cce0065b57179dd32203468ea48cc7fbcb0759b1fd1a2810407e877dcd0948",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_06_45PM.pdf",
+  "published_at_utc": "2026-12-16T23:45:00+00:00",
+  "captured_at_utc": "2026-12-16T23:52:47.632318+00:00",
+  "source_sha256": "4a8eeab5c42ffc7092a8856dfd03b0e8caa750ac64b48134a9ed8841fbea1734",
   "reports": [
     {
       "matchup": "CLE@ORL",
@@ -393,6 +393,14 @@
     {
       "matchup": "WAS@BOS",
       "team_abbr": "BOS",
+      "player": "George, Paul",
+      "normalized_player": "paul george",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Knee Stiffness"
+    },
+    {
+      "matchup": "WAS@BOS",
+      "team_abbr": "BOS",
       "player": "Mitchell, Dillon",
       "normalized_player": "dillon mitchell",
       "status": "OUT",
@@ -636,7 +644,7 @@
       "player": "Murray-Boyles, Collin",
       "normalized_player": "collin murray boyles",
       "status": "OUT",
-      "reason": "Injury/Illness - Left Shin / Tibia"
+      "reason": ""
     },
     {
       "matchup": "SAS@TOR",
@@ -1052,7 +1060,7 @@
       "player": "DiVincenzo, Donte",
       "normalized_player": "donte divincenzo",
       "status": "OUT",
-      "reason": ""
+      "reason": "Injury/Illness - Right Achilles Tendon"
     },
     {
       "matchup": "LAL@MIN",
@@ -1159,7 +1167,7 @@
       "reason": "Injury/Illness - Left Ankle Sprain"
     }
   ],
-  "rows": 144,
+  "rows": 145,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
