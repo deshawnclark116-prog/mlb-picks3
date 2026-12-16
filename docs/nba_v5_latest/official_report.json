@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_03_15PM.pdf",
-  "published_at_utc": "2026-12-16T20:15:00+00:00",
-  "captured_at_utc": "2026-12-16T20:23:24.408226+00:00",
-  "source_sha256": "0e03b6b48e0de34b2b70204f59d2e1f75123fa1e80dd368a849cd7808e314b1c",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_05_00PM.pdf",
+  "published_at_utc": "2026-12-16T22:00:00+00:00",
+  "captured_at_utc": "2026-12-16T22:13:24.705460+00:00",
+  "source_sha256": "4e43103e1da8bc79d33fdc427fc5d083e23d0e6c6f58362b9323c14d34b12e65",
   "reports": [
     {
       "matchup": "CLE@ORL",
@@ -91,7 +91,7 @@
       "team_abbr": "GSW",
       "player": "Curry, Stephen",
       "normalized_player": "stephen curry",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": ""
     },
     {
@@ -299,7 +299,7 @@
       "team_abbr": "DET",
       "player": "Joe, Isaiah",
       "normalized_player": "isaiah joe",
-      "status": "PROBABLE",
+      "status": "QUESTIONABLE",
       "reason": "Injury/Illness - Illness"
     },
     {
@@ -665,6 +665,14 @@
     {
       "matchup": "MIA@MEM",
       "team_abbr": "MEM",
+      "player": "Post, Quinten",
+      "normalized_player": "quinten post",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Left Ankle Sprain"
+    },
+    {
+      "matchup": "MIA@MEM",
+      "team_abbr": "MEM",
       "player": "Saunders, Richie",
       "normalized_player": "richie saunders",
       "status": "OUT",
@@ -908,7 +916,7 @@
       "player": "Jaquez Jr., Jaime",
       "normalized_player": "jaime jaquez",
       "status": "OUT",
-      "reason": "Injury/Illness - Left Ankle"
+      "reason": ""
     },
     {
       "matchup": "MIL@HOU",
@@ -1045,9 +1053,49 @@
       "normalized_player": "rocco zikarsky",
       "status": "AVAILABLE",
       "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "POR@IND",
+      "team_abbr": "POR",
+      "player": "Holiday, Jrue",
+      "normalized_player": "jrue holiday",
+      "status": "DOUBTFUL",
+      "reason": "Injury/Illness - Left Shoulder Strain"
+    },
+    {
+      "matchup": "POR@IND",
+      "team_abbr": "POR",
+      "player": "Krejci, Vit",
+      "normalized_player": "vit krejci",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Ankle Fracture"
+    },
+    {
+      "matchup": "POR@IND",
+      "team_abbr": "POR",
+      "player": "Lillard, Damian",
+      "normalized_player": "damian lillard",
+      "status": "OUT",
+      "reason": ""
+    },
+    {
+      "matchup": "POR@IND",
+      "team_abbr": "POR",
+      "player": "Sharpe, Shaedon",
+      "normalized_player": "shaedon sharpe",
+      "status": "OUT",
+      "reason": ""
+    },
+    {
+      "matchup": "POR@IND",
+      "team_abbr": "POR",
+      "player": "Yang, Hansen",
+      "normalized_player": "hansen yang",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Ankle Sprain"
     }
   ],
-  "rows": 130,
+  "rows": 136,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
