@@ -101,3 +101,29 @@ test('source failure is disclosed, not erased from all-competition denominator',
   'SOURCE_UNAVAILABLE');
  assert.equal(board.guardrails.official_bets,0);
 });
+
+import {sourceListedKickoff,wideFixtureEligible} from '../src/soccer/wideKickoff';
+test('UTC rollover retains future same-day source-listed kickoffs, rejects unknown and ambiguous times',()=>{
+ const now='2026-12-16T03:12:00.000Z';
+ const day='2026-12-16';
+ const kickoff=sourceListedKickoff(day,'13:30');
+ assert.equal(kickoff,'2026-12-16T12:30:00.000Z');
+ assert.equal(sourceListedKickoff(day,'00:30'),null);
+ assert.equal(sourceListedKickoff(day,''),null);
+ assert.equal(wideFixtureEligible({date:day,sourceListedKickoffUtc:kickoff},now),true);
+ assert.equal(wideFixtureEligible({date:day},now),false);
+ assert.equal(wideFixtureEligible({date:day,sourceListedKickoffUtc:'2026-12-16T04:30:00.000Z'},now),false);
+ assert.equal(wideFixtureEligible({date:'2026-12-17'},now),true);
+});
+test('same UTC day forecast is emitted only for a source-listed future kickoff with prior-day results',async()=>{
+ const original=mockFetch();
+ const fn=async (url:RequestInfo|URL,init?:RequestInit)=>{
+  if(String(url).includes('fixtures_2627.csv'))return {ok:true,text:async()=>[
+   'gw,date,time,home,away','1,2026-11-20,15:00,Club 0,Club 1','2,2026-11-20,,Club 2,Club 3'
+  ].join('\n')} as Response;
+  return original.fn(url,init);
+ };
+ const {board}=await computeWideResearch(new Date('2026-11-20T12:00:00Z'),fn as typeof fetch);
+ assert.equal(board.forecast_count,5);
+ assert(board.forecasts.every(f=>f.date==='2026-11-20'&&f.sourceListedKickoffUtc==='2026-11-20T14:00:00.000Z'));
+});

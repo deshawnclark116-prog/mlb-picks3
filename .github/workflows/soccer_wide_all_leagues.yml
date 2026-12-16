@@ -4,6 +4,7 @@ on:
     paths:
       - src/soccer/model.ts
       - src/soccer/wideSource.ts
+      - src/soccer/wideKickoff.ts
       - src/soccer/wideResearch.ts
       - src/soccer/wideBoardAssets.ts
       - src/components/SoccerTodayScreen.tsx
@@ -17,6 +18,7 @@ on:
     paths:
       - src/soccer/model.ts
       - src/soccer/wideSource.ts
+      - src/soccer/wideKickoff.ts
       - src/soccer/wideResearch.ts
       - src/soccer/wideBoardAssets.ts
       - src/components/SoccerTodayScreen.tsx
@@ -24,7 +26,7 @@ on:
       - .github/workflows/soccer_wide_all_leagues.yml
   workflow_dispatch: {}
   schedule:
-    - cron: '17 3,15 * * *'
+    - cron: '17 3,9,15,21 * * *'
 permissions:
   contents: write
 concurrency:
@@ -84,7 +86,7 @@ jobs:
             throw Error('SOCCER_WIDE_EMPTY_MODEL_OR_FIXTURES');
           if(x.guardrails.official_bets!==0||x.guardrails.calibrated!==false)
             throw Error('SOCCER_WIDE_UNCERTIFIED_BETS');
-          if(x.forecasts.some(f=>f.date<=x.asof_calendar_day_utc))
+          if(x.forecasts.some(f=>f.date<x.asof_calendar_day_utc|| (f.date===x.asof_calendar_day_utc&&(!f.sourceListedKickoffUtc||f.sourceListedKickoffUtc.slice(0,10)!==f.date||!(Date.parse(f.sourceListedKickoffUtc)-Date.parse(x.generated_at_utc)>5400000)))))
             throw Error('SOCCER_WIDE_SAME_DAY_UNVERIFIED_KICKOFF');
           if(x.forecasts.some(f=>/CUP|UEFA|U21/.test(f.league)))
             throw Error('SOCCER_WIDE_UNVERIFIED_CUP_REGULATION_PROBABILITY');

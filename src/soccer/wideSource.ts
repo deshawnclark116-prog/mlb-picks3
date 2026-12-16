@@ -4,6 +4,7 @@
  * no postgame fuzzy club linking or invented kickoffs.
  */
 import type {Match} from './model';
+import {sourceListedKickoff} from './wideKickoff';
 import {csvFields} from './verifiedIndependentFinals';
 
 export const WIDE_SOURCE_ROOT=
@@ -16,7 +17,7 @@ export type WideLeague={
 };
 export type WideFixture={
  league:string;season:string;date:string;home:string;away:string;
- kickoffUtc:null;source:string;
+ kickoffUtc:null;source:string;sourceListedKickoffUtc?:string|null;
 };
 export type WideParsed={results:Match[];fixtures:WideFixture[]};
 export type WideCatalog={
@@ -110,7 +111,7 @@ export function parseWideCompetition(
    if(seen.has(key))continue; // settled results never a future fixture
    if(fixtureKeys.has(key))throw Error('SOCCER_WIDE_DUPLICATE_FIXTURE');
    fixtureKeys.add(key);
-   fixtures.push({...id,kickoffUtc:null,
+   fixtures.push({...id,kickoffUtc:null,sourceListedKickoffUtc:sourceListedKickoff(id.date,row.time),
      source:'open-matchday/fixture/'+l.id});
  }
  return {results,fixtures};

@@ -3,6 +3,7 @@
  * competitions and events for which the model lacks useful history.
  */
 import {createHash} from 'node:crypto';
+import {wideFixtureEligible} from './wideKickoff';
 import {forecastMatch,type Forecast,type Match} from './model';
 import {readWideCatalog,sourceUrls,parseWideCompetition,
  isRegulationLeague,wideMatchKey,WIDE_SOURCE_ROOT,WIDE_SEASON,
@@ -14,11 +15,12 @@ export type WideLeagueStatus={id:string;name:string;folder:string;
  reason:string;pastResults:number;futureFixtures:number;forecastCount:number;};
 export type WideSourceReceipt={competition:string;resultsUrl:string;fixturesUrl:string;
  resultsSha256:string;fixturesSha256:string;};
+export type WideForecast=Forecast & {sourceListedKickoffUtc?:string|null};
 export type WideBoard={
  schema:typeof WIDE_RESEARCH_SCHEMA;asof_calendar_day_utc:string;
  generated_at_utc:string;catalog_generated_at_utc:string;
  source:'OPEN_MATCHDAY_2627';season:string;competition_count:number;
- competitions:WideLeagueStatus[];forecasts:Forecast[];fixtures:WideFixture[];
+ competitions:WideLeagueStatus[];forecasts:WideForecast[];fixtures:WideFixture[];
  forecast_count:number;fixture_count:number;source_receipts:WideSourceReceipt[];
  guardrails:{official_bets:0;calibrated:false;verified_live_book_lines:0;
  available_competition_discovery:true;date_only_no_verified_kickoff:true;
@@ -99,13 +101,13 @@ export async function computeWideResearch(now:Date=new Date(),
       throw Error('CATALOG_MISMATCH_FEWER_SOURCE_ROWS');
     const history=safeResultDate(parsed.results,current);
     const max=dayShift(current,21);
-    const future=parsed.fixtures.filter(f=>f.date>current&&f.date<=max);
+    const future=parsed.fixtures.filter(f=>f.date<=max&&wideFixtureEligible(f,now.toISOString()));
     const receipt={competition:l.id,resultsUrl:urls.results,
       fixturesUrl:urls.fixtures,resultsSha256:hash(resultRaw),
       fixturesSha256:hash(fixtureRaw)};
     entry.pastResults=history.length;entry.futureFixtures=future.length;
     const regulation=isRegulationLeague(l);
-    const forecasts:Forecast[]=[];
+    const forecasts:WideForecast[]=[];
     if(regulation){
      for(const f of future){
       if(!supported(l,history,f))continue;
@@ -115,7 +117,7 @@ export async function computeWideResearch(now:Date=new Date(),
          !Number.isFinite(result.expectedHomeGoals)||
          !Number.isFinite(result.expectedAwayGoals))
         throw Error('SOCCER_WIDE_INVALID_PREDICTION');
-      forecasts.push(result);
+      forecasts.push({...result,sourceListedKickoffUtc:f.sourceListedKickoffUtc??null});
      }
     }
     entry.forecastCount=forecasts.length;

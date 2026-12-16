@@ -23,7 +23,7 @@ export type GamePlayer={
 };
 export type SoccerGameGroup={
  id:string;fixtureDate:string;league:League|null;home:string;away:string;
- kickoffUtc:string|null;match:GameMatch|null;players:GamePlayer[];
+ kickoffUtc:string|null;sourceListedKickoff?:boolean;match:GameMatch|null;players:GamePlayer[];
 };
 const mapping:Record<string,League>={
  'eng.1':'EPL','esp.1':'LaLiga','ita.1':'SerieA','ger.1':'Bundesliga','fra.1':'Ligue1'

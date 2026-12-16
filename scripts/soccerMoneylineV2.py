@@ -3,7 +3,7 @@ from pathlib import Path
 from urllib.request import urlopen,Request
 from concurrent.futures import ThreadPoolExecutor
 from collections import defaultdict,Counter
-from datetime import date,timedelta
+from datetime import date,timedelta,datetime
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import HistGradientBoostingClassifier
@@ -174,9 +174,19 @@ def predict(T):
     d=draw_head.predict_proba(draw_features(T))[:,1]
     w=outcome_head.predict_proba(T)[:,1]
     return (lr.predict_proba(T)+tree.predict_proba(T)+np.c_[(1-d)*w,d,(1-d)*(1-w)])/3
+def fixture_eligible(f,asof):
+    if f['date']<asof[:10]:return False
+    t=f.get('sourceListedKickoffUtc')
+    if t:
+        try:return t[:10]==f['date'] and (datetime.fromisoformat(t.replace('Z','+00:00'))-datetime.fromisoformat(asof.replace('Z','+00:00'))).total_seconds()>5400
+        except (ValueError,TypeError):return False
+    return f['date']>asof[:10]
+assert fixture_eligible({'date':'2026-12-16','sourceListedKickoffUtc':'2026-12-16T12:00:00Z'},'2026-12-16T03:00:00Z')
+assert not fixture_eligible({'date':'2026-12-16'},'2026-12-16T03:00:00Z')
+assert not fixture_eligible({'date':'2026-12-16','sourceListedKickoffUtc':'2026-12-16T04:00:00Z'},'2026-12-16T03:00:00Z')
 by=defaultdict(list)
 for f in current['forecasts']:
-    if f['date']>today and f['league'] in all_raw:
+    if fixture_eligible(f,now) and f['league'] in all_raw:
         k=hashlib.sha256(json.dumps([f['league'],f['season'],f['date'],f['home'],f['away']],ensure_ascii=False,separators=(',',':')).encode()).hexdigest()[:32]
         by[f['league']].append((today,k,f))
 forecasts=[]
@@ -194,7 +204,7 @@ for l,qs in sorted(by.items()):
         f=fdict[k];old=f['probabilities'].copy()
         new=dict(f,probabilities=dict(old,home=float(p[0]),draw=float(p[1]),away=float(p[2])),mostLikely=['H','D','A'][int(p.argmax())],moneylineModelVersion='SOCCER_ML_ENSEMBLE_V2',moneylineCapturedAt=now,originalMoneyline={s:old[s] for s in ['home','draw','away']})
         forecasts.append(new)
-        if f['date']<=(date.fromisoformat(today)+timedelta(days=2)).isoformat():
+        if today<f['date']<=(date.fromisoformat(today)+timedelta(days=2)).isoformat():
             path=originals/(k+'.json')
             if not path.exists():
                 rec={'id':k,'captured_at_utc':now,'model_version':'SOCCER_ML_ENSEMBLE_V2','source_results_sha256':source_hash[l],'source_fixtures_sha256':live_sources[l]['fixturesSha256'],'forecast':new}
@@ -217,6 +227,6 @@ forecast_lookup={key(f):f for f in forecasts}
 g=[json.loads(p.read_text()) for p in gradesdir.glob('*.json')]
 def summary(k):
     return {'n':len(g),'wins':sum(x[k]['hit'] for x in g),'thresholds':{str(t):{'n':sum(x[k]['p']>=t for x in g),'wins':sum(x[k]['p']>=t and x[k]['hit'] for x in g)} for t in [.6,.7,.8,.9]}}
-out={'schema':'soccer-moneyline-live-v2','model_version':'SOCCER_ML_ENSEMBLE_V2','generated_at_utc':now,'training_cutoff':cutoff,'training_n':len(X),'historical_parity_n':len(T),'forecast_count':len(forecasts),'source_forecast_count':current['forecast_count'],'forecasts':forecasts,'prospective':{'model':summary('model'),'incumbent':summary('incumbent')},'guardrails':{'official_bets':0,'calibrated':False,'goal_markets_unchanged':True}}
+out={'schema':'soccer-moneyline-live-v2','model_version':'SOCCER_ML_ENSEMBLE_V2','generated_at_utc':now,'training_cutoff':cutoff,'training_n':len(X),'historical_parity_n':len(T),'forecast_count':len(forecasts),'same_utc_day_source_listed_count':sum(f['date']==today for f in forecasts),'same_day_excluded_from_prospective_grading':True,'source_forecast_count':current['forecast_count'],'forecasts':forecasts,'prospective':{'model':summary('model'),'incumbent':summary('incumbent')},'guardrails':{'official_bets':0,'calibrated':False,'goal_markets_unchanged':True}}
 (LIVE/'board.json').write_text(json.dumps(out,indent=2)+'\n')
 print('LIVE_MONEYLINE_V2',json.dumps({k:v for k,v in out.items() if k!='forecasts'}),flush=True)

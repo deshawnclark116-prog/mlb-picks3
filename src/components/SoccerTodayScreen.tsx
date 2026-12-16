@@ -2,6 +2,7 @@ import React,{useEffect,useState} from 'react';
 import {RefreshCw,Search,SlidersHorizontal,ChevronDown,ChevronUp} from 'lucide-react';
 import type {Forecast,League} from '../soccer/model';
 import {SOCCER_SCHEMA} from '../soccer/model';
+import {wideFixtureEligible} from '../soccer/wideKickoff';
 import {frozenSoccerBoard} from '../soccer/frozenBoardAssets';
 import {wideSoccerBoard,wideSoccerOriginals,wideLeagueNames,WIDE_TO_CORE} from '../soccer/wideBoardAssets';
 import {supplementalUpcoming,supplementaryLeagueNames} from '../soccer/supplementalAssets';
@@ -17,13 +18,13 @@ import {groupSoccerGameProjections,soccerTeamKey,type GameMatch,type GamePlayer,
 // Vite resolves the independently published V2 board when it exists. The original
 // remains available as a labelled fallback when the fresh source is unavailable.
 const liveMoneylineModules=import.meta.glob('../../docs/soccer_moneyline_v2/board.json',{eager:true,import:'default'});
-type V2Forecast=Forecast & {moneylineModelVersion?:string;moneylineCapturedAt?:string};
+type V2Forecast=Forecast & {moneylineModelVersion?:string;moneylineCapturedAt?:string;sourceListedKickoffUtc?:string|null};
 function currentMoneylineV2(asof:string):V2Forecast[]{
  const b=Object.values(liveMoneylineModules)[0] as {schema?:string;model_version?:string;generated_at_utc?:string;forecast_count?:number;forecasts?:V2Forecast[];guardrails?:{official_bets:number;calibrated:boolean}}|undefined;
  if(!b||b.schema!=='soccer-moneyline-live-v2'||b.model_version!=='SOCCER_ML_ENSEMBLE_V2'||!b.generated_at_utc||!Array.isArray(b.forecasts)||b.forecast_count!==b.forecasts.length||b.guardrails?.official_bets!==0||b.guardrails?.calibrated!==false)return [];
  const age=Date.parse(asof)-Date.parse(b.generated_at_utc);
  if(!Number.isFinite(age)||age<0||age>48*3600000)return [];
- return b.forecasts.filter(f=>f.moneylineModelVersion==='SOCCER_ML_ENSEMBLE_V2'&&f.moneylineCapturedAt===b.generated_at_utc&&f.date>asof.slice(0,10)&&[f.probabilities.home,f.probabilities.draw,f.probabilities.away].every(v=>Number.isFinite(v)&&v>=0&&v<=1)&&Math.abs(f.probabilities.home+f.probabilities.draw+f.probabilities.away-1)<.0003);
+ return b.forecasts.filter(f=>f.moneylineModelVersion==='SOCCER_ML_ENSEMBLE_V2'&&f.moneylineCapturedAt===b.generated_at_utc&&wideFixtureEligible(f,asof)&&[f.probabilities.home,f.probabilities.draw,f.probabilities.away].every(v=>Number.isFinite(v)&&v>=0&&v<=1)&&Math.abs(f.probabilities.home+f.probabilities.draw+f.probabilities.away-1)<.0003);
 }
 
 type MatchDoc={schema:string;status:string;asof_calendar_day_utc:string;
@@ -120,7 +121,7 @@ function MatchCard({game,expanded,onToggle}:{
    <div className="flex items-center justify-between gap-2 text-[11px] text-slate-400">
     <span className="min-w-0 truncate">{game.league?leagueNames[game.league]:'Soccer'}</span>
     <span className="shrink-0">{game.kickoffUtc?
-      kickoffLabel(game.kickoffUtc)+(game.id.startsWith('supplemental|')?' · source-listed':''):
+      kickoffLabel(game.kickoffUtc)+((game.sourceListedKickoff||game.id.startsWith('supplemental|'))?' · source-listed':''):
       dateLabel(game.fixtureDate)+' · kickoff unverified'}</span>
    </div>
    <p className="mt-3 break-words text-[15px] font-extrabold leading-snug text-white">
@@ -236,7 +237,7 @@ export default function SoccerTodayScreen(){
   if(!matches.has(key))matches.set(key,{id:key,forecast:f,origin:'FROZEN'});
  }
  for(const f of wide.forecasts){
-  if(WIDE_TO_CORE[f.league]||f.date<=today)continue;
+  if(WIDE_TO_CORE[f.league]||!wideFixtureEligible(f,asof))continue;
   const key=matchId(f);
   if(!matches.has(key))matches.set(key,{id:key,forecast:f,origin:'LIVE'});
  }
@@ -254,7 +255,7 @@ export default function SoccerTodayScreen(){
   const key=same[0]?.[0]??matchId(mapped);
   if(same.length===1){
    const old=same[0][1];
-   matches.set(key,{...old,origin:'LIVE',forecast:{...old.forecast,probabilities:{...old.forecast.probabilities,home:f.probabilities.home,draw:f.probabilities.draw,away:f.probabilities.away},mostLikely:f.mostLikely,moneylineModelVersion:f.moneylineModelVersion,moneylineCapturedAt:f.moneylineCapturedAt} as V2Forecast});
+   matches.set(key,{...old,origin:'LIVE',forecast:{...old.forecast,probabilities:{...old.forecast.probabilities,home:f.probabilities.home,draw:f.probabilities.draw,away:f.probabilities.away},mostLikely:f.mostLikely,moneylineModelVersion:f.moneylineModelVersion,moneylineCapturedAt:f.moneylineCapturedAt,sourceListedKickoffUtc:f.sourceListedKickoffUtc} as V2Forecast});
   }else matches.set(key,{id:key,forecast:mapped,origin:'LIVE'});
  }
  const start=Date.parse(asof);
@@ -267,17 +268,23 @@ export default function SoccerTodayScreen(){
  const grouped=groupSoccerGameProjections(dateMatches,eligiblePlayers,asof,verifiedFixtures);
  // Date-only source fixture identities are useful, but their local kickoff
  // text is NOT a UTC timestamp. Never manufacture an exact kickoff.
+ for(const g of grouped){
+  const f=g.match?.forecast as V2Forecast|undefined;
+  if(!g.kickoffUtc&&f?.sourceListedKickoffUtc&&wideFixtureEligible(f,asof)){
+   g.kickoffUtc=f.sourceListedKickoffUtc;g.sourceListedKickoff=true;
+  }
+ }
  const present=new Set(grouped.map(g=>[
   g.league,g.fixtureDate,g.home,g.away].join('|')));
  for(const f of wide.fixtures){
-  if(WIDE_TO_CORE[f.league]||f.date<today||
+  if(WIDE_TO_CORE[f.league]||!wideFixtureEligible(f,asof)||
      maxDate&&f.date>maxDate)continue;
   const key=[f.league,f.date,f.home,f.away].join('|');
   if(present.has(key))continue;
   present.add(key);
   grouped.push({id:'wide-fixture|'+key,fixtureDate:f.date,
-   league:f.league,home:f.home,away:f.away,kickoffUtc:null,
-   match:null,players:[]});
+   league:f.league,home:f.home,away:f.away,kickoffUtc:f.sourceListedKickoffUtc??null,
+   sourceListedKickoff:!!f.sourceListedKickoffUtc,match:null,players:[]});
  }
  // Supplements carry a source-listed UTC kickoff. Show these near-term
  // games ahead of date-only fixtures, which must not imply an exact time.

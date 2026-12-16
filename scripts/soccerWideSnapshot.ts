@@ -135,7 +135,7 @@ async function main(){
  const pretipCutoff=new Date(Date.parse(day+'T00:00:00Z')+2*86400000)
    .toISOString().slice(0,10);
  for(const f of board.forecasts){
-   if(f.date>pretipCutoff)continue;
+   if(f.date<=day||f.date>pretipCutoff)continue; // keep strict day-before immutable grading cohort
    const rec=receipts.get(f.league);
    if(!rec)throw Error('SOCCER_WIDE_NO_RESULT_OR_FIXTURE_SOURCE_RECEIPT');
    const id=idFor(f),file=join(odir,id+'.json');
