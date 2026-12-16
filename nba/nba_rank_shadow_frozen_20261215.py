@@ -218,7 +218,7 @@ for fp in sorted((live/'docs/nba_v5_grades/last').glob('*.json'),key=lambda f:ra
     # Raw final game dates are authoritative for the history cutoff.
     gid=str(d.get('game_id'))
     # A final can only enter history when its known game date is prior to today.
-    game_day=raw_dates.get(gid) if 'raw_dates' in globals() else None
+    game_day=raw_dates.get(gid)
     if game_day is None:continue
     if game_day<=training_end or game_day>=date_et(now.isoformat()):continue
     for a in d.get('rows',[]):
@@ -248,6 +248,7 @@ for g in board.get('games',[]):
         picks=[{'player_id':r['player_id'],'player':r['player'],'market':r['market'],'target':r['target'],'p':float(v)} for r,v in zip(rs,q)]
         modes[name]=sorted(picks,key=lambda r:-r['p'])
     receipt={'schema':'NBA_RANK_SHADOW_FROZEN_20261215_V1','game_id':gid,'tipoff_utc':g['tipoff_utc'],'source_forecast_at_utc':g['forecast_at_utc'],'captured_at_utc':now.isoformat(),'training_end':training_end,'training_games':len(train),'source_sha256':hashlib.sha256(boardpath.read_bytes()).hexdigest(),'raw_coverage':coverage,'models':modes,'research_only':True}
+    if datetime.now(timezone.utc)>=tip:skipped['tip_passed_before_write']+=1;continue
     with f.open('x') as out:json.dump(receipt,out,indent=2)
     captured+=1
 # Grade immutable candidates from independently saved final grade files.
@@ -272,9 +273,18 @@ for f in sorted((ledger/'originals').glob('*.json')):
     if missing:continue
     with target.open('x') as out:json.dump({'game_id':gid,'day':date_et(g['tipoff_utc']),'models':graded,'original_sha256':hashlib.sha256(f.read_bytes()).hexdigest()},out,indent=2)
 gs=[json.loads(f.read_text()) for f in sorted((ledger/'grades').glob('*.json'))]
+def concord(rows):
+    n=good=0.
+    for i,a in enumerate(rows):
+        for b in rows[i+1:]:
+            if a['y']==b['y']:continue
+            n+=1;good+=.5 if a['p']==b['p'] else int(a['y']>b['y'])
+    return good,n
 summary={'schema':'NBA_RANK_SHADOW_V1','captured_total':len(list((ledger/'originals').glob('*.json'))),'graded_games':len(gs),'new_captures':captured,'skipped':dict(skipped),'promotion_allowed':False,'models':{}}
 for name in ['original','raw_v5_pool','raw_direct_pool']:
     rows=[r for g in gs for r in g['models'][name][:4]]
-    summary['models'][name]={'top4':paired_metrics(rows),'ranks':{str(i+1):paired_metrics([g['models'][name][i] for g in gs]) for i in range(10)},'perfect_cards':sum(all(r['y'] for r in g['models'][name][:4]) for g in gs)}
+    c=[concord(g['models'][name]) for g in gs];n=sum(x[1] for x in c)
+    c4=[concord(g['models'][name][:4]) for g in gs];n4=sum(x[1] for x in c4)
+    summary['models'][name]={'top10_concordance':sum(x[0] for x in c)/n if n else None,'top4_concordance':sum(x[0] for x in c4)/n4 if n4 else None,'top4':paired_metrics(rows),'ranks':{str(i+1):paired_metrics([g['models'][name][i] for g in gs]) for i in range(10)},'perfect_cards':sum(all(r['y'] for r in g['models'][name][:4]) for g in gs)}
 (ledger/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
 print('PROSPECTIVE_RANK_SHADOW '+json.dumps(summary),flush=True)
