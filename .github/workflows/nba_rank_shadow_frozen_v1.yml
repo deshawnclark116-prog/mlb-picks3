@@ -1,0 +1,70 @@
+name: NBA frozen rank challenger prospective shadow
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/nba_rank_shadow_frozen_v1.yml']
+  workflow_dispatch: {}
+  schedule:
+    - cron: '10,30,50 0-5,17-23 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: nba-rank-shadow-state-v1
+  cancel-in-progress: false
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: live
+          sparse-checkout: |
+            docs/nba_v5_latest
+            docs/nba_v5_grades/last
+            nba/data
+      - uses: actions/checkout@v4
+        with:
+          ref: 5dbc7859233d88b04fa3459a4dcbe0eaa8bef623
+          path: frozen
+          sparse-checkout: |
+            nba
+            docs/nba_v5_archive
+            docs/nba_v5_grades
+            docs/nba_v5_lineup_archive
+            docs/nba_v5_lineup_grades
+      - uses: actions/checkout@v4
+        with:
+          ref: nba-rank-shadow-state-v1
+          path: state
+          sparse-checkout: |
+            nba/nba_rank_shadow_frozen_20261215.py
+            nba_research_forward/rank_shadow_v1
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy scikit-learn
+      - name: Check frozen script identity and capture before tip
+        working-directory: frozen
+        run: |
+          set -euo pipefail
+          test "$(git hash-object ../state/nba/nba_rank_shadow_frozen_20261215.py)" = 07e4c45093613f7a3681437bcb5548b9909f8745
+          python -m py_compile ../state/nba/nba_rank_shadow_frozen_20261215.py
+          python -u ../state/nba/nba_rank_shadow_frozen_20261215.py --live ../live --ledger ../state/nba_research_forward/rank_shadow_v1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-rank-shadow-v1
+          path: state/nba_research_forward/rank_shadow_v1
+      - name: Publish research ledger only to isolated state branch
+        working-directory: state
+        run: |
+          set -euo pipefail
+          git config user.name 'nba-rank-shadow[bot]'
+          git config user.email 'nba-rank-shadow[bot]@users.noreply.github.com'
+          git add nba_research_forward/rank_shadow_v1
+          if git diff --cached --quiet; then exit 0; fi
+          git diff --cached --name-only | grep -v '^nba_research_forward/rank_shadow_v1/' && exit 1 || true
+          git commit -m 'Record prospective NBA ranking research [skip ci]'
+          git push origin HEAD:nba-rank-shadow-state-v1
