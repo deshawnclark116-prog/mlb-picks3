@@ -1,0 +1,37 @@
+{
+  "id": "a4f9b80925c8758443b0d82509969527",
+  "captured_at_utc": "2026-12-16T01:13:19.607Z",
+  "model_version": "SOCCER_ML_ENSEMBLE_V2",
+  "source_results_sha256": "e3b9b54fb9772b6d73fa7fe0bca3591821329d7bb669a6123f9ec96f71607abe",
+  "source_fixtures_sha256": "561abbdd981ab4e7423a9ef0c731ccebcd5f2a3589f388f55f1c3ca85e9d2682",
+  "forecast": {
+    "league": "TUR_1_super-lig",
+    "season": "2026-27",
+    "date": "2026-12-18",
+    "home": "Amedspor",
+    "away": "G\u00f6ztepe",
+    "expectedHomeGoals": 1.6909,
+    "expectedAwayGoals": 1.401,
+    "baselineHomeGoals": 1.6462,
+    "baselineAwayGoals": 1.3739,
+    "probabilities": {
+      "home": 0.5113902206380491,
+      "draw": 0.27010804135708505,
+      "away": 0.2185017380048658,
+      "over25": 0.5971,
+      "btts": 0.6147
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.7054,
+    "awayWeightedMatches": 11.8607,
+    "source": "open-matchday/fixture/TUR_1_super-lig",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "moneylineModelVersion": "SOCCER_ML_ENSEMBLE_V2",
+    "moneylineCapturedAt": "2026-12-16T01:13:19.607Z",
+    "originalMoneyline": {
+      "home": 0.4446,
+      "draw": 0.2362,
+      "away": 0.3192
+    }
+  }
+}

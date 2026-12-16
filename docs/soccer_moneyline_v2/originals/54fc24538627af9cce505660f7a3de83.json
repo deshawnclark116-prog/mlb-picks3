@@ -1,0 +1,37 @@
+{
+  "id": "54fc24538627af9cce505660f7a3de83",
+  "captured_at_utc": "2026-12-16T01:13:19.607Z",
+  "model_version": "SOCCER_ML_ENSEMBLE_V2",
+  "source_results_sha256": "3928256b7d8a69dcf6a1e7c89076961b481d97080826f153c8ed83c052a1539c",
+  "source_fixtures_sha256": "8b056e17294231ed35a400a2de368b08541494ef67b2ed85baf64f829d2b8ce1",
+  "forecast": {
+    "league": "ESP_3_primera-federacion-group-2",
+    "season": "2026-27",
+    "date": "2026-12-18",
+    "home": "UD Ibiza",
+    "away": "Murcia",
+    "expectedHomeGoals": 1.4252,
+    "expectedAwayGoals": 0.9704,
+    "baselineHomeGoals": 1.4898,
+    "baselineAwayGoals": 1.1665,
+    "probabilities": {
+      "home": 0.5868004764536822,
+      "draw": 0.24068249178487722,
+      "away": 0.17251703176144048,
+      "over25": 0.4292,
+      "btts": 0.4717
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.4747,
+    "awayWeightedMatches": 9.7047,
+    "source": "open-matchday/fixture/ESP_3_primera-federacion-group-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "moneylineModelVersion": "SOCCER_ML_ENSEMBLE_V2",
+    "moneylineCapturedAt": "2026-12-16T01:13:19.607Z",
+    "originalMoneyline": {
+      "home": 0.4754,
+      "draw": 0.268,
+      "away": 0.2566
+    }
+  }
+}

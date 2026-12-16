@@ -1,0 +1,37 @@
+{
+  "id": "031729337be83442221b2e8716e86804",
+  "captured_at_utc": "2026-12-16T01:13:19.607Z",
+  "model_version": "SOCCER_ML_ENSEMBLE_V2",
+  "source_results_sha256": "d002ad0288aa14bae01caf5e41ea7e9a9bb6c35d1950a24cd097229c9f891250",
+  "source_fixtures_sha256": "e69c9b924a1b8e64a1292840fe43641ee162a68cc08ed27746c9124a9d0c2331",
+  "forecast": {
+    "league": "GER_3_3-liga",
+    "season": "2026-27",
+    "date": "2026-12-18",
+    "home": "Viktoria K\u00f6ln",
+    "away": "SV Waldhof Mannheim",
+    "expectedHomeGoals": 2.1132,
+    "expectedAwayGoals": 1.385,
+    "baselineHomeGoals": 1.7184,
+    "baselineAwayGoals": 1.3553,
+    "probabilities": {
+      "home": 0.7468643130233016,
+      "draw": 0.18044282689642788,
+      "away": 0.07269286008027052,
+      "over25": 0.6788,
+      "btts": 0.6591
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 13.3285,
+    "awayWeightedMatches": 11.8195,
+    "source": "open-matchday/fixture/GER_3_3-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "moneylineModelVersion": "SOCCER_ML_ENSEMBLE_V2",
+    "moneylineCapturedAt": "2026-12-16T01:13:19.607Z",
+    "originalMoneyline": {
+      "home": 0.5422,
+      "draw": 0.209,
+      "away": 0.2489
+    }
+  }
+}

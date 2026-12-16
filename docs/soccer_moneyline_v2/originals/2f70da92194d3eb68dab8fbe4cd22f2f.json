@@ -1,0 +1,37 @@
+{
+  "id": "2f70da92194d3eb68dab8fbe4cd22f2f",
+  "captured_at_utc": "2026-12-16T01:13:19.607Z",
+  "model_version": "SOCCER_ML_ENSEMBLE_V2",
+  "source_results_sha256": "d216d3e7cbe5a5d7d986b877e0ae52124088c4ca51956cac9337421a84fe3a95",
+  "source_fixtures_sha256": "6e0488875bd132c7e53aa2d99e2072e1ac25a8c39f58a4a9de6c7de1c4b3d548",
+  "forecast": {
+    "league": "GER_1_bundesliga",
+    "season": "2026-27",
+    "date": "2026-12-18",
+    "home": "FC Bayern M\u00fcnchen",
+    "away": "SV Werder Bremen",
+    "expectedHomeGoals": 2.2046,
+    "expectedAwayGoals": 1.2747,
+    "baselineHomeGoals": 1.9722,
+    "baselineAwayGoals": 1.3949,
+    "probabilities": {
+      "home": 0.602893958027976,
+      "draw": 0.22250064210942855,
+      "away": 0.1746053998625954,
+      "over25": 0.6753,
+      "btts": 0.641
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.2413,
+    "awayWeightedMatches": 9.0172,
+    "source": "open-matchday/fixture/GER_1_bundesliga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "moneylineModelVersion": "SOCCER_ML_ENSEMBLE_V2",
+    "moneylineCapturedAt": "2026-12-16T01:13:19.607Z",
+    "originalMoneyline": {
+      "home": 0.585,
+      "draw": 0.2011,
+      "away": 0.2139
+    }
+  }
+}

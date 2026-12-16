@@ -1,0 +1,37 @@
+{
+  "id": "19f3d57cdd7ca1ad9b2687d802d43f21",
+  "captured_at_utc": "2026-12-16T01:13:19.607Z",
+  "model_version": "SOCCER_ML_ENSEMBLE_V2",
+  "source_results_sha256": "493fbc0d6521a528bf59d58301243904e25de90b3b01c2943d3e871b736bc407",
+  "source_fixtures_sha256": "32844fc5f1da550cf63236bfc8ec6d0b03fd06885c29076539b64e8ae92c1574",
+  "forecast": {
+    "league": "WAL_3_cymru-south",
+    "season": "2026-27",
+    "date": "2026-12-18",
+    "home": "Newport City",
+    "away": "Caerphilly",
+    "expectedHomeGoals": 1.8345,
+    "expectedAwayGoals": 1.7585,
+    "baselineHomeGoals": 1.7854,
+    "baselineAwayGoals": 1.714,
+    "probabilities": {
+      "home": 0.4888345307447674,
+      "draw": 0.24653424890294642,
+      "away": 0.2646312203522862,
+      "over25": 0.696,
+      "btts": 0.6955
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.2269,
+    "awayWeightedMatches": 8.1611,
+    "source": "open-matchday/fixture/WAL_3_cymru-south",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "moneylineModelVersion": "SOCCER_ML_ENSEMBLE_V2",
+    "moneylineCapturedAt": "2026-12-16T01:13:19.607Z",
+    "originalMoneyline": {
+      "home": 0.4057,
+      "draw": 0.2194,
+      "away": 0.3749
+    }
+  }
+}

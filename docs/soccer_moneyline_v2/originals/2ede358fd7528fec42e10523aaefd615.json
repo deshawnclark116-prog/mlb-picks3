@@ -1,0 +1,37 @@
+{
+  "id": "2ede358fd7528fec42e10523aaefd615",
+  "captured_at_utc": "2026-12-16T01:13:19.607Z",
+  "model_version": "SOCCER_ML_ENSEMBLE_V2",
+  "source_results_sha256": "9f61202c911587d4538cfeb517343979ad67670929bfe6323a1b32e308a18937",
+  "source_fixtures_sha256": "d0427d0f32da47fb44d569ea65bc833470887aacb546124306d3114af18a3ecc",
+  "forecast": {
+    "league": "SAU_1_pro-league",
+    "season": "2026-27",
+    "date": "2026-12-17",
+    "home": "Al Riyadh",
+    "away": "Al Ittihad",
+    "expectedHomeGoals": 1.4423,
+    "expectedAwayGoals": 1.7977,
+    "baselineHomeGoals": 1.5637,
+    "baselineAwayGoals": 1.4096,
+    "probabilities": {
+      "home": 0.15302513995730482,
+      "draw": 0.21669582165401155,
+      "away": 0.6302790383886836,
+      "over25": 0.6284,
+      "btts": 0.6371
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 8.6914,
+    "awayWeightedMatches": 10.1159,
+    "source": "open-matchday/fixture/SAU_1_pro-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "moneylineModelVersion": "SOCCER_ML_ENSEMBLE_V2",
+    "moneylineCapturedAt": "2026-12-16T01:13:19.607Z",
+    "originalMoneyline": {
+      "home": 0.3104,
+      "draw": 0.2289,
+      "away": 0.4607
+    }
+  }
+}

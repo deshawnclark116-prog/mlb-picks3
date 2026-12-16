@@ -1,0 +1,37 @@
+{
+  "id": "79050c853202eb82136efbaff9ff4236",
+  "captured_at_utc": "2026-12-16T01:13:19.607Z",
+  "model_version": "SOCCER_ML_ENSEMBLE_V2",
+  "source_results_sha256": "fd1468c8efb3adf117281d2e024395137ea6746e0eb5e0ec52b6820bc5e501b5",
+  "source_fixtures_sha256": "445f8b61fa8dca126f84a5471b95e95a605fd198f45578ae94626cc2cba29cd8",
+  "forecast": {
+    "league": "GER_2_2-bundesliga",
+    "season": "2026-27",
+    "date": "2026-12-18",
+    "home": "1. FC N\u00fcrnberg",
+    "away": "VfL Osnabr\u00fcck",
+    "expectedHomeGoals": 1.7253,
+    "expectedAwayGoals": 1.1957,
+    "baselineHomeGoals": 1.7131,
+    "baselineAwayGoals": 1.1683,
+    "probabilities": {
+      "home": 0.5219191882610885,
+      "draw": 0.2950562970232175,
+      "away": 0.18302451471569392,
+      "over25": 0.5589,
+      "btts": 0.5733
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.8696,
+    "awayWeightedMatches": 10.3574,
+    "source": "open-matchday/fixture/GER_2_2-bundesliga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "moneylineModelVersion": "SOCCER_ML_ENSEMBLE_V2",
+    "moneylineCapturedAt": "2026-12-16T01:13:19.607Z",
+    "originalMoneyline": {
+      "home": 0.4979,
+      "draw": 0.2373,
+      "away": 0.2648
+    }
+  }
+}

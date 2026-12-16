@@ -1,0 +1,37 @@
+{
+  "id": "46eb9af7f836dc0d4eb4f9ed449b0d59",
+  "captured_at_utc": "2026-12-16T01:13:19.607Z",
+  "model_version": "SOCCER_ML_ENSEMBLE_V2",
+  "source_results_sha256": "d8de4f5daf71bbebe2afbdf117451737d6edeb9f474993d5fb8a88fc24c9fe51",
+  "source_fixtures_sha256": "8c9ccdd4d9adcb694f255fda5dfa1ae474d5ffd760e670377d13642275f9a735",
+  "forecast": {
+    "league": "ITA_3_serie-c-group-b",
+    "season": "2026-27",
+    "date": "2026-12-18",
+    "home": "Grosseto",
+    "away": "Forli",
+    "expectedHomeGoals": 1.4444,
+    "expectedAwayGoals": 1.1805,
+    "baselineHomeGoals": 1.4551,
+    "baselineAwayGoals": 1.206,
+    "probabilities": {
+      "home": 0.350075099966888,
+      "draw": 0.3072287200577745,
+      "away": 0.34269617997533747,
+      "over25": 0.4878,
+      "btts": 0.5294
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 6.8947,
+    "awayWeightedMatches": 6.6604,
+    "source": "open-matchday/fixture/ITA_3_serie-c-group-b",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "moneylineModelVersion": "SOCCER_ML_ENSEMBLE_V2",
+    "moneylineCapturedAt": "2026-12-16T01:13:19.607Z",
+    "originalMoneyline": {
+      "home": 0.4315,
+      "draw": 0.2597,
+      "away": 0.3087
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "1a94e6542e9e9e791a39f8b25cf7cce4",
+  "captured_at_utc": "2026-12-16T01:13:19.607Z",
+  "model_version": "SOCCER_ML_ENSEMBLE_V2",
+  "source_results_sha256": "4a7659e6e9863ddac71ac54205c8bbab4d69ef4c1e3a35b9aa4e0b4b11ca37ac",
+  "source_fixtures_sha256": "1a9a02217bc04a1f0302dc30b10e1cc90a2adb72c10f20fafc5a4043f43339b1",
+  "forecast": {
+    "league": "WAL_2_cymru-north",
+    "season": "2026-27",
+    "date": "2026-12-18",
+    "home": "Buckley",
+    "away": "Caersws FC",
+    "expectedHomeGoals": 1.5467,
+    "expectedAwayGoals": 1.6888,
+    "baselineHomeGoals": 1.6274,
+    "baselineAwayGoals": 1.4663,
+    "probabilities": {
+      "home": 0.31416581451613523,
+      "draw": 0.1984953422351293,
+      "away": 0.48733884324873555,
+      "over25": 0.6275,
+      "btts": 0.6417
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 7.0425,
+    "awayWeightedMatches": 8.7022,
+    "source": "open-matchday/fixture/WAL_2_cymru-north",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "moneylineModelVersion": "SOCCER_ML_ENSEMBLE_V2",
+    "moneylineCapturedAt": "2026-12-16T01:13:19.607Z",
+    "originalMoneyline": {
+      "home": 0.3537,
+      "draw": 0.2322,
+      "away": 0.4141
+    }
+  }
+}

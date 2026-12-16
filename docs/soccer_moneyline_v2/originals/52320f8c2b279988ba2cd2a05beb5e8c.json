@@ -1,0 +1,37 @@
+{
+  "id": "52320f8c2b279988ba2cd2a05beb5e8c",
+  "captured_at_utc": "2026-12-16T01:13:19.607Z",
+  "model_version": "SOCCER_ML_ENSEMBLE_V2",
+  "source_results_sha256": "81ebcd5bcc90bd737373b507890427246e90b646c57e77f12319d327eb8a6359",
+  "source_fixtures_sha256": "d185c323ec23e8b9095dcb3fa721eb4995b9de7c3b2476e00e9fa06ee45b91ee",
+  "forecast": {
+    "league": "POL_1_ekstraklasa",
+    "season": "2026-27",
+    "date": "2026-12-17",
+    "home": "Wisla Plock",
+    "away": "Lech Poznan",
+    "expectedHomeGoals": 1.4368,
+    "expectedAwayGoals": 1.455,
+    "baselineHomeGoals": 1.5914,
+    "baselineAwayGoals": 1.3438,
+    "probabilities": {
+      "home": 0.26262723380870684,
+      "draw": 0.22089062353447395,
+      "away": 0.5164821426568192,
+      "over25": 0.5521,
+      "btts": 0.5844
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 10.0585,
+    "awayWeightedMatches": 9.947,
+    "source": "open-matchday/fixture/POL_1_ekstraklasa",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "moneylineModelVersion": "SOCCER_ML_ENSEMBLE_V2",
+    "moneylineCapturedAt": "2026-12-16T01:13:19.607Z",
+    "originalMoneyline": {
+      "home": 0.3719,
+      "draw": 0.2481,
+      "away": 0.38
+    }
+  }
+}

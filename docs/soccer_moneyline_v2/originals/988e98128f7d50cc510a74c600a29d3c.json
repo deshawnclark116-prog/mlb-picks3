@@ -1,0 +1,37 @@
+{
+  "id": "988e98128f7d50cc510a74c600a29d3c",
+  "captured_at_utc": "2026-12-16T01:13:19.607Z",
+  "model_version": "SOCCER_ML_ENSEMBLE_V2",
+  "source_results_sha256": "f5daf522504030fef072a6f22ca82b5a7a5d5416801b9fec0d522345020569ec",
+  "source_fixtures_sha256": "1dc39ca5b7059dc7114b645fb70eeafd66dc638aa0cecc8778b5ad60a83f9627",
+  "forecast": {
+    "league": "ROU_1_liga-1",
+    "season": "2026-27",
+    "date": "2026-12-18",
+    "home": "CFR Cluj",
+    "away": "Corvinul",
+    "expectedHomeGoals": 1.336,
+    "expectedAwayGoals": 1.3302,
+    "baselineHomeGoals": 1.5017,
+    "baselineAwayGoals": 1.2138,
+    "probabilities": {
+      "home": 0.34242601114778,
+      "draw": 0.26703991303349756,
+      "away": 0.39053407581872257,
+      "over25": 0.4981,
+      "btts": 0.5422
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 10.8609,
+    "awayWeightedMatches": 9.3972,
+    "source": "open-matchday/fixture/ROU_1_liga-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "moneylineModelVersion": "SOCCER_ML_ENSEMBLE_V2",
+    "moneylineCapturedAt": "2026-12-16T01:13:19.607Z",
+    "originalMoneyline": {
+      "home": 0.3713,
+      "draw": 0.2601,
+      "away": 0.3686
+    }
+  }
+}

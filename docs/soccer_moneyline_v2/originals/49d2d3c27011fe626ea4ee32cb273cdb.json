@@ -1,0 +1,37 @@
+{
+  "id": "49d2d3c27011fe626ea4ee32cb273cdb",
+  "captured_at_utc": "2026-12-16T01:13:19.607Z",
+  "model_version": "SOCCER_ML_ENSEMBLE_V2",
+  "source_results_sha256": "9f61202c911587d4538cfeb517343979ad67670929bfe6323a1b32e308a18937",
+  "source_fixtures_sha256": "d0427d0f32da47fb44d569ea65bc833470887aacb546124306d3114af18a3ecc",
+  "forecast": {
+    "league": "SAU_1_pro-league",
+    "season": "2026-27",
+    "date": "2026-12-18",
+    "home": "Al Taawoun",
+    "away": "Al Faisaly",
+    "expectedHomeGoals": 1.4432,
+    "expectedAwayGoals": 1.3336,
+    "baselineHomeGoals": 1.5636,
+    "baselineAwayGoals": 1.4095,
+    "probabilities": {
+      "home": 0.43706337072975643,
+      "draw": 0.20607224686689052,
+      "away": 0.35686438240335305,
+      "over25": 0.525,
+      "btts": 0.5625
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.8033,
+    "awayWeightedMatches": 10.1398,
+    "source": "open-matchday/fixture/SAU_1_pro-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "moneylineModelVersion": "SOCCER_ML_ENSEMBLE_V2",
+    "moneylineCapturedAt": "2026-12-16T01:13:19.607Z",
+    "originalMoneyline": {
+      "home": 0.3981,
+      "draw": 0.2536,
+      "away": 0.3483
+    }
+  }
+}

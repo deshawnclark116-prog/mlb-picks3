@@ -1,0 +1,37 @@
+{
+  "id": "b89c07440eb51e72157da7eb32342959",
+  "captured_at_utc": "2026-12-16T01:13:19.607Z",
+  "model_version": "SOCCER_ML_ENSEMBLE_V2",
+  "source_results_sha256": "8b4adc68d50a8ea129cf782a54c06651f1e90088499e33daea2356da91d51807",
+  "source_fixtures_sha256": "e518e413affb62e50b8094092d7629d6737a2e7d968369f37b27babe3a7730fe",
+  "forecast": {
+    "league": "NGA_1_npfl",
+    "season": "2026-27",
+    "date": "2026-12-18",
+    "home": "Rangers Int'l",
+    "away": "Kano Pillars",
+    "expectedHomeGoals": 1.3856,
+    "expectedAwayGoals": 0.7353,
+    "baselineHomeGoals": 1.4835,
+    "baselineAwayGoals": 0.8843,
+    "probabilities": {
+      "home": 0.41121964499433544,
+      "draw": 0.3747608400045781,
+      "away": 0.21401951500108649,
+      "over25": 0.356,
+      "btts": 0.3904
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.3657,
+    "awayWeightedMatches": 9.7577,
+    "source": "open-matchday/fixture/NGA_1_npfl",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "moneylineModelVersion": "SOCCER_ML_ENSEMBLE_V2",
+    "moneylineCapturedAt": "2026-12-16T01:13:19.607Z",
+    "originalMoneyline": {
+      "home": 0.5244,
+      "draw": 0.277,
+      "away": 0.1986
+    }
+  }
+}

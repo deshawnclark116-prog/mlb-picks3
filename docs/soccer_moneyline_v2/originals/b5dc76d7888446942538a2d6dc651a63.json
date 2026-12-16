@@ -1,0 +1,37 @@
+{
+  "id": "b5dc76d7888446942538a2d6dc651a63",
+  "captured_at_utc": "2026-12-16T01:13:19.607Z",
+  "model_version": "SOCCER_ML_ENSEMBLE_V2",
+  "source_results_sha256": "4a7659e6e9863ddac71ac54205c8bbab4d69ef4c1e3a35b9aa4e0b4b11ca37ac",
+  "source_fixtures_sha256": "1a9a02217bc04a1f0302dc30b10e1cc90a2adb72c10f20fafc5a4043f43339b1",
+  "forecast": {
+    "league": "WAL_2_cymru-north",
+    "season": "2026-27",
+    "date": "2026-12-18",
+    "home": "Newtown",
+    "away": "Mold Alexandra",
+    "expectedHomeGoals": 1.37,
+    "expectedAwayGoals": 1.515,
+    "baselineHomeGoals": 1.6274,
+    "baselineAwayGoals": 1.4663,
+    "probabilities": {
+      "home": 0.2802944944346389,
+      "draw": 0.29964436877652995,
+      "away": 0.4200611367888311,
+      "over25": 0.5506,
+      "btts": 0.5819
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 8.6712,
+    "awayWeightedMatches": 10.6589,
+    "source": "open-matchday/fixture/WAL_2_cymru-north",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "moneylineModelVersion": "SOCCER_ML_ENSEMBLE_V2",
+    "moneylineCapturedAt": "2026-12-16T01:13:19.607Z",
+    "originalMoneyline": {
+      "home": 0.3437,
+      "draw": 0.2478,
+      "away": 0.4085
+    }
+  }
+}

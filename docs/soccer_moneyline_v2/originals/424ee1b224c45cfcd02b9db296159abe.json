@@ -1,0 +1,37 @@
+{
+  "id": "424ee1b224c45cfcd02b9db296159abe",
+  "captured_at_utc": "2026-12-16T01:13:19.607Z",
+  "model_version": "SOCCER_ML_ENSEMBLE_V2",
+  "source_results_sha256": "03d37d8d82b05e20139a20a7c12322972c89edfcd0eb3e69d2a747da4afa73c8",
+  "source_fixtures_sha256": "f3f9562119a701f630cb2da0fa5718f36624f13f9cf73365a01a83ec5dcd6833",
+  "forecast": {
+    "league": "ENG_7_northern-premier-league",
+    "season": "2026-27",
+    "date": "2026-12-18",
+    "home": "Avro",
+    "away": "Warrington Rylands",
+    "expectedHomeGoals": 1.7945,
+    "expectedAwayGoals": 1.7424,
+    "baselineHomeGoals": 1.6884,
+    "baselineAwayGoals": 1.6487,
+    "probabilities": {
+      "home": 0.3318849814683779,
+      "draw": 0.2277920518789044,
+      "away": 0.4403229666527177,
+      "over25": 0.6859,
+      "btts": 0.6878
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 8.1477,
+    "awayWeightedMatches": 6.8358,
+    "source": "open-matchday/fixture/ENG_7_northern-premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "moneylineModelVersion": "SOCCER_ML_ENSEMBLE_V2",
+    "moneylineCapturedAt": "2026-12-16T01:13:19.607Z",
+    "originalMoneyline": {
+      "home": 0.3999,
+      "draw": 0.2214,
+      "away": 0.3786
+    }
+  }
+}

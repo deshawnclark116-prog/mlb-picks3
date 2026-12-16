@@ -1,0 +1,37 @@
+{
+  "id": "d149344cf3da0367e49a2f5f6667ca40",
+  "captured_at_utc": "2026-12-16T01:13:19.607Z",
+  "model_version": "SOCCER_ML_ENSEMBLE_V2",
+  "source_results_sha256": "a7b5fc8c00cfa0aeadde7b778abd7f39fcfa38b1577b5805d198154ed1881cbe",
+  "source_fixtures_sha256": "cc352b463914d47fb29288cf4ad4461126706e88164145e8a22551a57f37eec8",
+  "forecast": {
+    "league": "ENG_3_league-one",
+    "season": "2026-27",
+    "date": "2026-12-18",
+    "home": "Cambridge United",
+    "away": "Stevenage",
+    "expectedHomeGoals": 1.4148,
+    "expectedAwayGoals": 1.2774,
+    "baselineHomeGoals": 1.4828,
+    "baselineAwayGoals": 1.2596,
+    "probabilities": {
+      "home": 0.35749603148280346,
+      "draw": 0.32656734932449516,
+      "away": 0.3159366191927014,
+      "over25": 0.5044,
+      "btts": 0.546
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 13.1025,
+    "awayWeightedMatches": 11.6112,
+    "source": "open-matchday/fixture/ENG_3_league-one",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "moneylineModelVersion": "SOCCER_ML_ENSEMBLE_V2",
+    "moneylineCapturedAt": "2026-12-16T01:13:19.607Z",
+    "originalMoneyline": {
+      "home": 0.4027,
+      "draw": 0.2579,
+      "away": 0.3394
+    }
+  }
+}

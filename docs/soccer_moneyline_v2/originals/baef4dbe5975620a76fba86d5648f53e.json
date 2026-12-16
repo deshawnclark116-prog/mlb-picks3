@@ -1,0 +1,37 @@
+{
+  "id": "baef4dbe5975620a76fba86d5648f53e",
+  "captured_at_utc": "2026-12-16T01:13:19.607Z",
+  "model_version": "SOCCER_ML_ENSEMBLE_V2",
+  "source_results_sha256": "e40db71b439c0478b7265dfb0153d2703a12db41c3e17e91128900b095d0c37a",
+  "source_fixtures_sha256": "405c4c8771bad39c27141cb903109b6a1cce050f09963cda7d346245aa027777",
+  "forecast": {
+    "league": "ITA_3_serie-c-group-c",
+    "season": "2026-27",
+    "date": "2026-12-18",
+    "home": "Altamura",
+    "away": "Salernitana",
+    "expectedHomeGoals": 1.4959,
+    "expectedAwayGoals": 1.0956,
+    "baselineHomeGoals": 1.5928,
+    "baselineAwayGoals": 1.1188,
+    "probabilities": {
+      "home": 0.520856930012275,
+      "draw": 0.26095336071243963,
+      "away": 0.21818970927528544,
+      "over25": 0.4794,
+      "btts": 0.5165
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.3319,
+    "awayWeightedMatches": 8.3304,
+    "source": "open-matchday/fixture/ITA_3_serie-c-group-c",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "moneylineModelVersion": "SOCCER_ML_ENSEMBLE_V2",
+    "moneylineCapturedAt": "2026-12-16T01:13:19.607Z",
+    "originalMoneyline": {
+      "home": 0.4642,
+      "draw": 0.2581,
+      "away": 0.2776
+    }
+  }
+}
