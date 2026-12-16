@@ -1,0 +1,181 @@
+name: NBA frozen direct challenger expanded validation
+on:
+  push:
+    branches: ['research/nba-top4-independent-20261202']
+    paths: ['.github/workflows/nba_top10_expanded_validation_20261215.yml']
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5dbc7859233d88b04fa3459a4dcbe0eaa8bef623
+      - run: pip install numpy scikit-learn
+      - name: Compare market-specific reliability and independent target models
+        run: |
+          python -u - <<'PY'
+          import sys,json,math,random
+          from pathlib import Path
+          from datetime import datetime
+          from collections import defaultdict,Counter
+          from statistics import mean
+          sys.path.insert(0,'nba')
+          from nba_v5_exact_card_audit import select,load_archive,date_et,paired_metrics
+          archive=Path('docs/nba_v5_archive/last');grade=Path('docs/nba_v5_grades/last')
+          cards=[];seen=set();skip=Counter();all_finals=defaultdict(list);cohort={};options=defaultdict(list)
+          # Last original archive remains the priority. Other snapshots only
+          # contribute a game if its original last archive cannot supply a card.
+          for directory,kind,priority in [('nba_v5','last',0),('nba_v5','first',2),('nba_v5_lineup','last',1),('nba_v5_lineup','first',3)]:
+              archive=Path('docs/'+directory+'_archive')/kind;grade=Path('docs/'+directory+'_grades')/kind
+              for fp in sorted(list(archive.glob('*.json'))+list(archive.glob('*.json.gz'))):
+                  for g in load_archive(fp).get('games',[]):
+                      gid=str(g['game_id']);gp=grade/(gid+'.json')
+                      if not gp.exists():skip['missing_grade_snapshot']+=1;continue
+                      ts=g.get('forecast_at_utc');tip=g.get('tipoff_utc')
+                      if not ts or not tip or datetime.fromisoformat(ts.replace('Z','+00:00'))>=datetime.fromisoformat(tip.replace('Z','+00:00')):skip['invalid_time']+=1;continue
+                      gr=json.loads(gp.read_text())
+                      if str(gr['game_id'])!=gid or gr.get('forecast_at_utc')!=ts:skip['mismatch']+=1;continue
+                      day=date_et(tip)
+                      if gid not in seen and priority==0:
+                          for a in gr.get('rows',[]):
+                              if a.get('played') and isinstance(a.get('actual'),(int,float)) and isinstance(a.get('minutes_actual'),(int,float)):
+                                  all_finals[day].append((str(a['player_id']),a['market'],a['actual'],a['minutes_actual'],gid))
+                          seen.add(gid)
+                      # Exact same selection rules, except expected starters in explicitly separate sensitivity cohort.
+                      for label,allowed in [('confirmed',{'CONFIRMED_STARTER'}),('expected',{'CONFIRMED_STARTER','EXPECTED_STARTER'})]:
+                          gg={**g,'rows':[r for r in g['rows'] if r.get('starter_evidence') in allowed]}
+                          rows=select(gg,gr.get('rows',[]),require_confirmed=False)
+                          rows=[r for r in rows if r['probability_contract']=='DNP_INCLUSIVE' and r['market'] in {'points','rebounds','assists','three_pointers_made'}]
+                          if len(rows)<10:continue
+                          raw={(str(r['player_id']),r['market']):r for r in g['rows']}
+                          finals={(str(r['player_id']),r['market']):r for r in gr['rows']}
+                          for r in rows:
+                              k=(r['player_id'],r['market']);a=raw[k];bb=finals[k]
+                              assert abs(a['mean']-bb['projection'])<.001
+                              r['mean']=a['mean'];r['actual']=bb.get('actual');r['played']=bool(bb.get('played'))
+                              r['role']=(a.get('archetype') or {}).get('role_class','UNKNOWN')
+                              r['opp']=(a.get('archetype') or {}).get('opportunity_features') or {}
+                              u=a.get('uncertainty_audit') or {}
+                              r['sd']=u.get('simulation_sd');r['minutes_low']=u.get('minutes_p10');r['minutes_high']=u.get('minutes_p90')
+                              r['date']=day;r['game']=gid
+                          options[gid].append((label!='confirmed',priority,day,rows))
+          for gid,opts in options.items():
+              expected,priority,day,rows=min(opts,key=lambda v:(v[0],v[1]))
+              cohort[gid]='original_confirmed' if not expected and priority==0 else 'extra_confirmed' if not expected else 'extra_expected'
+              cards.append((gid,day,rows))
+          print('EXPANDED_COVERAGE '+json.dumps({'unique_games':len(cards),'cohort':dict(Counter(cohort.values())),'by_date':dict(Counter(d for g,d,r in cards)),'skips':dict(skip)}),flush=True)
+          import numpy as np
+          from sklearn.linear_model import LogisticRegression
+          from sklearn.pipeline import make_pipeline
+          from sklearn.preprocessing import StandardScaler
+          from sklearn.impute import SimpleImputer
+          from datetime import date
+          use={'points','rebounds','assists','three_pointers_made'}
+          focus={'rebounds','assists','three_pointers_made'}
+          cards=[(g,d,[r for r in rs if r['market'] in use]) for g,d,rs in cards]
+          cards=[c for c in cards if len(c[2])>=4]
+          def groups(rs,fn):
+              z=defaultdict(list)
+              for r in rs:z[fn(r)].append(r)
+              return {str(k):paired_metrics(v) for k,v in sorted(z.items(),key=lambda t:str(t[0]))}
+          bands=lambda r:f"{int(r['p']*20)*5:02d}-{int(r['p']*20)*5+5:02d}"
+          allrows=[r for g,d,rs in cards for r in rs]
+          selected=[r for g,d,rs in cards for r in rs[:4]]
+          omitted=[r for g,d,rs in cards for r in rs[4:]]
+          diagnostics={'all':groups(allrows,lambda r:r['market']),'selected':groups(selected,lambda r:r['market']),'outside_top4':groups(omitted,lambda r:r['market']),'market_band':groups(allrows,lambda r:r['market']+':'+bands(r)),'outside_band':groups(omitted,lambda r:r['market']+':'+bands(r)),'selected_band':groups(selected,lambda r:r['market']+':'+bands(r))}
+          print('MARKET_DIAGNOSTICS '+json.dumps(diagnostics),flush=True)
+          from sklearn.metrics import log_loss
+          from scipy.special import expit,logit
+          # Predeclared universe: original top ten, then rank the same targets.
+          # Points can remain eligible, no steals or blocks; never substitute easier targets.
+          # Train only on prior-date top-ten cards. Actuals enter history after full ET day.
+          days=defaultdict(list)
+          for gid,day,rs in cards:
+              if len(rs)>=10:days[day].append((gid,rs[:10]))
+          dates=sorted(days);cutoff=dates[len(dates)//2]
+          history=defaultdict(list);train=[];oof=[];results=defaultdict(list)
+          markets=sorted(use)
+          def num(x):return float(x) if isinstance(x,(int,float)) and math.isfinite(x) else np.nan
+          def history_features(r,day):
+              h=history[(r['player_id'],r['market'])]
+              t=r['target'];out=[]
+              for span in [5,15,40]:
+                  z=h[-span:]
+                  if not z:out.extend([0,.5,0,0,0]);continue
+                  v=np.array([a[0] for a in z]);mn=np.array([a[1] for a in z])
+                  w=np.exp(-abs(mn-r['minutes_forecast'])/10) if r['minutes_forecast'] is not None else np.ones(len(v))
+                  out.extend([len(v),(sum(w*(v>=t))+2)/(sum(w)+4),float(np.mean(v)-t),float(np.std(v)),float(np.mean(mn))])
+              return out
+          def features(r,day):
+              m=r['market'];t=r['target'];op=r['opp'];p=float(r['p']);minutes=num(r['minutes_forecast'])
+              k={'three_pointers_made':'three_attempts_per36','assists':'assists_per36','rebounds':'rebounds_per36','points':'fga_per36'}[m]
+              exposure=num(op.get(k))*minutes/36
+              b=np.array([logit(np.clip(p,.01,.99)),math.log1p(t),r['mean']-t,minutes,num(r['sd']),exposure/max(t,1),num(r['minutes_high'])-num(r['minutes_low']),r['p_active']])
+              return np.r_[b,[int(m==k) for k in markets],*[b*int(m==k) for k in markets],history_features(r,day)]
+          def prepare(rs,day):
+              X=np.stack([features(r,day) for r in rs]);y=np.array([r['y'] for r in rs])
+              return X,y
+          # Keep the direct head exactly as before: identical features,
+          # median imputation, standardization and C=.05 logistic regression.
+          # Train only original confirmed cards, never extra cohort labels.
+          # Evaluate earlier dates separately after 8-date burn-in; original
+          # Nov27 holdout remains fixed. Expanded expected cohort is sensitivity.
+          cutoff='2026-11-27'
+          results=defaultdict(list);trained_days=set()
+          for day in sorted(set(days)|set(all_finals)):
+              today=[(g,rs,*prepare(rs,day)) for g,rs in days[day]]
+              if len(trained_days)>=8:
+                  xx=np.concatenate([t[1] for t in train]);yy=np.concatenate([t[2] for t in train])
+                  prep=make_pipeline(SimpleImputer(strategy='median',keep_empty_features=True),StandardScaler()).fit(xx)
+                  model=LogisticRegression(C=.05,max_iter=500).fit(prep.transform(xx),yy)
+                  for gid,rs,X,y in today:
+                      q=model.predict_proba(prep.transform(X))[:,1]
+                      zz=[dict(r,p=float(v)) for r,v in zip(rs,q)]
+                      zz.sort(key=lambda r:-r['p'])
+                      label=cohort[gid]
+                      period='late' if day>=cutoff else 'early'
+                      results[label+'_'+period].append((day,gid,rs,zz))
+              for gid,rs,X,y in today:
+                  if cohort[gid]=='original_confirmed':train.append((day,X,y));trained_days.add(day)
+              seen_final=set()
+              for pid,m,a,mn,gid in all_finals[day]:
+                  k=(pid,m,gid)
+                  if k in seen_final:continue
+                  seen_final.add(k);history[(pid,m)].append((a,mn))
+          def concord(rs):
+              a=b=0.
+              for i,r in enumerate(rs):
+                  for s in rs[i+1:]:
+                      if r['y']==s['y']:continue
+                      b+=1;a+=.5 if r['p']==s['p'] else int(r['y']>s['y'])
+              return a,b
+          def report(cs):
+              if not cs:return {'games':0}
+              result={'games':len(cs),'dates':len(set(d for d,g,o,n in cs)),'first':min(d for d,g,o,n in cs),'last':max(d for d,g,o,n in cs)}
+              for label,idx in [('original',2),('direct',3)]:
+                  top=[r for x in cs for r in x[idx][:4]];allr=[r for x in cs for r in x[idx]]
+                  c=[concord(x[idx]) for x in cs]
+                  result[label]={'top4':paired_metrics(top),'top10':paired_metrics(allr),'rank':{i+1:paired_metrics([x[idx][i] for x in cs]) for i in range(10)},'top10_concordance':sum(a for a,b in c)/sum(b for a,b in c),'perfect_cards':sum(all(r['y'] for r in x[idx][:4]) for x in cs)}
+              block=defaultdict(lambda:[0.,0.,0.,0.])
+              for d,g,o,n in cs:
+                  a,b=concord(o);c,e=concord(n);assert b==e
+                  z=block[d];z[0]+=sum(r['y'] for r in n[:4])-sum(r['y'] for r in o[:4]);z[1]+=4;z[2]+=c-a;z[3]+=b
+              ar=np.array(list(block.values()));rng=np.random.default_rng(12215);draw=ar[rng.integers(0,len(ar),size=(2500,len(ar)))].sum(1)
+              result['hit_delta_ci95']=np.quantile(draw[:,0]/draw[:,1],[.025,.975]).tolist()
+              result['rank_delta_ci95']=np.quantile(draw[:,2]/draw[:,3],[.025,.975]).tolist()
+              return result
+          out={k:report(v) for k,v in results.items()}
+          out['all_scored']=report([x for v in results.values() for x in v])
+          out['additional_games']=report([x for k,v in results.items() if k!='original_confirmed_late' for x in v])
+          print('EXPANDED_RESULTS '+json.dumps(out),flush=True)
+          Path('/tmp/nba-rank-trust.json').write_text(json.dumps(out,indent=2))
+
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-rank-trust
+          path: /tmp/nba-rank-trust.json
