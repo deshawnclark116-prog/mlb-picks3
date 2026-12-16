@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - scripts/soccerMoneylineV2.py
+      - src/soccer/wideSource.ts
+      - src/soccer/wideResearch.ts
       - .github/workflows/soccer_moneyline_live_v2.yml
   schedule:
     - cron: '47 3,15 * * *'
