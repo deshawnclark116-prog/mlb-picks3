@@ -49,15 +49,15 @@ jobs:
           sparse-checkout-cone-mode: false
       # One-time pretip recovery: never substitutes archived inputs in scheduled runs.
       - uses: actions/checkout@v4
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '7:30 ET rescue')
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, 'Dec17 7 ET rescue')
         with:
-          ref: 2af21829db559ebaf39a7467a6f82b9a0abfda68
+          ref: acb3cd2bcdfff892897e3693aefb4b57076145e6
           path: rescue
           sparse-checkout: |
             docs/nba_v5_latest/latest.json
           sparse-checkout-cone-mode: false
       - name: Restore saved pretip forecast for requested games
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '7:30 ET rescue')
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, 'Dec17 7 ET rescue')
         run: cp rescue/docs/nba_v5_latest/latest.json live/docs/nba_v5_latest/latest.json
       - uses: actions/setup-python@v5
         with:
