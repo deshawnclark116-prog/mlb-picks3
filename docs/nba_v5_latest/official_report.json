@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_07_00PM.pdf",
-  "published_at_utc": "2026-12-17T00:00:00+00:00",
-  "captured_at_utc": "2026-12-17T00:15:28.650686+00:00",
-  "source_sha256": "42d870799311ddd0b841d884060fcef676fa7a9ea6c7651ab36f8a7135dc463d",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_07_15PM.pdf",
+  "published_at_utc": "2026-12-17T00:15:00+00:00",
+  "captured_at_utc": "2026-12-17T00:18:30.408367+00:00",
+  "source_sha256": "c982fcfe691288a1dc41afda9548e8a597eb828313f4069215adad0c7327113e",
   "reports": [
     {
       "matchup": "CLE@ORL",
@@ -651,7 +651,7 @@
       "team_abbr": "TOR",
       "player": "Smith, Malachi",
       "normalized_player": "malachi smith",
-      "status": "PROBABLE",
+      "status": "AVAILABLE",
       "reason": "G League - Two-Way"
     },
     {
@@ -827,7 +827,7 @@
       "team_abbr": "OKC",
       "player": "Hartenstein, Isaiah",
       "normalized_player": "isaiah hartenstein",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Low Back Spasms"
     },
     {
@@ -1017,6 +1017,14 @@
     {
       "matchup": "LAL@MIN",
       "team_abbr": "LAL",
+      "player": "Carr, Cameron",
+      "normalized_player": "cameron carr",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Illness"
+    },
+    {
+      "matchup": "LAL@MIN",
+      "team_abbr": "LAL",
       "player": "Doncic, Luka",
       "normalized_player": "luka doncic",
       "status": "QUESTIONABLE",
@@ -1060,7 +1068,7 @@
       "player": "DiVincenzo, Donte",
       "normalized_player": "donte divincenzo",
       "status": "OUT",
-      "reason": "Injury/Illness - Right Achilles Tendon"
+      "reason": ""
     },
     {
       "matchup": "LAL@MIN",
@@ -1247,7 +1255,7 @@
       "reason": "G League - Two-Way"
     }
   ],
-  "rows": 155,
+  "rows": 156,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
