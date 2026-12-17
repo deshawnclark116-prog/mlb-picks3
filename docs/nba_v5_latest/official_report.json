@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_06_45PM.pdf",
-  "published_at_utc": "2026-12-16T23:45:00+00:00",
-  "captured_at_utc": "2026-12-17T00:00:45.433774+00:00",
-  "source_sha256": "4a8eeab5c42ffc7092a8856dfd03b0e8caa750ac64b48134a9ed8841fbea1734",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_07_00PM.pdf",
+  "published_at_utc": "2026-12-17T00:00:00+00:00",
+  "captured_at_utc": "2026-12-17T00:04:19.247757+00:00",
+  "source_sha256": "42d870799311ddd0b841d884060fcef676fa7a9ea6c7651ab36f8a7135dc463d",
   "reports": [
     {
       "matchup": "CLE@ORL",
@@ -555,8 +555,8 @@
       "team_abbr": "SAS",
       "player": "Harper, Dylan",
       "normalized_player": "dylan harper",
-      "status": "QUESTIONABLE",
-      "reason": "Injury/Illness - Right Ankle Sprain"
+      "status": "AVAILABLE",
+      "reason": "-"
     },
     {
       "matchup": "SAS@TOR",
@@ -595,8 +595,8 @@
       "team_abbr": "SAS",
       "player": "Wembanyama, Victor",
       "normalized_player": "victor wembanyama",
-      "status": "QUESTIONABLE",
-      "reason": "Injury/Illness - Right Glute Contusion"
+      "status": "AVAILABLE",
+      "reason": "-"
     },
     {
       "matchup": "SAS@TOR",
@@ -707,7 +707,7 @@
       "team_abbr": "MEM",
       "player": "Post, Quinten",
       "normalized_player": "quinten post",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Left Ankle Sprain"
     },
     {
@@ -1165,9 +1165,89 @@
       "normalized_player": "hansen yang",
       "status": "OUT",
       "reason": "Injury/Illness - Left Ankle Sprain"
+    },
+    {
+      "matchup": "ATL@DEN",
+      "team_abbr": "ATL",
+      "player": "Castro, Rafael",
+      "normalized_player": "rafael castro",
+      "status": "DOUBTFUL",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "ATL@DEN",
+      "team_abbr": "ATL",
+      "player": "Gueye, Mouhamed",
+      "normalized_player": "mouhamed gueye",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Foot Fracture"
+    },
+    {
+      "matchup": "ATL@DEN",
+      "team_abbr": "ATL",
+      "player": "Johnson, Jalen",
+      "normalized_player": "jalen johnson",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Ankle Sprain"
+    },
+    {
+      "matchup": "ATL@DEN",
+      "team_abbr": "ATL",
+      "player": "McCollum, CJ",
+      "normalized_player": "cj mccollum",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Calf Strain"
+    },
+    {
+      "matchup": "ATL@DEN",
+      "team_abbr": "ATL",
+      "player": "Newell, Asa",
+      "normalized_player": "asa newell",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Great toe surgery"
+    },
+    {
+      "matchup": "ATL@DEN",
+      "team_abbr": "ATL",
+      "player": "Veesaar, Henri",
+      "normalized_player": "henri veesaar",
+      "status": "OUT",
+      "reason": ""
+    },
+    {
+      "matchup": "ATL@DEN",
+      "team_abbr": "DEN",
+      "player": "Holmes II, DaRon",
+      "normalized_player": "daron holmes",
+      "status": "OUT",
+      "reason": "G League - On Assignment"
+    },
+    {
+      "matchup": "ATL@DEN",
+      "team_abbr": "DEN",
+      "player": "Hopkins, Bryce",
+      "normalized_player": "bryce hopkins",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "ATL@DEN",
+      "team_abbr": "DEN",
+      "player": "Jones, Spencer",
+      "normalized_player": "spencer jones",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Thumb Sprain"
+    },
+    {
+      "matchup": "ATL@DEN",
+      "team_abbr": "DEN",
+      "player": "Whitmore, Cam",
+      "normalized_player": "cam whitmore",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
     }
   ],
-  "rows": 145,
+  "rows": 155,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
