@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_05_15PM.pdf",
-  "published_at_utc": "2026-12-17T22:15:00+00:00",
-  "captured_at_utc": "2026-12-17T22:33:33.751800+00:00",
-  "source_sha256": "2bf4f6b1dc53ac146fe5ed3003d31c301118924a31c2d023884abc9de97081f8",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_05_30PM.pdf",
+  "published_at_utc": "2026-12-17T22:30:00+00:00",
+  "captured_at_utc": "2026-12-17T22:35:28.269503+00:00",
+  "source_sha256": "ba3362c2b8f77f907244ed972e210e35b1300ee5a633ba85c7e45537f4538e13",
   "reports": [
     {
       "matchup": "DAL@PHI",
@@ -91,7 +91,7 @@
       "team_abbr": "PHI",
       "player": "Philon Jr., Labaron",
       "normalized_player": "labaron philon",
-      "status": "PROBABLE",
+      "status": "AVAILABLE",
       "reason": "Injury/Illness - Illness"
     },
     {
@@ -115,7 +115,7 @@
       "team_abbr": "POR",
       "player": "Holiday, Jrue",
       "normalized_player": "jrue holiday",
-      "status": "DOUBTFUL",
+      "status": "OUT",
       "reason": "Injury/Illness - Left Shoulder Strain"
     },
     {
@@ -871,6 +871,38 @@
       "reason": ""
     },
     {
+      "matchup": "HOU@MEM",
+      "team_abbr": "HOU",
+      "player": "Adams, Steven",
+      "normalized_player": "steven adams",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Low Back Spasms"
+    },
+    {
+      "matchup": "HOU@MEM",
+      "team_abbr": "HOU",
+      "player": "Copeland, Quadir",
+      "normalized_player": "quadir copeland",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "HOU@MEM",
+      "team_abbr": "HOU",
+      "player": "Phillips, Julian",
+      "normalized_player": "julian phillips",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "HOU@MEM",
+      "team_abbr": "HOU",
+      "player": "Thornton, Bruce",
+      "normalized_player": "bruce thornton",
+      "status": "OUT",
+      "reason": "G League - On Assignment"
+    },
+    {
       "matchup": "LAC@MIA",
       "team_abbr": "LAC",
       "player": "Beal, Bradley",
@@ -892,7 +924,7 @@
       "player": "Miller, Jordan",
       "normalized_player": "jordan miller",
       "status": "OUT",
-      "reason": "Injury/Illness - Left Rotator Cuff"
+      "reason": ""
     },
     {
       "matchup": "LAC@MIA",
@@ -909,6 +941,46 @@
       "normalized_player": "pelle larsson",
       "status": "AVAILABLE",
       "reason": "Injury/Illness - Left Ankle Sprain"
+    },
+    {
+      "matchup": "SAC@NOP",
+      "team_abbr": "SAC",
+      "player": "Karaban, Alex",
+      "normalized_player": "alex karaban",
+      "status": "OUT",
+      "reason": "G League - On Assignment"
+    },
+    {
+      "matchup": "SAC@NOP",
+      "team_abbr": "SAC",
+      "player": "Mogbo, Jonathan",
+      "normalized_player": "jonathan mogbo",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "SAC@NOP",
+      "team_abbr": "SAC",
+      "player": "Murray, Keegan",
+      "normalized_player": "keegan murray",
+      "status": "OUT",
+      "reason": ""
+    },
+    {
+      "matchup": "SAC@NOP",
+      "team_abbr": "SAC",
+      "player": "Pedulla, Sean",
+      "normalized_player": "sean pedulla",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "SAC@NOP",
+      "team_abbr": "SAC",
+      "player": "Simmons, Ben",
+      "normalized_player": "ben simmons",
+      "status": "OUT",
+      "reason": ""
     },
     {
       "matchup": "SAC@NOP",
@@ -967,7 +1039,7 @@
       "reason": "G League - Two-Way"
     }
   ],
-  "rows": 120,
+  "rows": 129,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
