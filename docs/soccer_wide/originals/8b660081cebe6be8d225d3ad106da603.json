@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "8b660081cebe6be8d225d3ad106da603",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "0088161688e0245c26a0238f05edf6a814f342b49e0362acce549576497d6e2a",
+  "source_fixtures_sha256": "497edc5efd40056b01de747b43d61a3a5dd17eb049b09d1b5c2b66508a659f0c",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_4_segunda-federacion-group-5",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "San Sebastian Reyes",
+    "away": "Guadalajara",
+    "expectedHomeGoals": 1.6292,
+    "expectedAwayGoals": 1.1497,
+    "baselineHomeGoals": 1.7677,
+    "baselineAwayGoals": 1.2233,
+    "probabilities": {
+      "home": 0.4852,
+      "draw": 0.2457,
+      "away": 0.2691,
+      "over25": 0.5255,
+      "btts": 0.5493
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.9812,
+    "awayWeightedMatches": 11.2522,
+    "source": "open-matchday/fixture/ESP_4_segunda-federacion-group-5",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T16:00:00.000Z"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "cd11f6f0b54f2da9139dc5d2e9731a11",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "91fece8ae8664e2d1bb4e1e795ef20719249a0b381acc5c7310a7438a4f5cbdf",
+  "source_fixtures_sha256": "b8f62524b9b14785d2ec5cc31ad777af7d5e171d5022255c01c9b690bf43fafa",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "WAL_1_cymru-premier",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Cambrian United",
+    "away": "Haverfordwest",
+    "expectedHomeGoals": 1.7036,
+    "expectedAwayGoals": 1.4364,
+    "baselineHomeGoals": 1.781,
+    "baselineAwayGoals": 1.4546,
+    "probabilities": {
+      "home": 0.4401,
+      "draw": 0.2346,
+      "away": 0.3253,
+      "over25": 0.6074,
+      "btts": 0.6235
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.2491,
+    "awayWeightedMatches": 8.8382,
+    "source": "open-matchday/fixture/WAL_1_cymru-premier",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T12:45:00.000Z"
+  }
+}

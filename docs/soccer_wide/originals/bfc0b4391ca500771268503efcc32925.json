@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "bfc0b4391ca500771268503efcc32925",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "6348a23eace6cd92db1e563738801b8bc6fe1acc82a2d6cd62223a891756252b",
+  "source_fixtures_sha256": "aae690d68fbebad3c8639066a1a829caafa37f42c1b53bc52568ace7c710f520",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_2_segunda-division",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "CD Sabadell",
+    "away": "Las Palmas",
+    "expectedHomeGoals": 1.5248,
+    "expectedAwayGoals": 1.0865,
+    "baselineHomeGoals": 1.5519,
+    "baselineAwayGoals": 1.133,
+    "probabilities": {
+      "home": 0.4738,
+      "draw": 0.2558,
+      "away": 0.2704,
+      "over25": 0.4844,
+      "btts": 0.5184
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 12.0073,
+    "awayWeightedMatches": 13.4108,
+    "source": "open-matchday/fixture/ESP_2_segunda-division",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T13:00:00.000Z"
+  }
+}

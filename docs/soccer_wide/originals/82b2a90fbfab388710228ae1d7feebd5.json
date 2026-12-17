@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "82b2a90fbfab388710228ae1d7feebd5",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "f746587134b0470c9337b4306c921049c3bba81dade4922d594bb7e0e74c58ee",
+  "source_fixtures_sha256": "79fab3e50dac5a929f0f6978a5403a05c78a61fb9a8ffb3deee69ac042d60300",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_4_league-two",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Grimsby Town",
+    "away": "Barnet",
+    "expectedHomeGoals": 1.5119,
+    "expectedAwayGoals": 1.2211,
+    "baselineHomeGoals": 1.5655,
+    "baselineAwayGoals": 1.1616,
+    "probabilities": {
+      "home": 0.4398,
+      "draw": 0.2533,
+      "away": 0.307,
+      "over25": 0.5144,
+      "btts": 0.5496
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 12.9827,
+    "awayWeightedMatches": 11.7275,
+    "source": "open-matchday/fixture/ENG_4_league-two",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T15:00:00.000Z"
+  }
+}

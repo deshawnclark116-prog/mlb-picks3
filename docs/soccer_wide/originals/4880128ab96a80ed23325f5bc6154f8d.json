@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "4880128ab96a80ed23325f5bc6154f8d",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "f5daf522504030fef072a6f22ca82b5a7a5d5416801b9fec0d522345020569ec",
+  "source_fixtures_sha256": "1dc39ca5b7059dc7114b645fb70eeafd66dc638aa0cecc8778b5ad60a83f9627",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ROU_1_liga-1",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "FC Botosani",
+    "away": "FCSB",
+    "expectedHomeGoals": 1.56,
+    "expectedAwayGoals": 1.2782,
+    "baselineHomeGoals": 1.5017,
+    "baselineAwayGoals": 1.2137,
+    "probabilities": {
+      "home": 0.4393,
+      "draw": 0.2481,
+      "away": 0.3127,
+      "over25": 0.5396,
+      "btts": 0.5698
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.5103,
+    "awayWeightedMatches": 9.2943,
+    "source": "open-matchday/fixture/ROU_1_liga-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T17:00:00.000Z"
+  }
+}

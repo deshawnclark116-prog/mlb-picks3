@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "d82720a4f924e074c36e39ebec2d0b3c",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "3326dde38e296bd99f8316c485c8ca31ad909046f792cb2ec2b0e11c3f609bf9",
+  "source_fixtures_sha256": "1c727ad0763fd3baccab67847775bae5de595a728d53945782049a5e867640ae",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "MAR_1_botola-pro",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "IR Tanger",
+    "away": "Union Touarga",
+    "expectedHomeGoals": 1.1114,
+    "expectedAwayGoals": 1.0035,
+    "baselineHomeGoals": 1.1653,
+    "baselineAwayGoals": 1.1061,
+    "probabilities": {
+      "home": 0.3788,
+      "draw": 0.2977,
+      "away": 0.3235,
+      "over25": 0.3544,
+      "btts": 0.425
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.2484,
+    "awayWeightedMatches": 6.3604,
+    "source": "open-matchday/fixture/MAR_1_botola-pro",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T16:00:00.000Z"
+  }
+}

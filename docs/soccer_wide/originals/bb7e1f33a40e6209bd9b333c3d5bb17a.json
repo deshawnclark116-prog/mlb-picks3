@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "bb7e1f33a40e6209bd9b333c3d5bb17a",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "d8de4f5daf71bbebe2afbdf117451737d6edeb9f474993d5fb8a88fc24c9fe51",
+  "source_fixtures_sha256": "8c9ccdd4d9adcb694f255fda5dfa1ae474d5ffd760e670377d13642275f9a735",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ITA_3_serie-c-group-b",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Vado",
+    "away": "Pineto",
+    "expectedHomeGoals": 1.3171,
+    "expectedAwayGoals": 1.3621,
+    "baselineHomeGoals": 1.4551,
+    "baselineAwayGoals": 1.2059,
+    "probabilities": {
+      "home": 0.36,
+      "draw": 0.2593,
+      "away": 0.3808,
+      "over25": 0.5013,
+      "btts": 0.5446
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 8.3774,
+    "awayWeightedMatches": 10.0016,
+    "source": "open-matchday/fixture/ITA_3_serie-c-group-b",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T16:30:00.000Z"
+  }
+}

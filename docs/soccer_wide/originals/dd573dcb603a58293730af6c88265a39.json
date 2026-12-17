@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "dd573dcb603a58293730af6c88265a39",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "ab85738113bb152592e656845aed71bd5430c743cd06207d0afff4a347cd8491",
+  "source_fixtures_sha256": "30ec737357fa59e5df74e650633327bf603b1a9f569d365f31c5e05c974f8e37",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ISR_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Maccabi Petah Tikva",
+    "away": "Sakhnin",
+    "expectedHomeGoals": 1.2577,
+    "expectedAwayGoals": 1.2936,
+    "baselineHomeGoals": 1.3651,
+    "baselineAwayGoals": 1.3269,
+    "probabilities": {
+      "home": 0.3581,
+      "draw": 0.2668,
+      "away": 0.3751,
+      "over25": 0.4693,
+      "btts": 0.5194
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 10.4426,
+    "awayWeightedMatches": 8.9441,
+    "source": "open-matchday/fixture/ISR_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T16:00:00.000Z"
+  }
+}

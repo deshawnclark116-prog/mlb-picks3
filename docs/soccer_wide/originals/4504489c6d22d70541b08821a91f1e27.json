@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "4504489c6d22d70541b08821a91f1e27",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "3928256b7d8a69dcf6a1e7c89076961b481d97080826f153c8ed83c052a1539c",
+  "source_fixtures_sha256": "8b056e17294231ed35a400a2de368b08541494ef67b2ed85baf64f829d2b8ce1",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_3_primera-federacion-group-2",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Jaen",
+    "away": "Torremolinos",
+    "expectedHomeGoals": 1.6061,
+    "expectedAwayGoals": 1.2946,
+    "baselineHomeGoals": 1.4898,
+    "baselineAwayGoals": 1.1665,
+    "probabilities": {
+      "home": 0.4471,
+      "draw": 0.2444,
+      "away": 0.3085,
+      "over25": 0.5542,
+      "btts": 0.5803
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.075,
+    "awayWeightedMatches": 6.7886,
+    "source": "open-matchday/fixture/ESP_3_primera-federacion-group-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T17:45:00.000Z"
+  }
+}

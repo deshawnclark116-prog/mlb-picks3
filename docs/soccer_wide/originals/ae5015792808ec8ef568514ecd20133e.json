@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "ae5015792808ec8ef568514ecd20133e",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "577de2834a93b4b586b57409b4f6f94699c7614abe5b72ca5d28e29a1497bea6",
+  "source_fixtures_sha256": "cf0123f731a4800d25e36f5beffe8776d81ce139a076f24f0a750bff81def494",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_4_segunda-federacion-group-3",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Yeclano",
+    "away": "Lorca Deportiva",
+    "expectedHomeGoals": 1.328,
+    "expectedAwayGoals": 1.1155,
+    "baselineHomeGoals": 1.4462,
+    "baselineAwayGoals": 1.2435,
+    "probabilities": {
+      "home": 0.4152,
+      "draw": 0.2718,
+      "away": 0.313,
+      "over25": 0.4416,
+      "btts": 0.4941
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.1853,
+    "awayWeightedMatches": 9.6416,
+    "source": "open-matchday/fixture/ESP_4_segunda-federacion-group-3",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T16:30:00.000Z"
+  }
+}

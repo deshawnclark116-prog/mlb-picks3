@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "847b36c59c87eee7e1c52de30d527120",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "493fbc0d6521a528bf59d58301243904e25de90b3b01c2943d3e871b736bc407",
+  "source_fixtures_sha256": "32844fc5f1da550cf63236bfc8ec6d0b03fd06885c29076539b64e8ae92c1574",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "WAL_3_cymru-south",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Pontardawe",
+    "away": "Aberystwyth",
+    "expectedHomeGoals": 1.7996,
+    "expectedAwayGoals": 2.0516,
+    "baselineHomeGoals": 1.7852,
+    "baselineAwayGoals": 1.7136,
+    "probabilities": {
+      "home": 0.3457,
+      "draw": 0.2099,
+      "away": 0.4444,
+      "over25": 0.7393,
+      "btts": 0.7274
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 7.7006,
+    "awayWeightedMatches": 9.8883,
+    "source": "open-matchday/fixture/WAL_3_cymru-south",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T14:00:00.000Z"
+  }
+}

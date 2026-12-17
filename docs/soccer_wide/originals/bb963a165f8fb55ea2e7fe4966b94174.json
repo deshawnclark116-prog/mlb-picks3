@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "bb963a165f8fb55ea2e7fe4966b94174",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "5c880ca40dfc87d99ee6dbf7079f47b807732a0790c09637e31ddc1cec822edc",
+  "source_fixtures_sha256": "69f6ca0a0e713879aadab2e341bf19a895c6176964c2af84c973ecc01a18f588",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_3_liga-3",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Trofense",
+    "away": "Vitoria Guimaraes B",
+    "expectedHomeGoals": 1.2309,
+    "expectedAwayGoals": 1.4062,
+    "baselineHomeGoals": 1.382,
+    "baselineAwayGoals": 1.2263,
+    "probabilities": {
+      "home": 0.329,
+      "draw": 0.2606,
+      "away": 0.4105,
+      "over25": 0.4908,
+      "btts": 0.5345
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 5.8951,
+    "awayWeightedMatches": 7.502,
+    "source": "open-matchday/fixture/POR_3_liga-3",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T15:00:00.000Z"
+  }
+}

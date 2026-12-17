@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9f51a890163518239c1337df2be89ca5",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "8b4adc68d50a8ea129cf782a54c06651f1e90088499e33daea2356da91d51807",
+  "source_fixtures_sha256": "e518e413affb62e50b8094092d7629d6737a2e7d968369f37b27babe3a7730fe",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "NGA_1_npfl",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Ikorodu City",
+    "away": "Nasarawa",
+    "expectedHomeGoals": 1.382,
+    "expectedAwayGoals": 0.8834,
+    "baselineHomeGoals": 1.4835,
+    "baselineAwayGoals": 0.8844,
+    "probabilities": {
+      "home": 0.4851,
+      "draw": 0.2748,
+      "away": 0.2401,
+      "over25": 0.3948,
+      "btts": 0.4393
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.3015,
+    "awayWeightedMatches": 8.0869,
+    "source": "open-matchday/fixture/NGA_1_npfl",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T17:00:00.000Z"
+  }
+}

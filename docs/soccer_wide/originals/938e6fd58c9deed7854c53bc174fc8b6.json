@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "938e6fd58c9deed7854c53bc174fc8b6",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "d8de4f5daf71bbebe2afbdf117451737d6edeb9f474993d5fb8a88fc24c9fe51",
+  "source_fixtures_sha256": "8c9ccdd4d9adcb694f255fda5dfa1ae474d5ffd760e670377d13642275f9a735",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ITA_3_serie-c-group-b",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Torres",
+    "away": "Vis Pesaro",
+    "expectedHomeGoals": 1.3781,
+    "expectedAwayGoals": 1.1176,
+    "baselineHomeGoals": 1.4551,
+    "baselineAwayGoals": 1.2059,
+    "probabilities": {
+      "home": 0.4282,
+      "draw": 0.2675,
+      "away": 0.3043,
+      "over25": 0.4551,
+      "btts": 0.5033
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.3,
+    "awayWeightedMatches": 9.9625,
+    "source": "open-matchday/fixture/ITA_3_serie-c-group-b",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T13:30:00.000Z"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "16c583c58beefbab62e5e9bb32518c76",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "ac7766caa241a2493621e3c3af2917da68d97acf7c92f82285b888422901fc3b",
+  "source_fixtures_sha256": "f0d77e72981f2f10aa68f8422fb95153b7b805f26189794c8de053f031cc5613",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BEL_1_pro-league",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Lommel SK",
+    "away": "RAAL La Louvière",
+    "expectedHomeGoals": 1.7292,
+    "expectedAwayGoals": 1.1197,
+    "baselineHomeGoals": 1.7592,
+    "baselineAwayGoals": 1.3302,
+    "probabilities": {
+      "home": 0.5164,
+      "draw": 0.2375,
+      "away": 0.2461,
+      "over25": 0.5421,
+      "btts": 0.5541
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.0033,
+    "awayWeightedMatches": 9.9544,
+    "source": "open-matchday/fixture/BEL_1_pro-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T19:45:00.000Z"
+  }
+}

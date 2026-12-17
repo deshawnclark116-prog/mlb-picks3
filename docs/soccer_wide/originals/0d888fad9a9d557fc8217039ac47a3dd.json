@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "0d888fad9a9d557fc8217039ac47a3dd",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "41eaaba4de8bc6cdb646f2167115db3d21115c8170cf40bac5d424471bbea8a4",
+  "source_fixtures_sha256": "977e88a07b97f4aa283141901684aadc2f01888ce46d94c49eb830d498014b74",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_2_championship",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Burnley",
+    "away": "Stoke City",
+    "expectedHomeGoals": 1.416,
+    "expectedAwayGoals": 1.2626,
+    "baselineHomeGoals": 1.5794,
+    "baselineAwayGoals": 1.2134,
+    "probabilities": {
+      "home": 0.4062,
+      "draw": 0.2585,
+      "away": 0.3353,
+      "over25": 0.5011,
+      "btts": 0.543
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 14.8703,
+    "awayWeightedMatches": 14.797,
+    "source": "open-matchday/fixture/ENG_2_championship",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T15:00:00.000Z"
+  }
+}

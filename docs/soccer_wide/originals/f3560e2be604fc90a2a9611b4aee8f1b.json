@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "f3560e2be604fc90a2a9611b4aee8f1b",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "d002ad0288aa14bae01caf5e41ea7e9a9bb6c35d1950a24cd097229c9f891250",
+  "source_fixtures_sha256": "e69c9b924a1b8e64a1292840fe43641ee162a68cc08ed27746c9124a9d0c2331",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GER_3_3-liga",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Hansa Rostock",
+    "away": "Preußen Münster",
+    "expectedHomeGoals": 1.8274,
+    "expectedAwayGoals": 1.2655,
+    "baselineHomeGoals": 1.7182,
+    "baselineAwayGoals": 1.3553,
+    "probabilities": {
+      "home": 0.5059,
+      "draw": 0.229,
+      "away": 0.2651,
+      "over25": 0.5973,
+      "btts": 0.6024
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 12.0596,
+    "awayWeightedMatches": 11.6139,
+    "source": "open-matchday/fixture/GER_3_3-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T13:00:00.000Z"
+  }
+}

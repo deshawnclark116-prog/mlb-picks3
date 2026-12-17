@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "c232e33759fb396a8c04d9ccb8eb6241",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "b148c4ea680b96a05b998c228b6fc2ccbe32eba9ef99d2b42a8e87d54e54d676",
+  "source_fixtures_sha256": "70c1596d097def03f1db67d827885bb910e9e4e0cb847ea6a8fade347c01667b",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "HUN_1_nb-i",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Debrecen",
+    "away": "Paks",
+    "expectedHomeGoals": 1.7154,
+    "expectedAwayGoals": 1.2602,
+    "baselineHomeGoals": 1.6335,
+    "baselineAwayGoals": 1.3221,
+    "probabilities": {
+      "home": 0.481,
+      "draw": 0.2373,
+      "away": 0.2817,
+      "over25": 0.5713,
+      "btts": 0.5875
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.759,
+    "awayWeightedMatches": 11.4783,
+    "source": "open-matchday/fixture/HUN_1_nb-i",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T15:00:00.000Z"
+  }
+}

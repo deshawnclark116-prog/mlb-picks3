@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "6f6aef0004e4a43c2db58f10cdb79d8a",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "ca16e98731093bacea8c539fcd8f6a85dc31e7512e9d51dda5537c0750798ddf",
+  "source_fixtures_sha256": "bc565d5fc6187dd3cc6ddeaf2cb99dfa2716c3cba95debdb19f6614c7bb427de",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_3_league-one",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Reading",
+    "away": "Leicester City",
+    "expectedHomeGoals": 1.4955,
+    "expectedAwayGoals": 1.2549,
+    "baselineHomeGoals": 1.4748,
+    "baselineAwayGoals": 1.2664,
+    "probabilities": {
+      "home": 0.4282,
+      "draw": 0.2533,
+      "away": 0.3185,
+      "over25": 0.5186,
+      "btts": 0.5547
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 12.9416,
+    "awayWeightedMatches": 13.3334,
+    "source": "open-matchday/fixture/ENG_3_league-one",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T15:00:00.000Z"
+  }
+}

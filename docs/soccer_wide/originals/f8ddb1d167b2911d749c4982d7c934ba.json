@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "f8ddb1d167b2911d749c4982d7c934ba",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "80dfce20563292fdd15a877a9aa2fd7948122b691bc5a8298b122192da556288",
+  "source_fixtures_sha256": "fbec55eaec53d95b0b2d2865102b0165f31e1e6a3f3099fe983b057a97477633",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ITA_2_serie-b",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Ascoli",
+    "away": "Modena",
+    "expectedHomeGoals": 1.4287,
+    "expectedAwayGoals": 1.2033,
+    "baselineHomeGoals": 1.4964,
+    "baselineAwayGoals": 1.1867,
+    "probabilities": {
+      "home": 0.4224,
+      "draw": 0.2601,
+      "away": 0.3175,
+      "over25": 0.4896,
+      "btts": 0.5321
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 13.9097,
+    "awayWeightedMatches": 12.0182,
+    "source": "open-matchday/fixture/ITA_2_serie-b",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T18:30:00.000Z"
+  }
+}

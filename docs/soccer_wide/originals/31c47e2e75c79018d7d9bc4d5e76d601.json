@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "31c47e2e75c79018d7d9bc4d5e76d601",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "6348a23eace6cd92db1e563738801b8bc6fe1acc82a2d6cd62223a891756252b",
+  "source_fixtures_sha256": "aae690d68fbebad3c8639066a1a829caafa37f42c1b53bc52568ace7c710f520",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_2_segunda-division",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Real Sociedad II",
+    "away": "Córdoba",
+    "expectedHomeGoals": 1.5438,
+    "expectedAwayGoals": 1.4365,
+    "baselineHomeGoals": 1.5519,
+    "baselineAwayGoals": 1.133,
+    "probabilities": {
+      "home": 0.4019,
+      "draw": 0.2435,
+      "away": 0.3546,
+      "over25": 0.5724,
+      "btts": 0.5995
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 13.4873,
+    "awayWeightedMatches": 13.0901,
+    "source": "open-matchday/fixture/ESP_2_segunda-division",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T17:30:00.000Z"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "f3b6b2ea059545e86a0d389c4220ea85",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "3ea2719f99777dbe2ef3a09dab9b7908c46a2239560784d1afbc4759dabc4f01",
+  "source_fixtures_sha256": "ec677a7e7877cb2b1c8abd278c263e0531d2bc7223abd324ea8c2b62a68632bd",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "NED_1_eredivisie",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Excelsior Rotterdam",
+    "away": "AZ",
+    "expectedHomeGoals": 1.4672,
+    "expectedAwayGoals": 2.0668,
+    "baselineHomeGoals": 1.762,
+    "baselineAwayGoals": 1.8031,
+    "probabilities": {
+      "home": 0.273,
+      "draw": 0.2123,
+      "away": 0.5148,
+      "over25": 0.6854,
+      "btts": 0.672
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 10.1051,
+    "awayWeightedMatches": 11.6408,
+    "source": "open-matchday/fixture/NED_1_eredivisie",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T15:30:00.000Z"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "f1f64e2380a5b26d9e087a6e03a217b6",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "90dc56a18e537a8bb579883f9cbe8e740007d4b4390b80a1495272c31a3192e8",
+  "source_fixtures_sha256": "60f0b6a4ad0e206073db7b6a3ecd2f0d024bc4b36665966addc29d2b21cbb273",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_7_northern-premier-league",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Redcar Athletic",
+    "away": "Gainsborough",
+    "expectedHomeGoals": 1.9391,
+    "expectedAwayGoals": 1.464,
+    "baselineHomeGoals": 1.6984,
+    "baselineAwayGoals": 1.629,
+    "probabilities": {
+      "home": 0.4878,
+      "draw": 0.2201,
+      "away": 0.292,
+      "over25": 0.6609,
+      "btts": 0.6581
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.2488,
+    "awayWeightedMatches": 8.6049,
+    "source": "open-matchday/fixture/ENG_7_northern-premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T15:00:00.000Z"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "56fa36b60f622bc9933a2abc7cacf914",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "5a415d0cb06aadf503ad093795622061ac90b7f6590c9dd4fb0fd2db3aa42be5",
+  "source_fixtures_sha256": "f6c95516086be47948664cad883d6e129fdf335f0979c59b403184e508af58f1",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SCO_1_premiership",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "St. Mirren",
+    "away": "Falkirk",
+    "expectedHomeGoals": 1.3276,
+    "expectedAwayGoals": 1.7006,
+    "baselineHomeGoals": 1.5661,
+    "baselineAwayGoals": 1.536,
+    "probabilities": {
+      "home": 0.3001,
+      "draw": 0.2372,
+      "away": 0.4626,
+      "over25": 0.5831,
+      "btts": 0.6007
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 13.2775,
+    "awayWeightedMatches": 13.2355,
+    "source": "open-matchday/fixture/SCO_1_premiership",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T15:00:00.000Z"
+  }
+}

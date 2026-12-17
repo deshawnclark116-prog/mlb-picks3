@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "e924deb2aa14776f5c905ef923ec8867",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "a63afa2b5e309730812f6eee645785d69c742b4dbc298c3b1588fee3d782c534",
+  "source_fixtures_sha256": "f6f4e9023be31dd24c65a6c1c956d6778461454fab7bc80c7755b583d9e80fc4",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SCO_4_league-two",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Edinburgh City",
+    "away": "Stranraer",
+    "expectedHomeGoals": 1.5175,
+    "expectedAwayGoals": 1.9622,
+    "baselineHomeGoals": 1.7445,
+    "baselineAwayGoals": 1.4982,
+    "probabilities": {
+      "home": 0.3001,
+      "draw": 0.2182,
+      "away": 0.4817,
+      "over25": 0.6754,
+      "btts": 0.671
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 11.16,
+    "awayWeightedMatches": 11.2554,
+    "source": "open-matchday/fixture/SCO_4_league-two",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T15:00:00.000Z"
+  }
+}

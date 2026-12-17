@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "1801b78219540194bea83a32d784d3b4",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "760f8b10091ca9f4760951570942c7183d49d80a1b7972053a98884a9606ca6f",
+  "source_fixtures_sha256": "156e29a841bf7e5c982284c54c4d2fc3a1817804bab026e17be103419a4773b1",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Brentford",
+    "away": "Newcastle",
+    "expectedHomeGoals": 1.5473,
+    "expectedAwayGoals": 1.1647,
+    "baselineHomeGoals": 1.5428,
+    "baselineAwayGoals": 1.2342,
+    "probabilities": {
+      "home": 0.4614,
+      "draw": 0.2521,
+      "away": 0.2865,
+      "over25": 0.5093,
+      "btts": 0.5416
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 12.2793,
+    "awayWeightedMatches": 10.8942,
+    "source": "open-matchday/fixture/ENG_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T12:30:00.000Z"
+  }
+}

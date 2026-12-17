@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "088bc9beaeadada35b102d60636445ee",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "8d815648652160d37fa3ca4cbc4f249da3cb80b78a0bc96483c9d7c22778d2f0",
+  "source_fixtures_sha256": "f84a7f26d459f303a4db758189dfc8425ecdf6a47589e4d3cf1ee805ebf89581",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ALB_1_abissnet-superiore",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "AF Elbasani",
+    "away": "Teuta",
+    "expectedHomeGoals": 1.1633,
+    "expectedAwayGoals": 1.1365,
+    "baselineHomeGoals": 1.3383,
+    "baselineAwayGoals": 1.1107,
+    "probabilities": {
+      "home": 0.3648,
+      "draw": 0.2837,
+      "away": 0.3515,
+      "over25": 0.4039,
+      "btts": 0.4669
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 12.6346,
+    "awayWeightedMatches": 12.1149,
+    "source": "open-matchday/fixture/ALB_1_abissnet-superiore",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T17:30:00.000Z"
+  }
+}

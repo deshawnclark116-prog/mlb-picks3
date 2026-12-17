@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "cd3ec4369228a7096ec4330887ebc38d",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "a1cf5edf0cd03c0bfc2eca9898f23919b7c05b27bb9d9794dd9a34cd01482036",
+  "source_fixtures_sha256": "ab832ea1eec43eec1bacfb6948de834648f82b01432ff944d982a64b1ead2ac2",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_1_primeira-liga",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "FC Arouca",
+    "away": "Casa Pia AC",
+    "expectedHomeGoals": 1.3081,
+    "expectedAwayGoals": 1.1468,
+    "baselineHomeGoals": 1.39,
+    "baselineAwayGoals": 1.3528,
+    "probabilities": {
+      "home": 0.4028,
+      "draw": 0.2719,
+      "away": 0.3254,
+      "over25": 0.4446,
+      "btts": 0.4979
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.4631,
+    "awayWeightedMatches": 9.8774,
+    "source": "open-matchday/fixture/POR_1_primeira-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T20:30:00.000Z"
+  }
+}

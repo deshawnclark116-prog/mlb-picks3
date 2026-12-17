@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "91614eadf92a1918c25a16779489732f",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "07026ce3b4b841e075053e40e67ad18a79ebf1a7b1163f2b4673ad07dfb9adb9",
+  "source_fixtures_sha256": "9e812ab9feb563dcbbf7881af18051f764dc82b53f22de0d17edb6ffa6941c0c",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GRE_3_gamma-ethniki-group-7",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Korinthos",
+    "away": "Pelopas Kiatou",
+    "expectedHomeGoals": 1.4507,
+    "expectedAwayGoals": 1.0066,
+    "baselineHomeGoals": 1.6721,
+    "baselineAwayGoals": 0.9776,
+    "probabilities": {
+      "home": 0.4734,
+      "draw": 0.2646,
+      "away": 0.262,
+      "over25": 0.4452,
+      "btts": 0.4858
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.062,
+    "awayWeightedMatches": 10.0555,
+    "source": "open-matchday/fixture/GRE_3_gamma-ethniki-group-7",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T13:00:00.000Z"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "adbec21346f36f7c6ecc7fe7cebe2e22",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "f1f2f19e9773fe63197fd1c0dfd8e3e206153875e74e01a42e42e68bc7807790",
+  "source_fixtures_sha256": "b115bc1ee22dd00df376bde5ce11b17973dbfdc5f52619e86580194512d3a7af",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_5_national-league",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Worthing",
+    "away": "Gateshead",
+    "expectedHomeGoals": 1.9502,
+    "expectedAwayGoals": 1.2036,
+    "baselineHomeGoals": 1.733,
+    "baselineAwayGoals": 1.4095,
+    "probabilities": {
+      "home": 0.5474,
+      "draw": 0.2195,
+      "away": 0.233,
+      "over25": 0.6104,
+      "btts": 0.6003
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 15.6315,
+    "awayWeightedMatches": 15.5667,
+    "source": "open-matchday/fixture/ENG_5_national-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T17:30:00.000Z"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "d39872003f4daea5a440e9cc3bbfbe1b",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "c1d132591d756bbb40bcd3bcf34f0c0118e6061d1ef4f7bd0e0e388a8b53212b",
+  "source_fixtures_sha256": "ab326658e42939522f1ae5636e504113a642dc0d2a29175358dd84fe806c226f",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "RSA_1_premiership",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Marumo Gallants",
+    "away": "Kaizer Chiefs",
+    "expectedHomeGoals": 1.2248,
+    "expectedAwayGoals": 1.1126,
+    "baselineHomeGoals": 1.2796,
+    "baselineAwayGoals": 1.0118,
+    "probabilities": {
+      "home": 0.3873,
+      "draw": 0.2804,
+      "away": 0.3323,
+      "over25": 0.4139,
+      "btts": 0.4741
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.0888,
+    "awayWeightedMatches": 10.0985,
+    "source": "open-matchday/fixture/RSA_1_premiership",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T13:30:00.000Z"
+  }
+}

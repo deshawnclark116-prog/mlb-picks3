@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "68b36012afec0dd2e50ff25bc0a01b3c",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "71719fbb854ff89c10e2d30905ed24ca6c9d5687473b064df4e6732afd73e6b5",
+  "source_fixtures_sha256": "bebb0363063e061ee338eaa8e4cfb2f01c92731ceeb8285d0c91bfce93c6f386",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BEL_2_challenger-pro-league",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Club Brugge KV U23",
+    "away": "Francs Borains",
+    "expectedHomeGoals": 1.8869,
+    "expectedAwayGoals": 1.344,
+    "baselineHomeGoals": 1.8299,
+    "baselineAwayGoals": 1.3375,
+    "probabilities": {
+      "home": 0.5021,
+      "draw": 0.2243,
+      "away": 0.2736,
+      "over25": 0.6265,
+      "btts": 0.6272
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.8515,
+    "awayWeightedMatches": 9.0073,
+    "source": "open-matchday/fixture/BEL_2_challenger-pro-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T19:00:00.000Z"
+  }
+}

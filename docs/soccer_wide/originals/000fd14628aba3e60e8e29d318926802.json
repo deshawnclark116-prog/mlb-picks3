@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "000fd14628aba3e60e8e29d318926802",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "b76d9641a48811fe52746c1e5025fa12fc912de49540d8f5041f821ebce28ed3",
+  "source_fixtures_sha256": "b4c4e1d2a54d34e42752375a4f56955e6addf45c1989ff90bdef7fb8fb3ca85e",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ITA_1_serie-a",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Milan",
+    "away": "Como",
+    "expectedHomeGoals": 1.8197,
+    "expectedAwayGoals": 1.3432,
+    "baselineHomeGoals": 1.6839,
+    "baselineAwayGoals": 1.338,
+    "probabilities": {
+      "home": 0.487,
+      "draw": 0.2289,
+      "away": 0.2841,
+      "over25": 0.6123,
+      "btts": 0.6192
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.8241,
+    "awayWeightedMatches": 11.4933,
+    "source": "open-matchday/fixture/ITA_1_serie-a",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T17:00:00.000Z"
+  }
+}

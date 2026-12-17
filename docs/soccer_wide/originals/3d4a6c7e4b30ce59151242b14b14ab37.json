@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "3d4a6c7e4b30ce59151242b14b14ab37",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "ac0a9f16e8fe8346a828741558925f99a55b4b9d2417c8d07744df896aaf9c0b",
+  "source_fixtures_sha256": "197f77f842859a293f573b5d649f3ded2c0d0de082e16fb0eef3341ad4f8bfab",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "JPN_1_j1-league",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Gamba Osaka",
+    "away": "Machida Zelvia",
+    "expectedHomeGoals": 1.1729,
+    "expectedAwayGoals": 1.4531,
+    "baselineHomeGoals": 1.4652,
+    "baselineAwayGoals": 1.2568,
+    "probabilities": {
+      "home": 0.3052,
+      "draw": 0.2593,
+      "away": 0.4355,
+      "over25": 0.4881,
+      "btts": 0.529
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 19.8842,
+    "awayWeightedMatches": 17.3676,
+    "source": "open-matchday/fixture/JPN_1_j1-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T07:00:00.000Z"
+  }
+}

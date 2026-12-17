@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "3bfd5643df21e99a508f8e31862ae27e",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "8c55f34aa34bd79c364c854aff9569706ae179ccd5bf7d3d2609868873116849",
+  "source_fixtures_sha256": "1eb7f86cf004f73d6f1aeb200127d2924e7e707c945199478a3fdcb920c86809",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_4_segunda-federacion-group-2",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Espanyol B",
+    "away": "Manresa",
+    "expectedHomeGoals": 1.233,
+    "expectedAwayGoals": 1.0469,
+    "baselineHomeGoals": 1.3697,
+    "baselineAwayGoals": 1.0265,
+    "probabilities": {
+      "home": 0.4043,
+      "draw": 0.2836,
+      "away": 0.3121,
+      "over25": 0.3986,
+      "btts": 0.4598
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.1017,
+    "awayWeightedMatches": 9.8609,
+    "source": "open-matchday/fixture/ESP_4_segunda-federacion-group-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T18:00:00.000Z"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "aaa44e516e18b9bd9680d0bd3c0561b7",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "dc3b0c5517c82ec5865a4b4956f9184a82f0e248428e6f07ab87eef1c54853e6",
+  "source_fixtures_sha256": "fbece8a01b9ff60d1bf29e3935785463f5d104094003d6afbfb56774cd7bb05a",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_1_la-liga",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Sevilla FC",
+    "away": "R. Racing Club",
+    "expectedHomeGoals": 1.8349,
+    "expectedAwayGoals": 1.3262,
+    "baselineHomeGoals": 1.5992,
+    "baselineAwayGoals": 1.4333,
+    "probabilities": {
+      "home": 0.4942,
+      "draw": 0.2281,
+      "away": 0.2778,
+      "over25": 0.6119,
+      "btts": 0.6173
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.7357,
+    "awayWeightedMatches": 11.8912,
+    "source": "open-matchday/fixture/ESP_1_la-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T13:00:00.000Z"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "0ab0b8fe447947299e2644bdcbfdab4a",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "6b6aae8b65424325db56cd6657927c70c844e7bd0b58f7f3037b61a1fb18d575",
+  "source_fixtures_sha256": "eb7f4b20c40811211c53c28783cb6999525cb0035e7f4af4a5955cb92ff89923",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_2_liga-portugal-2",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Amarante",
+    "away": "Chaves",
+    "expectedHomeGoals": 1.5375,
+    "expectedAwayGoals": 1.2345,
+    "baselineHomeGoals": 1.3929,
+    "baselineAwayGoals": 1.2419,
+    "probabilities": {
+      "home": 0.4433,
+      "draw": 0.251,
+      "away": 0.3058,
+      "over25": 0.5238,
+      "btts": 0.5566
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.1271,
+    "awayWeightedMatches": 9.2552,
+    "source": "open-matchday/fixture/POR_2_liga-portugal-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T14:00:00.000Z"
+  }
+}

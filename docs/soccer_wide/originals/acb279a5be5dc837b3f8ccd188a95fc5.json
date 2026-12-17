@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "acb279a5be5dc837b3f8ccd188a95fc5",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "90dc56a18e537a8bb579883f9cbe8e740007d4b4390b80a1495272c31a3192e8",
+  "source_fixtures_sha256": "60f0b6a4ad0e206073db7b6a3ecd2f0d024bc4b36665966addc29d2b21cbb273",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_7_northern-premier-league",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Alfreton",
+    "away": "Lancaster",
+    "expectedHomeGoals": 1.4896,
+    "expectedAwayGoals": 1.7206,
+    "baselineHomeGoals": 1.6984,
+    "baselineAwayGoals": 1.629,
+    "probabilities": {
+      "home": 0.3347,
+      "draw": 0.2323,
+      "away": 0.4331,
+      "over25": 0.6222,
+      "btts": 0.6359
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 6.7216,
+    "awayWeightedMatches": 6.6468,
+    "source": "open-matchday/fixture/ENG_7_northern-premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T15:00:00.000Z"
+  }
+}

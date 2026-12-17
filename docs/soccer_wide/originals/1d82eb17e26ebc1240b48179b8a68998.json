@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "1d82eb17e26ebc1240b48179b8a68998",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "9554f965e131e92d2a9d5d8209a41928bebdcee4fdb7e0d25417aac9ede34e24",
+  "source_fixtures_sha256": "1d0de333f85532ce43d7a7a87e0d87f11ddae4dd3b6dd84b01fb305fd63c9a72",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "TUR_2_1-lig",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Karagumruk",
+    "away": "Bodrumspor",
+    "expectedHomeGoals": 1.2989,
+    "expectedAwayGoals": 1.5489,
+    "baselineHomeGoals": 1.4499,
+    "baselineAwayGoals": 1.3612,
+    "probabilities": {
+      "home": 0.3198,
+      "draw": 0.2482,
+      "away": 0.432,
+      "over25": 0.5419,
+      "btts": 0.5727
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 8.2068,
+    "awayWeightedMatches": 9.6914,
+    "source": "open-matchday/fixture/TUR_2_1-lig",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T16:00:00.000Z"
+  }
+}

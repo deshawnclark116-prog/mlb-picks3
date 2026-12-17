@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "307c6df60d27d111ed5707db05ee4e16",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "30e86abb78cff309af40478577cee257722fce0578692c4e6a86d0728c1fba85",
+  "source_fixtures_sha256": "b5e17c1a01a17b1aaa1d6ed35afa4f4f6f39af66df6cd11b45623b44f76f4b60",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_6_national-league-north",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Radcliffe",
+    "away": "Macclesfield",
+    "expectedHomeGoals": 1.588,
+    "expectedAwayGoals": 1.7051,
+    "baselineHomeGoals": 1.5657,
+    "baselineAwayGoals": 1.3997,
+    "probabilities": {
+      "home": 0.3603,
+      "draw": 0.2301,
+      "away": 0.4096,
+      "over25": 0.6392,
+      "btts": 0.651
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 6.7326,
+    "awayWeightedMatches": 6.8921,
+    "source": "open-matchday/fixture/ENG_6_national-league-north",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T15:00:00.000Z"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "918206a0fc521a23458bcdf476b9f186",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "0010e7bfcec1fa37e89bad7cb72c3bdf6989e0cb19e5d8bc0acc00a022a6a71d",
+  "source_fixtures_sha256": "69bf701fb896a0308b917b40b9be1240aefa2af0c07c99239ba1494d981fae39",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_7_southern-league-premier-south",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Havant & W",
+    "away": "Evesham",
+    "expectedHomeGoals": 1.9419,
+    "expectedAwayGoals": 1.1136,
+    "baselineHomeGoals": 1.8092,
+    "baselineAwayGoals": 1.344,
+    "probabilities": {
+      "home": 0.5664,
+      "draw": 0.2192,
+      "away": 0.2144,
+      "over25": 0.5891,
+      "btts": 0.5753
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.3907,
+    "awayWeightedMatches": 10.134,
+    "source": "open-matchday/fixture/ENG_7_southern-league-premier-south",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T15:00:00.000Z"
+  }
+}

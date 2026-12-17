@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "d4528504fab12e1346a3fb07aed13e56",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "c3809ce2dc840bf8b9814baa68573ebe12a571c347974e754a57c9576e0ff622",
+  "source_fixtures_sha256": "4a3f4c865debe83d8e79f06b85164cda0f7e6702bc836ed9a334805aee62ff3c",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GRE_3_gamma-ethniki-group-5",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Thiva F.C.",
+    "away": "Diagoras Agias",
+    "expectedHomeGoals": 1.2907,
+    "expectedAwayGoals": 1.0874,
+    "baselineHomeGoals": 1.5257,
+    "baselineAwayGoals": 1.0398,
+    "probabilities": {
+      "home": 0.4113,
+      "draw": 0.2763,
+      "away": 0.3124,
+      "over25": 0.4245,
+      "btts": 0.4805
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.0538,
+    "awayWeightedMatches": 9.7642,
+    "source": "open-matchday/fixture/GRE_3_gamma-ethniki-group-5",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T11:00:00.000Z"
+  }
+}

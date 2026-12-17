@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "516935a27dbcaf3d210d3b94ff8033c5",
+  "captured_at_utc": "2026-12-17T01:48:57.216Z",
+  "catalog_generated_at_utc": "2026-12-16T11:37:23Z",
+  "original_code_sha": "d38bdd5fffe7ca3d3e5eaab4d70f94dbcdcf9223",
+  "source_results_sha256": "6b0580e5a9aea91ebe69049110b94819fcf0642fb7c108017f24320be6e9f8ef",
+  "source_fixtures_sha256": "158ca830e99bc1f2bb782c45b884cecb83034efc173b98957dc9302bbc36125e",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GRE_3_gamma-ethniki-group-2",
+    "season": "2026-27",
+    "date": "2026-12-19",
+    "home": "Akrites Sykeon",
+    "away": "Mpam",
+    "expectedHomeGoals": 1.1654,
+    "expectedAwayGoals": 1.3021,
+    "baselineHomeGoals": 1.3678,
+    "baselineAwayGoals": 1.1091,
+    "probabilities": {
+      "home": 0.3316,
+      "draw": 0.2713,
+      "away": 0.3971,
+      "over25": 0.4478,
+      "btts": 0.501
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 8.5199,
+    "awayWeightedMatches": 9.9082,
+    "source": "open-matchday/fixture/GRE_3_gamma-ethniki-group-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-19T13:00:00.000Z"
+  }
+}
