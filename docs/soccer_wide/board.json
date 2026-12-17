@@ -1,7 +1,7 @@
 {
   "schema": "soccer-worldwide-fixtures-and-original-model-research-v1",
   "asof_calendar_day_utc": "2026-12-17",
-  "generated_at_utc": "2026-12-17T09:52:17.198Z",
+  "generated_at_utc": "2026-12-17T19:46:51.820Z",
   "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
   "source": "OPEN_MATCHDAY_2627",
   "season": "2026-27",
@@ -84,7 +84,7 @@
       "status": "NON_REGULATION_SCORE",
       "reason": "CUP_OR_UEFA_REGULATION_SCORE_UNVERIFIED",
       "pastResults": 95,
-      "futureFixtures": 19,
+      "futureFixtures": 0,
       "forecastCount": 0
     },
     {
@@ -94,7 +94,7 @@
       "status": "NON_REGULATION_SCORE",
       "reason": "CUP_OR_UEFA_REGULATION_SCORE_UNVERIFIED",
       "pastResults": 87,
-      "futureFixtures": 1,
+      "futureFixtures": 0,
       "forecastCount": 0
     },
     {
@@ -114,7 +114,7 @@
       "status": "NON_REGULATION_SCORE",
       "reason": "CUP_OR_UEFA_REGULATION_SCORE_UNVERIFIED",
       "pastResults": 123,
-      "futureFixtures": 4,
+      "futureFixtures": 0,
       "forecastCount": 0
     },
     {
@@ -144,7 +144,7 @@
       "status": "NON_REGULATION_SCORE",
       "reason": "CUP_OR_UEFA_REGULATION_SCORE_UNVERIFIED",
       "pastResults": 113,
-      "futureFixtures": 1,
+      "futureFixtures": 0,
       "forecastCount": 0
     },
     {
@@ -154,7 +154,7 @@
       "status": "NON_REGULATION_SCORE",
       "reason": "CUP_OR_UEFA_REGULATION_SCORE_UNVERIFIED",
       "pastResults": 132,
-      "futureFixtures": 5,
+      "futureFixtures": 3,
       "forecastCount": 0
     },
     {
@@ -244,8 +244,8 @@
       "status": "FORECAST_ELIGIBLE",
       "reason": "HISTORY_SUFFICIENT_CURRENT_SEASON",
       "pastResults": 226,
-      "futureFixtures": 48,
-      "forecastCount": 48
+      "futureFixtures": 47,
+      "forecastCount": 47
     },
     {
       "id": "ENG_5_national-league",
@@ -444,7 +444,7 @@
       "status": "INSUFFICIENT_HISTORY",
       "reason": "MINIMUM_45_LEAGUE_RESULTS_AND_FOUR_PER_TEAM",
       "pastResults": 109,
-      "futureFixtures": 2,
+      "futureFixtures": 1,
       "forecastCount": 0
     },
     {
@@ -491,11 +491,11 @@
       "id": "POL_1_ekstraklasa",
       "name": "Ekstraklasa",
       "folder": "data/POL_1_ekstraklasa",
-      "status": "FORECAST_ELIGIBLE",
-      "reason": "HISTORY_SUFFICIENT_CURRENT_SEASON",
+      "status": "INSUFFICIENT_HISTORY",
+      "reason": "MINIMUM_45_LEAGUE_RESULTS_AND_FOUR_PER_TEAM",
       "pastResults": 103,
-      "futureFixtures": 1,
-      "forecastCount": 1
+      "futureFixtures": 0,
+      "forecastCount": 0
     },
     {
       "id": "POL_2_division-1",
@@ -784,8 +784,8 @@
       "status": "FORECAST_ELIGIBLE",
       "reason": "HISTORY_SUFFICIENT_CURRENT_SEASON",
       "pastResults": 138,
-      "futureFixtures": 18,
-      "forecastCount": 18
+      "futureFixtures": 16,
+      "forecastCount": 16
     },
     {
       "id": "USA_2_usl-championship",
@@ -834,8 +834,8 @@
       "status": "FORECAST_ELIGIBLE",
       "reason": "HISTORY_SUFFICIENT_CURRENT_SEASON",
       "pastResults": 55,
-      "futureFixtures": 10,
-      "forecastCount": 10
+      "futureFixtures": 8,
+      "forecastCount": 8
     },
     {
       "id": "IRE_1_premier-division",
@@ -904,8 +904,8 @@
       "status": "FORECAST_ELIGIBLE",
       "reason": "HISTORY_SUFFICIENT_CURRENT_SEASON",
       "pastResults": 107,
-      "futureFixtures": 11,
-      "forecastCount": 11
+      "futureFixtures": 10,
+      "forecastCount": 10
     },
     {
       "id": "POR_2_liga-portugal-2",
@@ -974,8 +974,8 @@
       "status": "FORECAST_ELIGIBLE",
       "reason": "HISTORY_SUFFICIENT_CURRENT_SEASON",
       "pastResults": 105,
-      "futureFixtures": 25,
-      "forecastCount": 25
+      "futureFixtures": 24,
+      "forecastCount": 24
     },
     {
       "id": "BOL_1_division-profesional",
@@ -1374,8 +1374,8 @@
       "status": "FORECAST_ELIGIBLE",
       "reason": "HISTORY_SUFFICIENT_CURRENT_SEASON",
       "pastResults": 63,
-      "futureFixtures": 9,
-      "forecastCount": 9
+      "futureFixtures": 8,
+      "forecastCount": 8
     },
     {
       "id": "BHR_1_premier-league",
@@ -1479,222 +1479,6 @@
     }
   ],
   "forecasts": [
-    {
-      "league": "ENG_4_league-two",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Crewe Alexandra",
-      "away": "Salford City",
-      "expectedHomeGoals": 1.609,
-      "expectedAwayGoals": 1.4301,
-      "baselineHomeGoals": 1.5656,
-      "baselineAwayGoals": 1.1616,
-      "probabilities": {
-        "home": 0.419,
-        "draw": 0.2402,
-        "away": 0.3408,
-        "over25": 0.5855,
-        "btts": 0.6085
-      },
-      "mostLikely": "H",
-      "homeWeightedMatches": 13.0343,
-      "awayWeightedMatches": 13.2123,
-      "source": "open-matchday/fixture/ENG_4_league-two",
-      "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
-      "sourceListedKickoffUtc": "2026-12-17T20:00:00.000Z"
-    },
-    {
-      "league": "IDN_1_liga-1",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Dewa United",
-      "away": "Isenmulang Kalteng",
-      "expectedHomeGoals": 1.5913,
-      "expectedAwayGoals": 1.0754,
-      "baselineHomeGoals": 1.6359,
-      "baselineAwayGoals": 1.1993,
-      "probabilities": {
-        "home": 0.4932,
-        "draw": 0.25,
-        "away": 0.2568,
-        "over25": 0.4982,
-        "btts": 0.5247
-      },
-      "mostLikely": "H",
-      "homeWeightedMatches": 8.1199,
-      "awayWeightedMatches": 9.9446,
-      "source": "open-matchday/fixture/IDN_1_liga-1",
-      "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
-      "sourceListedKickoffUtc": "2026-12-17T12:00:00.000Z"
-    },
-    {
-      "league": "IND_1_super-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Bengaluru FC",
-      "away": "East Bengal FC",
-      "expectedHomeGoals": 1.4903,
-      "expectedAwayGoals": 1.5589,
-      "baselineHomeGoals": 1.371,
-      "baselineAwayGoals": 1.4006,
-      "probabilities": {
-        "home": 0.3647,
-        "draw": 0.2406,
-        "away": 0.3947,
-        "over25": 0.5877,
-        "btts": 0.6117
-      },
-      "mostLikely": "A",
-      "homeWeightedMatches": 4.7348,
-      "awayWeightedMatches": 6.6927,
-      "source": "open-matchday/fixture/IND_1_super-league",
-      "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
-      "sourceListedKickoffUtc": "2026-12-17T14:00:00.000Z"
-    },
-    {
-      "league": "IND_1_super-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Mumbai City FC",
-      "away": "Mohun Bagan Super Giant",
-      "expectedHomeGoals": 1.2648,
-      "expectedAwayGoals": 1.5001,
-      "baselineHomeGoals": 1.371,
-      "baselineAwayGoals": 1.4006,
-      "probabilities": {
-        "home": 0.3201,
-        "draw": 0.2526,
-        "away": 0.4272,
-        "over25": 0.5221,
-        "btts": 0.5576
-      },
-      "mostLikely": "A",
-      "homeWeightedMatches": 3.5804,
-      "awayWeightedMatches": 8.4903,
-      "source": "open-matchday/fixture/IND_1_super-league",
-      "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
-      "sourceListedKickoffUtc": "2026-12-17T11:30:00.000Z"
-    },
-    {
-      "league": "KUW_1_premier-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Al Arabi",
-      "away": "Al Salmiya",
-      "expectedHomeGoals": 1.5887,
-      "expectedAwayGoals": 1.2963,
-      "baselineHomeGoals": 1.5249,
-      "baselineAwayGoals": 1.4187,
-      "probabilities": {
-        "home": 0.4424,
-        "draw": 0.2456,
-        "away": 0.312,
-        "over25": 0.5506,
-        "btts": 0.5781
-      },
-      "mostLikely": "H",
-      "homeWeightedMatches": 6.3788,
-      "awayWeightedMatches": 6.5877,
-      "source": "open-matchday/fixture/KUW_1_premier-league",
-      "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
-      "sourceListedKickoffUtc": "2026-12-17T15:45:00.000Z"
-    },
-    {
-      "league": "POL_1_ekstraklasa",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Wisla Plock",
-      "away": "Lech Poznan",
-      "expectedHomeGoals": 1.4378,
-      "expectedAwayGoals": 1.4492,
-      "baselineHomeGoals": 1.5929,
-      "baselineAwayGoals": 1.3345,
-      "probabilities": {
-        "home": 0.3733,
-        "draw": 0.2484,
-        "away": 0.3784,
-        "over25": 0.551,
-        "btts": 0.5835
-      },
-      "mostLikely": "A",
-      "homeWeightedMatches": 10.0585,
-      "awayWeightedMatches": 9.947,
-      "source": "open-matchday/fixture/POL_1_ekstraklasa",
-      "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
-      "sourceListedKickoffUtc": "2026-12-17T19:00:00.000Z"
-    },
-    {
-      "league": "SAU_1_pro-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Al Hilal",
-      "away": "Abha",
-      "expectedHomeGoals": 1.8144,
-      "expectedAwayGoals": 1.1722,
-      "baselineHomeGoals": 1.5835,
-      "baselineAwayGoals": 1.4421,
-      "probabilities": {
-        "home": 0.5241,
-        "draw": 0.2303,
-        "away": 0.2456,
-        "over25": 0.5738,
-        "btts": 0.5778
-      },
-      "mostLikely": "H",
-      "homeWeightedMatches": 10.0641,
-      "awayWeightedMatches": 9.8522,
-      "source": "open-matchday/fixture/SAU_1_pro-league",
-      "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
-      "sourceListedKickoffUtc": "2026-12-17T16:00:00.000Z"
-    },
-    {
-      "league": "SAU_1_pro-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Al Riyadh",
-      "away": "Al Ittihad",
-      "expectedHomeGoals": 1.4548,
-      "expectedAwayGoals": 1.8182,
-      "baselineHomeGoals": 1.5835,
-      "baselineAwayGoals": 1.4421,
-      "probabilities": {
-        "home": 0.3098,
-        "draw": 0.2275,
-        "away": 0.4627,
-        "over25": 0.6351,
-        "btts": 0.6421
-      },
-      "mostLikely": "A",
-      "homeWeightedMatches": 8.6914,
-      "awayWeightedMatches": 10.1159,
-      "source": "open-matchday/fixture/SAU_1_pro-league",
-      "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
-      "sourceListedKickoffUtc": "2026-12-17T14:45:00.000Z"
-    },
-    {
-      "league": "TUR_2_1-lig",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Mardin 1969",
-      "away": "Sariyer",
-      "expectedHomeGoals": 1.3939,
-      "expectedAwayGoals": 1.22,
-      "baselineHomeGoals": 1.4499,
-      "baselineAwayGoals": 1.3614,
-      "probabilities": {
-        "home": 0.4096,
-        "draw": 0.2619,
-        "away": 0.3285,
-        "over25": 0.4851,
-        "btts": 0.5299
-      },
-      "mostLikely": "H",
-      "homeWeightedMatches": 7.8432,
-      "awayWeightedMatches": 6.3458,
-      "source": "open-matchday/fixture/TUR_2_1-lig",
-      "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
-      "sourceListedKickoffUtc": "2026-12-17T14:00:00.000Z"
-    },
     {
       "league": "BEL_1_pro-league",
       "season": "2026-27",
@@ -36882,376 +36666,6 @@
   ],
   "fixtures": [
     {
-      "league": "ENG_4_league-two",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Crewe Alexandra",
-      "away": "Salford City",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T20:00:00.000Z",
-      "source": "open-matchday/fixture/ENG_4_league-two"
-    },
-    {
-      "league": "ENG_CUP_efl-cup",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Fleetwood Town",
-      "away": "Everton",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T20:00:00.000Z",
-      "source": "open-matchday/fixture/ENG_CUP_efl-cup"
-    },
-    {
-      "league": "ESP_CUP_copa-del-rey",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Cádiz",
-      "away": "Sporting Gijón",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T18:00:00.000Z",
-      "source": "open-matchday/fixture/ESP_CUP_copa-del-rey"
-    },
-    {
-      "league": "ESP_CUP_copa-del-rey",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "FC Andorra",
-      "away": "Tenerife",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T18:00:00.000Z",
-      "source": "open-matchday/fixture/ESP_CUP_copa-del-rey"
-    },
-    {
-      "league": "ESP_CUP_copa-del-rey",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Granada",
-      "away": "Athletic Club",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T20:00:00.000Z",
-      "source": "open-matchday/fixture/ESP_CUP_copa-del-rey"
-    },
-    {
-      "league": "ESP_CUP_copa-del-rey",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Real Ávila",
-      "away": "Real Madrid",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T20:00:00.000Z",
-      "source": "open-matchday/fixture/ESP_CUP_copa-del-rey"
-    },
-    {
-      "league": "IDN_1_liga-1",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Dewa United",
-      "away": "Isenmulang Kalteng",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T12:00:00.000Z",
-      "source": "open-matchday/fixture/IDN_1_liga-1"
-    },
-    {
-      "league": "IND_1_super-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Bengaluru FC",
-      "away": "East Bengal FC",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T14:00:00.000Z",
-      "source": "open-matchday/fixture/IND_1_super-league"
-    },
-    {
-      "league": "IND_1_super-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Mumbai City FC",
-      "away": "Mohun Bagan Super Giant",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T11:30:00.000Z",
-      "source": "open-matchday/fixture/IND_1_super-league"
-    },
-    {
-      "league": "KUW_1_premier-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Al Arabi",
-      "away": "Al Salmiya",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T15:45:00.000Z",
-      "source": "open-matchday/fixture/KUW_1_premier-league"
-    },
-    {
-      "league": "NED_CUP_knvb-beker",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Excelsior '31",
-      "away": "NEC Nijmegen",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T17:45:00.000Z",
-      "source": "open-matchday/fixture/NED_CUP_knvb-beker"
-    },
-    {
-      "league": "NOR_1_eliteserien",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Kongsvinger",
-      "away": "HamKam",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T17:00:00.000Z",
-      "source": "open-matchday/fixture/NOR_1_eliteserien"
-    },
-    {
-      "league": "POL_1_ekstraklasa",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Wisla Plock",
-      "away": "Lech Poznan",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T19:00:00.000Z",
-      "source": "open-matchday/fixture/POL_1_ekstraklasa"
-    },
-    {
-      "league": "POR_CUP_taca-de-portugal",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Benfica",
-      "away": "Tondela",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T20:45:00.000Z",
-      "source": "open-matchday/fixture/POR_CUP_taca-de-portugal"
-    },
-    {
-      "league": "POR_CUP_taca-de-portugal",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Leiria",
-      "away": "FC Porto",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T19:00:00.000Z",
-      "source": "open-matchday/fixture/POR_CUP_taca-de-portugal"
-    },
-    {
-      "league": "SAU_1_pro-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Al Hilal",
-      "away": "Abha",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T16:00:00.000Z",
-      "source": "open-matchday/fixture/SAU_1_pro-league"
-    },
-    {
-      "league": "SAU_1_pro-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Al Riyadh",
-      "away": "Al Ittihad",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T14:45:00.000Z",
-      "source": "open-matchday/fixture/SAU_1_pro-league"
-    },
-    {
-      "league": "TUR_2_1-lig",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Mardin 1969",
-      "away": "Sariyer",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T14:00:00.000Z",
-      "source": "open-matchday/fixture/TUR_2_1-lig"
-    },
-    {
-      "league": "UEFA_1_conference-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Ajax",
-      "away": "Getafe",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T20:00:00.000Z",
-      "source": "open-matchday/fixture/UEFA_1_conference-league"
-    },
-    {
-      "league": "UEFA_1_conference-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Atalanta",
-      "away": "Mjällby",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T20:00:00.000Z",
-      "source": "open-matchday/fixture/UEFA_1_conference-league"
-    },
-    {
-      "league": "UEFA_1_conference-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Borac",
-      "away": "Riga",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T20:00:00.000Z",
-      "source": "open-matchday/fixture/UEFA_1_conference-league"
-    },
-    {
-      "league": "UEFA_1_conference-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Braga",
-      "away": "Egnatia",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T20:00:00.000Z",
-      "source": "open-matchday/fixture/UEFA_1_conference-league"
-    },
-    {
-      "league": "UEFA_1_conference-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Crvena Zvezda",
-      "away": "Trabzonspor",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T20:00:00.000Z",
-      "source": "open-matchday/fixture/UEFA_1_conference-league"
-    },
-    {
-      "league": "UEFA_1_conference-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "CSKA Sofia",
-      "away": "Thun",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T20:00:00.000Z",
-      "source": "open-matchday/fixture/UEFA_1_conference-league"
-    },
-    {
-      "league": "UEFA_1_conference-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Gent",
-      "away": "Brann",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T20:00:00.000Z",
-      "source": "open-matchday/fixture/UEFA_1_conference-league"
-    },
-    {
-      "league": "UEFA_1_conference-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Inter Escaldes",
-      "away": "Aarhus",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T20:00:00.000Z",
-      "source": "open-matchday/fixture/UEFA_1_conference-league"
-    },
-    {
-      "league": "UEFA_1_conference-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Jablonec",
-      "away": "Iberia Tbilisi",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T20:00:00.000Z",
-      "source": "open-matchday/fixture/UEFA_1_conference-league"
-    },
-    {
-      "league": "UEFA_1_conference-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Jablonec",
-      "away": "Iberia 1999",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T20:00:00.000Z",
-      "source": "open-matchday/fixture/UEFA_1_conference-league"
-    },
-    {
-      "league": "UEFA_1_conference-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Kauno Žalgiris",
-      "away": "Freiburg",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T20:00:00.000Z",
-      "source": "open-matchday/fixture/UEFA_1_conference-league"
-    },
-    {
-      "league": "UEFA_1_conference-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Lugano",
-      "away": "Sint-Truidense",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T20:00:00.000Z",
-      "source": "open-matchday/fixture/UEFA_1_conference-league"
-    },
-    {
-      "league": "UEFA_1_conference-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Midtjylland",
-      "away": "Hajduk Split",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T20:00:00.000Z",
-      "source": "open-matchday/fixture/UEFA_1_conference-league"
-    },
-    {
-      "league": "UEFA_1_conference-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Monaco",
-      "away": "L. Red Imps",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T20:00:00.000Z",
-      "source": "open-matchday/fixture/UEFA_1_conference-league"
-    },
-    {
-      "league": "UEFA_1_conference-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Nordsjælland",
-      "away": "KuPS Kuopio",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T20:00:00.000Z",
-      "source": "open-matchday/fixture/UEFA_1_conference-league"
-    },
-    {
-      "league": "UEFA_1_conference-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Pafos",
-      "away": "Hearts",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T20:00:00.000Z",
-      "source": "open-matchday/fixture/UEFA_1_conference-league"
-    },
-    {
-      "league": "UEFA_1_conference-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Panathinaikos",
-      "away": "Brighton",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T20:00:00.000Z",
-      "source": "open-matchday/fixture/UEFA_1_conference-league"
-    },
-    {
-      "league": "UEFA_1_conference-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "Twente",
-      "away": "Kairat Almaty",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T20:00:00.000Z",
-      "source": "open-matchday/fixture/UEFA_1_conference-league"
-    },
-    {
-      "league": "UEFA_1_conference-league",
-      "season": "2026-27",
-      "date": "2026-12-17",
-      "home": "U. Craiova",
-      "away": "Copenhagen",
-      "kickoffUtc": null,
-      "sourceListedKickoffUtc": "2026-12-17T20:00:00.000Z",
-      "source": "open-matchday/fixture/UEFA_1_conference-league"
-    },
-    {
       "league": "AUS_1_a-league",
       "season": "2026-27",
       "date": "2026-12-18",
@@ -52802,8 +52216,8 @@
       "source": "open-matchday/fixture/SAU_1_pro-league"
     }
   ],
-  "forecast_count": 1475,
-  "fixture_count": 1592,
+  "forecast_count": 1466,
+  "fixture_count": 1555,
   "source_receipts": [
     {
       "competition": "ENG_1_premier-league",
