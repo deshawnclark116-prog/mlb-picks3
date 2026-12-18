@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "478068843fb97769f247014b21f9c77a",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "91a9b1794b9d3ad464bc118b5f9531f70af77ddac5d660d52dd403e855594f23",
+  "source_fixtures_sha256": "1a56a786e3fdcdc3e48433a9645ecf57d3e975a65a8b18f91f34f19ebd96ee6f",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GHA_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Ashanti",
+    "away": "Bechem United",
+    "expectedHomeGoals": 1.2674,
+    "expectedAwayGoals": 0.6433,
+    "baselineHomeGoals": 1.2752,
+    "baselineAwayGoals": 0.7281,
+    "probabilities": {
+      "home": 0.5155,
+      "draw": 0.2956,
+      "away": 0.1889,
+      "over25": 0.2992,
+      "btts": 0.3409
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.5711,
+    "awayWeightedMatches": 9.3716,
+    "source": "open-matchday/fixture/GHA_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T15:00:00.000Z"
+  }
+}

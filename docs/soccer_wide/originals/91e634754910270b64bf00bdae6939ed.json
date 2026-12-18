@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "91e634754910270b64bf00bdae6939ed",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "497de84a383d70d96a3c215bf031add5fab0c19501edfbb7b6ad19a8b7f4ac45",
+  "source_fixtures_sha256": "8677ac00acf0d10f49e331ec3feb5330b869f15fefa92ed4e9767397eac90085",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GRE_3_gamma-ethniki-group-4",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Digenis Neochori",
+    "away": "Karitsa",
+    "expectedHomeGoals": 1.5154,
+    "expectedAwayGoals": 1.3016,
+    "baselineHomeGoals": 1.5838,
+    "baselineAwayGoals": 1.1401,
+    "probabilities": {
+      "home": 0.4231,
+      "draw": 0.2503,
+      "away": 0.3266,
+      "over25": 0.5346,
+      "btts": 0.568
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.0816,
+    "awayWeightedMatches": 8.6298,
+    "source": "open-matchday/fixture/GRE_3_gamma-ethniki-group-4",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T13:00:00.000Z"
+  }
+}

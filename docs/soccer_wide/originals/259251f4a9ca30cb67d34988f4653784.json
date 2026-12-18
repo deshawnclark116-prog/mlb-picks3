@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "259251f4a9ca30cb67d34988f4653784",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "ee6e6e220db913ada7ded7fe096dddd15cadc08bb7cbc1eb5f761edadf77b505",
+  "source_fixtures_sha256": "adea7f8854bb86b73e0f7cbafb43f1baea06955fc2dfe9e194495c052ed40cb5",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "HKG_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Hong Kong Rangers",
+    "away": "Tai Po",
+    "expectedHomeGoals": 1.5107,
+    "expectedAwayGoals": 1.5384,
+    "baselineHomeGoals": 1.6727,
+    "baselineAwayGoals": 1.4811,
+    "probabilities": {
+      "home": 0.3736,
+      "draw": 0.2407,
+      "away": 0.3857,
+      "over25": 0.5877,
+      "btts": 0.6119
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 6.5962,
+    "awayWeightedMatches": 2.8012,
+    "source": "open-matchday/fixture/HKG_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T07:00:00.000Z"
+  }
+}

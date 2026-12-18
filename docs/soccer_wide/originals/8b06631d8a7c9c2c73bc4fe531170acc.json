@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "8b06631d8a7c9c2c73bc4fe531170acc",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "ad82fedce40e1ed87487d512490ce2dff9d4e137df51363c8a57f90b0ad37a71",
+  "source_fixtures_sha256": "4491f0e7ad7f2d5dae6a65843b193deb9d5851a144682c022baf46998c01085d",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GRE_3_gamma-ethniki-group-9",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Saronikos Anavyssou",
+    "away": "Kyanos A. V.",
+    "expectedHomeGoals": 1.0372,
+    "expectedAwayGoals": 1.1263,
+    "baselineHomeGoals": 1.2529,
+    "baselineAwayGoals": 0.9766,
+    "probabilities": {
+      "home": 0.3305,
+      "draw": 0.2939,
+      "away": 0.3756,
+      "over25": 0.3675,
+      "btts": 0.4362
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 11.7956,
+    "awayWeightedMatches": 9.8735,
+    "source": "open-matchday/fixture/GRE_3_gamma-ethniki-group-9",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T13:00:00.000Z"
+  }
+}

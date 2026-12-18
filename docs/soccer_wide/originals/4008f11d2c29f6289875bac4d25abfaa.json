@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "4008f11d2c29f6289875bac4d25abfaa",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "91a9b1794b9d3ad464bc118b5f9531f70af77ddac5d660d52dd403e855594f23",
+  "source_fixtures_sha256": "1a56a786e3fdcdc3e48433a9645ecf57d3e975a65a8b18f91f34f19ebd96ee6f",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GHA_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Berekum Chelsea",
+    "away": "Karela",
+    "expectedHomeGoals": 1.2882,
+    "expectedAwayGoals": 0.7213,
+    "baselineHomeGoals": 1.2752,
+    "baselineAwayGoals": 0.7281,
+    "probabilities": {
+      "home": 0.5005,
+      "draw": 0.2907,
+      "away": 0.2088,
+      "over25": 0.3259,
+      "btts": 0.3722
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.6887,
+    "awayWeightedMatches": 9.361,
+    "source": "open-matchday/fixture/GHA_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T15:00:00.000Z"
+  }
+}

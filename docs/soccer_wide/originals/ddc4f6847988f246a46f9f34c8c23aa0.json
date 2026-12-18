@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "ddc4f6847988f246a46f9f34c8c23aa0",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "a17e428c4463587f694309cc48845d5c82e9a048a1a4f561a7f5eb4ebd37d4bf",
+  "source_fixtures_sha256": "ecf53825a94d56de062b905fef95890d763e7f92c450bbb6505db7cc79a53785",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GRE_3_gamma-ethniki-group-3",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Kastoria",
+    "away": "Doxa Mascholouriou",
+    "expectedHomeGoals": 1.4094,
+    "expectedAwayGoals": 0.792,
+    "baselineHomeGoals": 1.4705,
+    "baselineAwayGoals": 0.9327,
+    "probabilities": {
+      "home": 0.516,
+      "draw": 0.2732,
+      "away": 0.2108,
+      "over25": 0.3777,
+      "btts": 0.4134
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.0156,
+    "awayWeightedMatches": 9.7025,
+    "source": "open-matchday/fixture/GRE_3_gamma-ethniki-group-3",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T13:00:00.000Z"
+  }
+}

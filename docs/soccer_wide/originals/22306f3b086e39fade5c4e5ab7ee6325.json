@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "22306f3b086e39fade5c4e5ab7ee6325",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "8c55f34aa34bd79c364c854aff9569706ae179ccd5bf7d3d2609868873116849",
+  "source_fixtures_sha256": "8475095e1a5c6b7cecc7117d97088e8a8bbb6406db04e13f2e371658318ed3ac",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_4_segunda-federacion-group-2",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Osasuna B",
+    "away": "Naxara",
+    "expectedHomeGoals": 1.5175,
+    "expectedAwayGoals": 0.7904,
+    "baselineHomeGoals": 1.3698,
+    "baselineAwayGoals": 1.0266,
+    "probabilities": {
+      "home": 0.5452,
+      "draw": 0.2597,
+      "away": 0.1951,
+      "over25": 0.4061,
+      "btts": 0.4266
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.8013,
+    "awayWeightedMatches": 10.3295,
+    "source": "open-matchday/fixture/ESP_4_segunda-federacion-group-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T16:00:00.000Z"
+  }
+}

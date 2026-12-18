@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "6f537aef7667fd6cd26146d00f050d0a",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "3b5cb072920b5295531733e13ccb2c72c89f02205fc4c2286003f91c243e6bad",
+  "source_fixtures_sha256": "7d5b31637b583e09e84ac648979273905e90eb41b882dc69f7ff7010128a81f8",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_3_campeonato-de-portugal-group-b",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Cinfaes",
+    "away": "Castro Daire",
+    "expectedHomeGoals": 1.1248,
+    "expectedAwayGoals": 0.9723,
+    "baselineHomeGoals": 1.2502,
+    "baselineAwayGoals": 1.0188,
+    "probabilities": {
+      "home": 0.3898,
+      "draw": 0.2986,
+      "away": 0.3116,
+      "over25": 0.3496,
+      "btts": 0.4199
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.0718,
+    "awayWeightedMatches": 7.4776,
+    "source": "open-matchday/fixture/POR_3_campeonato-de-portugal-group-b",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T15:00:00.000Z"
+  }
+}

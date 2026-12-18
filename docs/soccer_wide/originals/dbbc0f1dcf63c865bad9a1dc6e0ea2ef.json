@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "dbbc0f1dcf63c865bad9a1dc6e0ea2ef",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "8c1024e9c5893d7df5136c41c7b80563b0aa5a5fe320abcbda5b27e4f344b3bf",
+  "source_fixtures_sha256": "a59adce5b83aed0f484a47daf78c0afe8f9b49e4d47fd6a4cd7b4c27d82310e9",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ITA_3_serie-c-group-a",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Dolomiti Bellunesi",
+    "away": "Pergolettese",
+    "expectedHomeGoals": 1.2921,
+    "expectedAwayGoals": 1.4266,
+    "baselineHomeGoals": 1.3798,
+    "baselineAwayGoals": 1.279,
+    "probabilities": {
+      "home": 0.3409,
+      "draw": 0.2565,
+      "away": 0.4026,
+      "over25": 0.5109,
+      "btts": 0.5511
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 8.1211,
+    "awayWeightedMatches": 6.6988,
+    "source": "open-matchday/fixture/ITA_3_serie-c-group-a",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T11:30:00.000Z"
+  }
+}

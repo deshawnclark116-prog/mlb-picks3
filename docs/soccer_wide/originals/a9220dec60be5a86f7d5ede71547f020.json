@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "a9220dec60be5a86f7d5ede71547f020",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "3326dde38e296bd99f8316c485c8ca31ad909046f792cb2ec2b0e11c3f609bf9",
+  "source_fixtures_sha256": "1c727ad0763fd3baccab67847775bae5de595a728d53945782049a5e867640ae",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "MAR_1_botola-pro",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Renaissance Zemamra",
+    "away": "Kawkab Marrakech",
+    "expectedHomeGoals": 1.0545,
+    "expectedAwayGoals": 1.2199,
+    "baselineHomeGoals": 1.1656,
+    "baselineAwayGoals": 1.1061,
+    "probabilities": {
+      "home": 0.3168,
+      "draw": 0.2843,
+      "away": 0.3988,
+      "over25": 0.3972,
+      "btts": 0.4592
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 6.4932,
+    "awayWeightedMatches": 6.292,
+    "source": "open-matchday/fixture/MAR_1_botola-pro",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T18:00:00.000Z"
+  }
+}

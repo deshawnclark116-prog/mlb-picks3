@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "e8512b52139ab8fac00cb2707ddaaba9",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "8c1024e9c5893d7df5136c41c7b80563b0aa5a5fe320abcbda5b27e4f344b3bf",
+  "source_fixtures_sha256": "a59adce5b83aed0f484a47daf78c0afe8f9b49e4d47fd6a4cd7b4c27d82310e9",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ITA_3_serie-c-group-a",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Giana Erminio",
+    "away": "Arzignano",
+    "expectedHomeGoals": 1.337,
+    "expectedAwayGoals": 1.3262,
+    "baselineHomeGoals": 1.3798,
+    "baselineAwayGoals": 1.279,
+    "probabilities": {
+      "home": 0.3724,
+      "draw": 0.2602,
+      "away": 0.3674,
+      "over25": 0.4973,
+      "btts": 0.5416
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.3602,
+    "awayWeightedMatches": 8.3524,
+    "source": "open-matchday/fixture/ITA_3_serie-c-group-a",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T13:30:00.000Z"
+  }
+}

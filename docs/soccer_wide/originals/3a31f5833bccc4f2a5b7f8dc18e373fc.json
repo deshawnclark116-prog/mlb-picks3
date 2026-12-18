@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "3a31f5833bccc4f2a5b7f8dc18e373fc",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "a1cf5edf0cd03c0bfc2eca9898f23919b7c05b27bb9d9794dd9a34cd01482036",
+  "source_fixtures_sha256": "ab832ea1eec43eec1bacfb6948de834648f82b01432ff944d982a64b1ead2ac2",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_1_primeira-liga",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "CD Nacional",
+    "away": "Moreirense FC",
+    "expectedHomeGoals": 1.3852,
+    "expectedAwayGoals": 1.4476,
+    "baselineHomeGoals": 1.39,
+    "baselineAwayGoals": 1.3527,
+    "probabilities": {
+      "home": 0.3604,
+      "draw": 0.251,
+      "away": 0.3886,
+      "over25": 0.5383,
+      "btts": 0.5734
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 9.9396,
+    "awayWeightedMatches": 9.9095,
+    "source": "open-matchday/fixture/POR_1_primeira-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T15:30:00.000Z"
+  }
+}

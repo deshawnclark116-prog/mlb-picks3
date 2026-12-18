@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "173741e53073a4ac4b7dc2f77f230b81",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "577de2834a93b4b586b57409b4f6f94699c7614abe5b72ca5d28e29a1497bea6",
+  "source_fixtures_sha256": "48010345e79aef52d4dcd64385f2a4dbaf5e6f0e10347a1230036990137c0851",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_4_segunda-federacion-group-3",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Mallorca B",
+    "away": "Castellonense",
+    "expectedHomeGoals": 1.4718,
+    "expectedAwayGoals": 1.2172,
+    "baselineHomeGoals": 1.4462,
+    "baselineAwayGoals": 1.2435,
+    "probabilities": {
+      "home": 0.4304,
+      "draw": 0.2564,
+      "away": 0.3132,
+      "over25": 0.5037,
+      "btts": 0.5424
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.7192,
+    "awayWeightedMatches": 9.5515,
+    "source": "open-matchday/fixture/ESP_4_segunda-federacion-group-3",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T11:00:00.000Z"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "1eec00bdabea9467cba88bf6782b5943",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "c480f6d7178691b71409546bb47528f68a3fe64f992b66ce88302b97eecbcaf8",
+  "source_fixtures_sha256": "84ef0990e405d09cf485540b06d05ae0af939eb83eb9d874beddadbe1bf1cf8f",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "IDN_1_liga-1",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Arema FC",
+    "away": "Persib Bandung",
+    "expectedHomeGoals": 1.56,
+    "expectedAwayGoals": 1.3305,
+    "baselineHomeGoals": 1.6356,
+    "baselineAwayGoals": 1.1992,
+    "probabilities": {
+      "home": 0.428,
+      "draw": 0.2464,
+      "away": 0.3256,
+      "over25": 0.5518,
+      "btts": 0.5811
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.2879,
+    "awayWeightedMatches": 9.7171,
+    "source": "open-matchday/fixture/IDN_1_liga-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T08:30:00.000Z"
+  }
+}

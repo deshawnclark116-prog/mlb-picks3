@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "2369b6b12fd4b8c99f57e18a22a1ef13",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "ea7a7d8aff1245209909a5cdd3b626fdfee7db67ec8c848803bd579fad16f776",
+  "source_fixtures_sha256": "a67b10425d0174b1c4ffe7d1e1bb993f604ad444b2c0f54b673d7cd43badecb2",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_4_segunda-federacion-group-4",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Recreativo Huelva",
+    "away": "Don Benito",
+    "expectedHomeGoals": 2.0874,
+    "expectedAwayGoals": 0.9548,
+    "baselineHomeGoals": 1.7115,
+    "baselineAwayGoals": 1.135,
+    "probabilities": {
+      "home": 0.6346,
+      "draw": 0.2022,
+      "away": 0.1633,
+      "over25": 0.5862,
+      "btts": 0.5388
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.6279,
+    "awayWeightedMatches": 7.9605,
+    "source": "open-matchday/fixture/ESP_4_segunda-federacion-group-4",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T16:30:00.000Z"
+  }
+}

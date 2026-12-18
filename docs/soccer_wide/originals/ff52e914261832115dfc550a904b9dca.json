@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "ff52e914261832115dfc550a904b9dca",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "f8ba0accef0ad5e59d6bdd2a8b3049346c45dd8aa261f0e53da7254cf4066ac6",
+  "source_fixtures_sha256": "25f4e6a80a311dfb03cb4e80c0f39c3866fe802b942c95ff64fe554239217561",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_3_campeonato-de-portugal-group-d",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Santa Clara B",
+    "away": "Lajense",
+    "expectedHomeGoals": 1.6429,
+    "expectedAwayGoals": 1.0472,
+    "baselineHomeGoals": 1.4904,
+    "baselineAwayGoals": 1.0889,
+    "probabilities": {
+      "home": 0.5127,
+      "draw": 0.2456,
+      "away": 0.2417,
+      "over25": 0.5039,
+      "btts": 0.5235
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.5491,
+    "awayWeightedMatches": 7.6941,
+    "source": "open-matchday/fixture/POR_3_campeonato-de-portugal-group-d",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T16:00:00.000Z"
+  }
+}

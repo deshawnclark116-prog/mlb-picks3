@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "8dc33472004257669ac9cf453514e67d",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "26cfc691353c638f05fceb4cb808390787c5f1a0597b3de2aa5af5e4e920b95f",
+  "source_fixtures_sha256": "ca44e9f44eeef98a4b0a22d5da60fcb2d61acbe3e250f789be3c55f33e98ff99",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GRE_3_gamma-ethniki-group-8",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Amfiali",
+    "away": "Rouf FC",
+    "expectedHomeGoals": 1.18,
+    "expectedAwayGoals": 0.9013,
+    "baselineHomeGoals": 1.2859,
+    "baselineAwayGoals": 0.8149,
+    "probabilities": {
+      "home": 0.4229,
+      "draw": 0.2972,
+      "away": 0.2799,
+      "over25": 0.3453,
+      "btts": 0.4115
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.6815,
+    "awayWeightedMatches": 11.7224,
+    "source": "open-matchday/fixture/GRE_3_gamma-ethniki-group-8",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T13:00:00.000Z"
+  }
+}

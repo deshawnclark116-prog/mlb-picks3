@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "22a04fa5734c970e5e84549db098ff05",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "d002ad0288aa14bae01caf5e41ea7e9a9bb6c35d1950a24cd097229c9f891250",
+  "source_fixtures_sha256": "e69c9b924a1b8e64a1292840fe43641ee162a68cc08ed27746c9124a9d0c2331",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GER_3_3-liga",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "VfB Stuttgart II",
+    "away": "1. FC Saarbrücken",
+    "expectedHomeGoals": 1.8132,
+    "expectedAwayGoals": 1.6778,
+    "baselineHomeGoals": 1.7181,
+    "baselineAwayGoals": 1.3552,
+    "probabilities": {
+      "home": 0.4165,
+      "draw": 0.2226,
+      "away": 0.3609,
+      "over25": 0.6775,
+      "btts": 0.6805
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.9644,
+    "awayWeightedMatches": 11.6114,
+    "source": "open-matchday/fixture/GER_3_3-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T12:30:00.000Z"
+  }
+}

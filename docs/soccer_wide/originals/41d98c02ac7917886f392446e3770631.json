@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "41d98c02ac7917886f392446e3770631",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "6b6aae8b65424325db56cd6657927c70c844e7bd0b58f7f3037b61a1fb18d575",
+  "source_fixtures_sha256": "eb7f4b20c40811211c53c28783cb6999525cb0035e7f4af4a5955cb92ff89923",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_2_liga-portugal-2",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Vizela",
+    "away": "Penafiel",
+    "expectedHomeGoals": 1.246,
+    "expectedAwayGoals": 1.402,
+    "baselineHomeGoals": 1.3929,
+    "baselineAwayGoals": 1.2418,
+    "probabilities": {
+      "home": 0.3337,
+      "draw": 0.2602,
+      "away": 0.4061,
+      "over25": 0.4935,
+      "btts": 0.537
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 9.0472,
+    "awayWeightedMatches": 7.5002,
+    "source": "open-matchday/fixture/POR_2_liga-portugal-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T11:00:00.000Z"
+  }
+}

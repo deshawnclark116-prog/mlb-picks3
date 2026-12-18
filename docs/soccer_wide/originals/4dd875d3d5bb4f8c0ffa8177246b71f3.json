@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "4dd875d3d5bb4f8c0ffa8177246b71f3",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "9554f965e131e92d2a9d5d8209a41928bebdcee4fdb7e0d25417aac9ede34e24",
+  "source_fixtures_sha256": "1d0de333f85532ce43d7a7a87e0d87f11ddae4dd3b6dd84b01fb305fd63c9a72",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "TUR_2_1-lig",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Muglaspor",
+    "away": "Keciorengucu",
+    "expectedHomeGoals": 1.4688,
+    "expectedAwayGoals": 1.4179,
+    "baselineHomeGoals": 1.4499,
+    "baselineAwayGoals": 1.361,
+    "probabilities": {
+      "home": 0.3872,
+      "draw": 0.2483,
+      "away": 0.3645,
+      "over25": 0.551,
+      "btts": 0.5833
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.3321,
+    "awayWeightedMatches": 8.1397,
+    "source": "open-matchday/fixture/TUR_2_1-lig",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T16:00:00.000Z"
+  }
+}

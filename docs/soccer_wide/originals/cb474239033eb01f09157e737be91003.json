@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "cb474239033eb01f09157e737be91003",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "ac7766caa241a2493621e3c3af2917da68d97acf7c92f82285b888422901fc3b",
+  "source_fixtures_sha256": "f0d77e72981f2f10aa68f8422fb95153b7b805f26189794c8de053f031cc5613",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BEL_1_pro-league",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Standard Liege",
+    "away": "Anderlecht",
+    "expectedHomeGoals": 1.6896,
+    "expectedAwayGoals": 1.1005,
+    "baselineHomeGoals": 1.7591,
+    "baselineAwayGoals": 1.3301,
+    "probabilities": {
+      "home": 0.5114,
+      "draw": 0.241,
+      "away": 0.2476,
+      "over25": 0.5282,
+      "btts": 0.5441
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.9273,
+    "awayWeightedMatches": 10.016,
+    "source": "open-matchday/fixture/BEL_1_pro-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T12:30:00.000Z"
+  }
+}

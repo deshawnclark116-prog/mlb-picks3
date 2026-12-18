@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "03519c675a38c023855bec0003c21988",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "39bd4cd5fa81e348b6429162bd0283712bcfaa2d7ddf05a91fc91a29a6865cf9",
+  "source_fixtures_sha256": "f7e650361f072ee968f6180d1c4eca85322c4aa12e53fa89162bb0fe47cdd84f",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_3_campeonato-de-portugal-group-a",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Vinhais",
+    "away": "GD Braganca",
+    "expectedHomeGoals": 1.2561,
+    "expectedAwayGoals": 1.426,
+    "baselineHomeGoals": 1.4711,
+    "baselineAwayGoals": 1.2147,
+    "probabilities": {
+      "home": 0.3317,
+      "draw": 0.2581,
+      "away": 0.4102,
+      "over25": 0.502,
+      "btts": 0.5434
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 7.3176,
+    "awayWeightedMatches": 7.4143,
+    "source": "open-matchday/fixture/POR_3_campeonato-de-portugal-group-a",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T15:00:00.000Z"
+  }
+}

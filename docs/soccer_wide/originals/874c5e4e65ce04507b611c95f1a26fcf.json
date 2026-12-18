@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "874c5e4e65ce04507b611c95f1a26fcf",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "f46bf494fad44027e3ec754bbcf6b0cf97f2bd94792065712b50374ab0130625",
+  "source_fixtures_sha256": "1f1cf53f9a7e2ec6f9995798283fa7e992962d9c08b16d3806a0c5b98edad650",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GRE_1_super-league",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Aris",
+    "away": "AEK Athens",
+    "expectedHomeGoals": 1.5174,
+    "expectedAwayGoals": 1.1428,
+    "baselineHomeGoals": 1.6637,
+    "baselineAwayGoals": 1.1028,
+    "probabilities": {
+      "home": 0.4588,
+      "draw": 0.2551,
+      "away": 0.2861,
+      "over25": 0.4966,
+      "btts": 0.5317
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.9452,
+    "awayWeightedMatches": 9.0843,
+    "source": "open-matchday/fixture/GRE_1_super-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T17:30:00.000Z"
+  }
+}

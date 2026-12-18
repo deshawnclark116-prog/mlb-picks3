@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9e0ea0fca723ba09537ce58b8cde2bba",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "5c880ca40dfc87d99ee6dbf7079f47b807732a0790c09637e31ddc1cec822edc",
+  "source_fixtures_sha256": "9b49a4380bd48ec400b2ce9ded41beb63584f6c0bb5ef06ef9e0ba934d5efd4e",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_3_liga-3",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Paredes",
+    "away": "Varzim",
+    "expectedHomeGoals": 1.5326,
+    "expectedAwayGoals": 1.1921,
+    "baselineHomeGoals": 1.3821,
+    "baselineAwayGoals": 1.2263,
+    "probabilities": {
+      "home": 0.4515,
+      "draw": 0.2525,
+      "away": 0.296,
+      "over25": 0.5124,
+      "btts": 0.546
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.4233,
+    "awayWeightedMatches": 6.0408,
+    "source": "open-matchday/fixture/POR_3_liga-3",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T15:00:00.000Z"
+  }
+}

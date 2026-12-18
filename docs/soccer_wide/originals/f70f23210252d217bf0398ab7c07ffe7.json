@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "f70f23210252d217bf0398ab7c07ffe7",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "6348a23eace6cd92db1e563738801b8bc6fe1acc82a2d6cd62223a891756252b",
+  "source_fixtures_sha256": "aae690d68fbebad3c8639066a1a829caafa37f42c1b53bc52568ace7c710f520",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_2_segunda-division",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Castellón",
+    "away": "Granada",
+    "expectedHomeGoals": 1.5686,
+    "expectedAwayGoals": 0.9151,
+    "baselineHomeGoals": 1.5519,
+    "baselineAwayGoals": 1.133,
+    "probabilities": {
+      "home": 0.5265,
+      "draw": 0.2537,
+      "away": 0.2199,
+      "over25": 0.452,
+      "btts": 0.4746
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 12.1625,
+    "awayWeightedMatches": 12.9225,
+    "source": "open-matchday/fixture/ESP_2_segunda-division",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T20:00:00.000Z"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "87d5bb10aeddd6547002cf19012950b1",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "f42ba8a3a60c4626f3ac4eb6b231888d2c82d53bcc286ab82d71a16b554d4045",
+  "source_fixtures_sha256": "9817f2aec0a179557d0c782b487fdae399b85c26df4be5ed951d35b454107c14",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GRE_3_gamma-ethniki-group-6",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Pallixouriakos",
+    "away": "Panachaiki",
+    "expectedHomeGoals": 1.3854,
+    "expectedAwayGoals": 1.3502,
+    "baselineHomeGoals": 1.6272,
+    "baselineAwayGoals": 1.1436,
+    "probabilities": {
+      "home": 0.38,
+      "draw": 0.2562,
+      "away": 0.3638,
+      "over25": 0.5151,
+      "btts": 0.5554
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.7686,
+    "awayWeightedMatches": 9.4451,
+    "source": "open-matchday/fixture/GRE_3_gamma-ethniki-group-6",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T12:30:00.000Z"
+  }
+}

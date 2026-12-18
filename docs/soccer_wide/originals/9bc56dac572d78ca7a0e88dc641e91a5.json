@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9bc56dac572d78ca7a0e88dc641e91a5",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "3b5cb072920b5295531733e13ccb2c72c89f02205fc4c2286003f91c243e6bad",
+  "source_fixtures_sha256": "7d5b31637b583e09e84ac648979273905e90eb41b882dc69f7ff7010128a81f8",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_3_campeonato-de-portugal-group-b",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Camacha",
+    "away": "Estrela Calheta",
+    "expectedHomeGoals": 1.2393,
+    "expectedAwayGoals": 0.9189,
+    "baselineHomeGoals": 1.2502,
+    "baselineAwayGoals": 1.0188,
+    "probabilities": {
+      "home": 0.4361,
+      "draw": 0.2897,
+      "away": 0.2743,
+      "over25": 0.366,
+      "btts": 0.427
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.5163,
+    "awayWeightedMatches": 7.4825,
+    "source": "open-matchday/fixture/POR_3_campeonato-de-portugal-group-b",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T15:00:00.000Z"
+  }
+}

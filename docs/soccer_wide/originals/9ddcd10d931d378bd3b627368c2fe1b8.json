@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9ddcd10d931d378bd3b627368c2fe1b8",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "f5daf522504030fef072a6f22ca82b5a7a5d5416801b9fec0d522345020569ec",
+  "source_fixtures_sha256": "1dc39ca5b7059dc7114b645fb70eeafd66dc638aa0cecc8778b5ad60a83f9627",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ROU_1_liga-1",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "UTA Arad",
+    "away": "U. Cluj",
+    "expectedHomeGoals": 1.4233,
+    "expectedAwayGoals": 1.4548,
+    "baselineHomeGoals": 1.5017,
+    "baselineAwayGoals": 1.2137,
+    "probabilities": {
+      "home": 0.3685,
+      "draw": 0.2488,
+      "away": 0.3827,
+      "over25": 0.549,
+      "btts": 0.5819
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 9.2857,
+    "awayWeightedMatches": 10.7628,
+    "source": "open-matchday/fixture/ROU_1_liga-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T15:00:00.000Z"
+  }
+}

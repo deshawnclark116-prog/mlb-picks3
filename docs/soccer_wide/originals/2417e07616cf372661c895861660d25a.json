@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "2417e07616cf372661c895861660d25a",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "9d1c7d38d51fa7dcdb8cf5837dc7b4128501aab95ae05e91715574eafb4a37a7",
+  "source_fixtures_sha256": "1d4e4caddbeeb1e69c9fa237c95f671a184a9d933fc9b5525bd6e2e74079f418",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_4_segunda-federacion-group-1",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Rayo Cantabria",
+    "away": "Bergantinos",
+    "expectedHomeGoals": 1.6801,
+    "expectedAwayGoals": 1.2025,
+    "baselineHomeGoals": 1.5501,
+    "baselineAwayGoals": 1.1043,
+    "probabilities": {
+      "home": 0.4855,
+      "draw": 0.2408,
+      "away": 0.2737,
+      "over25": 0.55,
+      "btts": 0.5692
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.0457,
+    "awayWeightedMatches": 8.3127,
+    "source": "open-matchday/fixture/ESP_4_segunda-federacion-group-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T11:00:00.000Z"
+  }
+}

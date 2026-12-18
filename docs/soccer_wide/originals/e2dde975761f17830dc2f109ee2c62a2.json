@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "e2dde975761f17830dc2f109ee2c62a2",
+  "captured_at_utc": "2026-12-18T00:38:00.019Z",
+  "catalog_generated_at_utc": "2026-12-17T05:20:10Z",
+  "original_code_sha": "6307038d7ef760e2dddaa3f809fa086346e53e00",
+  "source_results_sha256": "842e662843f96420ccb75245aa010c654edc2793bc94f8e9d233857afe6054e2",
+  "source_fixtures_sha256": "f25e71593ad555014a593166ebf81625d0d3e4e2fd8c0088bb8618c86575c6b0",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "THA_1_thai-league-1",
+    "season": "2026-27",
+    "date": "2026-12-20",
+    "home": "Ratchaburi",
+    "away": "Pattani",
+    "expectedHomeGoals": 1.7724,
+    "expectedAwayGoals": 1.3603,
+    "baselineHomeGoals": 1.5494,
+    "baselineAwayGoals": 1.4555,
+    "probabilities": {
+      "home": 0.4724,
+      "draw": 0.2319,
+      "away": 0.2957,
+      "over25": 0.6059,
+      "btts": 0.6171
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.5018,
+    "awayWeightedMatches": 7.7627,
+    "source": "open-matchday/fixture/THA_1_thai-league-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-20T12:00:00.000Z"
+  }
+}
