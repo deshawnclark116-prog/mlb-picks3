@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_12_30PM.pdf",
-  "published_at_utc": "2026-12-18T17:30:00+00:00",
-  "captured_at_utc": "2026-12-18T17:46:19.733355+00:00",
-  "source_sha256": "6531591f7d6be4901314d4ca32cb61bfc1b88313a6a74ac2ea4bb70508c7ac52",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_01_45PM.pdf",
+  "published_at_utc": "2026-12-18T18:45:00+00:00",
+  "captured_at_utc": "2026-12-18T18:56:32.812545+00:00",
+  "source_sha256": "2ca29e5d2ce20af032b9fdd0eee699a984367c3e58e811d122f5068ca7085862",
   "reports": [
     {
       "matchup": "GSW@TOR",
@@ -27,7 +27,7 @@
       "team_abbr": "GSW",
       "player": "Green, Draymond",
       "normalized_player": "draymond green",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": ""
     },
     {
@@ -149,6 +149,14 @@
       "normalized_player": "felix okpara",
       "status": "OUT",
       "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "NYK@WAS",
+      "team_abbr": "WAS",
+      "player": "Sarr, Alex",
+      "normalized_player": "alex sarr",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Illness"
     },
     {
       "matchup": "NYK@WAS",
@@ -315,7 +323,7 @@
       "team_abbr": "DET",
       "player": "Green, Javonte",
       "normalized_player": "javonte green",
-      "status": "DOUBTFUL",
+      "status": "OUT",
       "reason": "Injury/Illness - Left Adductor Strain"
     },
     {
@@ -325,6 +333,14 @@
       "normalized_player": "isaiah joe",
       "status": "QUESTIONABLE",
       "reason": "Injury/Illness - Illness"
+    },
+    {
+      "matchup": "CLE@DET",
+      "team_abbr": "DET",
+      "player": "Jones, Isaac",
+      "normalized_player": "isaac jones",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
     },
     {
       "matchup": "CLE@DET",
@@ -347,7 +363,7 @@
       "team_abbr": "DET",
       "player": "Reed, Paul",
       "normalized_player": "paul reed",
-      "status": "DOUBTFUL",
+      "status": "OUT",
       "reason": "Injury/Illness - Right Ankle Sprain"
     },
     {
@@ -388,7 +404,7 @@
       "player": "Nelson, Izaiyah",
       "normalized_player": "izaiyah nelson",
       "status": "OUT",
-      "reason": "Injury/Illness - Left Ankle injury"
+      "reason": ""
     },
     {
       "matchup": "ORL@BKN",
@@ -745,10 +761,42 @@
     {
       "matchup": "LAC@MIA",
       "team_abbr": "MIA",
+      "player": "Goldin, Vladislav",
+      "normalized_player": "vladislav goldin",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "LAC@MIA",
+      "team_abbr": "MIA",
+      "player": "Johnson, Keshad",
+      "normalized_player": "keshad johnson",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "LAC@MIA",
+      "team_abbr": "MIA",
       "player": "Larsson, Pelle",
       "normalized_player": "pelle larsson",
       "status": "AVAILABLE",
       "reason": "Injury/Illness - Left Ankle Sprain"
+    },
+    {
+      "matchup": "LAC@MIA",
+      "team_abbr": "MIA",
+      "player": "Mitchell, Davion",
+      "normalized_player": "davion mitchell",
+      "status": "DOUBTFUL",
+      "reason": ""
+    },
+    {
+      "matchup": "LAC@MIA",
+      "team_abbr": "MIA",
+      "player": "Wiggins, Andrew",
+      "normalized_player": "andrew wiggins",
+      "status": "OUT",
+      "reason": "Personal Reasons"
     },
     {
       "matchup": "LAL@MIN",
@@ -811,7 +859,7 @@
       "team_abbr": "MIN",
       "player": "Hyland, Bones",
       "normalized_player": "bones hyland",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": "Injury/Illness - Right Ankle Sprain"
     },
     {
@@ -819,7 +867,7 @@
       "team_abbr": "MIN",
       "player": "Kuminga, Jonathan",
       "normalized_player": "jonathan kuminga",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": ""
     },
     {
@@ -827,7 +875,7 @@
       "team_abbr": "MIN",
       "player": "Shannon Jr, Terrence",
       "normalized_player": "terrence shannon",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Left Wrist Contusion"
     },
     {
@@ -1003,7 +1051,7 @@
       "team_abbr": "NOP",
       "player": "McGowens, Bryce",
       "normalized_player": "bryce mcgowens",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Flu-Like Symptoms"
     },
     {
@@ -1023,7 +1071,7 @@
       "reason": "G League - Two-Way"
     }
   ],
-  "rows": 127,
+  "rows": 133,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
