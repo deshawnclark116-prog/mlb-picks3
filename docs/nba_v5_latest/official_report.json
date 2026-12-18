@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_05_30PM.pdf",
-  "published_at_utc": "2026-12-18T22:30:00+00:00",
-  "captured_at_utc": "2026-12-18T22:42:21.324377+00:00",
-  "source_sha256": "96fc27afd6fe33ec9a3f382f852831b9acbc4199dccfa2d4866e1c984aa69df8",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_05_45PM.pdf",
+  "published_at_utc": "2026-12-18T22:45:00+00:00",
+  "captured_at_utc": "2026-12-18T22:52:38.184884+00:00",
+  "source_sha256": "33db2b211d8a472247ae95d411f20cebfed7d71d7cb70fd8b0e3ccdd206db178",
   "reports": [
     {
       "matchup": "GSW@TOR",
@@ -136,11 +136,27 @@
     },
     {
       "matchup": "NYK@WAS",
+      "team_abbr": "NYK",
+      "player": "Shamet, Landry",
+      "normalized_player": "landry shamet",
+      "status": "OUT",
+      "reason": "Injury/Illness - Right Calf"
+    },
+    {
+      "matchup": "NYK@WAS",
       "team_abbr": "WAS",
       "player": "Champagnie, Justin",
       "normalized_player": "justin champagnie",
       "status": "OUT",
       "reason": "Injury/Illness - Right Foot Surgery"
+    },
+    {
+      "matchup": "NYK@WAS",
+      "team_abbr": "WAS",
+      "player": "Davis, Anthony",
+      "normalized_player": "anthony davis",
+      "status": "QUESTIONABLE",
+      "reason": ""
     },
     {
       "matchup": "NYK@WAS",
@@ -155,7 +171,7 @@
       "team_abbr": "WAS",
       "player": "Sarr, Alex",
       "normalized_player": "alex sarr",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": "Injury/Illness - Illness"
     },
     {
@@ -427,7 +443,7 @@
       "team_abbr": "BKN",
       "player": "Demin, Egor",
       "normalized_player": "egor demin",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Illness"
     },
     {
@@ -788,7 +804,7 @@
       "player": "Mitchell, Davion",
       "normalized_player": "davion mitchell",
       "status": "DOUBTFUL",
-      "reason": ""
+      "reason": "Injury/Illness - Bilateral Hamstring"
     },
     {
       "matchup": "LAC@MIA",
@@ -1188,10 +1204,66 @@
       "player": "Wiggins, Aaron",
       "normalized_player": "aaron wiggins",
       "status": "OUT",
-      "reason": "Injury/Illness - Left Achilles Tendinitis"
+      "reason": ""
+    },
+    {
+      "matchup": "CHI@DAL",
+      "team_abbr": "DAL",
+      "player": "Biberovic, Tarik",
+      "normalized_player": "tarik biberovic",
+      "status": "DOUBTFUL",
+      "reason": "Injury/Illness - Right Heel Bursitis"
+    },
+    {
+      "matchup": "CHI@DAL",
+      "team_abbr": "DAL",
+      "player": "de Larrea, Sergio",
+      "normalized_player": "sergio de larrea",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Right Knee Sprain"
+    },
+    {
+      "matchup": "CHI@DAL",
+      "team_abbr": "DAL",
+      "player": "Howard, Jett",
+      "normalized_player": "jett howard",
+      "status": "OUT",
+      "reason": "Injury/Illness - Right Knee Sprain"
+    },
+    {
+      "matchup": "CHI@DAL",
+      "team_abbr": "DAL",
+      "player": "Irving, Kyrie",
+      "normalized_player": "kyrie irving",
+      "status": "OUT",
+      "reason": ""
+    },
+    {
+      "matchup": "CHI@DAL",
+      "team_abbr": "DAL",
+      "player": "Lively II, Dereck",
+      "normalized_player": "dereck lively",
+      "status": "OUT",
+      "reason": "Injury/Illness - Right Foot Surgery"
+    },
+    {
+      "matchup": "CHI@DAL",
+      "team_abbr": "DAL",
+      "player": "Martin, Caleb",
+      "normalized_player": "caleb martin",
+      "status": "AVAILABLE",
+      "reason": "Injury/Illness - Right Thumb Splint"
+    },
+    {
+      "matchup": "CHI@DAL",
+      "team_abbr": "DAL",
+      "player": "Washington, P.J.",
+      "normalized_player": "p j washington",
+      "status": "OUT",
+      "reason": ""
     }
   ],
-  "rows": 148,
+  "rows": 157,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
