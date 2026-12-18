@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_11_45AM.pdf",
-  "published_at_utc": "2026-12-18T16:45:00+00:00",
-  "captured_at_utc": "2026-12-18T16:53:28.643349+00:00",
-  "source_sha256": "ce41a9a24e77a3b86c47426889eff22bba04eedf0c977799fb99d05201fb2464",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_12_30PM.pdf",
+  "published_at_utc": "2026-12-18T17:30:00+00:00",
+  "captured_at_utc": "2026-12-18T17:46:19.733355+00:00",
+  "source_sha256": "6531591f7d6be4901314d4ca32cb61bfc1b88313a6a74ac2ea4bb70508c7ac52",
   "reports": [
     {
       "matchup": "GSW@TOR",
@@ -369,6 +369,14 @@
     {
       "matchup": "ORL@BKN",
       "team_abbr": "ORL",
+      "player": "Carter Jr., Wendell",
+      "normalized_player": "wendell carter",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Left Ankle Sprain"
+    },
+    {
+      "matchup": "ORL@BKN",
+      "team_abbr": "ORL",
       "player": "Isaac, Jonathan",
       "normalized_player": "jonathan isaac",
       "status": "OUT",
@@ -380,7 +388,7 @@
       "player": "Nelson, Izaiyah",
       "normalized_player": "izaiyah nelson",
       "status": "OUT",
-      "reason": ""
+      "reason": "Injury/Illness - Left Ankle injury"
     },
     {
       "matchup": "ORL@BKN",
@@ -668,7 +676,7 @@
       "player": "Jackson, GG",
       "normalized_player": "gg jackson",
       "status": "OUT",
-      "reason": "Injury/Illness - Left 5th Metatarsal"
+      "reason": ""
     },
     {
       "matchup": "HOU@MEM",
@@ -1015,7 +1023,7 @@
       "reason": "G League - Two-Way"
     }
   ],
-  "rows": 126,
+  "rows": 127,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
