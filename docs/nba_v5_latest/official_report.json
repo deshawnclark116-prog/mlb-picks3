@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_09_45AM.pdf",
-  "published_at_utc": "2026-12-18T14:45:00+00:00",
-  "captured_at_utc": "2026-12-18T15:02:20.449665+00:00",
-  "source_sha256": "3b6846142bc72f6a1531320e606a87c97dcffaa3c58c616fa582e497635fa737",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_10_30AM.pdf",
+  "published_at_utc": "2026-12-18T15:30:00+00:00",
+  "captured_at_utc": "2026-12-18T15:43:29.066561+00:00",
+  "source_sha256": "1de3e2bea244bdd5953c66cf1d7d9387a332724714839b106a0ec11ad9d412cb",
   "reports": [
     {
       "matchup": "GSW@TOR",
@@ -401,6 +401,14 @@
     {
       "matchup": "ORL@BKN",
       "team_abbr": "BKN",
+      "player": "Demin, Egor",
+      "normalized_player": "egor demin",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Illness"
+    },
+    {
+      "matchup": "ORL@BKN",
+      "team_abbr": "BKN",
       "player": "Jefferson, Joshua",
       "normalized_player": "joshua jefferson",
       "status": "OUT",
@@ -443,7 +451,7 @@
       "team_abbr": "BKN",
       "player": "Wagner, Moritz",
       "normalized_player": "moritz wagner",
-      "status": "PROBABLE",
+      "status": "AVAILABLE",
       "reason": ""
     },
     {
@@ -660,7 +668,7 @@
       "player": "Jackson, GG",
       "normalized_player": "gg jackson",
       "status": "OUT",
-      "reason": ""
+      "reason": "Injury/Illness - Left 5th Metatarsal"
     },
     {
       "matchup": "HOU@MEM",
@@ -1007,7 +1015,7 @@
       "reason": "G League - Two-Way"
     }
   ],
-  "rows": 125,
+  "rows": 126,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
