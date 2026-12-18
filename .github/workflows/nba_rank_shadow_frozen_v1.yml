@@ -2,14 +2,14 @@ name: NBA frozen rank challenger prospective shadow
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/nba_rank_shadow_frozen_v1.yml']
+    paths: ['.github/workflows/nba_rank_shadow_frozen_v1.yml', 'docs/nba_v5_latest/latest.json']
   workflow_dispatch: {}
   workflow_run:
     workflows: ['NBA V3 latest run (re-simulate with current injuries)']
     types: [completed]
     branches: [main]
   schedule:
-    - cron: '10,30,50 0-5,17-23 * * *'
+    - cron: '*/5 0-5,17-23 * * *'
 permissions:
   contents: write
 concurrency:
@@ -25,6 +25,7 @@ jobs:
         with:
           ref: main
           path: live
+          fetch-depth: 200
           sparse-checkout: |
             docs/nba_v5_latest
             docs/nba_v5_grades/last
@@ -47,18 +48,38 @@ jobs:
             nba/nba_rank_shadow_frozen_20261215.py
             nba_research_forward/rank_shadow_v1
           sparse-checkout-cone-mode: false
-      # One-time pretip recovery: never substitutes archived inputs in scheduled runs.
-      - uses: actions/checkout@v4
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, 'Dec17 7 ET rescue')
-        with:
-          ref: acb3cd2bcdfff892897e3693aefb4b57076145e6
-          path: rescue
-          sparse-checkout: |
-            docs/nba_v5_latest/latest.json
-          sparse-checkout-cone-mode: false
-      - name: Restore saved pretip forecast for requested games
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, 'Dec17 7 ET rescue')
-        run: cp rescue/docs/nba_v5_latest/latest.json live/docs/nba_v5_latest/latest.json
+      - name: Recover current pretip confirmed forecasts from immutable commit history
+        working-directory: live
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          from datetime import datetime, timezone
+          from pathlib import Path
+          path = 'docs/nba_v5_latest/latest.json'
+          now = datetime.now(timezone.utc)
+          def stamp(s):
+              return datetime.fromisoformat(s.replace('Z', '+00:00'))
+          board = json.loads(Path(path).read_text())
+          chosen = {}
+          provenance = {}
+          commits = subprocess.check_output(['git','log','--since=3 hours ago','--format=%H','--',path], text=True).splitlines()
+          commits.insert(0, subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip())
+          for rev in dict.fromkeys(commits):
+              raw = subprocess.run(['git','show',rev+':'+path],capture_output=True,text=True)
+              if raw.returncode: continue
+              for g in json.loads(raw.stdout).get('games',[]):
+                  gid = str(g['game_id'])
+                  at, tip = stamp(g['forecast_at_utc']), stamp(g['tipoff_utc'])
+                  if not at <= now < tip or (tip-now).total_seconds()>5400: continue
+                  starters = {str(r['player_id']) for r in g.get('rows',[]) if r.get('starter_evidence')=='CONFIRMED_STARTER' and r.get('reported_status')!='OUT' and float(r.get('p_active') or 0)>=.75}
+                  if len(starters)!=10: continue
+                  if gid not in chosen or at > stamp(chosen[gid]['forecast_at_utc']):
+                      chosen[gid]=g
+                      provenance[gid]={'commit':rev,'forecast_at_utc':g['forecast_at_utc'],'confirmed_starters':len(starters)}
+          board['games']=list(chosen.values())
+          Path(path).write_text(json.dumps(board))
+          print('PRETIP_INPUT_AUDIT',json.dumps(provenance,sort_keys=True))
+          PY
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
