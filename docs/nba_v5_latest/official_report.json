@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_06_30PM.pdf",
-  "published_at_utc": "2026-12-18T23:30:00+00:00",
-  "captured_at_utc": "2026-12-18T23:49:41.440435+00:00",
-  "source_sha256": "83ee98e22e9cc2b1d3dec14c1f1d849c44d6c7fb03d05aecc03b8eedc1c544e7",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_07_00PM.pdf",
+  "published_at_utc": "2026-12-19T00:00:00+00:00",
+  "captured_at_utc": "2026-12-19T00:12:56.910870+00:00",
+  "source_sha256": "9dedc63141b71ccd522c56e70c598f1a9bbbf4f6033eb34426ca6aebb7ce559d",
   "reports": [
     {
       "matchup": "GSW@TOR",
@@ -347,7 +347,7 @@
       "team_abbr": "DET",
       "player": "Joe, Isaiah",
       "normalized_player": "isaiah joe",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": "Injury/Illness - Illness"
     },
     {
@@ -595,7 +595,7 @@
       "team_abbr": "CHI",
       "player": "Essengue, Noa",
       "normalized_player": "noa essengue",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": ""
     },
     {
@@ -667,7 +667,7 @@
       "team_abbr": "HOU",
       "player": "Adams, Steven",
       "normalized_player": "steven adams",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Low Back Spasms"
     },
     {
@@ -907,7 +907,7 @@
       "team_abbr": "PHX",
       "player": "Kennard, Luke",
       "normalized_player": "luke kennard",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": ""
     },
     {
@@ -917,6 +917,14 @@
       "normalized_player": "koa peat",
       "status": "OUT",
       "reason": ""
+    },
+    {
+      "matchup": "PHX@MIL",
+      "team_abbr": "PHX",
+      "player": "Timme, Drew",
+      "normalized_player": "drew timme",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
     },
     {
       "matchup": "PHX@MIL",
@@ -939,7 +947,7 @@
       "team_abbr": "MIL",
       "player": "Herro, Tyler",
       "normalized_player": "tyler herro",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Right Foot Soreness"
     },
     {
@@ -971,7 +979,7 @@
       "team_abbr": "MIL",
       "player": "LeVert, Caris",
       "normalized_player": "caris levert",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Left Knee Soreness"
     },
     {
@@ -1261,9 +1269,49 @@
       "normalized_player": "p j washington",
       "status": "OUT",
       "reason": ""
+    },
+    {
+      "matchup": "LAL@DEN",
+      "team_abbr": "DEN",
+      "player": "Brazile, Trevon",
+      "normalized_player": "trevon brazile",
+      "status": "OUT",
+      "reason": "Injury/Illness - Right Thumb Sprain"
+    },
+    {
+      "matchup": "LAL@DEN",
+      "team_abbr": "DEN",
+      "player": "Dunn, Kris",
+      "normalized_player": "kris dunn",
+      "status": "QUESTIONABLE",
+      "reason": "Trade Pending"
+    },
+    {
+      "matchup": "LAL@DEN",
+      "team_abbr": "DEN",
+      "player": "Hachimura, Rui",
+      "normalized_player": "rui hachimura",
+      "status": "QUESTIONABLE",
+      "reason": "Trade Pending"
+    },
+    {
+      "matchup": "LAL@DEN",
+      "team_abbr": "DEN",
+      "player": "Jones Jr., Derrick",
+      "normalized_player": "derrick jones",
+      "status": "QUESTIONABLE",
+      "reason": "Trade Pending"
+    },
+    {
+      "matchup": "LAL@DEN",
+      "team_abbr": "DEN",
+      "player": "Whitmore, Cam",
+      "normalized_player": "cam whitmore",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
     }
   ],
-  "rows": 157,
+  "rows": 163,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
