@@ -1,0 +1,1350 @@
+{
+  "walk_forward_results.json": {
+    "eligible_games": 276,
+    "folds": [
+      {
+        "day": "2026-11-12",
+        "train_games": 47,
+        "test_games": 4
+      },
+      {
+        "day": "2026-11-13",
+        "train_games": 51,
+        "test_games": 9
+      },
+      {
+        "day": "2026-11-14",
+        "train_games": 60,
+        "test_games": 5
+      },
+      {
+        "day": "2026-11-15",
+        "train_games": 65,
+        "test_games": 9
+      },
+      {
+        "day": "2026-11-16",
+        "train_games": 74,
+        "test_games": 8
+      },
+      {
+        "day": "2026-11-17",
+        "train_games": 82,
+        "test_games": 5
+      },
+      {
+        "day": "2026-11-18",
+        "train_games": 87,
+        "test_games": 12
+      },
+      {
+        "day": "2026-11-19",
+        "train_games": 99,
+        "test_games": 4
+      },
+      {
+        "day": "2026-11-20",
+        "train_games": 103,
+        "test_games": 9
+      },
+      {
+        "day": "2026-11-21",
+        "train_games": 112,
+        "test_games": 6
+      },
+      {
+        "day": "2026-11-22",
+        "train_games": 118,
+        "test_games": 7
+      },
+      {
+        "day": "2026-11-23",
+        "train_games": 125,
+        "test_games": 10
+      },
+      {
+        "day": "2026-11-24",
+        "train_games": 135,
+        "test_games": 3
+      },
+      {
+        "day": "2026-11-25",
+        "train_games": 138,
+        "test_games": 9
+      },
+      {
+        "day": "2026-11-27",
+        "train_games": 147,
+        "test_games": 11
+      },
+      {
+        "day": "2026-11-28",
+        "train_games": 158,
+        "test_games": 5
+      },
+      {
+        "day": "2026-11-29",
+        "train_games": 163,
+        "test_games": 10
+      },
+      {
+        "day": "2026-11-30",
+        "train_games": 173,
+        "test_games": 7
+      },
+      {
+        "day": "2026-12-01",
+        "train_games": 180,
+        "test_games": 8
+      },
+      {
+        "day": "2026-12-02",
+        "train_games": 188,
+        "test_games": 11
+      },
+      {
+        "day": "2026-12-03",
+        "train_games": 199,
+        "test_games": 3
+      },
+      {
+        "day": "2026-12-04",
+        "train_games": 202,
+        "test_games": 2
+      },
+      {
+        "day": "2026-12-05",
+        "train_games": 204,
+        "test_games": 2
+      },
+      {
+        "day": "2026-12-06",
+        "train_games": 206,
+        "test_games": 7
+      },
+      {
+        "day": "2026-12-07",
+        "train_games": 213,
+        "test_games": 4
+      },
+      {
+        "day": "2026-12-08",
+        "train_games": 217,
+        "test_games": 2
+      },
+      {
+        "day": "2026-12-10",
+        "train_games": 219,
+        "test_games": 13
+      },
+      {
+        "day": "2026-12-11",
+        "train_games": 232,
+        "test_games": 1
+      },
+      {
+        "day": "2026-12-12",
+        "train_games": 233,
+        "test_games": 8
+      },
+      {
+        "day": "2026-12-13",
+        "train_games": 241,
+        "test_games": 6
+      },
+      {
+        "day": "2026-12-14",
+        "train_games": 247,
+        "test_games": 11
+      },
+      {
+        "day": "2026-12-15",
+        "train_games": 258,
+        "test_games": 2
+      },
+      {
+        "day": "2026-12-16",
+        "train_games": 260,
+        "test_games": 13
+      },
+      {
+        "day": "2026-12-17",
+        "train_games": 273,
+        "test_games": 3
+      }
+    ],
+    "summary": {
+      "rank": {
+        "games": 229,
+        "hits": 601,
+        "n": 916,
+        "acc": 0.6561135371179039,
+        "brier": 0.23232785548034932,
+        "perfect": 46,
+        "cats": {
+          "three_pointers_made": [
+            363,
+            547
+          ],
+          "rebounds": [
+            88,
+            136
+          ],
+          "assists": [
+            147,
+            230
+          ],
+          "points": [
+            3,
+            3
+          ]
+        }
+      },
+      "probability": {
+        "games": 229,
+        "hits": 613,
+        "n": 916,
+        "acc": 0.6692139737991266,
+        "brier": 0.23232785548034932,
+        "perfect": 50,
+        "cats": {
+          "three_pointers_made": [
+            388,
+            571
+          ],
+          "rebounds": [
+            74,
+            117
+          ],
+          "assists": [
+            149,
+            226
+          ],
+          "points": [
+            2,
+            2
+          ]
+        }
+      },
+      "market": {
+        "games": 229,
+        "hits": 609,
+        "n": 916,
+        "acc": 0.6648471615720524,
+        "brier": 0.23182702039963116,
+        "perfect": 46,
+        "cats": {
+          "three_pointers_made": [
+            378,
+            558
+          ],
+          "assists": [
+            133,
+            207
+          ],
+          "rebounds": [
+            96,
+            149
+          ],
+          "points": [
+            2,
+            2
+          ]
+        }
+      },
+      "opportunity": {
+        "games": 229,
+        "hits": 618,
+        "n": 916,
+        "acc": 0.6746724890829694,
+        "brier": 0.2307427035830453,
+        "perfect": 47,
+        "cats": {
+          "three_pointers_made": [
+            403,
+            584
+          ],
+          "assists": [
+            123,
+            190
+          ],
+          "rebounds": [
+            90,
+            140
+          ],
+          "points": [
+            2,
+            2
+          ]
+        }
+      },
+      "opportunity_stable": {
+        "games": 229,
+        "hits": 617,
+        "n": 916,
+        "acc": 0.6735807860262009,
+        "brier": 0.23113959228289682,
+        "perfect": 47,
+        "cats": {
+          "three_pointers_made": [
+            382,
+            558
+          ],
+          "rebounds": [
+            92,
+            142
+          ],
+          "assists": [
+            142,
+            215
+          ],
+          "points": [
+            1,
+            1
+          ]
+        }
+      },
+      "market_specific": {
+        "games": 229,
+        "hits": 611,
+        "n": 916,
+        "acc": 0.6670305676855895,
+        "brier": 0.23098718987537745,
+        "perfect": 51,
+        "cats": {
+          "three_pointers_made": [
+            390,
+            563
+          ],
+          "rebounds": [
+            89,
+            148
+          ],
+          "assists": [
+            130,
+            203
+          ],
+          "points": [
+            2,
+            2
+          ]
+        }
+      },
+      "market_specific_stable": {
+        "games": 229,
+        "hits": 610,
+        "n": 916,
+        "acc": 0.665938864628821,
+        "brier": 0.23140132676932101,
+        "perfect": 48,
+        "cats": {
+          "three_pointers_made": [
+            365,
+            537
+          ],
+          "rebounds": [
+            95,
+            149
+          ],
+          "assists": [
+            148,
+            228
+          ],
+          "points": [
+            2,
+            2
+          ]
+        }
+      }
+    },
+    "early": {
+      "rank": {
+        "games": 133,
+        "hits": 349,
+        "n": 532,
+        "acc": 0.6560150375939849,
+        "brier": 0.23561228890225563,
+        "perfect": 25,
+        "cats": {
+          "three_pointers_made": [
+            209,
+            321
+          ],
+          "rebounds": [
+            55,
+            82
+          ],
+          "assists": [
+            83,
+            127
+          ],
+          "points": [
+            2,
+            2
+          ]
+        }
+      },
+      "probability": {
+        "games": 133,
+        "hits": 352,
+        "n": 532,
+        "acc": 0.6616541353383458,
+        "brier": 0.23561228890225563,
+        "perfect": 25,
+        "cats": {
+          "three_pointers_made": [
+            224,
+            339
+          ],
+          "rebounds": [
+            41,
+            63
+          ],
+          "assists": [
+            86,
+            129
+          ],
+          "points": [
+            1,
+            1
+          ]
+        }
+      },
+      "market": {
+        "games": 133,
+        "hits": 353,
+        "n": 532,
+        "acc": 0.6635338345864662,
+        "brier": 0.23434523435678561,
+        "perfect": 25,
+        "cats": {
+          "three_pointers_made": [
+            216,
+            326
+          ],
+          "assists": [
+            81,
+            124
+          ],
+          "rebounds": [
+            55,
+            81
+          ],
+          "points": [
+            1,
+            1
+          ]
+        }
+      },
+      "opportunity": {
+        "games": 133,
+        "hits": 357,
+        "n": 532,
+        "acc": 0.6710526315789473,
+        "brier": 0.23334164876274363,
+        "perfect": 25,
+        "cats": {
+          "three_pointers_made": [
+            231,
+            342
+          ],
+          "assists": [
+            74,
+            112
+          ],
+          "rebounds": [
+            51,
+            77
+          ],
+          "points": [
+            1,
+            1
+          ]
+        }
+      },
+      "opportunity_stable": {
+        "games": 133,
+        "hits": 354,
+        "n": 532,
+        "acc": 0.6654135338345865,
+        "brier": 0.23376260039852753,
+        "perfect": 25,
+        "cats": {
+          "three_pointers_made": [
+            216,
+            323
+          ],
+          "rebounds": [
+            51,
+            78
+          ],
+          "assists": [
+            87,
+            131
+          ]
+        }
+      },
+      "market_specific": {
+        "games": 133,
+        "hits": 349,
+        "n": 532,
+        "acc": 0.6560150375939849,
+        "brier": 0.23355498465508168,
+        "perfect": 28,
+        "cats": {
+          "three_pointers_made": [
+            221,
+            327
+          ],
+          "rebounds": [
+            53,
+            87
+          ],
+          "assists": [
+            74,
+            117
+          ],
+          "points": [
+            1,
+            1
+          ]
+        }
+      },
+      "market_specific_stable": {
+        "games": 133,
+        "hits": 349,
+        "n": 532,
+        "acc": 0.6560150375939849,
+        "brier": 0.23409123988378094,
+        "perfect": 26,
+        "cats": {
+          "three_pointers_made": [
+            205,
+            311
+          ],
+          "rebounds": [
+            57,
+            86
+          ],
+          "assists": [
+            86,
+            134
+          ],
+          "points": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "late": {
+      "rank": {
+        "games": 96,
+        "hits": 252,
+        "n": 384,
+        "acc": 0.65625,
+        "brier": 0.22777754667708333,
+        "perfect": 21,
+        "cats": {
+          "three_pointers_made": [
+            154,
+            226
+          ],
+          "assists": [
+            64,
+            103
+          ],
+          "rebounds": [
+            33,
+            54
+          ],
+          "points": [
+            1,
+            1
+          ]
+        }
+      },
+      "probability": {
+        "games": 96,
+        "hits": 261,
+        "n": 384,
+        "acc": 0.6796875,
+        "brier": 0.22777754667708333,
+        "perfect": 25,
+        "cats": {
+          "three_pointers_made": [
+            164,
+            232
+          ],
+          "assists": [
+            63,
+            97
+          ],
+          "rebounds": [
+            33,
+            54
+          ],
+          "points": [
+            1,
+            1
+          ]
+        }
+      },
+      "market": {
+        "games": 96,
+        "hits": 256,
+        "n": 384,
+        "acc": 0.6666666666666666,
+        "brier": 0.2283382448131568,
+        "perfect": 21,
+        "cats": {
+          "three_pointers_made": [
+            162,
+            232
+          ],
+          "rebounds": [
+            41,
+            68
+          ],
+          "assists": [
+            52,
+            83
+          ],
+          "points": [
+            1,
+            1
+          ]
+        }
+      },
+      "opportunity": {
+        "games": 96,
+        "hits": 261,
+        "n": 384,
+        "acc": 0.6796875,
+        "brier": 0.22714208161533816,
+        "perfect": 22,
+        "cats": {
+          "three_pointers_made": [
+            172,
+            242
+          ],
+          "rebounds": [
+            39,
+            63
+          ],
+          "assists": [
+            49,
+            78
+          ],
+          "points": [
+            1,
+            1
+          ]
+        }
+      },
+      "opportunity_stable": {
+        "games": 96,
+        "hits": 263,
+        "n": 384,
+        "acc": 0.6848958333333334,
+        "brier": 0.22750563312270006,
+        "perfect": 22,
+        "cats": {
+          "three_pointers_made": [
+            166,
+            235
+          ],
+          "rebounds": [
+            41,
+            64
+          ],
+          "assists": [
+            55,
+            84
+          ],
+          "points": [
+            1,
+            1
+          ]
+        }
+      },
+      "market_specific": {
+        "games": 96,
+        "hits": 262,
+        "n": 384,
+        "acc": 0.6822916666666666,
+        "brier": 0.22742972419099552,
+        "perfect": 23,
+        "cats": {
+          "three_pointers_made": [
+            169,
+            236
+          ],
+          "rebounds": [
+            36,
+            61
+          ],
+          "assists": [
+            56,
+            86
+          ],
+          "points": [
+            1,
+            1
+          ]
+        }
+      },
+      "market_specific_stable": {
+        "games": 96,
+        "hits": 261,
+        "n": 384,
+        "acc": 0.6796875,
+        "brier": 0.22767467630866303,
+        "perfect": 22,
+        "cats": {
+          "three_pointers_made": [
+            160,
+            226
+          ],
+          "rebounds": [
+            38,
+            63
+          ],
+          "assists": [
+            62,
+            94
+          ],
+          "points": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "recent_frozen": {
+      "rank": {
+        "games": 15,
+        "hits": 37,
+        "n": 60,
+        "acc": 0.6166666666666667,
+        "brier": 0.2377401796,
+        "perfect": 4,
+        "cats": {
+          "assists": [
+            14,
+            19
+          ],
+          "three_pointers_made": [
+            17,
+            30
+          ],
+          "points": [
+            1,
+            1
+          ],
+          "rebounds": [
+            5,
+            10
+          ]
+        }
+      },
+      "probability": {
+        "games": 15,
+        "hits": 37,
+        "n": 60,
+        "acc": 0.6166666666666667,
+        "brier": 0.2377401796,
+        "perfect": 4,
+        "cats": {
+          "assists": [
+            14,
+            19
+          ],
+          "three_pointers_made": [
+            17,
+            30
+          ],
+          "points": [
+            1,
+            1
+          ],
+          "rebounds": [
+            5,
+            10
+          ]
+        }
+      },
+      "market": {
+        "games": 15,
+        "hits": 37,
+        "n": 60,
+        "acc": 0.6166666666666667,
+        "brier": 0.23902120435593227,
+        "perfect": 4,
+        "cats": {
+          "assists": [
+            12,
+            17
+          ],
+          "three_pointers_made": [
+            18,
+            31
+          ],
+          "points": [
+            1,
+            1
+          ],
+          "rebounds": [
+            6,
+            11
+          ]
+        }
+      },
+      "opportunity": {
+        "games": 15,
+        "hits": 39,
+        "n": 60,
+        "acc": 0.65,
+        "brier": 0.23571147917861257,
+        "perfect": 4,
+        "cats": {
+          "assists": [
+            11,
+            16
+          ],
+          "three_pointers_made": [
+            21,
+            33
+          ],
+          "points": [
+            1,
+            1
+          ],
+          "rebounds": [
+            6,
+            10
+          ]
+        }
+      },
+      "opportunity_stable": {
+        "games": 15,
+        "hits": 39,
+        "n": 60,
+        "acc": 0.65,
+        "brier": 0.2368431844776263,
+        "perfect": 4,
+        "cats": {
+          "assists": [
+            13,
+            18
+          ],
+          "three_pointers_made": [
+            20,
+            32
+          ],
+          "points": [
+            1,
+            1
+          ],
+          "rebounds": [
+            5,
+            9
+          ]
+        }
+      },
+      "market_specific": {
+        "games": 15,
+        "hits": 38,
+        "n": 60,
+        "acc": 0.6333333333333333,
+        "brier": 0.23714150125696284,
+        "perfect": 3,
+        "cats": {
+          "assists": [
+            16,
+            21
+          ],
+          "three_pointers_made": [
+            16,
+            27
+          ],
+          "points": [
+            1,
+            1
+          ],
+          "rebounds": [
+            5,
+            11
+          ]
+        }
+      },
+      "market_specific_stable": {
+        "games": 15,
+        "hits": 37,
+        "n": 60,
+        "acc": 0.6166666666666667,
+        "brier": 0.23702418198708727,
+        "perfect": 3,
+        "cats": {
+          "assists": [
+            15,
+            20
+          ],
+          "three_pointers_made": [
+            16,
+            28
+          ],
+          "points": [
+            1,
+            1
+          ],
+          "rebounds": [
+            5,
+            11
+          ]
+        }
+      }
+    }
+  },
+  "opportunity_full_pool_results.json": {
+    "summary": {
+      "rank": {
+        "games": 214,
+        "hits": 564,
+        "n": 856,
+        "acc": 0.6588785046728972,
+        "brier": 0.23194848696728973,
+        "perfect": 42,
+        "cats": {
+          "three_pointers_made": [
+            346,
+            517
+          ],
+          "rebounds": [
+            83,
+            126
+          ],
+          "assists": [
+            133,
+            211
+          ],
+          "points": [
+            2,
+            2
+          ]
+        }
+      },
+      "p_sort": {
+        "games": 214,
+        "hits": 576,
+        "n": 856,
+        "acc": 0.6728971962616822,
+        "brier": 0.23194848696728973,
+        "perfect": 46,
+        "cats": {
+          "three_pointers_made": [
+            371,
+            541
+          ],
+          "rebounds": [
+            69,
+            107
+          ],
+          "assists": [
+            135,
+            207
+          ],
+          "points": [
+            1,
+            1
+          ]
+        }
+      },
+      "p_sort_full": {
+        "games": 214,
+        "hits": 572,
+        "n": 856,
+        "acc": 0.6682242990654206,
+        "brier": 0.2457467109886415,
+        "perfect": 45,
+        "cats": {
+          "three_pointers_made": [
+            375,
+            553
+          ],
+          "rebounds": [
+            65,
+            102
+          ],
+          "assists": [
+            131,
+            200
+          ],
+          "points": [
+            1,
+            1
+          ]
+        }
+      },
+      "opp_full": {
+        "games": 214,
+        "hits": 570,
+        "n": 856,
+        "acc": 0.6658878504672897,
+        "brier": 0.24546333737983797,
+        "perfect": 45,
+        "cats": {
+          "three_pointers_made": [
+            377,
+            557
+          ],
+          "rebounds": [
+            62,
+            95
+          ],
+          "assists": [
+            130,
+            203
+          ],
+          "points": [
+            1,
+            1
+          ]
+        }
+      },
+      "opp_top10": {
+        "games": 214,
+        "hits": 572,
+        "n": 856,
+        "acc": 0.6682242990654206,
+        "brier": 0.23068392358830653,
+        "perfect": 44,
+        "cats": {
+          "three_pointers_made": [
+            374,
+            547
+          ],
+          "rebounds": [
+            69,
+            105
+          ],
+          "assists": [
+            128,
+            203
+          ],
+          "points": [
+            1,
+            1
+          ]
+        }
+      },
+      "opp_starter": {
+        "games": 214,
+        "hits": 566,
+        "n": 856,
+        "acc": 0.6612149532710281,
+        "brier": 0.24546333737983797,
+        "perfect": 44,
+        "cats": {
+          "three_pointers_made": [
+            345,
+            512
+          ],
+          "rebounds": [
+            78,
+            117
+          ],
+          "assists": [
+            141,
+            224
+          ],
+          "points": [
+            2,
+            3
+          ]
+        }
+      },
+      "wide_full": {
+        "games": 214,
+        "hits": 571,
+        "n": 856,
+        "acc": 0.6670560747663551,
+        "brier": 0.24564628954211273,
+        "perfect": 44,
+        "cats": {
+          "three_pointers_made": [
+            377,
+            550
+          ],
+          "rebounds": [
+            65,
+            101
+          ],
+          "assists": [
+            128,
+            204
+          ],
+          "points": [
+            1,
+            1
+          ]
+        }
+      },
+      "wide_top10": {
+        "games": 214,
+        "hits": 574,
+        "n": 856,
+        "acc": 0.6705607476635514,
+        "brier": 0.2309141682327161,
+        "perfect": 43,
+        "cats": {
+          "three_pointers_made": [
+            376,
+            547
+          ],
+          "rebounds": [
+            68,
+            106
+          ],
+          "assists": [
+            129,
+            202
+          ],
+          "points": [
+            1,
+            1
+          ]
+        }
+      },
+      "wide_starter": {
+        "games": 214,
+        "hits": 569,
+        "n": 856,
+        "acc": 0.6647196261682243,
+        "brier": 0.24564628954211273,
+        "perfect": 43,
+        "cats": {
+          "three_pointers_made": [
+            346,
+            512
+          ],
+          "rebounds": [
+            80,
+            122
+          ],
+          "assists": [
+            141,
+            219
+          ],
+          "points": [
+            2,
+            3
+          ]
+        }
+      },
+      "direct_full": {
+        "games": 214,
+        "hits": 578,
+        "n": 856,
+        "acc": 0.6752336448598131,
+        "brier": 0.24503265010901024,
+        "perfect": 42,
+        "cats": {
+          "three_pointers_made": [
+            545,
+            807
+          ],
+          "rebounds": [
+            1,
+            5
+          ],
+          "assists": [
+            32,
+            44
+          ]
+        }
+      },
+      "direct_top10": {
+        "games": 214,
+        "hits": 581,
+        "n": 856,
+        "acc": 0.6787383177570093,
+        "brier": 0.2332723408514234,
+        "perfect": 49,
+        "cats": {
+          "three_pointers_made": [
+            491,
+            709
+          ],
+          "assists": [
+            80,
+            127
+          ],
+          "rebounds": [
+            10,
+            20
+          ]
+        }
+      },
+      "direct_starter": {
+        "games": 214,
+        "hits": 572,
+        "n": 856,
+        "acc": 0.6682242990654206,
+        "brier": 0.24503265010901024,
+        "perfect": 42,
+        "cats": {
+          "three_pointers_made": [
+            507,
+            748
+          ],
+          "assists": [
+            60,
+            96
+          ],
+          "rebounds": [
+            5,
+            12
+          ]
+        }
+      }
+    }
+  },
+  "opportunity_player_history_results.json": {
+    "summary": {
+      "opp_0.035": {
+        "games": 229,
+        "hits": 618,
+        "n": 916,
+        "acc": 0.6746724890829694,
+        "brier": 0.2307427035830453,
+        "perfect": 47,
+        "cats": {
+          "three_pointers_made": [
+            403,
+            584
+          ],
+          "assists": [
+            123,
+            190
+          ],
+          "rebounds": [
+            90,
+            140
+          ],
+          "points": [
+            2,
+            2
+          ]
+        }
+      },
+      "history_0.035": {
+        "games": 229,
+        "hits": 613,
+        "n": 916,
+        "acc": 0.6692139737991266,
+        "brier": 0.23087212259270992,
+        "perfect": 45,
+        "cats": {
+          "three_pointers_made": [
+            404,
+            591
+          ],
+          "rebounds": [
+            87,
+            137
+          ],
+          "assists": [
+            120,
+            186
+          ],
+          "points": [
+            2,
+            2
+          ]
+        }
+      },
+      "history_unique_players": {
+        "games": 229,
+        "hits": 602,
+        "n": 916,
+        "acc": 0.6572052401746725,
+        "brier": 0.23087212259270992,
+        "perfect": 41,
+        "cats": {
+          "three_pointers_made": [
+            401,
+            602
+          ],
+          "rebounds": [
+            85,
+            131
+          ],
+          "assists": [
+            113,
+            179
+          ],
+          "points": [
+            3,
+            4
+          ]
+        }
+      },
+      "history_0.1": {
+        "games": 229,
+        "hits": 617,
+        "n": 916,
+        "acc": 0.6735807860262009,
+        "brier": 0.23118447298518033,
+        "perfect": 49,
+        "cats": {
+          "three_pointers_made": [
+            382,
+            559
+          ],
+          "rebounds": [
+            90,
+            139
+          ],
+          "assists": [
+            143,
+            216
+          ],
+          "points": [
+            2,
+            2
+          ]
+        }
+      }
+    }
+  },
+  "paired_day_bootstrap": {
+    "rank": {
+      "delta_hits": 17,
+      "ci_95_absolute_accuracy_delta": [
+        0.0028190228369431043,
+        0.03386454183266932
+      ],
+      "game_win_loss_tie": [
+        38,
+        26,
+        165
+      ]
+    },
+    "probability": {
+      "delta_hits": 5,
+      "ci_95_absolute_accuracy_delta": [
+        -0.004032258064516129,
+        0.014317180616740088
+      ],
+      "game_win_loss_tie": [
+        22,
+        17,
+        190
+      ]
+    }
+  },
+  "limitations": [
+    "Historical replay only, feature timestamps may differ for recent frozen cards. No same-day training. Earlier baseline reconstructed from stored ranks, not exact published cards. Multiple model variations explored, no correction for multiplicity. Full-pool archive lacks exact frozen recent candidate sets and excludes those 15 games."
+  ]
+}
