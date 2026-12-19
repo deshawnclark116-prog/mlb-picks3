@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "a84da655ee056a7490694c187f0acdb8",
+  "captured_at_utc": "2026-12-19T00:31:47.622Z",
+  "catalog_generated_at_utc": "2026-12-18T04:47:19Z",
+  "original_code_sha": "232dc22fd2d7a42ff4009c789e27974f344ebaf9",
+  "source_results_sha256": "8b4adc68d50a8ea129cf782a54c06651f1e90088499e33daea2356da91d51807",
+  "source_fixtures_sha256": "50c4a6d6661490a2ca1e96e7d350ce58f061621577c56a48062b7002d98d2a0d",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "NGA_1_npfl",
+    "season": "2026-27",
+    "date": "2026-12-21",
+    "home": "Ranchers Bees",
+    "away": "Kun Khalifa",
+    "expectedHomeGoals": 1.3974,
+    "expectedAwayGoals": 0.8006,
+    "baselineHomeGoals": 1.4834,
+    "baselineAwayGoals": 0.8848,
+    "probabilities": {
+      "home": 0.5105,
+      "draw": 0.2746,
+      "away": 0.2149,
+      "over25": 0.3768,
+      "btts": 0.4147
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.3978,
+    "awayWeightedMatches": 7.9791,
+    "source": "open-matchday/fixture/NGA_1_npfl",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-21T15:00:00.000Z"
+  }
+}

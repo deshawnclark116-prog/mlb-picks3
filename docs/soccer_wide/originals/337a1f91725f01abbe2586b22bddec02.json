@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "337a1f91725f01abbe2586b22bddec02",
+  "captured_at_utc": "2026-12-19T00:31:47.622Z",
+  "catalog_generated_at_utc": "2026-12-18T04:47:19Z",
+  "original_code_sha": "232dc22fd2d7a42ff4009c789e27974f344ebaf9",
+  "source_results_sha256": "0b65c5e5ac94c4a4c225a8818614af57a335f2c54ac938f26b470d20888c865c",
+  "source_fixtures_sha256": "cc7ce580c065bb79b5ff462eccc73f52c444b0fa89a386966cea4838458a3096",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SAU_1_pro-league",
+    "season": "2026-27",
+    "date": "2026-12-21",
+    "home": "Al Riyadh",
+    "away": "Al Hilal",
+    "expectedHomeGoals": 1.3407,
+    "expectedAwayGoals": 2.0845,
+    "baselineHomeGoals": 1.5649,
+    "baselineAwayGoals": 1.434,
+    "probabilities": {
+      "home": 0.2436,
+      "draw": 0.2106,
+      "away": 0.5458,
+      "over25": 0.6651,
+      "btts": 0.6465
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 10.4956,
+    "awayWeightedMatches": 10.0133,
+    "source": "open-matchday/fixture/SAU_1_pro-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-21T14:45:00.000Z"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "dbb8cf60d1c2e3422fa3f08dc8d3b913",
+  "captured_at_utc": "2026-12-19T00:31:47.622Z",
+  "catalog_generated_at_utc": "2026-12-18T04:47:19Z",
+  "original_code_sha": "232dc22fd2d7a42ff4009c789e27974f344ebaf9",
+  "source_results_sha256": "44498fb705767d1fadfd4242e1ea097b407dbced0a2e7afa0610e99c2c595679",
+  "source_fixtures_sha256": "e3bf4dbe7ba8ac3b0d372ac3f4ce1829d6b2ca34d669b8f12465a9d55a0a21f1",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_7_southern-league-premier-central",
+    "season": "2026-27",
+    "date": "2026-12-21",
+    "home": "Redditch",
+    "away": "Worcester",
+    "expectedHomeGoals": 1.5348,
+    "expectedAwayGoals": 1.7333,
+    "baselineHomeGoals": 1.7884,
+    "baselineAwayGoals": 1.5601,
+    "probabilities": {
+      "home": 0.3429,
+      "draw": 0.2304,
+      "away": 0.4268,
+      "over25": 0.6341,
+      "btts": 0.6459
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 8.8188,
+    "awayWeightedMatches": 5.174,
+    "source": "open-matchday/fixture/ENG_7_southern-league-premier-central",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-21T19:45:00.000Z"
+  }
+}

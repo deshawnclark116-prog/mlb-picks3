@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "d7e26d0ba6a25f914b9343c5e8c876f3",
+  "captured_at_utc": "2026-12-19T00:31:47.622Z",
+  "catalog_generated_at_utc": "2026-12-18T04:47:19Z",
+  "original_code_sha": "232dc22fd2d7a42ff4009c789e27974f344ebaf9",
+  "source_results_sha256": "7e81994406b75d220bba3a320c20d5c5d6d8f9ac281767b8137928f0d71592e0",
+  "source_fixtures_sha256": "dc374eacc62661cd68c7765785de535fb87cfd4cb28025b11f0d9bcb924cd0e2",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "TUR_2_1-lig",
+    "season": "2026-27",
+    "date": "2026-12-21",
+    "home": "Manisa FK",
+    "away": "Sariyer",
+    "expectedHomeGoals": 1.4212,
+    "expectedAwayGoals": 1.2143,
+    "baselineHomeGoals": 1.4456,
+    "baselineAwayGoals": 1.3574,
+    "probabilities": {
+      "home": 0.418,
+      "draw": 0.2602,
+      "away": 0.3218,
+      "over25": 0.4904,
+      "btts": 0.5333
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.4564,
+    "awayWeightedMatches": 8.193,
+    "source": "open-matchday/fixture/TUR_2_1-lig",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-21T17:00:00.000Z"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "fee8055a7048a37c75c0e9979c39bf21",
+  "captured_at_utc": "2026-12-19T00:31:47.622Z",
+  "catalog_generated_at_utc": "2026-12-18T04:47:19Z",
+  "original_code_sha": "232dc22fd2d7a42ff4009c789e27974f344ebaf9",
+  "source_results_sha256": "32c870771e4ebe151ec467ef6b09c88cc5fe6a5bcad9b0e30306f962cd99b69f",
+  "source_fixtures_sha256": "42b5e5c036c8f275734ba62821cfc057cd36242ce2db9ae0ee6a0023a66a1a7f",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_3_campeonato-de-portugal-group-c",
+    "season": "2026-27",
+    "date": "2026-12-21",
+    "home": "O Elvas CAD",
+    "away": "Malveira",
+    "expectedHomeGoals": 1.5722,
+    "expectedAwayGoals": 1.2001,
+    "baselineHomeGoals": 1.4294,
+    "baselineAwayGoals": 1.2175,
+    "probabilities": {
+      "home": 0.4596,
+      "draw": 0.2493,
+      "away": 0.2911,
+      "over25": 0.5239,
+      "btts": 0.5538
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.2888,
+    "awayWeightedMatches": 7.457,
+    "source": "open-matchday/fixture/POR_3_campeonato-de-portugal-group-c",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-21T19:45:00.000Z"
+  }
+}

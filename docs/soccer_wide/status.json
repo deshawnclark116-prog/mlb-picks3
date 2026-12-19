@@ -1,13 +1,13 @@
 {
   "schema": "soccer-wide-firstseen-score-v1",
-  "asofDateUTC": "2026-12-18",
+  "asofDateUTC": "2026-12-19",
   "listedCompetitions": 147,
   "sourceVerifiedCompetitions": 147,
-  "upcomingFixtures": 1518,
-  "upcomingQuantitativeForecasts": 1429,
-  "originallyFrozen": 2802,
+  "upcomingFixtures": 1743,
+  "upcomingQuantitativeForecasts": 1626,
+  "originallyFrozen": 2824,
   "graded": 2153,
-  "ungraded": 649,
+  "ungraded": 671,
   "modelGoalMAE": 0.9852,
   "baselineGoalMAE": 1.00909,
   "model3wayBrier": 0.6286,
@@ -749,7 +749,7 @@
       "status": "NON_REGULATION_SCORE",
       "reason": "CUP_OR_UEFA_REGULATION_SCORE_UNVERIFIED",
       "pastResults": 108,
-      "upcomingFixtures": 4
+      "upcomingFixtures": 23
     },
     {
       "league": "ESP_CUP_copa-del-rey",
@@ -983,11 +983,18 @@
       "upcomingFixtures": 0
     },
     {
+      "league": "USA_1_mls",
+      "status": "INSUFFICIENT_HISTORY",
+      "reason": "MINIMUM_45_LEAGUE_RESULTS_AND_FOUR_PER_TEAM",
+      "pastResults": 572,
+      "upcomingFixtures": 0
+    },
+    {
       "league": "AUS_1_a-league",
       "status": "INSUFFICIENT_HISTORY",
       "reason": "MINIMUM_45_LEAGUE_RESULTS_AND_FOUR_PER_TEAM",
       "pastResults": 40,
-      "upcomingFixtures": 19
+      "upcomingFixtures": 22
     },
     {
       "league": "CHN_1_super-league",
@@ -1064,7 +1071,7 @@
       "status": "NON_REGULATION_SCORE",
       "reason": "CUP_OR_UEFA_REGULATION_SCORE_UNVERIFIED",
       "pastResults": 107,
-      "upcomingFixtures": 18
+      "upcomingFixtures": 19
     },
     {
       "league": "ENG_U21_professional-development-league",
