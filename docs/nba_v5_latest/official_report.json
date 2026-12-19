@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_02_00PM.pdf",
-  "published_at_utc": "2026-12-19T19:00:00+00:00",
-  "captured_at_utc": "2026-12-19T19:05:22.799175+00:00",
-  "source_sha256": "89ed1b13561f468d3f515777de91f7d4234831aa50620ab0ae2e93309c0fecd5",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_02_15PM.pdf",
+  "published_at_utc": "2026-12-19T19:15:00+00:00",
+  "captured_at_utc": "2026-12-19T19:17:59.870082+00:00",
+  "source_sha256": "0739ecba4fdd93fd799f37bf341f07ffb74d63b0b893a89cdd8a30a9256f67d6",
   "reports": [
     {
       "matchup": "POR@CHA",
@@ -337,6 +337,14 @@
     {
       "matchup": "CHI@DAL",
       "team_abbr": "DAL",
+      "player": "Lawal, Tobi",
+      "normalized_player": "tobi lawal",
+      "status": "DOUBTFUL",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "CHI@DAL",
+      "team_abbr": "DAL",
       "player": "Lively II, Dereck",
       "normalized_player": "dereck lively",
       "status": "OUT",
@@ -371,7 +379,7 @@
       "team_abbr": "DEN",
       "player": "Dunn, Kris",
       "normalized_player": "kris dunn",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": "Trade Pending"
     },
     {
@@ -379,15 +387,31 @@
       "team_abbr": "DEN",
       "player": "Hachimura, Rui",
       "normalized_player": "rui hachimura",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": "Trade Pending"
+    },
+    {
+      "matchup": "LAL@DEN",
+      "team_abbr": "DEN",
+      "player": "Holmes II, DaRon",
+      "normalized_player": "daron holmes",
+      "status": "OUT",
+      "reason": "G League - On Assignment"
+    },
+    {
+      "matchup": "LAL@DEN",
+      "team_abbr": "DEN",
+      "player": "Hopkins, Bryce",
+      "normalized_player": "bryce hopkins",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
     },
     {
       "matchup": "LAL@DEN",
       "team_abbr": "DEN",
       "player": "Jones Jr., Derrick",
       "normalized_player": "derrick jones",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": "Trade Pending"
     },
     {
@@ -399,7 +423,7 @@
       "reason": "G League - Two-Way"
     }
   ],
-  "rows": 49,
+  "rows": 52,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
