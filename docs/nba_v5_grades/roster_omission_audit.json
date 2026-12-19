@@ -6707,6 +6707,71 @@
       "report_is_postgame_diagnostic_only": true
     },
     {
+      "away": "Portland Trail Blazers",
+      "forecast_at_utc": "2026-12-17T23:43:32.298951+00:00",
+      "forecast_player_id_count": 25,
+      "game_id": "401910130",
+      "home": "Indiana Pacers",
+      "missing_minutes_by_side": {
+        "away": 0.0,
+        "home": 0.0
+      },
+      "missing_players": [],
+      "omitted_played_starters": 0,
+      "played_minutes_missing_from_v5": 0.0,
+      "played_players": 21,
+      "played_players_missing_from_v5": 0,
+      "report_is_postgame_diagnostic_only": true
+    },
+    {
+      "away": "Dallas Mavericks",
+      "forecast_at_utc": "2026-12-17T23:43:32.298951+00:00",
+      "forecast_player_id_count": 25,
+      "game_id": "401910131",
+      "home": "Philadelphia 76ers",
+      "missing_minutes_by_side": {
+        "away": 39.0,
+        "home": 0.0
+      },
+      "missing_players": [
+        {
+          "actual_minutes": 39.0,
+          "actually_started": false,
+          "cause": "ABSENT_FROM_FROZEN_V5_INPUT",
+          "frozen_availability_source": null,
+          "frozen_model_version": null,
+          "frozen_p_active": null,
+          "frozen_reported_status": null,
+          "player": "Santi Aldama",
+          "player_id": "4593125",
+          "side": "away",
+          "team_id": "6"
+        }
+      ],
+      "omitted_played_starters": 0,
+      "played_minutes_missing_from_v5": 39.0,
+      "played_players": 21,
+      "played_players_missing_from_v5": 1,
+      "report_is_postgame_diagnostic_only": true
+    },
+    {
+      "away": "Atlanta Hawks",
+      "forecast_at_utc": "2026-12-18T01:43:40.526294+00:00",
+      "forecast_player_id_count": 26,
+      "game_id": "401910132",
+      "home": "Denver Nuggets",
+      "missing_minutes_by_side": {
+        "away": 0.0,
+        "home": 0.0
+      },
+      "missing_players": [],
+      "omitted_played_starters": 0,
+      "played_minutes_missing_from_v5": 0.0,
+      "played_players": 18,
+      "played_players_missing_from_v5": 0,
+      "report_is_postgame_diagnostic_only": true
+    },
+    {
       "away": "Boston Celtics",
       "forecast_at_utc": "2026-12-08T23:43:30.476013+00:00",
       "forecast_player_id_count": 29,
@@ -7406,10 +7471,10 @@
       "report_is_postgame_diagnostic_only": true
     }
   ],
-  "games_graded": 275,
-  "games_with_missing_played_players": 117,
+  "games_graded": 278,
+  "games_with_missing_played_players": 118,
   "purpose": "Postgame validation only; cannot supply a future pretip roster",
   "schema": "NBA_V5_POSTGAME_ROSTER_OMISSION_AUDIT_V1",
-  "total_missing_played_minutes": 2739.0,
-  "total_missing_played_players": 201
+  "total_missing_played_minutes": 2778.0,
+  "total_missing_played_players": 202
 }
