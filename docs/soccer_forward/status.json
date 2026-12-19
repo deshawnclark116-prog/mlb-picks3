@@ -1,9 +1,9 @@
 {
   "schema": "soccer-forward-scorecard-v1",
   "status": "RESEARCH_FIRSTSEEN_NEEDS_GITHUB_COMMIT_TIME_PROOF",
-  "originallyFrozen": 313,
+  "originallyFrozen": 328,
   "graded": 163,
-  "ungraded": 150,
+  "ungraded": 165,
   "gradedTeamScores": 326,
   "modelGoalMAE": 1.0257,
   "baselineGoalMAE": 1.0456,
@@ -38,7 +38,7 @@
       "baselineGoalMAE": 1.0873
     }
   },
-  "asofDateUTC": "2026-12-18",
+  "asofDateUTC": "2026-12-19",
   "evidence": "Github earliest original commit BEFORE fixture date; no same-day freeze. Independent result source matches exact names/date/league and records source SHA",
   "finalSourceAudit": {
     "providerAudit": {
@@ -56,15 +56,15 @@
       },
       "SerieA": {
         "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ITA_1_serie-a/results_2627.csv",
-        "sha256": "b76d9641a48811fe52746c1e5025fa12fc912de49540d8f5041f821ebce28ed3",
-        "rows": 150,
-        "latest": "2026-12-14"
+        "sha256": "403394fb33988955f581ec4f052e93432f7b28e6e286b87a349968452bc57e9d",
+        "rows": 152,
+        "latest": "2026-12-18"
       },
       "Bundesliga": {
         "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/GER_1_bundesliga/results_2627.csv",
-        "sha256": "d216d3e7cbe5a5d7d986b877e0ae52124088c4ca51956cac9337421a84fe3a95",
-        "rows": 117,
-        "latest": "2026-12-13"
+        "sha256": "a78f05f09c5eb7ffa9e8ac6d22d6a7a7216a445cff22797bde959d74cdcbcecf",
+        "rows": 118,
+        "latest": "2026-12-18"
       },
       "Ligue1": {
         "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/FRA_1_ligue-1/results_2627.csv",
