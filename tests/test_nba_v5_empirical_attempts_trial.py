@@ -55,6 +55,18 @@ class ThreeAttemptTrialTest(unittest.TestCase):
         c=go(future,three_attempts_model=True)
         np.testing.assert_array_equal(a["home"]["tpm"],c["home"]["tpm"])
 
+    def test_attempt_telemetry_is_bounded_and_deterministic(self):
+        for enabled in (False, True):
+            a=go({},three_attempts_model=enabled)
+            b=go({},three_attempts_model=enabled)
+            for side in ("home","away"):
+                np.testing.assert_array_equal(a[side]["tpa"],b[side]["tpa"])
+                self.assertTrue(np.all(a[side]["tpm"]<=a[side]["tpa"]))
+                self.assertTrue(np.all(a[side]["tpa"]<=a[side]["fga"]))
+        h=history("home")
+        h["home"]=[{k:v for k,v in x.items() if k!="tpa"} for x in h["home"]]
+        self.assertTrue(np.isnan(go(h)["home"]["tpa"]).all())
+
     def test_requires_actual_historical_attempts(self):
         h=history("home")
         h["home"]=[{k:v for k,v in x.items() if k!="tpa"} for x in h["home"]]

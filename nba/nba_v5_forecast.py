@@ -561,6 +561,8 @@ def main() -> int:
                                    if (certified_by_team.get(str(ti.team_id)) or {}).get("lineup_state") == "CONFIRMED"
                                    else None),
                                "fga_mean": round(float(sd["fga"][played, j].mean()), 2), "fta_mean": round(float(sd["fta"][played, j].mean()), 2),
+                               "three_attempts_mean": (round(float(sd["tpa"][played, j].mean()), 2)
+                                   if "tpa" in sd and np.isfinite(sd["tpa"][played, j]).all() else None),
                                "depends_on": sens.get((pid, m), [])[:3],
                                "archetype": archetypes[pid],
                                "low_history_evidence":(ti.low_history_evidence or {}).get(pid),

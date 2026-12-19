@@ -121,6 +121,8 @@ def simulate_empirical_game(home, away, history, date, *, worlds, seed,
         mins *= factor[:, None]
         stats = {key: np.zeros((worlds, n), float)
                  for key in (*MARKETS.keys(), *OTHER)}
+        # Telemetry only: keep it outside the original sampling loop/RNG.
+        three_attempts = np.full((worlds, n), np.nan)
         for j, pid in enumerate(team.ids):
             h = histories[j]
             if not h:
@@ -135,6 +137,13 @@ def simulate_empirical_game(home, away, history, date, *, worlds, seed,
             stats["fgm"][:, j] = np.maximum(stats["fgm"][:, j], stats["tpm"][:, j])
             stats["fga"][:, j] = np.maximum(stats["fga"][:, j], stats["fgm"][:, j])
             stats["pts"][:, j] = np.maximum(stats["pts"][:, j], 3. * stats["tpm"][:, j])
+            # Separate RNG: collecting attempts must not change existing draws.
+            if all(p.get("tpa") is not None for p in pool):
+                telemetry_rng = np.random.default_rng(int(seed)+881119+104729*team_index+13007*j)
+                raw_tpa = np.asarray([float(p["tpa"]) for p in pool])[draws]
+                attempts_observed = _round_samples(raw_tpa * multiplier, telemetry_rng)
+                three_attempts[:, j] = np.clip(attempts_observed, stats["tpm"][:, j],
+                                               stats["fga"][:, j])
             if three_attempts_model:
                 # Shadow-only alternative, not a new production switch. Predict
                 # opportunities (3PA) from the SAME past sampled player game,
@@ -154,10 +163,12 @@ def simulate_empirical_game(home, away, history, date, *, worlds, seed,
                 ability=np.clip((total_tpm+50.0*.36)/(total_tpa+50.0),.01,.99)
                 accuracy=rr.beta(ability*30.,(1.-ability)*30.,worlds)
                 revised=rr.binomial(attempts,accuracy).astype(float)
+                three_attempts[:, j] = attempts
                 stats["tpm"][:,j]=revised
                 stats["fgm"][:,j]=np.maximum(stats["fgm"][:,j],revised)
                 stats["fga"][:,j]=np.maximum(stats["fga"][:,j],stats["fgm"][:,j])
                 stats["pts"][:,j]=np.maximum(stats["pts"][:,j],3.*revised)
+        stats["tpa"] = three_attempts
         stats["min"] = mins
         outputs.append(stats)
         avail.append(playable)
