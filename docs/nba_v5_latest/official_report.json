@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_03_00PM.pdf",
-  "published_at_utc": "2026-12-20T20:00:00+00:00",
-  "captured_at_utc": "2026-12-20T20:13:03.450088+00:00",
-  "source_sha256": "9cbfb228fe5a02994d0e82a7f92fe593dd48fefaba7c01805fe4a3654b148c65",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_03_30PM.pdf",
+  "published_at_utc": "2026-12-20T20:30:00+00:00",
+  "captured_at_utc": "2026-12-20T20:33:44.813975+00:00",
+  "source_sha256": "c4f594845113ad7cad6710105ffb41d9ac226f7add2f3105443e554cdf528fcf",
   "reports": [
     {
       "matchup": "WAS@BKN",
@@ -211,7 +211,7 @@
       "team_abbr": "PHX",
       "player": "Kennard, Luke",
       "normalized_player": "luke kennard",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": ""
     },
     {
@@ -221,6 +221,14 @@
       "normalized_player": "koa peat",
       "status": "OUT",
       "reason": ""
+    },
+    {
+      "matchup": "PHX@MEM",
+      "team_abbr": "PHX",
+      "player": "Timme, Drew",
+      "normalized_player": "drew timme",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
     },
     {
       "matchup": "PHX@MEM",
@@ -275,7 +283,7 @@
       "team_abbr": "MEM",
       "player": "Prosper, Olivier-Maxence",
       "normalized_player": "olivier maxence prosper",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": "Injury/Illness - Head Injury"
     },
     {
@@ -540,7 +548,7 @@
       "player": "Wiggins, Aaron",
       "normalized_player": "aaron wiggins",
       "status": "OUT",
-      "reason": ""
+      "reason": "Injury/Illness - Left Achilles Tendinitis"
     },
     {
       "matchup": "SAS@NOP",
@@ -907,7 +915,7 @@
       "team_abbr": "LAC",
       "player": "Ingram, Brandon",
       "normalized_player": "brandon ingram",
-      "status": "QUESTIONABLE",
+      "status": "PROBABLE",
       "reason": "Injury/Illness - Head Contusion"
     },
     {
@@ -915,7 +923,7 @@
       "team_abbr": "LAC",
       "player": "Jackson, Isaiah",
       "normalized_player": "isaiah jackson",
-      "status": "QUESTIONABLE",
+      "status": "PROBABLE",
       "reason": "Injury/Illness - Head Contusion"
     },
     {
@@ -931,11 +939,11 @@
       "team_abbr": "LAC",
       "player": "Niederhauser, Yanic Konan",
       "normalized_player": "yanic konan niederhauser",
-      "status": "QUESTIONABLE",
-      "reason": "Injury/Illness - Right Toe Injury"
+      "status": "OUT",
+      "reason": ""
     }
   ],
-  "rows": 116,
+  "rows": 117,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
