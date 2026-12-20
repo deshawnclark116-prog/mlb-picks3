@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "a7ee626abbbb6ef7c864a8f03e124c0c",
+  "captured_at_utc": "2026-12-20T09:25:09.987Z",
+  "catalog_generated_at_utc": "2026-12-20T04:23:27Z",
+  "original_code_sha": "a1f88144fc00519dc63ee4c975ff2a00eca734af",
+  "source_results_sha256": "241288170378172e3246ea5023cc90ddd530a4bdc40500af4bef80a8de04f08e",
+  "source_fixtures_sha256": "5fc9bad5febf42a102c00fec6dfa497aee3f84e285f0e26c91852337903e32de",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "JAM_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-22",
+    "home": "Arnett Gardens",
+    "away": "Racing United",
+    "expectedHomeGoals": 1.5163,
+    "expectedAwayGoals": 1.4048,
+    "baselineHomeGoals": 1.4866,
+    "baselineAwayGoals": 1.4488,
+    "probabilities": {
+      "home": 0.4017,
+      "draw": 0.2463,
+      "away": 0.352,
+      "over25": 0.5589,
+      "btts": 0.5889
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.3307,
+    "awayWeightedMatches": 9.098,
+    "source": "open-matchday/fixture/JAM_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-22T01:00:00.000Z"
+  }
+}

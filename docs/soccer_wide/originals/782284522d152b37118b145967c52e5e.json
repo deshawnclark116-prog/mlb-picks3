@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "782284522d152b37118b145967c52e5e",
+  "captured_at_utc": "2026-12-20T09:25:09.987Z",
+  "catalog_generated_at_utc": "2026-12-20T04:23:27Z",
+  "original_code_sha": "a1f88144fc00519dc63ee4c975ff2a00eca734af",
+  "source_results_sha256": "b43e546df0ebe974b140da8edf4dc1d721ae7ec680ffb355b9c0d58085b4930a",
+  "source_fixtures_sha256": "3e969383bed50a0ea23332b6b661bd9d8e71d6b2620152ad8e4967316864bab8",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_2_liga-portugal-2",
+    "season": "2026-27",
+    "date": "2026-12-22",
+    "home": "Leiria",
+    "away": "Felgueiras",
+    "expectedHomeGoals": 1.3225,
+    "expectedAwayGoals": 1.1665,
+    "baselineHomeGoals": 1.3651,
+    "baselineAwayGoals": 1.223,
+    "probabilities": {
+      "home": 0.4023,
+      "draw": 0.2697,
+      "away": 0.3279,
+      "over25": 0.4534,
+      "btts": 0.5051
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.0862,
+    "awayWeightedMatches": 8.9323,
+    "source": "open-matchday/fixture/POR_2_liga-portugal-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-22T18:00:00.000Z"
+  }
+}

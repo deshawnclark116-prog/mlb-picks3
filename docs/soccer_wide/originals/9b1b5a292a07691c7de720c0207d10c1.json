@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "9b1b5a292a07691c7de720c0207d10c1",
+  "captured_at_utc": "2026-12-20T09:25:09.987Z",
+  "catalog_generated_at_utc": "2026-12-20T04:23:27Z",
+  "original_code_sha": "a1f88144fc00519dc63ee4c975ff2a00eca734af",
+  "source_results_sha256": "8d58b7b393cd2d08a4e48ba29a321deaa5dbb1adf836013b5547b9579492a42f",
+  "source_fixtures_sha256": "a70664aa96f267f41e012ea22c33f391675dca2d071cfff6c5467be770d2d6a3",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "EGY_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-22",
+    "home": "Ghazl El Mahallah",
+    "away": "Arab Contractors",
+    "expectedHomeGoals": 1.0514,
+    "expectedAwayGoals": 1.1508,
+    "baselineHomeGoals": 1.2289,
+    "baselineAwayGoals": 1.1558,
+    "probabilities": {
+      "home": 0.3297,
+      "draw": 0.2907,
+      "away": 0.3797,
+      "over25": 0.3779,
+      "btts": 0.4447
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 8.7669,
+    "awayWeightedMatches": 8.521,
+    "source": "open-matchday/fixture/EGY_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-22T18:00:00.000Z"
+  }
+}

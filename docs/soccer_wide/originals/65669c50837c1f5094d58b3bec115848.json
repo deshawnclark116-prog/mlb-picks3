@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "65669c50837c1f5094d58b3bec115848",
+  "captured_at_utc": "2026-12-20T09:25:09.987Z",
+  "catalog_generated_at_utc": "2026-12-20T04:23:27Z",
+  "original_code_sha": "a1f88144fc00519dc63ee4c975ff2a00eca734af",
+  "source_results_sha256": "d1647e269a90ad675d3e8b2360127199e71bc89740d9a33deb6b026b4c33aa71",
+  "source_fixtures_sha256": "579312f3272e8540603596c9c4375f44f048e34242183086a804c68c5711c1ea",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_3_league-one",
+    "season": "2026-27",
+    "date": "2026-12-22",
+    "home": "Mansfield Town",
+    "away": "Leyton Orient",
+    "expectedHomeGoals": 1.2199,
+    "expectedAwayGoals": 1.2535,
+    "baselineHomeGoals": 1.4446,
+    "baselineAwayGoals": 1.26,
+    "probabilities": {
+      "home": 0.3561,
+      "draw": 0.2717,
+      "away": 0.3722,
+      "over25": 0.4494,
+      "btts": 0.5036
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 13.4557,
+    "awayWeightedMatches": 11.6959,
+    "source": "open-matchday/fixture/ENG_3_league-one",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-22T19:45:00.000Z"
+  }
+}

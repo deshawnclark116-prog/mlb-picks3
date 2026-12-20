@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "78dc4a513d1aaef9ff54cd82cb1e418f",
+  "captured_at_utc": "2026-12-20T09:25:09.987Z",
+  "catalog_generated_at_utc": "2026-12-20T04:23:27Z",
+  "original_code_sha": "a1f88144fc00519dc63ee4c975ff2a00eca734af",
+  "source_results_sha256": "78cd06026719c2ea25cbb5aaeb14ef98a2511fa26ded2be5081a944b55294f7c",
+  "source_fixtures_sha256": "9bae12b6aaa6f8982682d796db031175d6637c2f8e2f1d671f25523006d6b43c",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_1_primeira-liga",
+    "season": "2026-27",
+    "date": "2026-12-22",
+    "home": "SC Braga",
+    "away": "Académico",
+    "expectedHomeGoals": 1.4389,
+    "expectedAwayGoals": 1.3284,
+    "baselineHomeGoals": 1.3735,
+    "baselineAwayGoals": 1.3459,
+    "probabilities": {
+      "home": 0.3981,
+      "draw": 0.2541,
+      "away": 0.3478,
+      "over25": 0.5227,
+      "btts": 0.5607
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.7899,
+    "awayWeightedMatches": 9.7503,
+    "source": "open-matchday/fixture/POR_1_primeira-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-22T18:45:00.000Z"
+  }
+}

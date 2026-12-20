@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "590c7af5319eb9904638b1e88e59de84",
+  "captured_at_utc": "2026-12-20T09:25:09.987Z",
+  "catalog_generated_at_utc": "2026-12-20T04:23:27Z",
+  "original_code_sha": "a1f88144fc00519dc63ee4c975ff2a00eca734af",
+  "source_results_sha256": "1cba2954aba6999114783bc98f1c8114cade253b0445f75bea5774eceb86247b",
+  "source_fixtures_sha256": "52f7f27c03998edc860da3f3c4624fc1b47c7f08c3e14fdf891e53ad2b909b41",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "IND_1_super-league",
+    "season": "2026-27",
+    "date": "2026-12-22",
+    "home": "FC GOA",
+    "away": "Mohun Bagan Super Giant",
+    "expectedHomeGoals": 1.3709,
+    "expectedAwayGoals": 1.4507,
+    "baselineHomeGoals": 1.407,
+    "baselineAwayGoals": 1.4339,
+    "probabilities": {
+      "home": 0.3562,
+      "draw": 0.2515,
+      "away": 0.3923,
+      "over25": 0.5357,
+      "btts": 0.5712
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 8.2427,
+    "awayWeightedMatches": 10.2507,
+    "source": "open-matchday/fixture/IND_1_super-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-22T14:00:00.000Z"
+  }
+}

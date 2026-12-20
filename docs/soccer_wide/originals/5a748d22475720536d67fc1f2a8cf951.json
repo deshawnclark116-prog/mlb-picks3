@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "5a748d22475720536d67fc1f2a8cf951",
+  "captured_at_utc": "2026-12-20T09:25:09.987Z",
+  "catalog_generated_at_utc": "2026-12-20T04:23:27Z",
+  "original_code_sha": "a1f88144fc00519dc63ee4c975ff2a00eca734af",
+  "source_results_sha256": "fa656501ae0bde924cfaff8681f2e57cdccbd508634803c1d76ff64f291a139a",
+  "source_fixtures_sha256": "e4dfef969467e45861528b463a1c4a4bc396391b05ef1aba3dd3e95acb9afc23",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "WAL_1_cymru-premier",
+    "season": "2026-27",
+    "date": "2026-12-22",
+    "home": "Caernarfon",
+    "away": "Haverfordwest",
+    "expectedHomeGoals": 1.7165,
+    "expectedAwayGoals": 1.329,
+    "baselineHomeGoals": 1.7566,
+    "baselineAwayGoals": 1.4706,
+    "probabilities": {
+      "home": 0.4661,
+      "draw": 0.2361,
+      "away": 0.2978,
+      "over25": 0.5869,
+      "btts": 0.6031
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 5.9121,
+    "awayWeightedMatches": 9.4804,
+    "source": "open-matchday/fixture/WAL_1_cymru-premier",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-22T19:45:00.000Z"
+  }
+}

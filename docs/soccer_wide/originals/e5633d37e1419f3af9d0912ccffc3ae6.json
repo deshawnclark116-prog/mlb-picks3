@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "e5633d37e1419f3af9d0912ccffc3ae6",
+  "captured_at_utc": "2026-12-20T09:25:09.987Z",
+  "catalog_generated_at_utc": "2026-12-20T04:23:27Z",
+  "original_code_sha": "a1f88144fc00519dc63ee4c975ff2a00eca734af",
+  "source_results_sha256": "6b2365b5337aa7e01d9a746eddeb88fcb140dc454cb14cc64fd2fe52d3d21809",
+  "source_fixtures_sha256": "f415acb0848924197bbd0a1aff4931e391fb97bb462110f8452692b90f39964a",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "IDN_1_liga-1",
+    "season": "2026-27",
+    "date": "2026-12-22",
+    "home": "Dewa United",
+    "away": "Bali United",
+    "expectedHomeGoals": 1.6822,
+    "expectedAwayGoals": 1.1251,
+    "baselineHomeGoals": 1.6657,
+    "baselineAwayGoals": 1.2221,
+    "probabilities": {
+      "home": 0.5039,
+      "draw": 0.2415,
+      "away": 0.2546,
+      "over25": 0.5323,
+      "btts": 0.5498
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.5874,
+    "awayWeightedMatches": 10.0956,
+    "source": "open-matchday/fixture/IDN_1_liga-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-22T08:30:00.000Z"
+  }
+}

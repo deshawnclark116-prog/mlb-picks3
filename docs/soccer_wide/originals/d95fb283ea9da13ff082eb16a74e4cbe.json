@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "d95fb283ea9da13ff082eb16a74e4cbe",
+  "captured_at_utc": "2026-12-20T09:25:09.987Z",
+  "catalog_generated_at_utc": "2026-12-20T04:23:27Z",
+  "original_code_sha": "a1f88144fc00519dc63ee4c975ff2a00eca734af",
+  "source_results_sha256": "b43e546df0ebe974b140da8edf4dc1d721ae7ec680ffb355b9c0d58085b4930a",
+  "source_fixtures_sha256": "3e969383bed50a0ea23332b6b661bd9d8e71d6b2620152ad8e4967316864bab8",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_2_liga-portugal-2",
+    "season": "2026-27",
+    "date": "2026-12-22",
+    "home": "FC Porto B",
+    "away": "Sporting CP B",
+    "expectedHomeGoals": 1.315,
+    "expectedAwayGoals": 1.4256,
+    "baselineHomeGoals": 1.3651,
+    "baselineAwayGoals": 1.223,
+    "probabilities": {
+      "home": 0.3469,
+      "draw": 0.2555,
+      "away": 0.3976,
+      "over25": 0.5163,
+      "btts": 0.5557
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 7.4575,
+    "awayWeightedMatches": 9.0386,
+    "source": "open-matchday/fixture/POR_2_liga-portugal-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-22T18:00:00.000Z"
+  }
+}
