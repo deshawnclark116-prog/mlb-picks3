@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_08_00PM.pdf",
-  "published_at_utc": "2026-12-21T01:00:00+00:00",
-  "captured_at_utc": "2026-12-21T01:14:45.586166+00:00",
-  "source_sha256": "961a6df3747a4fd30d34d59cf4c6fa46ca57f0e82fe30445e15c272548fae2de",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-20_08_30PM.pdf",
+  "published_at_utc": "2026-12-21T01:30:00+00:00",
+  "captured_at_utc": "2026-12-21T01:38:56.911206+00:00",
+  "source_sha256": "64851ea276e59bf1be19cdc4172ee9be7f6e8c16d84d22ce3eb30ac2fac03d42",
   "reports": [
     {
       "matchup": "WAS@BKN",
@@ -1185,6 +1185,14 @@
     {
       "matchup": "POR@BKN",
       "team_abbr": "POR",
+      "player": "Holiday, Jrue",
+      "normalized_player": "jrue holiday",
+      "status": "QUESTIONABLE",
+      "reason": ""
+    },
+    {
+      "matchup": "POR@BKN",
+      "team_abbr": "POR",
       "player": "Krejci, Vit",
       "normalized_player": "vit krejci",
       "status": "OUT",
@@ -1244,7 +1252,7 @@
       "player": "Edwards, Anthony",
       "normalized_player": "anthony edwards",
       "status": "OUT",
-      "reason": ""
+      "reason": "Injury/Illness - Right Knee"
     },
     {
       "matchup": "PHX@MIN",
@@ -1269,6 +1277,30 @@
       "normalized_player": "terrence shannon",
       "status": "QUESTIONABLE",
       "reason": "Injury/Illness - Left Wrist Contusion"
+    },
+    {
+      "matchup": "IND@LAL",
+      "team_abbr": "LAL",
+      "player": "Grimes, Quentin",
+      "normalized_player": "quentin grimes",
+      "status": "AVAILABLE",
+      "reason": "Injury/Illness - Right Finger Splint"
+    },
+    {
+      "matchup": "IND@LAL",
+      "team_abbr": "LAL",
+      "player": "Thiero, Adou",
+      "normalized_player": "adou thiero",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Left Orbital Contusion"
+    },
+    {
+      "matchup": "IND@LAL",
+      "team_abbr": "LAL",
+      "player": "Thybulle, Matisse",
+      "normalized_player": "matisse thybulle",
+      "status": "QUESTIONABLE",
+      "reason": ""
     },
     {
       "matchup": "DEN@LAC",
@@ -1303,7 +1335,7 @@
       "reason": "G League - Two-Way"
     }
   ],
-  "rows": 162,
+  "rows": 166,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
