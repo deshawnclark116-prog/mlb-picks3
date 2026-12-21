@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "6a0c8db4c2392a1b2df53f64127d7bb6",
+  "captured_at_utc": "2026-12-21T00:25:20.168Z",
+  "catalog_generated_at_utc": "2026-12-20T11:55:58Z",
+  "original_code_sha": "769cd7632bed9284426163b3481b79b1580448ac",
+  "source_results_sha256": "868c25980cb3ee6a19faf30e3df5d7aebff3302a870e30950af16f132ef8e963",
+  "source_fixtures_sha256": "710da4ead4ee842d4873f018eb9a38dad75ea2aa7bfc8208a933d512caf368f7",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GRE_1_super-league",
+    "season": "2026-27",
+    "date": "2026-12-23",
+    "home": "Olympiacos",
+    "away": "AEK Athens",
+    "expectedHomeGoals": 1.6286,
+    "expectedAwayGoals": 1.0963,
+    "baselineHomeGoals": 1.6634,
+    "baselineAwayGoals": 1.1215,
+    "probabilities": {
+      "home": 0.4975,
+      "draw": 0.2464,
+      "away": 0.256,
+      "over25": 0.5124,
+      "btts": 0.5352
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.6889,
+    "awayWeightedMatches": 8.9592,
+    "source": "open-matchday/fixture/GRE_1_super-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-23T18:00:00.000Z"
+  }
+}

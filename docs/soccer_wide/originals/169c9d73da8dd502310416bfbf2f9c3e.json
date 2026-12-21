@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "169c9d73da8dd502310416bfbf2f9c3e",
+  "captured_at_utc": "2026-12-21T00:25:20.168Z",
+  "catalog_generated_at_utc": "2026-12-20T11:55:58Z",
+  "original_code_sha": "769cd7632bed9284426163b3481b79b1580448ac",
+  "source_results_sha256": "8dde010afa99a739ce24105430accb4153b8d80e971422d9c80c100bc33f366f",
+  "source_fixtures_sha256": "afff699fea67e906dd46ea615f6242a5a503e10a71bf58c8df59987dc2dc4ff6",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "IDN_1_liga-1",
+    "season": "2026-27",
+    "date": "2026-12-23",
+    "home": "Madura United",
+    "away": "Persita",
+    "expectedHomeGoals": 1.608,
+    "expectedAwayGoals": 1.4313,
+    "baselineHomeGoals": 1.6719,
+    "baselineAwayGoals": 1.2561,
+    "probabilities": {
+      "home": 0.4185,
+      "draw": 0.2402,
+      "away": 0.3413,
+      "over25": 0.5856,
+      "btts": 0.6086
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.1208,
+    "awayWeightedMatches": 8.7804,
+    "source": "open-matchday/fixture/IDN_1_liga-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-23T08:30:00.000Z"
+  }
+}

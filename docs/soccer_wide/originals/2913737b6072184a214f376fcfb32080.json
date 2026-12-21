@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "2913737b6072184a214f376fcfb32080",
+  "captured_at_utc": "2026-12-21T00:25:20.168Z",
+  "catalog_generated_at_utc": "2026-12-20T11:55:58Z",
+  "original_code_sha": "769cd7632bed9284426163b3481b79b1580448ac",
+  "source_results_sha256": "9771ce7d569110ec09c926b0afe42476aa0c40d219fe3be7e1a440872add1192",
+  "source_fixtures_sha256": "dac6bb20e6daac10f33b7c6bb1187c30eabddbddcc33734bd2e3bca7d6289e23",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "THA_1_thai-league-1",
+    "season": "2026-27",
+    "date": "2026-12-23",
+    "home": "Uthai Thani",
+    "away": "Buriram",
+    "expectedHomeGoals": 1.3927,
+    "expectedAwayGoals": 1.6279,
+    "baselineHomeGoals": 1.547,
+    "baselineAwayGoals": 1.4123,
+    "probabilities": {
+      "home": 0.3284,
+      "draw": 0.2403,
+      "away": 0.4313,
+      "over25": 0.5814,
+      "btts": 0.604
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 9.4921,
+    "awayWeightedMatches": 9.291,
+    "source": "open-matchday/fixture/THA_1_thai-league-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-23T12:00:00.000Z"
+  }
+}

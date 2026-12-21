@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "f85ece5317b9f46ef5628be1dbf1e7f5",
+  "captured_at_utc": "2026-12-21T00:25:20.168Z",
+  "catalog_generated_at_utc": "2026-12-20T11:55:58Z",
+  "original_code_sha": "769cd7632bed9284426163b3481b79b1580448ac",
+  "source_results_sha256": "9771ce7d569110ec09c926b0afe42476aa0c40d219fe3be7e1a440872add1192",
+  "source_fixtures_sha256": "dac6bb20e6daac10f33b7c6bb1187c30eabddbddcc33734bd2e3bca7d6289e23",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "THA_1_thai-league-1",
+    "season": "2026-27",
+    "date": "2026-12-23",
+    "home": "Sukhothai",
+    "away": "Pathum United",
+    "expectedHomeGoals": 1.4436,
+    "expectedAwayGoals": 1.3366,
+    "baselineHomeGoals": 1.547,
+    "baselineAwayGoals": 1.4123,
+    "probabilities": {
+      "home": 0.3976,
+      "draw": 0.2534,
+      "away": 0.349,
+      "over25": 0.5258,
+      "btts": 0.5632
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.2407,
+    "awayWeightedMatches": 9.3199,
+    "source": "open-matchday/fixture/THA_1_thai-league-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-23T11:30:00.000Z"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "dcc785d802f76848e8f9f58cb2a191fb",
+  "captured_at_utc": "2026-12-21T00:25:20.168Z",
+  "catalog_generated_at_utc": "2026-12-20T11:55:58Z",
+  "original_code_sha": "769cd7632bed9284426163b3481b79b1580448ac",
+  "source_results_sha256": "9bac967fec26e79f3e4106f9897ce4813bea8003176db9b9605950be24bb89b8",
+  "source_fixtures_sha256": "d51097a57550476d758987254621847da15e2c7fc0e79a5a44dec701d27ca798",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_2_liga-portugal-2",
+    "season": "2026-27",
+    "date": "2026-12-23",
+    "home": "Portimonense",
+    "away": "Lusitania FC",
+    "expectedHomeGoals": 1.1076,
+    "expectedAwayGoals": 1.1948,
+    "baselineHomeGoals": 1.3652,
+    "baselineAwayGoals": 1.223,
+    "probabilities": {
+      "home": 0.3369,
+      "draw": 0.2832,
+      "away": 0.3799,
+      "over25": 0.4046,
+      "btts": 0.4669
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 7.5108,
+    "awayWeightedMatches": 9.1041,
+    "source": "open-matchday/fixture/POR_2_liga-portugal-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-23T18:00:00.000Z"
+  }
+}

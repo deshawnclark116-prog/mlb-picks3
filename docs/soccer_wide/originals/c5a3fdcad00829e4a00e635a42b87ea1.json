@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "c5a3fdcad00829e4a00e635a42b87ea1",
+  "captured_at_utc": "2026-12-21T00:25:20.168Z",
+  "catalog_generated_at_utc": "2026-12-20T11:55:58Z",
+  "original_code_sha": "769cd7632bed9284426163b3481b79b1580448ac",
+  "source_results_sha256": "38af1833c17fe366cfcec5062a7a76c9f00e27a051b5d5364c364d0187bbe39a",
+  "source_fixtures_sha256": "fcb3926f350a531c1ff79323e36aad1bc23354c549df6b98182f6f0f69f8c5af",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "RSA_1_premiership",
+    "season": "2026-27",
+    "date": "2026-12-23",
+    "home": "Durban City",
+    "away": "Chippa United",
+    "expectedHomeGoals": 1.045,
+    "expectedAwayGoals": 0.9846,
+    "baselineHomeGoals": 1.2163,
+    "baselineAwayGoals": 0.9878,
+    "probabilities": {
+      "home": 0.3629,
+      "draw": 0.3056,
+      "away": 0.3315,
+      "over25": 0.3313,
+      "btts": 0.4061
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.4822,
+    "awayWeightedMatches": 6.8696,
+    "source": "open-matchday/fixture/RSA_1_premiership",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-23T17:30:00.000Z"
+  }
+}
