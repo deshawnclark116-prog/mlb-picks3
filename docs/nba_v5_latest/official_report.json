@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_06_30PM.pdf",
-  "published_at_utc": "2026-12-21T23:30:00+00:00",
-  "captured_at_utc": "2026-12-21T23:43:09.291309+00:00",
-  "source_sha256": "dce286720725d8a6a586bede596c49dae44a5b0bf0ac6318aee40c8bd5b5b5ac",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_06_45PM.pdf",
+  "published_at_utc": "2026-12-21T23:45:00+00:00",
+  "captured_at_utc": "2026-12-22T00:03:08.035027+00:00",
+  "source_sha256": "37277bf140fdcf12be659301d20d38f36875fe9f198197548c9a72e82f278f6c",
   "reports": [
     {
       "matchup": "NYK@CLE",
@@ -675,7 +675,7 @@
       "team_abbr": "PHX",
       "player": "Gillespie, Collin",
       "normalized_player": "collin gillespie",
-      "status": "DOUBTFUL",
+      "status": "OUT",
       "reason": "Injury/Illness - Right Ankle Sprain"
     },
     {
@@ -685,6 +685,14 @@
       "normalized_player": "koa peat",
       "status": "OUT",
       "reason": ""
+    },
+    {
+      "matchup": "PHX@MIN",
+      "team_abbr": "PHX",
+      "player": "Timme, Drew",
+      "normalized_player": "drew timme",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
     },
     {
       "matchup": "PHX@MIN",
@@ -1055,7 +1063,7 @@
       "reason": "Injury/Illness - Low Back Spasms"
     }
   ],
-  "rows": 131,
+  "rows": 132,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
