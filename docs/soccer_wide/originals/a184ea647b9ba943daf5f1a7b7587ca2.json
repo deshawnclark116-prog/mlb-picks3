@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "a184ea647b9ba943daf5f1a7b7587ca2",
+  "captured_at_utc": "2026-12-22T10:16:03.917Z",
+  "catalog_generated_at_utc": "2026-12-22T06:13:51Z",
+  "original_code_sha": "ebc3286490b0c8b3463747c773f5ab126dbae175",
+  "source_results_sha256": "8c5a904036928398b22ed2d099826d4be5cfb382bc216d365971a5e94aea1034",
+  "source_fixtures_sha256": "58546b1b5d148a77535d04b7ffcdfda95beebf2093b8f23913009c5eb69266b1",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ALB_1_abissnet-superiore",
+    "season": "2026-27",
+    "date": "2026-12-24",
+    "home": "Teuta",
+    "away": "Egnatia",
+    "expectedHomeGoals": 1.2698,
+    "expectedAwayGoals": 0.9904,
+    "baselineHomeGoals": 1.3179,
+    "baselineAwayGoals": 1.0917,
+    "probabilities": {
+      "home": 0.4277,
+      "draw": 0.283,
+      "away": 0.2892,
+      "over25": 0.3934,
+      "btts": 0.452
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 12.3244,
+    "awayWeightedMatches": 12.351,
+    "source": "open-matchday/fixture/ALB_1_abissnet-superiore",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-24T17:30:00.000Z"
+  }
+}
