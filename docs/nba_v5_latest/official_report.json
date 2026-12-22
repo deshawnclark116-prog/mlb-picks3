@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_07_00PM.pdf",
-  "published_at_utc": "2026-12-22T00:00:00+00:00",
-  "captured_at_utc": "2026-12-22T00:13:05.008842+00:00",
-  "source_sha256": "caee8cd7359425f89de28a10c7c4e97e27c5d58ebd317d9b0a778000e03bc18b",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-21_07_15PM.pdf",
+  "published_at_utc": "2026-12-22T00:15:00+00:00",
+  "captured_at_utc": "2026-12-22T00:22:56.075001+00:00",
+  "source_sha256": "5b70a198ac20aade655688022e1331c8427a1671302d2f47a9aff501a21a6837",
   "reports": [
     {
       "matchup": "NYK@CLE",
@@ -489,6 +489,14 @@
     {
       "matchup": "MEM@NOP",
       "team_abbr": "MEM",
+      "player": "Mashack, Jahmai",
+      "normalized_player": "jahmai mashack",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "MEM@NOP",
+      "team_abbr": "MEM",
       "player": "Post, Quinten",
       "normalized_player": "quinten post",
       "status": "OUT",
@@ -555,7 +563,7 @@
       "team_abbr": "NOP",
       "player": "Porter Jr., Michael",
       "normalized_player": "michael porter",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": "Injury/Illness - Illness"
     },
     {
@@ -571,7 +579,7 @@
       "team_abbr": "NOP",
       "player": "Watford, Trendon",
       "normalized_player": "trendon watford",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": "Injury/Illness - Right Ankle Sprain"
     },
     {
@@ -780,7 +788,7 @@
       "player": "McConnell, T.J.",
       "normalized_player": "t j mcconnell",
       "status": "QUESTIONABLE",
-      "reason": ""
+      "reason": "Injury/Illness - Left Hamstring Injury"
     },
     {
       "matchup": "IND@LAL",
@@ -1135,7 +1143,7 @@
       "reason": ""
     }
   ],
-  "rows": 141,
+  "rows": 142,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
