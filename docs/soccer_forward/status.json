@@ -1,9 +1,9 @@
 {
   "schema": "soccer-forward-scorecard-v1",
   "status": "RESEARCH_FIRSTSEEN_NEEDS_GITHUB_COMMIT_TIME_PROOF",
-  "originallyFrozen": 351,
+  "originallyFrozen": 356,
   "graded": 183,
-  "ungraded": 168,
+  "ungraded": 173,
   "gradedTeamScores": 366,
   "modelGoalMAE": 1.0083,
   "baselineGoalMAE": 1.0295,
@@ -38,31 +38,31 @@
       "baselineGoalMAE": 1.0547
     }
   },
-  "asofDateUTC": "2026-12-21",
+  "asofDateUTC": "2026-12-22",
   "evidence": "Github earliest original commit BEFORE fixture date; no same-day freeze. Independent result source matches exact names/date/league and records source SHA",
   "finalSourceAudit": {
     "providerAudit": {
       "EPL": {
         "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ENG_1_premier-league/results_2627.csv",
-        "sha256": "359db297820f3cb453b9cc0801acf1907591cc920ebcac855c77ad73dc1ffb71",
-        "rows": 159,
-        "latest": "2026-12-20"
+        "sha256": "08d1b4752f8099ed378fd6baefe3288d0e00412060cf0e71195a55a663f72036",
+        "rows": 160,
+        "latest": "2026-12-21"
       },
       "LaLiga": {
         "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ESP_1_la-liga/results_2627.csv",
-        "sha256": "e588909818a9a604556a09b55baf1788dcf34026471f40feedf274ec027a3156",
-        "rows": 171,
-        "latest": "2026-12-20"
+        "sha256": "1828f66e79a395240e1aa870eab85cf2e4f13225ed9fcb249e6da4050dee0860",
+        "rows": 172,
+        "latest": "2026-12-21"
       },
       "SerieA": {
         "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ITA_1_serie-a/results_2627.csv",
-        "sha256": "46e8fb1263e5ba859c50fff65ccc261412e2294fdafa9c4085c8ceb840d237fe",
+        "sha256": "9c0838719825c1b19612add06a41d410dfede4e5b4e15686b00ab68a57558b41",
         "rows": 160,
         "latest": "2026-12-20"
       },
       "Bundesliga": {
         "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/GER_1_bundesliga/results_2627.csv",
-        "sha256": "de35eb874549163b431ecb82cbc918924ad504684e81ae5ceca3461b2adc336c",
+        "sha256": "caa38a48e6c5d3b6ea68ca5ae39a3d628b6c4d098d14bbe48f885a87fd944efb",
         "rows": 126,
         "latest": "2026-12-20"
       },
