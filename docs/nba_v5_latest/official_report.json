@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_01_30PM.pdf",
-  "published_at_utc": "2026-12-22T18:30:00+00:00",
-  "captured_at_utc": "2026-12-22T18:42:31.408470+00:00",
-  "source_sha256": "20e00ac65fc871c706bfe2faae1d344e4d7097207d0083715f066116f771f1ab",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-22_02_15PM.pdf",
+  "published_at_utc": "2026-12-22T19:15:00+00:00",
+  "captured_at_utc": "2026-12-22T19:26:02.887363+00:00",
+  "source_sha256": "1322218e98c30b920fe96e3e9d12295b1cf262d7f28ef956cccb6d83d955e92e",
   "reports": [
     {
       "matchup": "TOR@WAS",
@@ -89,6 +89,14 @@
     {
       "matchup": "DET@OKC",
       "team_abbr": "DET",
+      "player": "Collins, John",
+      "normalized_player": "john collins",
+      "status": "QUESTIONABLE",
+      "reason": ""
+    },
+    {
+      "matchup": "DET@OKC",
+      "team_abbr": "DET",
       "player": "Cunningham, Cade",
       "normalized_player": "cade cunningham",
       "status": "OUT",
@@ -124,7 +132,7 @@
       "player": "Prince, Taurean",
       "normalized_player": "taurean prince",
       "status": "OUT",
-      "reason": "Injury/Illness - Right Knee"
+      "reason": ""
     },
     {
       "matchup": "DET@OKC",
@@ -252,7 +260,7 @@
       "player": "Washington, P.J.",
       "normalized_player": "p j washington",
       "status": "OUT",
-      "reason": ""
+      "reason": "Injury/Illness - Left Fourth Finger"
     },
     {
       "matchup": "DAL@GSW",
@@ -260,7 +268,7 @@
       "player": "Butler III, Jimmy",
       "normalized_player": "jimmy butler",
       "status": "OUT",
-      "reason": "Injury/Illness - Right ACL Repair /"
+      "reason": ""
     },
     {
       "matchup": "DAL@GSW",
@@ -319,7 +327,7 @@
       "reason": "Not With Team"
     }
   ],
-  "rows": 39,
+  "rows": 40,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
