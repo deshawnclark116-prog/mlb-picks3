@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-forward-original-v1",
+  "id": "fdd64b12dd085a4cdfcfabb1f2b11049",
+  "captured_at_utc": "2026-12-23T08:42:25.198Z",
+  "capture_code_sha": "ad6ab7828528c03137dcf74963f6e8ed88be054a",
+  "source_set_sha256": "5ac72c08bc46bcdba605381067081113c32c233edadba15daae1e52b8d82a28a",
+  "fixture_source_sha256": "721a6c220fecb8208287e41401fa2fce652cd23765ce58a39bf98cdaa3d528ad",
+  "source_receipts_count": 20,
+  "model_version": "soccer-v1-raw-goal-poisson-historical-walkforward-20261018",
+  "forecast": {
+    "league": "SerieA",
+    "season": "2026-27",
+    "date": "2027-01-06",
+    "home": "SSC Napoli",
+    "away": "Cagliari Calcio",
+    "expectedHomeGoals": 1.4506,
+    "expectedAwayGoals": 1.1964,
+    "baselineHomeGoals": 1.4199,
+    "baselineAwayGoals": 1.287,
+    "probabilities": {
+      "home": 0.4296,
+      "draw": 0.2587,
+      "away": 0.3117,
+      "over25": 0.4933,
+      "btts": 0.5341
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.1362,
+    "awayWeightedMatches": 11.6527,
+    "source": "openfootball/football.json/2026-27/it.1.json",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  },
+  "eligibility": "FROZEN_ON_PRIOR_UTC_CALENDAR_DAY_NO_VERIFIED_KICKOFF"
+}
