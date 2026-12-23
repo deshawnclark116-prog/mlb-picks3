@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-23_12_45PM.pdf",
-  "published_at_utc": "2026-12-23T17:45:00+00:00",
-  "captured_at_utc": "2026-12-23T17:51:41.462782+00:00",
-  "source_sha256": "b630742ba7b24d7d190a55af708e540740a87d31fbf76606cfea5f0b16941640",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-23_01_00PM.pdf",
+  "published_at_utc": "2026-12-23T18:00:00+00:00",
+  "captured_at_utc": "2026-12-23T18:03:10.091883+00:00",
+  "source_sha256": "150bd18274b7e1de5bdd56e6735dc1ecb7bdebce0a71f0c1b56e4d9644a95a79",
   "reports": [
     {
       "matchup": "CHA@ORL",
@@ -91,8 +91,16 @@
       "team_abbr": "CLE",
       "player": "Diop, Khalifa",
       "normalized_player": "khalifa diop",
+      "status": "AVAILABLE",
+      "reason": "-"
+    },
+    {
+      "matchup": "CLE@WAS",
+      "team_abbr": "CLE",
+      "player": "Omier, Norchad",
+      "normalized_player": "norchad omier",
       "status": "OUT",
-      "reason": "G League - On Assignment"
+      "reason": "G League - Two-Way"
     },
     {
       "matchup": "CLE@WAS",
@@ -107,8 +115,8 @@
       "team_abbr": "CLE",
       "player": "Tyson, Jaylon",
       "normalized_player": "jaylon tyson",
-      "status": "QUESTIONABLE",
-      "reason": "Injury/Illness - Right Ankle Injury"
+      "status": "OUT",
+      "reason": ""
     },
     {
       "matchup": "CLE@WAS",
@@ -236,7 +244,7 @@
       "player": "Williams, Patrick",
       "normalized_player": "patrick williams",
       "status": "QUESTIONABLE",
-      "reason": "Injury/Illness - Right Hamstring"
+      "reason": ""
     },
     {
       "matchup": "CHI@MIA",
@@ -876,7 +884,7 @@
       "player": "Simmons, Ben",
       "normalized_player": "ben simmons",
       "status": "OUT",
-      "reason": ""
+      "reason": "Injury/Illness - Right Achilles Tendon"
     },
     {
       "matchup": "DEN@LAL",
@@ -943,7 +951,7 @@
       "reason": ""
     }
   ],
-  "rows": 117,
+  "rows": 118,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
