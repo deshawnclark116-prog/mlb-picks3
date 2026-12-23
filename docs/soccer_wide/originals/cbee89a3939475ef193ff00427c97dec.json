@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "cbee89a3939475ef193ff00427c97dec",
+  "captured_at_utc": "2026-12-23T10:01:39.266Z",
+  "catalog_generated_at_utc": "2026-12-23T05:33:13Z",
+  "original_code_sha": "aabba94f6a68c36a7e6009dd6d1e4f6343377ac1",
+  "source_results_sha256": "be762dfb0a997ea65e86ed22a3a9a2cfd51ebb1308657bba3305b62e746eacd4",
+  "source_fixtures_sha256": "bc3d402166f10bfeb3304c2dd9d28d602380c4855b08c441dbda133a00ebf120",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "TAN_1_ligi-kuu-bara",
+    "season": "2026-27",
+    "date": "2026-12-24",
+    "home": "Dodoma Jiji",
+    "away": "Young Africans",
+    "expectedHomeGoals": 1.0817,
+    "expectedAwayGoals": 1.1186,
+    "baselineHomeGoals": 1.4118,
+    "baselineAwayGoals": 1.049,
+    "probabilities": {
+      "home": 0.3451,
+      "draw": 0.2912,
+      "away": 0.3637,
+      "over25": 0.3774,
+      "btts": 0.445
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 8.2323,
+    "awayWeightedMatches": 7.6911,
+    "source": "open-matchday/fixture/TAN_1_ligi-kuu-bara",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-24T17:30:00.000Z"
+  }
+}
