@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-23_03_45PM.pdf",
-  "published_at_utc": "2026-12-23T20:45:00+00:00",
-  "captured_at_utc": "2026-12-23T20:54:22.602809+00:00",
-  "source_sha256": "118cbcee4149c6d653a12166e1e756b973faf760c14c3a4dc6ce7e27c10b225f",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-23_04_15PM.pdf",
+  "published_at_utc": "2026-12-23T21:15:00+00:00",
+  "captured_at_utc": "2026-12-23T21:28:45.089829+00:00",
+  "source_sha256": "269de349dbb2ac80db3cc0df429efc92d6294ca366f68258ae77d420af041ce2",
   "reports": [
     {
       "matchup": "CHA@ORL",
@@ -1067,8 +1067,16 @@
       "team_abbr": "SAC",
       "player": "Black, Leaky",
       "normalized_player": "leaky black",
-      "status": "DOUBTFUL",
+      "status": "OUT",
       "reason": "Injury/Illness - Left Ankle Soreness"
+    },
+    {
+      "matchup": "DAL@SAC",
+      "team_abbr": "SAC",
+      "player": "Mogbo, Jonathan",
+      "normalized_player": "jonathan mogbo",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
     },
     {
       "matchup": "DAL@SAC",
@@ -1081,18 +1089,26 @@
     {
       "matchup": "DAL@SAC",
       "team_abbr": "SAC",
+      "player": "Pedulla, Sean",
+      "normalized_player": "sean pedulla",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "DAL@SAC",
+      "team_abbr": "SAC",
       "player": "Plowden, Daeqwon",
       "normalized_player": "daeqwon plowden",
-      "status": "QUESTIONABLE",
-      "reason": ""
+      "status": "AVAILABLE",
+      "reason": "-"
     },
     {
       "matchup": "DAL@SAC",
       "team_abbr": "SAC",
       "player": "Sabonis, Domantas",
       "normalized_player": "domantas sabonis",
-      "status": "QUESTIONABLE",
-      "reason": "Injury/Illness - Left Thigh Soreness"
+      "status": "AVAILABLE",
+      "reason": "-"
     },
     {
       "matchup": "DAL@SAC",
@@ -1223,7 +1239,7 @@
       "reason": ""
     }
   ],
-  "rows": 152,
+  "rows": 154,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
