@@ -1,0 +1,32 @@
+name: NBA Phase 0 archive reconciliation (no model tuning)
+on:
+  push:
+    branches: [research/nba-phase0-reconciliation-20261222]
+    paths: ['.github/workflows/nba_phase0_archive_reconciliation.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            nba/nba_v5_exact_card_audit.py
+            research/nba_phase0_v5_reconciliation.py
+            docs/nba_v5_archive/last
+            docs/nba_v5_grades/last
+          sparse-checkout-cone-mode: false
+      - name: Historical immutable V5 denominator and candidate pool
+        run: PYTHONPATH=. python -u research/nba_phase0_v5_reconciliation.py
+      - name: Inventory persisted NBA board and grade sources
+        run: |
+          python - <<'PY'
+          import subprocess,collections,json
+          paths=subprocess.check_output(['git','ls-tree','-r','--name-only','HEAD'],text=True).splitlines()
+          roots=collections.Counter('/'.join(p.split('/')[:2]) for p in paths if p.startswith('docs/nba'))
+          print('NBA_ARCHIVE_INVENTORY '+json.dumps(dict(roots),sort_keys=True))
+          print('NBA_SPECIALIST_PATHS '+json.dumps([p for p in paths if 'specialist' in p.lower() or ('nba' in p.lower() and ('served' in p.lower() or 'receipt' in p.lower()) and not p.endswith('.json.gz'))][:80]))
+          PY
