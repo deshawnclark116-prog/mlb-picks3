@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "4133b5fc2af73d101675788175059841",
+  "captured_at_utc": "2026-12-23T01:26:27.474Z",
+  "catalog_generated_at_utc": "2026-12-22T06:13:51Z",
+  "original_code_sha": "cbaa899aee33f83e76267cfa7dee2a0b5f10d145",
+  "source_results_sha256": "76ff0fd5458119c8bf9e2cec5315bf9ff470a8d6276d0a06101b2045f96262b3",
+  "source_fixtures_sha256": "3658243736c26d6d3c057b8263b55741ee5db17da526e3610e9f57be66112a84",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "IRQ_1_stars-league",
+    "season": "2026-27",
+    "date": "2026-12-25",
+    "home": "Al Zawraa",
+    "away": "Al Karma",
+    "expectedHomeGoals": 1.3178,
+    "expectedAwayGoals": 1.0863,
+    "baselineHomeGoals": 1.2349,
+    "baselineAwayGoals": 1.0271,
+    "probabilities": {
+      "home": 0.4189,
+      "draw": 0.274,
+      "away": 0.307,
+      "over25": 0.4314,
+      "btts": 0.4852
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.5073,
+    "awayWeightedMatches": 7.6706,
+    "source": "open-matchday/fixture/IRQ_1_stars-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-25T13:30:00.000Z"
+  }
+}

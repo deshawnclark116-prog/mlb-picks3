@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "8c9802f782f705843b62daae14f8d207",
+  "captured_at_utc": "2026-12-23T01:26:27.474Z",
+  "catalog_generated_at_utc": "2026-12-22T06:13:51Z",
+  "original_code_sha": "cbaa899aee33f83e76267cfa7dee2a0b5f10d145",
+  "source_results_sha256": "9bfa95893b7c23f99dccf136311befffffc9304048578fab9612856482ca4661",
+  "source_fixtures_sha256": "490296fd6712a3062be4b97a4fe8c717f3c60520f8c54d73285bf90a5f287b6a",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "GHA_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-25",
+    "home": "Port City",
+    "away": "Swedru All Blacks",
+    "expectedHomeGoals": 1.198,
+    "expectedAwayGoals": 0.6076,
+    "baselineHomeGoals": 1.2773,
+    "baselineAwayGoals": 0.6898,
+    "probabilities": {
+      "home": 0.5045,
+      "draw": 0.3076,
+      "away": 0.1879,
+      "over25": 0.2709,
+      "btts": 0.3179
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.0487,
+    "awayWeightedMatches": 8.088,
+    "source": "open-matchday/fixture/GHA_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-25T15:00:00.000Z"
+  }
+}
