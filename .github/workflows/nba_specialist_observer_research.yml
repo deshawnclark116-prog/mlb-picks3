@@ -20,6 +20,7 @@ jobs:
             research/nba_specialist_cross_source_audit.ts
             research/nba_v3_same_draw_contract.py
             research/test_nba_shared_availability.py
+            research/nba_threshold_isolation.ts
             tests/nbaSpecialist.test.ts
             docs/nba_v3_phase1_corrected_shadow
             docs/nba_v3_latest
@@ -37,6 +38,12 @@ jobs:
         run: |
           python -m py_compile nba/nba_shared_availability.py nba/nba_v3_shadow_publish.py nba/nba_v4_forecast.py nba/nba_v5_forecast.py
           PYTHONPATH=. python research/test_nba_shared_availability.py -v
+      - name: Read-only independent final box score snapshot
+        run: |
+          mkdir -p observer_output
+          timeout 70 python nba/nba_v4_dataset.py --start 2026-12-23 --end 2026-12-23 --out observer_output/official_finals.jsonl --workers 4 || echo FINAL_COLLECTOR_UNAVAILABLE
+      - name: Isolate conditional thresholds, integer labels and matched Points
+        run: node --experimental-strip-types research/nba_threshold_isolation.ts
       - name: Locate actual pipeline dependency and roster capture sources
         run: |
           git ls-tree -r --name-only HEAD | grep -E '^(.github/workflows/.*nba.*|nba/.*(latest|live|official|roster|phase1|v4_forecast).*\.py)' | head -100
