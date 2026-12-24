@@ -2,7 +2,7 @@
 No serving files, archive rewrites, odds, or model changes. All artifacts stay in a fresh run directory.
 """
 from __future__ import annotations
-import argparse,datetime as dt,hashlib,json,math,subprocess,sys
+import argparse,datetime as dt,gzip,hashlib,json,math,subprocess,sys
 from pathlib import Path
 from nba.nba_shared_availability import validate_parent,utc,GAP,digest
 MODELS=("V3","V4","V5")
@@ -101,6 +101,9 @@ def main():
     ap.add_argument("--pbp",required=True,type=Path);ap.add_argument("--prior-pbp",required=True,type=Path)
     ap.add_argument("--history-cache",required=True,type=Path);ap.add_argument("--grades",required=True,type=Path);ap.add_argument("--features",required=True,type=Path)
     ap.add_argument("--calibration",type=Path)
+    ap.add_argument("--history-crossover",action="store_true",help="Capture H1/H2 on identical frozen inputs; no promotion")
+    ap.add_argument("--expected-final-day")
+    ap.add_argument("--expected-final-count",type=int)
     a=ap.parse_args();out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
     archive=out/"empty_archive";archive.mkdir()
     stages={}
@@ -114,15 +117,28 @@ def main():
     run("fixtures","nba.nba_rolling_future_fixtures","--days",2,"--out",fixture)
     run("espn","nba.nba_live_injury_source","--out",espn)
     run("official","nba.nba_v5_official_injuries","--out",official)
-    run("V3","nba.nba_v3_shadow_publish","--fixture",fixture,"--injury-snapshot",espn,"--shared-official-snapshot",official,"--shared-availability-out",shared,"--shared-complete-history","--archive-root",archive,"--history-cache",a.history_cache,"--window-hours",a.window_hours,"--draws",8000,"--out",paths["V3"])
+    h1_v3=out/"H1_V3.json";h1_v4=out/"H1_V4.json"
+    crossover_args=["--history-crossover-out",h1_v3] if a.history_crossover else []
+    run("V3","nba.nba_v3_shadow_publish","--fixture",fixture,"--injury-snapshot",espn,"--shared-official-snapshot",official,"--shared-availability-out",shared,"--shared-complete-history","--archive-root",archive,"--history-cache",a.history_cache,"--window-hours",a.window_hours,"--draws",8000,"--out",paths["V3"],*crossover_args)
     if not shared.exists() or not paths["V3"].exists():
         write_new(out/"status.json",{"status":"NO_ELIGIBLE_PRETIP_GAMES","certified_games":0});return
     run("V4","nba.nba_v4_forecast","--history",a.prior_history,"--history",a.history,"--v3",paths["V3"],"--shared-availability",shared,"--out",paths["V4"])
     extra=["--calibration",a.calibration] if a.calibration and a.calibration.exists() else []
     run("V5","nba.nba_v5_forecast","--games",a.prior_history,"--games",a.history,"--pbp",a.prior_pbp,"--pbp",a.pbp,"--v3",paths["V3"],"--shared-availability",shared,"--sims",10000,"--grades",a.grades,"--features",a.features,"--out",paths["V5"],*extra)
     envelope=read(shared);docs={m:read(p) for m,p in paths.items()}
+    # H1 is optional and never prevents H2 from recording its ordinary receipt.
+    # H1 V4 uses the very same historical datasets/options as H2 V4.
+    h1_docs=None;h1_error=None
+    if a.history_crossover:
+        try:
+            if not h1_v3.exists():raise ValueError(docs["V3"].get("research_h1_status","H1 missing"))
+            run("H1_V4","nba.nba_v4_forecast","--history",a.prior_history,"--history",a.history,"--v3",h1_v3,"--shared-availability",shared,"--out",h1_v4)
+            h1_docs={"V3":read(h1_v3),"V4":read(h1_v4),"V5":docs["V5"]}
+        except Exception as e:h1_error=repr(e)
     v3_history=docs["V3"].get("research_history_source_audit") or {}
     if v3_history.get("collector")!="COMPLETE_EASTERN_V1":raise ValueError("NBA_LIVE_MISSING_REPAIRED_HISTORY_AUDIT")
+    freshness=(v3_history.get("collector_metadata") or {}).get("freshness") or {}
+    if freshness.get("current_season_share")!=1 or not freshness.get("all_selected_current_season"):raise ValueError("NBA_LIVE_HISTORY_SEASON_GATE")
     # Check raw source payloads against canonical evidence hashes; not just matching strings in outputs.
     for fname,k in [(espn,"espn_payload_sha256"),(official,"official_payload_sha256")]:
         if digest(read(fname))!=envelope["payload"][k]:raise ValueError("NBA_LIVE_RAW_SOURCE_HASH_MISMATCH")
@@ -130,8 +146,30 @@ def main():
     v5_dates=[utc(g["date"]).date().isoformat() for g in history]
     history_receipt=out/"history_source_comparison.json"
     write_new(history_receipt,{"schema":"NBA_LIVE_HISTORY_SOURCE_COMPARISON_V1","v3":v3_history,"v5_current_input":{"min_game_date_utc":min(v5_dates,default=None),"max_game_date_utc":max(v5_dates,default=None),"distinct_game_dates":len(set(v5_dates)),"games":len(history),"played_box_rows":sum(len(g["players"]) for g in history)},"v5_current_input_sha256":sha(a.history)})
+    expected_day=None
+    if a.expected_final_day is not None:
+        day=(v3_history["collector_metadata"]["current_scoreboard"]["per_provider_day"]).get(a.expected_final_day)
+        expected_day={"provider_day":a.expected_final_day,"expected_finals":a.expected_final_count,"observed":day,
+                      "pass":bool(day and day["completed_regular_events"]==a.expected_final_count and day["eligible_completed_games"]==a.expected_final_count)}
+        write_new(out/"expected_day_reconciliation.json",expected_day)
+    prior_team={}
+    if h1_docs is not None:
+        op=gzip.open if str(a.prior_history).endswith(".gz") else open
+        with op(a.prior_history,"rt") as f:
+            for line in f:
+                if not line.strip():continue
+                g=json.loads(line)
+                if str(g.get("season_type"))!="2":continue
+                for player in g["players"]:
+                    if float(player["min"])<=0:continue
+                    pid=str(player["id"]);key=(g["date"],str(player["team"]))
+                    if pid not in prior_team or key[0]>prior_team[pid][0]:prior_team[pid]=key
     source_hashes={"history_source_comparison":sha(history_receipt),**{m:sha(p) for m,p in paths.items()},"espn":sha(espn),"official":sha(official),"fixture":sha(fixture),"availability":sha(shared),"current_history":sha(a.history),"prior_history":sha(a.prior_history),"current_pbp":sha(a.pbp),"prior_pbp":sha(a.prior_pbp),"features":sha(a.features),"grades":sha(a.grades)}
-    result={"status":"RESEARCH_ONLY","certified_games":[],"rejected":{}}
+    result={"status":"RESEARCH_ONLY","certified_games":[],"rejected":{},"h1_h2_certified_games":[],"h1_h2_rejected":{},"h1_error":h1_error,"freshness_status":freshness.get("status")}
+    if expected_day is not None and not expected_day["pass"]:
+        result["status"]="EXPECTED_FINAL_DAY_HOLD";result["expected_day"]=expected_day;write_new(out/"status.json",result);print("NBA_SHARED_LIVE_STATUS",json.dumps(result),flush=True);return
+    if freshness.get("status")!="PASS":
+        result["status"]="HISTORY_FRESHNESS_HOLD";write_new(out/"status.json",result);print("NBA_SHARED_LIVE_STATUS",json.dumps(result),flush=True);return
     for gid in envelope["payload"]["games"]:
         try:
             receipt=make_game_receipt(envelope,docs,{m:stages[m] for m in MODELS},history,str(gid),now(),source_hashes)
@@ -145,6 +183,21 @@ def main():
             # A receipt without this post-write acknowledgement is NOT certified.
             write_new(out/("certification_"+gid+".json"),{"receipt_sha256":sha(path),"observed_receipt_written_at_utc":written.isoformat(),"strict_cutoff_utc":(utc(receipt["tipoff_utc"])-GAP).isoformat()})
             result["certified_games"].append(gid)
+            if h1_docs is not None:
+                try:
+                    from research.nba_history_crossover import compare_game
+                    h1_times={"V3":stages["V3"],"V4":stages["H1_V4"],"V5":stages["V5"]}
+                    h1_hashes={**source_hashes,"V3":sha(h1_v3),"V4":sha(h1_v4)}
+                    h1_receipt=make_game_receipt(envelope,h1_docs,h1_times,history,str(gid),now(),h1_hashes)
+                    h=compare_game(str(gid),h1_docs,docs,h1_receipt,receipt,history,envelope,prior_team)
+                    h["h1_source_hashes"]=h1_hashes;h["h2_source_hashes"]=source_hashes;h["shared_source_hash"]=envelope["sha256"]
+                    if now()>utc(receipt["tipoff_utc"])-GAP:raise ValueError("NBA_H1_H2_AFTER_CUTOFF")
+                    hp=out/("history_crossover_"+gid+".json");write_new(hp,h)
+                    written=now()
+                    if written>utc(receipt["tipoff_utc"])-GAP:raise ValueError("NBA_H1_H2_WRITE_AFTER_CUTOFF")
+                    write_new(out/("history_crossover_certification_"+gid+".json"),{"receipt_sha256":sha(hp),"observed_receipt_written_at_utc":written.isoformat(),"strict_cutoff_utc":(utc(receipt["tipoff_utc"])-GAP).isoformat()})
+                    result["h1_h2_certified_games"].append(gid)
+                except Exception as e:result["h1_h2_rejected"][gid]=repr(e)
         except (ValueError,KeyError,TypeError) as e:result["rejected"][gid]=str(e)
     write_new(out/"status.json",result);print("NBA_SHARED_LIVE_STATUS",json.dumps(result),flush=True)
 if __name__=="__main__":main()
