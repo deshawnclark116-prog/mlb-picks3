@@ -17,6 +17,7 @@ jobs:
           sparse-checkout: |
             nba
             research/nba_v3_history_loader_audit.py
+            research/test_nba_v3_history_source.py
             docs/nba_v3_latest
             docs/nba_v5_latest
           sparse-checkout-cone-mode: false
@@ -31,6 +32,8 @@ jobs:
           key: nba-v3-history-diagnostic-${{ github.run_id }}
           restore-keys: |
             nba-v3-prior-espn-
+      - name: Verify corrected history source regressions
+        run: PYTHONPATH=. python research/test_nba_v3_history_source.py -v
       - name: Audit cache, compare exact historical source and test repaired loader
         env:
           RESTORED_CACHE_KEY: ${{ steps.legacy.outputs.cache-matched-key }}
