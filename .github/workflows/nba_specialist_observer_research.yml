@@ -1,4 +1,4 @@
-name: NBA specialist prospective observer (research only)
+name: NBA specialist research - contract and availability regression
 on:
   push:
     branches: [research/nba-specialist-observer-20261223]
@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 jobs:
-  capture:
+  audit:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -16,9 +16,10 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             server
-            src/components/NbaSpecialistPanel.tsx
             src/lib/wholeStatProjection.ts
-            research/nba_specialist_observer.ts
+            research/nba_specialist_cross_source_audit.ts
+            research/nba_v3_same_draw_contract.py
+            tests/nbaSpecialist.test.ts
             docs/nba_v3_phase1_corrected_shadow
             docs/nba_v3_latest
             docs/nba_v4_latest
@@ -29,16 +30,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Locate distribution probability provenance
+      - name: Regression test research-only audited quarantine
+        run: node --experimental-strip-types --test tests/nbaSpecialist.test.ts
+      - name: Compare current specialist sources on pinned original December 23 observation
+        run: node --experimental-strip-types research/nba_specialist_cross_source_audit.ts
+      - name: Verify direct same-draw conditional probability identity
         run: |
-          git grep -n -E 'probability_if_playing|probability_including_dnp|CDF.*conditional|conditional.*CDF|cdf_lattice.*conditional|conditional.*cdf_lattice' HEAD -- nba | cut -c1-250 | head -100 || true
-      - name: Verify narrow OUT-quarantine source shadow (no deployment)
-        env:
-          NBA_QUARANTINE_SHADOW: '1'
-        run: node --experimental-strip-types research/nba_specialist_observer.ts
+          python -c 'import numpy' || python -m pip install numpy
+          PYTHONPATH=. python research/nba_v3_same_draw_contract.py
+      - name: Inventory official injury report wiring
+        run: |
+          git grep -n -Ei 'g league|two.way|official_nba_injury_report' HEAD -- nba | cut -c1-280 | head -120 || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: specialist-observer-${{ github.run_id }}
+          name: pinned-specialist-audit-${{ github.run_id }}
           path: observer_output/
           retention-days: 90
