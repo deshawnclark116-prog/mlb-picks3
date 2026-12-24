@@ -74,6 +74,14 @@ class SharedAvailabilityTest(unittest.TestCase):
     def test_official_conflict(self):
         f=fixtures();f["confirmed"]["123"][0]["player_id"]="100"
         with self.assertRaisesRegex(ValueError,"CONFIRMED_ACTIVE_OFFICIAL_OUT_CONFLICT"):build_snapshot(**f)
+    def test_forecast_identity_not_in_source(self):
+        e=build_snapshot(**fixtures());par=parent(e);par["games"][0]["rows"][0]["player_id"]="999"
+        with self.assertRaisesRegex(ValueError,"FORECAST_IDENTITY_NOT_IN_SOURCE_ROSTER"):
+            validate_parent(e,par,NOW)
+    def test_player_cannot_be_on_both_teams(self):
+        f=fixtures();f["roster_doc"]["games"][0]["rows"].append(
+             {"team_id":"6","player_id":"100","player":"Test Player"})
+        with self.assertRaisesRegex(ValueError,"PLAYER_ON_BOTH_TEAMS"):build_snapshot(**f)
     def test_write_once(self):
         e=build_snapshot(**fixtures())
         with tempfile.TemporaryDirectory() as d:
