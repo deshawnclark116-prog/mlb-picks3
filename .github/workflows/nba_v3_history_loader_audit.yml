@@ -16,8 +16,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             nba
-            research/nba_v3_history_loader_audit.py
-            research/test_nba_v3_history_source.py
+            research
+
             docs/nba_v3_latest
             docs/nba_v5_latest
           sparse-checkout-cone-mode: false
@@ -34,6 +34,13 @@ jobs:
             nba-v3-prior-espn-
       - name: Verify season identity, freshness and history source regressions
         run: PYTHONPATH=. python research/test_nba_v3_history_source.py -v
+      - name: Verify paired H1 H2 receipt and existing contracts without forecasting
+        run: |
+          PYTHONPATH=. python -m py_compile nba/nba_v3_shadow_publish.py research/nba_shared_live_smoke.py research/nba_history_crossover.py
+          PYTHONPATH=. python research/test_nba_shared_availability.py -v
+          PYTHONPATH=. python research/test_nba_points_eval_contract.py -v
+          PYTHONPATH=. python research/test_nba_shared_live_smoke.py -v
+          PYTHONPATH=. python research/test_nba_history_crossover.py -v
       - name: Audit cache, compare exact historical source and test repaired loader and full-season missing-player history
         env:
           RESTORED_CACHE_KEY: ${{ steps.legacy.outputs.cache-matched-key }}
