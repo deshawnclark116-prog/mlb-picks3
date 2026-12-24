@@ -74,3 +74,36 @@ test('Ambiguous duplicate source games are rejected before market selection',()=
  assert.throws(()=>composeNbaSpecialists(v3(),d,v4(),v5(),now),
   /NBA_SPECIALIST_DUPLICATE_SOURCE_GAME/);
 });
+
+test('Zero-participation OUT row with inherited source tag is quarantined and audited, without changing valid rows',()=>{
+ const q=v5(),r=q.games[0].rows[0];r.reported_status='OUT';r.p_active=0;r.model_version='nba-v3-source';r.mean=0;r.cdf_lattice.cdf=[1,1,1,1,1,1];
+ const before=JSON.stringify(q),res=composeNbaSpecialists(v3(),v3(),v4(),q,now);
+ assert.equal(res.games[0].rows.length,3);
+ assert.equal(res.quarantined_out_rows.length,1);
+ const audit=res.quarantined_out_rows[0];assert.equal(audit.expected_owner,'V5');
+ assert.equal(audit.source_model_version,'nba-v3-source');assert.equal(audit.source_forecast_at_utc,asof);
+ assert.equal(audit.nonzero_projection_anomaly,false);assert.equal(audit.source_age_minutes,10);
+ assert.equal(JSON.stringify(q),before);
+});
+test('Contradictory OUT nonzero projection is not published and anomaly is visible',()=>{
+ const q=v5(),r=q.games[0].rows[0];r.reported_status='OUT';r.p_active=0;r.model_version='nba-v3-source';
+ const res=composeNbaSpecialists(v3(),v3(),v4(),q,now);
+ assert.equal(res.games[0].rows.some((r:any)=>r.market==='points'),false);
+ assert.equal(res.quarantined_out_rows[0].nonzero_projection_anomaly,true);
+});
+test('Quarantine cannot bypass wrong team, wrong game, active probability, or missing research flag',()=>{
+ for(const mutate of [
+  (r:any)=>r.team_id='999',(r:any)=>r.game_id='wrong',
+  (r:any)=>r.p_active=.1,(r:any)=>r.research_only=false,
+  (r:any)=>r.reported_status='ACTIVE'
+ ]){
+  const q=v5(),r=q.games[0].rows[0];r.reported_status='OUT';r.p_active=0;r.model_version='nba-v3-source';mutate(r);
+  assert.throws(()=>composeNbaSpecialists(v3(),v3(),v4(),q,now),/NBA_SPECIALIST_INVALID_OR_UNVERIFIED_SOURCE_ROW/);
+ }
+});
+test('Postcutoff or mismatched team source cannot certify a quarantine',()=>{
+ const q=v5(),r=q.games[0].rows[0];r.reported_status='OUT';r.p_active=0;r.model_version='nba-v3-source';
+ q.games[0].forecast_at_utc='2026-11-22T00:55:00Z';
+ const res=composeNbaSpecialists(v3(),v3(),v4(),q,now);
+ assert.deepEqual(res.games[0].missing_markets,['points']);assert.equal(res.quarantined_out_rows.length,0);
+});
