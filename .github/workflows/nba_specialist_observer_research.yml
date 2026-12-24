@@ -19,6 +19,7 @@ jobs:
             src/lib/wholeStatProjection.ts
             research/nba_specialist_cross_source_audit.ts
             research/nba_v3_same_draw_contract.py
+            research/test_nba_shared_availability.py
             tests/nbaSpecialist.test.ts
             docs/nba_v3_phase1_corrected_shadow
             docs/nba_v3_latest
@@ -32,6 +33,10 @@ jobs:
           node-version: '22'
       - name: Trace source, roster and native mean basis
         run: node --experimental-strip-types research/nba_specialist_cross_source_audit.ts
+      - name: Verify shared availability contract and compile research producer wiring
+        run: |
+          python -m py_compile nba/nba_shared_availability.py nba/nba_v3_shadow_publish.py nba/nba_v4_forecast.py nba/nba_v5_forecast.py
+          PYTHONPATH=. python research/test_nba_shared_availability.py -v
       - name: Locate actual pipeline dependency and roster capture sources
         run: |
           git ls-tree -r --name-only HEAD | grep -E '^(.github/workflows/.*nba.*|nba/.*(latest|live|official|roster|phase1|v4_forecast).*\.py)' | head -100
