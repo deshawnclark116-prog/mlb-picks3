@@ -75,6 +75,19 @@ try{
   const ranked=scored(g,'ALL');
   if(ranked.some((x:any)=>Date.parse(x.row.specialist_forecast_at_utc)>Math.min(start,tip-900000)))throw Error('POST_CUTOFF_OR_FUTURE_SOURCE');
   const owner={};
+  const pure=ranked.map((x:any)=>{
+    const r=x.row,cdf=r.cdf_lattice.cdf,raw=x.whole<=cdf.length?1-cdf[x.whole-1]:0,active=r.p_active;
+    const rp=r.reach_probabilities;
+    let cond:number|null=null,uncond:number|null=null;
+    if(r.specialist_model==='V3'){
+      if(raw<=active+0.000002){uncond=raw;cond=active>0?Math.min(1,raw/active):null;}
+    }else{
+      cond=rp?.whole_projection===x.whole&&Number.isFinite(rp?.probability_if_playing)?rp.probability_if_playing:raw;
+      if(cond!==null&&cond>=0&&cond<=1)uncond=active*cond;
+    }
+    return {row:r,whole:x.whole,a:x.prob,cond,uncond};
+  });
+  const pureOrder=(key:'cond'|'uncond')=>pure.filter((x:any)=>x[key]!==null).sort((a:any,b:any)=>b[key]-a[key]||a.row.player.localeCompare(b.row.player)||a.row.market.localeCompare(b.row.market)).slice(0,4).map((x:any)=>({player:x.row.player,player_id:x.row.player_id,market:x.row.market,model:x.row.specialist_model,target:x.whole,prob:x[key],p_active:x.row.p_active,starter_evidence:x.row.starter_evidence}));
   for(const x of ranked){
    const r=x.row,k=r.specialist_model;
    owner[k]??={rows:0,fallback:0,confirmed:0,low_active:0,cdf_zero_below_dnp_mass:0,matching_conditional_reach:0};
@@ -82,7 +95,7 @@ try{
    c.cdf_zero_below_dnp_mass+=Number(r.cdf_lattice.cdf[0]<1-r.p_active-1e-6);
    c.matching_conditional_reach+=Number(r.reach_probabilities?.whole_projection===x.whole&&Number.isFinite(r.reach_probabilities?.probability_if_playing));
   }
-  games.push({game_id:g.game_id,away:g.away,home:g.home,tipoff_utc:g.tipoff_utc,observed_lead_minutes:(tip-end)/60000,observed_before_T30:tip-end>=1800000,observed_before_T15:tip-end>=900000,market_sources:g.specialist_source_asof,missing_markets:g.missing_markets,all_candidate_hash:hash(JSON.stringify(ranked)),candidate_count:ranked.length,owner,top4:ranked.slice(0,4).map((x:any)=>({player:x.row.player,player_id:x.row.player_id,market:x.row.market,model:x.row.specialist_model,target:x.whole,prob:x.prob,including_dnp:x.includingDnp,p_active:x.row.p_active,starter_evidence:x.row.starter_evidence,source_ts:x.row.specialist_forecast_at_utc}))});
+  games.push({game_id:g.game_id,away:g.away,home:g.home,tipoff_utc:g.tipoff_utc,observed_lead_minutes:(tip-end)/60000,observed_before_T30:tip-end>=1800000,observed_before_T15:tip-end>=900000,market_sources:g.specialist_source_asof,missing_markets:g.missing_markets,all_candidate_hash:hash(JSON.stringify(ranked)),candidate_count:ranked.length,owner,contract_diagnostic:{unresolved_cond:pure.filter((x:any)=>x.cond===null).length,unresolved_uncond:pure.filter((x:any)=>x.uncond===null).length,Bcond:pureOrder('cond'),Buncond:pureOrder('uncond')},top4:ranked.slice(0,4).map((x:any)=>({player:x.row.player,player_id:x.row.player_id,market:x.row.market,model:x.row.specialist_model,target:x.whole,prob:x.prob,including_dnp:x.includingDnp,p_active:x.row.p_active,starter_evidence:x.row.starter_evidence,source_ts:x.row.specialist_forecast_at_utc}))});
  }
  const receipt={schema:'NBA_SPECIALIST_OBSERVER_V1',mode:endpoint?'DEPLOYED_ENDPOINT_OBSERVATION':shadow?'QUARANTINE_SHADOW_NOT_DEPLOYED':'SOURCE_HANDLER_REPLAY_NOT_DEPLOYED',source_commit:process.env.GITHUB_SHA??null,started_at_utc:started,completed_at_utc:completed,ui_sha256:hash(ui),response_sha256:hash(body),http_status:status,games};
  mkdirSync('observer_output',{recursive:true});writeFileSync('observer_output/response.json',body);writeFileSync('observer_output/receipt.json',JSON.stringify(receipt,null,2));
