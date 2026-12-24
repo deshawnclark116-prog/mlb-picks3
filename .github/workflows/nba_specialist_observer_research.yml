@@ -1,0 +1,44 @@
+name: NBA specialist prospective observer (research only)
+on:
+  push:
+    branches: [research/nba-specialist-observer-20261223]
+    paths: ['.github/workflows/nba_specialist_observer_research.yml']
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            server
+            src/components/NbaSpecialistPanel.tsx
+            src/lib/wholeStatProjection.ts
+            research/nba_specialist_observer.ts
+            docs/nba_v3_phase1_corrected_shadow
+            docs/nba_v3_latest
+            docs/nba_v4_latest
+            docs/nba_v5_latest
+            package.json
+            nba
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Locate distribution probability provenance
+        run: |
+          git grep -n -E 'probability_if_playing|probability_including_dnp|CDF.*conditional|conditional.*CDF|cdf_lattice.*conditional|conditional.*cdf_lattice' HEAD -- nba | cut -c1-250 | head -100 || true
+      - name: Observe exact source handler and UI ranking without changing serving state
+        env:
+          NBA_SPECIALIST_OBSERVER_URL: ${{ vars.NBA_SPECIALIST_OBSERVER_URL }}
+        run: node --experimental-strip-types research/nba_specialist_observer.ts
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: specialist-observer-${{ github.run_id }}
+          path: observer_output/
+          retention-days: 90
