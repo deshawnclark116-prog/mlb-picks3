@@ -95,7 +95,7 @@ for path in sorted(list(archive.glob("*.json"))+list(archive.glob("*.json.gz")))
         played=bool(actual and actual.get("played"))
         graded=actual is not None and (not played or actual.get("actual") is not None)
         hit=int(played and actual.get("actual") is not None and actual["actual"]>=target) if actual else 0
-        x={"pid":str(r["player_id"]),"market":m,"key":(str(r["player_id"]),m),"name":r.get("player") or "","active":p_active,"confirmed":r.get("starter_evidence")=="CONFIRMED_STARTER","a":a,"cond":cond,"uncond":uncond,"raw":raw,"fallback":fallback,"played":played,"graded":graded,"hit":hit,"target":target}
+        x={"pid":str(r["player_id"]),"market":m,"key":(str(r["player_id"]),m),"name":r.get("player") or "","active":p_active,"confirmed":r.get("starter_evidence")=="CONFIRMED_STARTER","a":a,"cond":cond,"uncond":uncond,"raw":raw,"fallback":fallback,"played":played,"graded":graded,"hit":hit,"target":target,"minutes":r.get("minutes_mean"),"actual_minutes":actual.get("minutes_actual") if actual else None}
         eligible.append(x)
         if fallback and len(examples)<15:examples.append({**x,"gid":gid})
     # Keep same legacy 181 game cohort AND all source-eligible pre-tip games separately.
@@ -106,7 +106,9 @@ for path in sorted(list(archive.glob("*.json"))+list(archive.glob("*.json.gz")))
     for label,rows in groups.items():
         if not rows:continue
         pools[label].extend(rows)
-        cardsets[label].append({name:sorted(rows,key=lambda x:(-x[k],x["name"].casefold(),x["market"]))[:4] for name,k in (("A","a"),("Bcond","cond"),("Buncond","uncond"))})
+        card={name:sorted(rows,key=lambda x:(-x[k],x["name"].casefold(),x["market"]))[:4] for name,k in (("A","a"),("Bcond","cond"),("Buncond","uncond"))}
+        card["Bcond75"]=sorted((x for x in rows if x["active"]>=.75),key=lambda x:(-x["cond"],x["name"].casefold(),x["market"]))[:4]
+        cardsets[label].append(card)
     if legacy_game:
         old_keys={(x["player_id"],x["market"]):x for x in legacy if x["market"] in markets}
         for x in eligible:
@@ -114,4 +116,26 @@ for path in sorted(list(archive.glob("*.json"))+list(archive.glob("*.json.gz")))
                 p=old_keys[x["key"]]["p"]
                 bands[int(p*10)].append({**x,"legacy":p})
 summary={"scope":"V5-only frozen archives (not deployed specialist); no retraining, odds or source mutation","counts":dict(counts),"fallback_overlap":dict(overlap),"contract_diagnostics":dict(discrepancy),"cards":{k:report_game_cards(v) for k,v in cardsets.items()},"full_pool":{k:{"rows":len(v),"A_unconditional":metrics(v,"a",False),"A_conditional":metrics(v,"a",True),"Bcond":metrics(v,"cond",True),"Buncond":metrics(v,"uncond",False),"dnp":sum(x["graded"] and not x["played"] for x in v),"ungraded":sum(not x["graded"] for x in v)} for k,v in pools.items()},"legacy_bands":{str(k):{"n":len(v),"p_active":round(sum(x["active"] for x in v)/len(v),6),"dnp":sum(x["graded"] and not x["played"] for x in v),"stored_unconditional":metrics(v,"legacy",False),"pure_conditional":metrics(v,"cond",True),"pure_unconditional":metrics(v,"uncond",False)} for k,v in sorted(bands.items())},"examples":examples}
+def characterize(rows):
+    minute=[r["minutes"] for r in rows if isinstance(r.get("minutes"),(int,float))]
+    actual_min=[r["actual_minutes"] for r in rows if r["played"] and isinstance(r.get("actual_minutes"),(int,float))]
+    return {"n":len(rows),"market":dict(C.Counter(r["market"] for r in rows)),
+            "thresholds":dict(C.Counter(r["market"]+"|"+str(r["target"]) for r in rows)),
+            "mean_pactive":round(sum(r["active"] for r in rows)/len(rows),5) if rows else None,
+            "pactive_lt75":sum(r["active"]<.75 for r in rows),"dnp":sum(r["graded"] and not r["played"] for r in rows),
+            "minutes_nonmissing":len(minute),"mean_frozen_forecast_minutes":round(sum(minute)/len(minute),4) if minute else None,
+            "mean_actual_minutes_if_playing":round(sum(actual_min)/len(actual_min),4) if actual_min else None,
+            "minutes_bands":dict(C.Counter("missing" if not isinstance(r.get("minutes"),(int,float)) else "<12" if r["minutes"]<12 else "12-<20" if r["minutes"]<20 else "20-<28" if r["minutes"]<28 else "28+" for r in rows)),
+            "conditional":metrics(rows,"cond",True),"unconditional":metrics(rows,"uncond",False)}
+cards=cardsets["all_pretip_v5"]
+d={}
+for a,b in (("A","Bcond"),("Buncond","Bcond"),("A","Bcond75"),("Bcond","Bcond75")):
+    left=[];right=[];same=[]
+    for game in cards:
+        x={r["key"]:r for r in game[a]};y={r["key"]:r for r in game[b]}
+        left.extend(x[k] for k in x.keys()-y.keys());right.extend(y[k] for k in y.keys()-x.keys());same.extend(x[k] for k in x.keys()&y.keys())
+    d[a+"__"+b]={"left_only":characterize(left),"right_only":characterize(right),"common":characterize(same)}
+floor_rows=[r for g in cards for r in g["Bcond75"]]
+result={"scope":"same frozen V5-only 314-game cohort; >=75% diagnostic floor predefined, not tuned","changed_cards":d,"Bcond75_full":characterize(floor_rows),"Bcond75_short_cards":sum(len(g["Bcond75"])<4 for g in cards),"Bcond75_same_player_cards":sum(len({r["pid"] for r in g["Bcond75"]})<len(g["Bcond75"]) for g in cards)}
+print("NBA_CONTRACT_MOVED "+json.dumps(result,separators=(",",":")),flush=True)
 print("NBA_CONTRACT "+json.dumps(summary,separators=(",",":")),flush=True)
