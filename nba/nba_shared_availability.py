@@ -35,7 +35,7 @@ def build_snapshot(*,roster_doc,espn_snapshot,official_snapshot,confirmed,freeze
     pub=utc(official_snapshot["published_at_utc"]);cap=utc(official_snapshot["captured_at_utc"])
     if not pub<=cap<=now or now-pub>OFFICIAL_FRESH or not re.fullmatch(r"[a-f0-9]{64}",str(official_snapshot.get("source_sha256",""))):
         raise ValueError("NBA_SHARED_OFFICIAL_SOURCE_STALE_OR_UNTRUSTED")
-    roster_index={}
+    roster_index={};player_team={}
     for g in roster_doc["games"]:
         gid=str(g["game_id"])
         tip=utc(g["tipoff_utc"])
@@ -44,6 +44,8 @@ def build_snapshot(*,roster_doc,espn_snapshot,official_snapshot,confirmed,freeze
         for r in g["rows"]:
             k=key(gid,r["team_id"],r["player_id"])
             if k in roster_index or k[1] not in tids or not k[2].isdigit() or not r.get("player"):raise ValueError("NBA_SHARED_ROSTER_IDENTITY")
+            if (gid,k[2]) in player_team and player_team[gid,k[2]]!=k[1]:raise ValueError("NBA_SHARED_PLAYER_ON_BOTH_TEAMS")
+            player_team[gid,k[2]]=k[1]
             roster_index[k]={"game_id":gid,"team_id":k[1],"player_id":k[2],"player":r["player"],"tipoff_utc":tip.isoformat()}
     official_matches=for_forecasts(official_snapshot,roster_doc,now)
     off={}
@@ -102,10 +104,13 @@ def validate_parent(envelope,parent,consumer_asof):
     p=validate_envelope(envelope,consumer_asof=consumer_asof,expected_hash=parent.get("shared_availability_sha256"))
     if parent.get("shared_availability_sha256")!=envelope["sha256"]:raise ValueError("NBA_SHARED_PARENT_HASH_MISSING")
     if any(str(g["game_id"]) not in p["games"] for g in parent["games"]):raise ValueError("NBA_SHARED_PARENT_GAME_SCOPE")
+    identities={key(r["game_id"],r["team_id"],r["player_id"]) for r in p["rows"]}
     hard={key(r["game_id"],r["team_id"],r["player_id"]) for r in p["rows"] if r["hard_out"]}
     for g in parent["games"]:
         for r in g["rows"]:
-            if key(g["game_id"],r["team_id"],r["player_id"]) in hard and (r["reported_status"]!="OUT" or r["p_active"]!=0):raise ValueError("NBA_SHARED_HARD_OUT_VIOLATION")
+            k=key(g["game_id"],r["team_id"],r["player_id"])
+            if k not in identities:raise ValueError("NBA_SHARED_FORECAST_IDENTITY_NOT_IN_SOURCE_ROSTER")
+            if k in hard and (r["reported_status"]!="OUT" or r["p_active"]!=0):raise ValueError("NBA_SHARED_HARD_OUT_VIOLATION")
     return p
 def v5_receipts(envelope,parent,consumer_asof):
     payload=validate_parent(envelope,parent,consumer_asof)
