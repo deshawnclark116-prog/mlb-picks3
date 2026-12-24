@@ -51,7 +51,7 @@ def _mean(rows,key,n=8):
 def _clip(v,lo,hi):return max(lo,min(hi,v))
 
 def role_pool(team_id,histories,team_games,first_seen,last_seen,roster_ids,
-              *,asof_utc,tipoff_utc,statuses=()):
+              *,asof_utc,tipoff_utc,statuses=(),eligibility_audit=None):
     """Source-prior rotation and per-minute opportunity, no postgame roster."""
     at=utc(asof_utc);tip=utc(tipoff_utc)
     if at>=tip:raise ValueError("NBA_V3_NOT_BEFORE_TIP")
@@ -84,6 +84,16 @@ def role_pool(team_id,histories,team_games,first_seen,last_seen,roster_ids,
     # authentic last assignment; leave that roster player unmodeled.
     fallback=[options[0] for pid,options in sorted(outsiders.items())
               if len(options)==1]
+    if eligibility_audit is not None:
+        for pid in sorted(roster):
+            counts={str(tid):len(h) for (tid,hp),h in histories.items() if str(hp)==pid}
+            candidates=sorted(t for t,n in counts.items() if n>=MIN_HISTORY and t!=str(team_id))
+            reason=("PENDING_CURRENT_TEAM_HISTORY" if pid in represented else
+                    "PENDING_UNIQUE_FORMER_TEAM_HISTORY" if len(candidates)==1 else
+                    "MULTIPLE_ELIGIBLE_FORMER_TEAMS" if len(candidates)>1 else
+                    "NO_SINGLE_TEAM_WITH_MINIMUM_HISTORY")
+            eligibility_audit[pid]={"prior_boxes_by_team":counts,"total_prior_boxes":sum(counts.values()),
+                                    "former_eligible_team_ids":candidates,"reason":reason}
     for tid,pid,hist in [*primary,*fallback]:
         transferred=tid!=team_id
         idx=int(team_games[tid])
@@ -97,8 +107,12 @@ def role_pool(team_id,histories,team_games,first_seen,last_seen,roster_ids,
         # A VERIFIED official five-starter observation is new pretip
         # evidence that this player returned, even after >7 absent games.
         # Do not admit merely rostered or EXPECTED players on this basis.
+        if eligibility_audit is not None:
+            eligibility_audit[str(pid)].update({"chosen_history_team":str(tid),"games_since_last_appearance":idx-1-indices[-1],"source_evidence":evidence.get(str(pid))})
         if idx-1-indices[-1]>7 and evidence.get(str(pid))!="ACTIVE":
+            if eligibility_audit is not None:eligibility_audit[str(pid)]["reason"]="MORE_THAN_7_GAMES_ABSENT_NO_CONFIRMED_ACTIVE"
             continue
+        if eligibility_audit is not None:eligibility_audit[str(pid)]["reason"]="ELIGIBLE_ROLE_POOL"
         appearances=sum(x>=idx-8 for x in indices)
         observed_span=min(8,idx-int(first_seen[(tid,pid)]))
         observed_span=max(1,observed_span)
