@@ -32,9 +32,9 @@ jobs:
       - name: Locate distribution probability provenance
         run: |
           git grep -n -E 'probability_if_playing|probability_including_dnp|CDF.*conditional|conditional.*CDF|cdf_lattice.*conditional|conditional.*cdf_lattice' HEAD -- nba | cut -c1-250 | head -100 || true
-      - name: Observe fail-closed handler and enumerate rejected rows (no publication)
+      - name: Verify narrow OUT-quarantine source shadow (no deployment)
         env:
-          NBA_SPECIALIST_OBSERVER_URL: ${{ vars.NBA_SPECIALIST_OBSERVER_URL }}
+          NBA_QUARANTINE_SHADOW: '1'
         run: node --experimental-strip-types research/nba_specialist_observer.ts
       - uses: actions/upload-artifact@v4
         if: always()
