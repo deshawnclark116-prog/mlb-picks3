@@ -269,7 +269,7 @@ def role_pool(team_id,histories,team_games,first_seen,last_seen,roster_ids,
     return members
 
 def simulate_matchup(game_id,teams,*,asof_utc,tipoff_utc,
-                     draws=DRAWS,pace_context=None):
+                     draws=DRAWS,pace_context=None,points_evaluation=False):
     if not 100<=draws<=100000:raise ValueError("NBA_V3_UNTESTED_SIM_N")
     at,tip=utc(asof_utc),utc(tipoff_utc)
     if at>=tip:raise ValueError("NBA_V3_AFTER_TIP_SIMULATION")
@@ -364,7 +364,16 @@ def simulate_matchup(game_id,teams,*,asof_utc,tipoff_utc,
                 # A high p alone doesn't certify calibration; only a
                 # milestone event candidate, never a priced wager.
                 selected=valid_targets[-1] if valid_targets else None
+                evaluation={}
+                if points_evaluation:
+                    played=minutes[:,j]>0
+                    if np.any(played):
+                        evaluation["eval_conditional_minutes_mean"]=float(minutes[played,j].mean())
+                        if market=="points":
+                            from nba.nba_points_eval_contract import empirical
+                            evaluation["points_evaluation"]=empirical(vals[played])
                 outputs.append({
+                    **evaluation,
                     "game_id":str(game_id),"team_id":str(team_id),
                     "player_id":m["player_id"],"player":m["player"],
                     "market":market,"model_version":VERSION,
