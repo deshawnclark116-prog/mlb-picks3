@@ -140,7 +140,7 @@ def build(fixtures,rosters,receipts,games,boxes,asof,seen,
         # historically verified player. Expected is not confirmed ACTIVE.
         supplemental, nba_active, roster_audit = prepped[gid] if gid in prepped else supplement_daily_roster(
             g,rosters,histories,daily_roster_snapshot,asof)
-        teams={}
+        teams={};eligibility={}
         for tid in (g["away_id"],g["home_id"]):
             roster=supplemental[str(tid)]
             # Include proven old-team played histories for CURRENT roster
@@ -157,7 +157,7 @@ def build(fixtures,rosters,receipts,games,boxes,asof,seen,
                 statuses=v3_statuses(shared,gid,tid,asof)
             teams[tid]=role_pool(tid,subset,team_games,first,last,roster,
                 asof_utc=asof.isoformat(),tipoff_utc=g["tipoff_utc"],
-                statuses=statuses)
+                statuses=statuses,eligibility_audit=(eligibility.setdefault(str(tid),{}) if shared is not None else None))
         # Preserve the as-of independently observed FULL roster. V3's
         # projected rows omit some members with limited NBA history.
         # This is verified membership data, never a V3 model prediction.
@@ -180,6 +180,7 @@ def build(fixtures,rosters,receipts,games,boxes,asof,seen,
                 source_roster[str(tid)].append({
                     "player_id": str(pid), "player": name,
                     "prior_box_games": history_count,
+                    **({"v3_eligibility_audit":eligibility[str(tid)].get(str(pid))} if shared is not None else {}),
                     "membership_source": ("ESPN_CURRENT_ROSTER"
                                           if str(pid) in espn_names
                                           else "NBA_OFFICIAL_DAILY_PREGAME_TEAM_LIST")
