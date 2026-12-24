@@ -29,6 +29,7 @@ jobs:
             nba-v3-prior-espn-
       - name: Run research contract preflight
         run: |
+          PYTHONPATH=. python research/test_nba_v3_history_source.py -v
           PYTHONPATH=. python research/test_nba_shared_availability.py -v
           PYTHONPATH=. python research/test_nba_points_eval_contract.py -v
           PYTHONPATH=. python research/test_nba_shared_live_smoke.py -v
