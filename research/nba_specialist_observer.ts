@@ -3,7 +3,13 @@
  * a certification of any user's Google AI Studio preview. */
 import {readFileSync,writeFileSync,mkdirSync,unlinkSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {nbaSpecialistHandler} from '../server/nbaSpecialist.ts';
+const routerSource=readFileSync('server/nbaSpecialist.ts','utf8');
+const diagnosticPath='server/.nbaSpecialist.observer.generated.ts';
+const needle="throw Error('NBA_SPECIALIST_INVALID_OR_UNVERIFIED_SOURCE_ROW');";
+if(!routerSource.includes(needle))throw Error('ROUTER_VALIDATOR_CHANGED');
+const diagnosticThrow=`throw Error('NBA_SPECIALIST_INVALID_OR_UNVERIFIED_SOURCE_ROW:'+JSON.stringify({id,market,owner,source_at:source.forecast_at_utc,player_id:r.player_id,player:r.player,team_id:r.team_id,source_home_id:source.home_id,source_away_id:source.away_id,model_version:r.model_version,mean:r.mean,p_active:r.p_active,research_only:r.research_only,not_an_official_bet:r.not_an_official_bet,cdf_step:r.cdf_lattice?.step,cdf_length:r.cdf_lattice?.cdf?.length,cdf_bad:r.cdf_lattice?.cdf?.map((n:any,i:number)=>({n,i,prev:r.cdf_lattice.cdf[i-1]})).filter(({n,i,prev}:any)=>!finite(n)||n<0||n>1||(i>0&&n<prev)).slice(0,5),row_game_id:r.game_id}));`;
+writeFileSync(diagnosticPath,routerSource.replace(needle,diagnosticThrow));
+const {nbaSpecialistHandler}=await import('../server/.nbaSpecialist.observer.generated.ts');
 const hash=(x:string)=>createHash('sha256').update(x).digest('hex');
 const ui=readFileSync('src/components/NbaSpecialistPanel.tsx','utf8');
 const from=ui.indexOf('function chance('), to=ui.indexOf('export default function');
@@ -26,6 +32,11 @@ try{
   body=JSON.stringify(data);
  }
  const completed=new Date().toISOString(),doc=JSON.parse(body);
+ if(status!==200){
+  mkdirSync('observer_output',{recursive:true});
+  const fail={schema:'NBA_SPECIALIST_OBSERVER_REJECTION_V1',mode:endpoint?'DEPLOYED_ENDPOINT_OBSERVATION':'SOURCE_HANDLER_REPLAY_NOT_DEPLOYED',source_commit:process.env.GITHUB_SHA??null,started_at_utc:started,completed_at_utc:completed,http_status:status,response_sha256:hash(body),error:doc};
+  writeFileSync('observer_output/rejection.json',JSON.stringify(fail,null,2));writeFileSync('observer_output/response.json',body);console.log('NBA_SPECIALIST_REJECTION '+JSON.stringify(fail));
+ }
  if(status!==200||doc?.schema!=='NBA_SPECIALIST_MARKET_ROUTER_V1'||doc.research_only!==true||doc.official_bets!==0||doc.no_ensemble_blending!==true||doc.no_automatic_model_fallback!==true)throw Error('UNTRUSTED_SPECIALIST:'+status+':'+JSON.stringify(doc?.detail??doc?.schema??'unknown').slice(0,300));
  const assignment={points:'V5',rebounds:'V3',assists:'V4',three_pointers_made:'V3'};
  if(Object.entries(assignment).some(([k,v])=>doc.market_assignments[k]!==v))throw Error('MARKET_ASSIGNMENT_CHANGED');
@@ -50,4 +61,4 @@ try{
  const receipt={schema:'NBA_SPECIALIST_OBSERVER_V1',mode:endpoint?'DEPLOYED_ENDPOINT_OBSERVATION':'SOURCE_HANDLER_REPLAY_NOT_DEPLOYED',source_commit:process.env.GITHUB_SHA??null,started_at_utc:started,completed_at_utc:completed,ui_sha256:hash(ui),response_sha256:hash(body),http_status:status,games};
  mkdirSync('observer_output',{recursive:true});writeFileSync('observer_output/response.json',body);writeFileSync('observer_output/receipt.json',JSON.stringify(receipt,null,2));
  console.log('NBA_SPECIALIST_OBSERVER '+JSON.stringify(receipt));
-}finally{unlinkSync(temp);}
+}finally{unlinkSync(temp);unlinkSync(diagnosticPath);}
