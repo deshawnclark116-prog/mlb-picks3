@@ -132,7 +132,13 @@ def main():
             receipt=make_game_receipt(envelope,docs,{m:stages[m] for m in MODELS},history,str(gid),now(),source_hashes)
             # Check actual end of receipt generation rather than model's forecast clock.
             if now()>utc(receipt["tipoff_utc"])-GAP:raise ValueError("NBA_LIVE_RECEIPT_AFTER_CUTOFF")
-            write_new(out/("receipt_"+gid+".json"),receipt)
+            path=out/("receipt_"+gid+".json")
+            write_new(path,receipt)
+            written=now()
+            if written>utc(receipt["tipoff_utc"])-GAP:
+                raise ValueError("NBA_LIVE_RECEIPT_WRITE_OVER_CUTOFF_UNCERTIFIED")
+            # A receipt without this post-write acknowledgement is NOT certified.
+            write_new(out/("certification_"+gid+".json"),{"receipt_sha256":sha(path),"observed_receipt_written_at_utc":written.isoformat(),"strict_cutoff_utc":(utc(receipt["tipoff_utc"])-GAP).isoformat()})
             result["certified_games"].append(gid)
         except (ValueError,KeyError,TypeError) as e:result["rejected"][gid]=str(e)
     write_new(out/"status.json",result);print("NBA_SHARED_LIVE_STATUS",json.dumps(result),flush=True)
