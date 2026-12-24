@@ -1,0 +1,61 @@
+name: NBA shared availability live research rehearsal
+on:
+  push:
+    branches: [research/nba-specialist-observer-20261223]
+    paths: ['research/nba_shared_live_trigger.json']
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: nba-shared-availability-research
+  cancel-in-progress: false
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy>=2.1,<2.5' 'scipy>=1.14,<1.18' 'pdfplumber>=0.11,<0.13'
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache/nba-v3-phase1
+          key: nba-v3-prior-espn-research-${{ github.run_id }}
+          restore-keys: |
+            nba-v3-prior-espn-
+      - name: Run research contract preflight
+        run: |
+          PYTHONPATH=. python research/test_nba_shared_availability.py -v
+          PYTHONPATH=. python research/test_nba_points_eval_contract.py -v
+          PYTHONPATH=. python research/test_nba_shared_live_smoke.py -v
+      - name: Prepare completed historical data only in runner scratch
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/nba_shared_inputs"
+          DATA="$RUNNER_TEMP/nba_shared_inputs"
+          cp nba/data/nba_v4_games_2026_27.jsonl "$DATA/history.jsonl"
+          END="$(TZ=America/New_York date -d yesterday +%F)"
+          PYTHONPATH=. python -u -m nba.nba_v4_dataset --start 2026-12-22 --end "$END" --out "$DATA/history.jsonl" --workers 6
+          gunzip -c nba/data/nba_v5_pbp_2026_27.jsonl.gz > "$DATA/pbp.jsonl"
+          PYTHONPATH=. python -u -m nba.nba_v5_pbp --games "$DATA/history.jsonl" --out "$DATA/pbp.jsonl" --workers 6
+      - name: Run three real producers, certify actual write before T15
+        run: |
+          set -euo pipefail
+          DATA="$RUNNER_TEMP/nba_shared_inputs"
+          PYTHONPATH=. python -u research/nba_shared_live_smoke.py \
+            --out "$RUNNER_TEMP/nba_shared_live_output" --window-hours 4 \
+            --history "$DATA/history.jsonl" --prior-history nba/data/nba_v4_games_2025_26.jsonl.gz \
+            --pbp "$DATA/pbp.jsonl" --prior-pbp nba/data/nba_v5_pbp_2025_26.jsonl.gz \
+            --history-cache .cache/nba-v3-phase1 --features docs/nba_v5_latest/features.json \
+            --grades docs/nba_v5_grades/summary.json --calibration docs/nba_v5_latest/calibration.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nba-shared-live-research-${{ github.run_id }}
+          path: ${{ runner.temp }}/nba_shared_live_output/
+          if-no-files-found: warn
+          retention-days: 90
