@@ -22,7 +22,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Historical immutable V5 denominator and candidate pool
         run: PYTHONPATH=. python -u research/nba_phase0_v5_reconciliation.py
-      - name: Contract replay with fixed participation floor and moved-slot audit
+      - name: Fixed participation floor - threshold provenance and date-clustered intervals
         run: PYTHONPATH=. python -u research/nba_phase0_contract_audit.py
       - name: Inventory persisted NBA board and grade sources
         run: |
