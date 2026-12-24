@@ -95,7 +95,7 @@ for path in sorted(list(archive.glob("*.json"))+list(archive.glob("*.json.gz")))
         played=bool(actual and actual.get("played"))
         graded=actual is not None and (not played or actual.get("actual") is not None)
         hit=int(played and actual.get("actual") is not None and actual["actual"]>=target) if actual else 0
-        x={"pid":str(r["player_id"]),"market":m,"key":(str(r["player_id"]),m),"name":r.get("player") or "","active":p_active,"confirmed":r.get("starter_evidence")=="CONFIRMED_STARTER","a":a,"cond":cond,"uncond":uncond,"raw":raw,"fallback":fallback,"played":played,"graded":graded,"hit":hit,"target":target,"minutes":r.get("minutes_mean"),"actual_minutes":actual.get("minutes_actual") if actual else None}
+        x={"pid":str(r["player_id"]),"market":m,"key":(str(r["player_id"]),m),"name":r.get("player") or "","active":p_active,"confirmed":r.get("starter_evidence")=="CONFIRMED_STARTER","a":a,"cond":cond,"uncond":uncond,"raw":raw,"fallback":fallback,"played":played,"graded":graded,"hit":hit,"target":target,"minutes":r.get("minutes_mean"),"actual_minutes":actual.get("minutes_actual") if actual else None,"native_mean":mean,"mean_basis":r.get("mean_basis","UNSPECIFIED"),"model_version":r.get("model_version"),"day":tip.astimezone(__import__("zoneinfo").ZoneInfo("America/New_York")).date().isoformat()}
         eligible.append(x)
         if fallback and len(examples)<15:examples.append({**x,"gid":gid})
     # Keep same legacy 181 game cohort AND all source-eligible pre-tip games separately.
@@ -137,5 +137,43 @@ for a,b in (("A","Bcond"),("Buncond","Bcond"),("A","Bcond75"),("Bcond","Bcond75"
     d[a+"__"+b]={"left_only":characterize(left),"right_only":characterize(right),"common":characterize(same)}
 floor_rows=[r for g in cards for r in g["Bcond75"]]
 result={"scope":"same frozen V5-only 314-game cohort; >=75% diagnostic floor predefined, not tuned","changed_cards":d,"Bcond75_full":characterize(floor_rows),"Bcond75_short_cards":sum(len(g["Bcond75"])<4 for g in cards),"Bcond75_same_player_cards":sum(len({r["pid"] for r in g["Bcond75"]})<len(g["Bcond75"]) for g in cards)}
+def threshold_provenance(rows):
+    known=[r for r in rows if r["mean_basis"]=="CONDITIONAL_ON_PLAYING"]
+    return {"n":len(rows),"mean_basis":dict(C.Counter(r["mean_basis"] for r in rows)),
+        "conditional_mean_known":len(known),
+        "avg_conditional_mean_minus_threshold":round(sum(r["native_mean"]-r["target"] for r in known)/len(known),6) if known else None,
+        "threshold_below_rounded_cond_mean":sum(r["target"]<whole(r["native_mean"]) for r in known),
+        "threshold_above_counterfactual_uncond_rounded":sum(r["target"]>whole(r["native_mean"]*r["active"]) for r in known),
+        "pactive_bands":dict(C.Counter("<75" if r["active"]<.75 else "75-<90" if r["active"]<.90 else "90-<95" if r["active"]<.95 else "95+" for r in rows)),
+        "one_plus_3pm":sum(r["market"]=="three_pointers_made" and r["target"]==1 for r in rows),
+        "by_market":{m:{"n":len(rs),"mean_cond_minus_threshold":round(sum(r["native_mean"]-r["target"] for r in rs)/len(rs),6) if rs else None} for m in sorted(markets) for rs in [[r for r in known if r["market"]==m]]}}
+def cluster_interval(games,a,b,reps=6000):
+    totals=C.defaultdict(lambda:[0,0,0,0,0,0])
+    for game in games:
+        first=game[a][0] if game[a] else game[b][0]
+        z=totals[first["day"]]
+        for i,k in enumerate((a,b)):
+            rows=[r for r in game[k] if r["graded"]]
+            z[i*3]+=sum(r["hit"] for r in rows)
+            z[i*3+1]+=len(rows)
+            z[i*3+2]+=sum(r["played"] for r in rows)
+    days=sorted(totals)
+    def delta(keys):
+        t=[sum(totals[k][i] for k in keys) for i in range(6)]
+        return t[3]/t[4]-t[0]/t[1],t[3]/t[5]-t[0]/t[2]
+    rng=random.Random(5817)
+    samples=[delta(rng.choices(days,k=len(days))) for _ in range(reps)]
+    center=delta(days);interval=[]
+    for i in range(2):
+        v=sorted(x[i] for x in samples);interval.append([round(v[int(.025*reps)],6),round(v[int(.975*reps)-1],6)])
+    return {"dates":len(days),"reps":reps,"unconditional_delta":center[0],"played_only_delta":center[1],"unconditional_ci95":interval[0],"played_only_ci95":interval[1]}
+thresholds={"full_pool":threshold_provenance(pools["all_pretip_v5"]),"comparisons":{}}
+for a,b in (("A","Bcond75"),("Buncond","Bcond75")):
+    left=[];right=[]
+    for game in cards:
+        x={r["key"]:r for r in game[a]};y={r["key"]:r for r in game[b]}
+        left.extend(x[k] for k in x.keys()-y.keys());right.extend(y[k] for k in y.keys()-x.keys())
+    thresholds[a+"__"+b]={"left_only":threshold_provenance(left),"right_only":threshold_provenance(right),"left_characteristics":characterize(left),"right_characteristics":characterize(right),"paired_date_bootstrap":cluster_interval(cards,a,b)}
+print("NBA_THRESHOLD_PROVENANCE "+json.dumps(thresholds,separators=(",",":")),flush=True)
 print("NBA_CONTRACT_MOVED "+json.dumps(result,separators=(",",":")),flush=True)
 print("NBA_CONTRACT "+json.dumps(summary,separators=(",",":")),flush=True)
