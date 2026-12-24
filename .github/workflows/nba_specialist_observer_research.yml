@@ -32,12 +32,25 @@ jobs:
           node-version: '22'
       - name: Regression test research-only audited quarantine
         run: node --experimental-strip-types --test tests/nbaSpecialist.test.ts
-      - name: Compare current specialist sources on pinned original December 23 observation
+      - name: Trace availability gaps, identity gaps and native mean basis on pinned observation
         run: node --experimental-strip-types research/nba_specialist_cross_source_audit.ts
       - name: Verify direct same-draw conditional probability identity
         run: |
           python -c 'import numpy' || python -m pip install numpy
           PYTHONPATH=. python research/nba_v3_same_draw_contract.py
+      - name: Locate pipeline dependency and roster capture sources
+        run: |
+          git ls-tree -r --name-only HEAD | grep -E '^(.github/workflows/.*nba.*|nba/.*(latest|live|official|roster|phase1|v4_forecast).*\.py)
+        run: |
+          git grep -n -Ei 'g league|two.way|official_nba_injury_report' HEAD -- nba | cut -c1-280 | head -120 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pinned-specialist-audit-${{ github.run_id }}
+          path: observer_output/
+          retention-days: 90
+ | head -100
+          git grep -n -E 'nba_v5_official_injuries|nba_v3_phase1_engine|nba_v4_forecast|nba_v5_info|nba_v5_forecast' HEAD -- .github/workflows | cut -c1-260 | head -120 || true
       - name: Inventory official injury report wiring
         run: |
           git grep -n -Ei 'g league|two.way|official_nba_injury_report' HEAD -- nba | cut -c1-280 | head -120 || true
