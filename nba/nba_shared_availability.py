@@ -26,7 +26,11 @@ def build_snapshot(*,roster_doc,espn_snapshot,official_snapshot,confirmed,freeze
     """All inputs must have been obtained before this call. Freeze before simulation."""
     now=utc(freeze_at)
     validate_espn(espn_snapshot,now)
-    if official_snapshot.get("schema")!="NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1":
+    if (official_snapshot.get("schema")!="NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1"
+        or official_snapshot.get("source_kind")!="NBA_OFFICIAL_PDF_PREGAME_STATUS"
+        or not str(official_snapshot.get("report_url","")).startswith("https://ak-static.cms.nba.com/")
+        or not isinstance(official_snapshot.get("reports"),list)
+        or len(official_snapshot["reports"])<5):
         raise ValueError("NBA_SHARED_OFFICIAL_SOURCE_MISSING")
     pub=utc(official_snapshot["published_at_utc"]);cap=utc(official_snapshot["captured_at_utc"])
     if not pub<=cap<=now or now-pub>OFFICIAL_FRESH or not re.fullmatch(r"[a-f0-9]{64}",str(official_snapshot.get("source_sha256",""))):
@@ -113,3 +117,8 @@ def v5_receipts(envelope,parent,consumer_asof):
             if e["source"]=="nba_confirmed_active":continue
             result[r["game_id"]]["reports"].append({"team_id":r["team_id"],"player_id":r["player_id"],"player":r["player"],"source":e["source"],"status":e["status"],"published_at":e["published_at"],"reason":e.get("reason"),"detail":e.get("detail"),"report_url":e["source_url"]})
     return result
+
+def game_states(payload,gid):
+    rows=[r for r in payload["rows"] if r["game_id"]==str(gid)]
+    return ({r["player_id"] for r in rows if r["hard_out"]},
+            {r["player_id"] for r in rows if r["resolved_status"]=="CONFIRMED_ACTIVE"})
