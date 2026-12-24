@@ -262,6 +262,7 @@ def main() -> int:
     ap.add_argument("--pbp", action="append", required=True)
     ap.add_argument("--v3", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--shared-availability", default="", help="Research-only exact V3 availability envelope; replaces all live availability receipts")
     ap.add_argument("--sims", type=int, default=MIN_PRODUCTION_SIMS, help="Minimum 10,000 complete correlated game simulations per matchup")
     ap.add_argument("--compute-sensitivity", action="store_true", help="Optional six additional teammate-absence research re-simulations per game; OFF for fast pretip production")
     ap.add_argument("--calibration", default="")
@@ -299,6 +300,15 @@ def main() -> int:
     switches = json.loads(Path(a.features).read_text())["features"] if a.features and Path(a.features).exists() else {}
     receipts = json.loads(Path(a.receipt).read_text()) if a.receipt and Path(a.receipt).exists() else {}
     now = dt.datetime.now(dt.timezone.utc)
+    shared = None
+    shared_payload = None
+    if a.shared_availability or v3.get("shared_availability_sha256"):
+        if not a.shared_availability or a.receipt or a.pregame_evidence:
+            raise ValueError("NBA_SHARED_V5_REQUIRES_ONLY_FROZEN_ENVELOPE")
+        from nba.nba_shared_availability import validate_parent, v5_receipts, game_states, utc
+        shared = json.loads(Path(a.shared_availability).read_text())
+        shared_payload = validate_parent(shared, v3, now)
+        receipts = v5_receipts(shared, v3, now)
     pregame, pregame_audit = load_pregame_many(a.pregame_evidence, now, v3.get("games", []))
     current_roster={(str(r["team_id"]),str(r["player_id"]))
                     for g in v3.get("games",[]) for r in g.get("rows",[])}
@@ -342,7 +352,8 @@ def main() -> int:
         d = (tip - dt.timedelta(hours=5)).date()
         game_day_et = dated_eastern(g3["tipoff_utc"]).date()
         evidence = (receipts.get(str(g3["game_id"])) or {}).get("reports", [])
-        rep_by = choose_availability_reports(evidence, now)
+        rep_by = choose_availability_reports(evidence, utc(shared_payload["frozen_at_utc"]) if shared_payload else now)
+        shared_out, shared_active = (game_states(shared_payload, g3["game_id"]) if shared_payload else (set(), set()))
         certified_by_team = {str(tid): pregame.get((str(g3["game_id"]), str(tid)))
                              for tid in (g3["home_id"], g3["away_id"])}
         confirmed_starters = {str(pid) for rec in certified_by_team.values()
@@ -358,11 +369,15 @@ def main() -> int:
                             if info["fresh_official"] and info["status"] == "OUT"}
         official_available_now = {pid for pid, info in rep_by.items()
                                   if info["fresh_official"] and info["raw_status"] == "AVAILABLE"}
+        confirmed_starters |= shared_active
+        certified_inactive |= shared_out
         if confirmed_starters & official_out_now or certified_inactive & official_available_now:
             raise ValueError("NBA_V5_CERTIFIED_LINEUP_CONFLICTS_WITH_OFFICIAL_INJURY_REPORT")
         officially_available={pid for pid,info in rep_by.items()
                               if info["fresh_official"] and info["raw_status"]=="AVAILABLE"}
         pg = pseudo_game(g3, officially_available=officially_available | confirmed_starters)
+        if shared_payload:
+            pg["players"] = [p for p in pg["players"] if str(p["id"]) not in shared_out]
         try_cold=bool(switches.get("low_history_rotation",False))
         # Recover genuinely observed players omitted by V3's forecasting
         # eligibility and by missing historical play-by-play. No zero-game
@@ -417,6 +432,9 @@ def main() -> int:
                 recency_team_history.get(str(p["team"]), []),
                 str(p["id"]), game_day_et,
                 enable=bool(switches.get("recency_play_probability", False)))
+        if shared_payload:
+            for pid in shared_active & set(pa):
+                pa[pid] = 1.0
         th.p_play = np.array([pa[i] for i in th.ids])
         ta.p_play = np.array([pa[i] for i in ta.ids])
         pregame_team_effect = {}
@@ -694,6 +712,8 @@ def main() -> int:
                 ) +
                 "V3 supplies roster/participation inputs until source decoupling; "
                 "official injury and lineup evidence can update availability. No sportsbook input."})
+    if shared is not None:
+        validate_parent(shared, doc, now)
     Path(a.out).write_text(json.dumps(doc, separators=(",", ":")))
     if a.archive:
         for g5 in out_games:
