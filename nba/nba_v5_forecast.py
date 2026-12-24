@@ -595,6 +595,12 @@ def main() -> int:
                                "participation_recency_trial": recency_play_trial.get(str(pid)),
                                "uncertainty_audit": forecast_uncertainty(samp, mins, float(pa.get(pid, 1.0))),
                                "calibration": calib.get(m)})
+                    if shared is not None:
+                        nr.pop("points_evaluation",None)
+                        nr["eval_conditional_minutes_mean"]=float(mins.mean())
+                        if m=="points":
+                            from nba.nba_points_eval_contract import empirical
+                            nr["points_evaluation"]=empirical(samp)
                     new_rows.append(nr)
         name_of = {str(r["player_id"]): r["player"] for r in g3["rows"]}
         name_of.update({str(p["id"]):p["name"] for p in pg["players"]})
