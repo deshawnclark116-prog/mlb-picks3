@@ -121,6 +121,12 @@ def main() -> int:
                        "cdf_lattice": {"step": 1, "cdf": cdf}, "model_version": VERSION,
                        "mean_basis": "CONDITIONAL_ON_PLAYING", "conditional_minutes_mean": round(float(pm[i]), 2),
                        "vacated_teammate_minutes": round(float(feats[i]["f"]["vacated"]), 1)})
+            if shared is not None:
+                nr.pop("points_evaluation",None)
+                nr["eval_conditional_minutes_mean"]=float(pm[i])
+                if r["market"]=="points":
+                    from nba.nba_points_eval_contract import parametric
+                    nr["points_evaluation"]=parametric(mu,alpha)
             new_rows.append(nr)
         g4 = dict(g3)
         g4.update({"rows": new_rows, "rows_count": len(new_rows), "model_version": VERSION,
