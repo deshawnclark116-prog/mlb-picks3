@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "a82ce59f3b86fabe4bb4118ed240f10d",
+  "captured_at_utc": "2026-12-24T01:30:50.717Z",
+  "catalog_generated_at_utc": "2026-12-23T05:33:13Z",
+  "original_code_sha": "9e38157770195d247d34522b440e666c738dcf69",
+  "source_results_sha256": "5e8dfda69314864adb0b191fb421c21d874e2cc73fc8a9a985089b371cda4ac5",
+  "source_fixtures_sha256": "1e9ce6937b49ab57d8a111c6a701756bba88aeb966ec02b1de1dc94dd67d5ddb",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_6_national-league-north",
+    "season": "2026-27",
+    "date": "2026-12-26",
+    "home": "Macclesfield",
+    "away": "Buxton",
+    "expectedHomeGoals": 1.5208,
+    "expectedAwayGoals": 1.298,
+    "baselineHomeGoals": 1.5971,
+    "baselineAwayGoals": 1.4393,
+    "probabilities": {
+      "home": 0.4252,
+      "draw": 0.2501,
+      "away": 0.3247,
+      "over25": 0.535,
+      "btts": 0.5681
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.2552,
+    "awayWeightedMatches": 6.9753,
+    "source": "open-matchday/fixture/ENG_6_national-league-north",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-26T15:00:00.000Z"
+  }
+}

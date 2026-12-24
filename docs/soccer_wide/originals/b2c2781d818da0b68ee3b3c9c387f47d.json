@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "b2c2781d818da0b68ee3b3c9c387f47d",
+  "captured_at_utc": "2026-12-24T01:30:50.717Z",
+  "catalog_generated_at_utc": "2026-12-23T05:33:13Z",
+  "original_code_sha": "9e38157770195d247d34522b440e666c738dcf69",
+  "source_results_sha256": "72d3158c8c94e40cd2867f3aa8e4136288b417f68a9b8ec0136d7e701daf9d01",
+  "source_fixtures_sha256": "f57fd5e81eb94007d98d756adfa5c4122b6373287f141a0d154408f9c723cae8",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "WAL_1_cymru-premier",
+    "season": "2026-27",
+    "date": "2026-12-26",
+    "home": "Holywell",
+    "away": "Flint",
+    "expectedHomeGoals": 1.5914,
+    "expectedAwayGoals": 1.6125,
+    "baselineHomeGoals": 1.7374,
+    "baselineAwayGoals": 1.4544,
+    "probabilities": {
+      "home": 0.3785,
+      "draw": 0.2341,
+      "away": 0.3875,
+      "over25": 0.6209,
+      "btts": 0.6376
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 9.1179,
+    "awayWeightedMatches": 8.7611,
+    "source": "open-matchday/fixture/WAL_1_cymru-premier",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-26T14:30:00.000Z"
+  }
+}

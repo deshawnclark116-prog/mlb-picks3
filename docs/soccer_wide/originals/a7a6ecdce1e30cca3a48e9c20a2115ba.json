@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "a7a6ecdce1e30cca3a48e9c20a2115ba",
+  "captured_at_utc": "2026-12-24T01:30:50.717Z",
+  "catalog_generated_at_utc": "2026-12-23T05:33:13Z",
+  "original_code_sha": "9e38157770195d247d34522b440e666c738dcf69",
+  "source_results_sha256": "08d1b4752f8099ed378fd6baefe3288d0e00412060cf0e71195a55a663f72036",
+  "source_fixtures_sha256": "c51863f6da8087f657539723c707ecc082c0b9b57a02b67e1390ed9d66cc051c",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-26",
+    "home": "Fulham",
+    "away": "Brighton",
+    "expectedHomeGoals": 1.3269,
+    "expectedAwayGoals": 1.3035,
+    "baselineHomeGoals": 1.5752,
+    "baselineAwayGoals": 1.2458,
+    "probabilities": {
+      "home": 0.3744,
+      "draw": 0.2621,
+      "away": 0.3635,
+      "over25": 0.4892,
+      "btts": 0.5352
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.2793,
+    "awayWeightedMatches": 12.1575,
+    "source": "open-matchday/fixture/ENG_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-26T15:00:00.000Z"
+  }
+}

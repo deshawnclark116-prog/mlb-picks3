@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "d8ede30e137cae242407b250baded121",
+  "captured_at_utc": "2026-12-24T01:30:50.717Z",
+  "catalog_generated_at_utc": "2026-12-23T05:33:13Z",
+  "original_code_sha": "9e38157770195d247d34522b440e666c738dcf69",
+  "source_results_sha256": "37719ebc9054dcd44c4510f9a58e74ae21a5283c69a30c4a8c5cd1d4cf136226",
+  "source_fixtures_sha256": "dcd205c9c2ce3e329b758b80dcf4024c8b22e0d8dad315f9e3ea1c3e9f62e8a8",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_4_league-two",
+    "season": "2026-27",
+    "date": "2026-12-26",
+    "home": "Rotherham United",
+    "away": "Rochdale",
+    "expectedHomeGoals": 1.788,
+    "expectedAwayGoals": 1.3722,
+    "baselineHomeGoals": 1.5612,
+    "baselineAwayGoals": 1.1464,
+    "probabilities": {
+      "home": 0.4734,
+      "draw": 0.2307,
+      "away": 0.2959,
+      "over25": 0.6117,
+      "btts": 0.6216
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 12.8114,
+    "awayWeightedMatches": 14.5306,
+    "source": "open-matchday/fixture/ENG_4_league-two",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-26T15:00:00.000Z"
+  }
+}

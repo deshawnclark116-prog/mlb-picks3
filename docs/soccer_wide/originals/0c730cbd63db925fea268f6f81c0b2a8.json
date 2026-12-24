@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "0c730cbd63db925fea268f6f81c0b2a8",
+  "captured_at_utc": "2026-12-24T01:30:50.717Z",
+  "catalog_generated_at_utc": "2026-12-23T05:33:13Z",
+  "original_code_sha": "9e38157770195d247d34522b440e666c738dcf69",
+  "source_results_sha256": "6629bcfebd6f6bbe58af06aff5c19e610a3b80ece6ad8c72c43b06da28d5e5be",
+  "source_fixtures_sha256": "4316c17edb193ecbbd38018c00b39e5b122f317c3f33edfebd23c19439ad6f48",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "JOR_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-26",
+    "home": "Al Faisaly Amman",
+    "away": "Al Buqaa",
+    "expectedHomeGoals": 1.1583,
+    "expectedAwayGoals": 1.1187,
+    "baselineHomeGoals": 1.0725,
+    "baselineAwayGoals": 1.2282,
+    "probabilities": {
+      "home": 0.3672,
+      "draw": 0.2853,
+      "away": 0.3475,
+      "over25": 0.3979,
+      "btts": 0.4619
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.6255,
+    "awayWeightedMatches": 7.4356,
+    "source": "open-matchday/fixture/JOR_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-26T15:00:00.000Z"
+  }
+}

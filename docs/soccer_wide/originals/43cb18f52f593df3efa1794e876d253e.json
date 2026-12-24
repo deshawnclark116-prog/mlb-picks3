@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "43cb18f52f593df3efa1794e876d253e",
+  "captured_at_utc": "2026-12-24T01:30:50.717Z",
+  "catalog_generated_at_utc": "2026-12-23T05:33:13Z",
+  "original_code_sha": "9e38157770195d247d34522b440e666c738dcf69",
+  "source_results_sha256": "d4734934cd215c3c199f87b58baa2bd9f25be4ebe0b24471dae13669f389e5c4",
+  "source_fixtures_sha256": "5be981085e74f3369b238839f68278dec2583ab10d2b162e8d0f0b7048237335",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "WAL_3_cymru-south",
+    "season": "2026-27",
+    "date": "2026-12-26",
+    "home": "Llanelli",
+    "away": "Pure Swansea",
+    "expectedHomeGoals": 1.7663,
+    "expectedAwayGoals": 1.9285,
+    "baselineHomeGoals": 1.8106,
+    "baselineAwayGoals": 1.6901,
+    "probabilities": {
+      "home": 0.3598,
+      "draw": 0.2156,
+      "away": 0.4246,
+      "over25": 0.7137,
+      "btts": 0.7085
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 10.4374,
+    "awayWeightedMatches": 7.8019,
+    "source": "open-matchday/fixture/WAL_3_cymru-south",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-26T14:00:00.000Z"
+  }
+}

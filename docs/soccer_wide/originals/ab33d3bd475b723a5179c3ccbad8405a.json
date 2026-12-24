@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "ab33d3bd475b723a5179c3ccbad8405a",
+  "captured_at_utc": "2026-12-24T01:30:50.717Z",
+  "catalog_generated_at_utc": "2026-12-23T05:33:13Z",
+  "original_code_sha": "9e38157770195d247d34522b440e666c738dcf69",
+  "source_results_sha256": "fed5fbb5e5dfbb7e70be5e5d0cde98feda2a2364c955bd511855b246f73f21d5",
+  "source_fixtures_sha256": "1986a96c6daafd0a8768bac90de440e537383eb2eac6c3cb727d54a1e2c690ad",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "AUS_1_a-league",
+    "season": "2026-27",
+    "date": "2026-12-26",
+    "home": "Western Sydney Wanderers FC",
+    "away": "Newcastle Jets",
+    "expectedHomeGoals": 1.6196,
+    "expectedAwayGoals": 1.4322,
+    "baselineHomeGoals": 1.3946,
+    "baselineAwayGoals": 1.2563,
+    "probabilities": {
+      "home": 0.4211,
+      "draw": 0.2395,
+      "away": 0.3394,
+      "over25": 0.5883,
+      "btts": 0.6105
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 6.8868,
+    "awayWeightedMatches": 6.862,
+    "source": "open-matchday/fixture/AUS_1_a-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-26T08:40:00.000Z"
+  }
+}

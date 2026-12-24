@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "51f5ce9c3eed499534b841d12c469b5d",
+  "captured_at_utc": "2026-12-24T01:30:50.717Z",
+  "catalog_generated_at_utc": "2026-12-23T05:33:13Z",
+  "original_code_sha": "9e38157770195d247d34522b440e666c738dcf69",
+  "source_results_sha256": "41b73d2f97984eda57489463c9e7d1852aef94880eb9d9f17da233bba1d73ecd",
+  "source_fixtures_sha256": "1847e3f88eca9aa84e7780ea059a794bb48656a15a1b576786b94efe5fdfc3a0",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_7_northern-premier-league",
+    "season": "2026-27",
+    "date": "2026-12-26",
+    "home": "Lancaster",
+    "away": "Bamber Bridge",
+    "expectedHomeGoals": 1.5774,
+    "expectedAwayGoals": 1.411,
+    "baselineHomeGoals": 1.6847,
+    "baselineAwayGoals": 1.657,
+    "probabilities": {
+      "home": 0.4153,
+      "draw": 0.2426,
+      "away": 0.3421,
+      "over25": 0.5742,
+      "btts": 0.6
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 6.9858,
+    "awayWeightedMatches": 10.2594,
+    "source": "open-matchday/fixture/ENG_7_northern-premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-26T15:00:00.000Z"
+  }
+}

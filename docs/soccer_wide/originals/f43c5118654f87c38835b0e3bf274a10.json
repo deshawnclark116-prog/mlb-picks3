@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "f43c5118654f87c38835b0e3bf274a10",
+  "captured_at_utc": "2026-12-24T01:30:50.717Z",
+  "catalog_generated_at_utc": "2026-12-23T05:33:13Z",
+  "original_code_sha": "9e38157770195d247d34522b440e666c738dcf69",
+  "source_results_sha256": "08d1b4752f8099ed378fd6baefe3288d0e00412060cf0e71195a55a663f72036",
+  "source_fixtures_sha256": "c51863f6da8087f657539723c707ecc082c0b9b57a02b67e1390ed9d66cc051c",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-26",
+    "home": "Newcastle",
+    "away": "Man City",
+    "expectedHomeGoals": 1.4504,
+    "expectedAwayGoals": 1.3658,
+    "baselineHomeGoals": 1.5752,
+    "baselineAwayGoals": 1.2458,
+    "probabilities": {
+      "home": 0.3933,
+      "draw": 0.2517,
+      "away": 0.355,
+      "over25": 0.5344,
+      "btts": 0.5702
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.9065,
+    "awayWeightedMatches": 10.4633,
+    "source": "open-matchday/fixture/ENG_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-26T20:00:00.000Z"
+  }
+}

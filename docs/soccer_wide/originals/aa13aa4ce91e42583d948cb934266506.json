@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "aa13aa4ce91e42583d948cb934266506",
+  "captured_at_utc": "2026-12-24T01:30:50.717Z",
+  "catalog_generated_at_utc": "2026-12-23T05:33:13Z",
+  "original_code_sha": "9e38157770195d247d34522b440e666c738dcf69",
+  "source_results_sha256": "473c2a72c0511d39796a2c43d9025d9482e9daebc38d8fae71e74cd7e1542c25",
+  "source_fixtures_sha256": "6f97884ef0397ffe01a63eb776e8c93639a8ded3696f68ada2b9158985db4325",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BEL_1_pro-league",
+    "season": "2026-27",
+    "date": "2026-12-26",
+    "home": "KV Kortrijk",
+    "away": "Cercle Brugge KSV",
+    "expectedHomeGoals": 1.6166,
+    "expectedAwayGoals": 1.3879,
+    "baselineHomeGoals": 1.7947,
+    "baselineAwayGoals": 1.3736,
+    "probabilities": {
+      "home": 0.4296,
+      "draw": 0.2411,
+      "away": 0.3293,
+      "over25": 0.5778,
+      "btts": 0.6014
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.8675,
+    "awayWeightedMatches": 9.6438,
+    "source": "open-matchday/fixture/BEL_1_pro-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-26T15:00:00.000Z"
+  }
+}

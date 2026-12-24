@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "8b2046503f7229f81980505960d268e5",
+  "captured_at_utc": "2026-12-24T01:30:50.717Z",
+  "catalog_generated_at_utc": "2026-12-23T05:33:13Z",
+  "original_code_sha": "9e38157770195d247d34522b440e666c738dcf69",
+  "source_results_sha256": "dd811f4c1d676501c691da6058074c48158b5fedc1b081cf533ae636714bc338",
+  "source_fixtures_sha256": "626a0d2210be6f181cf292572b2159354a4acb4345b9d8ac750a54e8629bd68c",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "WAL_2_cymru-north",
+    "season": "2026-27",
+    "date": "2026-12-26",
+    "home": "Denbigh",
+    "away": "Ruthin",
+    "expectedHomeGoals": 1.9451,
+    "expectedAwayGoals": 1.2969,
+    "baselineHomeGoals": 1.6319,
+    "baselineAwayGoals": 1.4325,
+    "probabilities": {
+      "home": 0.5254,
+      "draw": 0.2203,
+      "away": 0.2543,
+      "over25": 0.6288,
+      "btts": 0.6227
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.653,
+    "awayWeightedMatches": 10.5946,
+    "source": "open-matchday/fixture/WAL_2_cymru-north",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-26T13:00:00.000Z"
+  }
+}

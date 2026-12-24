@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "ff03b4bef7b9fd4ed241f46e24600865",
+  "captured_at_utc": "2026-12-24T01:30:50.717Z",
+  "catalog_generated_at_utc": "2026-12-23T05:33:13Z",
+  "original_code_sha": "9e38157770195d247d34522b440e666c738dcf69",
+  "source_results_sha256": "4cd6e109bd2668fb8d7bc007761b09215709d885e493a1e0648a917f7f2c8577",
+  "source_fixtures_sha256": "84823f38e5446174ca4688a43bae2c3d751a1803f343c91bd56f484e846cb6eb",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BHR_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-26",
+    "home": "Malkia",
+    "away": "East Riffa",
+    "expectedHomeGoals": 1.3327,
+    "expectedAwayGoals": 1.384,
+    "baselineHomeGoals": 1.3158,
+    "baselineAwayGoals": 1.387,
+    "probabilities": {
+      "home": 0.3596,
+      "draw": 0.2572,
+      "away": 0.3832,
+      "over25": 0.5105,
+      "btts": 0.5518
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 5.8143,
+    "awayWeightedMatches": 6.0318,
+    "source": "open-matchday/fixture/BHR_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-26T15:00:00.000Z"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "a2951cfe1a4b13c5a7ed52c84357c69c",
+  "captured_at_utc": "2026-12-24T01:30:50.717Z",
+  "catalog_generated_at_utc": "2026-12-23T05:33:13Z",
+  "original_code_sha": "9e38157770195d247d34522b440e666c738dcf69",
+  "source_results_sha256": "e5120014c8bb49d79116197153c45da4773886f76ffa57bd73b122039808e10e",
+  "source_fixtures_sha256": "14ba24f786ba1e41968f82c867f4620fb06e9c1ef10778097bbf56ea1fdcb837",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_3_league-one",
+    "season": "2026-27",
+    "date": "2026-12-26",
+    "home": "MK Dons",
+    "away": "Leyton Orient",
+    "expectedHomeGoals": 1.54,
+    "expectedAwayGoals": 1.2558,
+    "baselineHomeGoals": 1.4423,
+    "baselineAwayGoals": 1.2584,
+    "probabilities": {
+      "home": 0.4392,
+      "draw": 0.2501,
+      "away": 0.3106,
+      "over25": 0.5295,
+      "btts": 0.5618
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 14.6898,
+    "awayWeightedMatches": 13.445,
+    "source": "open-matchday/fixture/ENG_3_league-one",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-26T15:00:00.000Z"
+  }
+}

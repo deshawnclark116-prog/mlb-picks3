@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "e40f6e4ad1aa73a8b2f2c0f1a9f1367b",
+  "captured_at_utc": "2026-12-24T01:30:50.717Z",
+  "catalog_generated_at_utc": "2026-12-23T05:33:13Z",
+  "original_code_sha": "9e38157770195d247d34522b440e666c738dcf69",
+  "source_results_sha256": "d5c1db35046a06ee8c6bf4fa90f2c20adbd54b2a14915f634673f441fd7ff0c1",
+  "source_fixtures_sha256": "aa28428cc457f3ca31588df325277607c73fa3d0dcc7f127839d663570fd467e",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "IDN_1_liga-1",
+    "season": "2026-27",
+    "date": "2026-12-26",
+    "home": "Java United",
+    "away": "Dewa United",
+    "expectedHomeGoals": 1.565,
+    "expectedAwayGoals": 1.5302,
+    "baselineHomeGoals": 1.6579,
+    "baselineAwayGoals": 1.2976,
+    "probabilities": {
+      "home": 0.3882,
+      "draw": 0.2387,
+      "away": 0.3731,
+      "over25": 0.5978,
+      "btts": 0.6197
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.6491,
+    "awayWeightedMatches": 9.9864,
+    "source": "open-matchday/fixture/IDN_1_liga-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-26T08:30:00.000Z"
+  }
+}

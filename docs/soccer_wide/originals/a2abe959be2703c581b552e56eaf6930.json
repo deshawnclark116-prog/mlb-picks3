@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "a2abe959be2703c581b552e56eaf6930",
+  "captured_at_utc": "2026-12-24T01:30:50.717Z",
+  "catalog_generated_at_utc": "2026-12-23T05:33:13Z",
+  "original_code_sha": "9e38157770195d247d34522b440e666c738dcf69",
+  "source_results_sha256": "39e29d704706f7c733c1720fe927760871eb885fb196f1de5fd22066254b21ed",
+  "source_fixtures_sha256": "b22fdffaeb0546752f119aa26ece8484d05c2119a4e358a43440985c38f47605",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "MAR_1_botola-pro",
+    "season": "2026-27",
+    "date": "2026-12-26",
+    "home": "Union Touarga",
+    "away": "Renaissance Zemamra",
+    "expectedHomeGoals": 1.0916,
+    "expectedAwayGoals": 0.9431,
+    "baselineHomeGoals": 1.1715,
+    "baselineAwayGoals": 1.0613,
+    "probabilities": {
+      "home": 0.3865,
+      "draw": 0.3042,
+      "away": 0.3094,
+      "over25": 0.3327,
+      "btts": 0.4056
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.4328,
+    "awayWeightedMatches": 9.28,
+    "source": "open-matchday/fixture/MAR_1_botola-pro",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-26T16:00:00.000Z"
+  }
+}
