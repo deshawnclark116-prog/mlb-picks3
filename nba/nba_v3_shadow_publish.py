@@ -188,7 +188,7 @@ def build(fixtures,rosters,receipts,games,boxes,asof,seen,
         pace=historically_observed_pace(games,boxes,(g["away_id"],g["home_id"]))
         mc=simulate_matchup(gid,teams,
                 asof_utc=asof.isoformat(),tipoff_utc=g["tipoff_utc"],
-                draws=draws,pace_context=pace)
+                draws=draws,pace_context=pace,points_evaluation=shared is not None)
         if not mc["rows"]:
             skipped.append({"game_id":gid,"reason":"NO_PLAYER_WITH_SOURCE_VERIFIED_PAST_GAME_HISTORY"});continue
         projected.append({
