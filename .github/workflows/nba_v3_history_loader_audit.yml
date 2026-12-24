@@ -1,0 +1,43 @@
+name: NBA V3 history source diagnostic
+on:
+  push:
+    branches: [research/nba-specialist-observer-20261223]
+    paths: ['.github/workflows/nba_v3_history_loader_audit.yml']
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            nba
+            research/nba_v3_history_loader_audit.py
+            docs/nba_v3_latest
+            docs/nba_v5_latest
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy>=2.1,<2.5' 'scipy>=1.14,<1.18'
+      - uses: actions/cache/restore@v4
+        id: legacy
+        with:
+          path: .cache/nba-v3-phase1
+          key: nba-v3-history-diagnostic-${{ github.run_id }}
+          restore-keys: |
+            nba-v3-prior-espn-
+      - name: Audit cache, compare exact historical source and test repaired loader
+        env:
+          RESTORED_CACHE_KEY: ${{ steps.legacy.outputs.cache-matched-key }}
+        run: PYTHONPATH=. python -u research/nba_v3_history_loader_audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nba-v3-history-loader-diagnostic-${{ github.run_id }}
+          path: observer_output/
+          retention-days: 90
