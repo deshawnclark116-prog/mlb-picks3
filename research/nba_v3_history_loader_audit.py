@@ -81,7 +81,7 @@ result={"schema":"NBA_V3_HISTORY_DIAGNOSTIC_V1","original_forecast_at":v3["gener
 print("NBA_V3_LOADER_CACHE_DIAGNOSTIC "+json.dumps({**result,"cache_audit":{k:v for k,v in old_check.items() if k!="per_day" and k!="missing_game_examples"}},separators=(",",":")),flush=True)
 try:
     selected,boxes,meta,missing=collect_v3_history(asof.date(),cache,asof_utc=asof)
-    result["fixed_reconstruction"]={"summary":meta["history_summary"],"current_scoreboard":meta["current_scoreboard"],"box_source_counts":meta["box_source_counts"],"missing":missing,"reconstructed_history_sha256":source_hash([{"id":g["game_id"],"start":g["start_utc"]} for g in selected])}
+    result["fixed_reconstruction"]={"summary":meta["history_summary"],"current_scoreboard":meta["current_scoreboard"],"box_source_counts":meta["box_source_counts"],"missing":missing,"freshness":meta["freshness"],"reconstructed_history_sha256":source_hash([{"id":g["game_id"],"start":g["start_utc"]} for g in selected])}
     current_ids=[g["game_id"] for g in selected if cut(g["start_utc"]) and datetime_utc(g["start_utc"]).date()>=dt.date(2026,10,20)]
     for pid,n in player_counts(boxes,[g["game_id"] for g in selected]).items():players[pid]["fixed_v3_selected_counts"]=n
     for pid,n in player_counts(boxes,current_ids).items():players[pid]["fixed_v3_current_selected_counts"]=n
@@ -101,7 +101,17 @@ try:
             for r in roster:
                 pid=str(r["player_id"])
                 if (team,pid) not in v5_only:continue
-                item={"player":r["player"],"player_id":pid,"game_id":gid,"old_prior_boxes":r["prior_box_games"],"repaired_history_gate":ledger.get(pid)}
+                all_played=[(g,p) for g in current_pre for p in g["players"] if str(p["id"])==pid and float(p["min"])>0]
+                selected_ids={x["game_id"] for x in selected}
+                verified_ids=set(boxes)
+                inside=[(x,p) for x,p in all_played if str(x["game_id"]) in selected_ids]
+                outside=[(x,p) for x,p in all_played if str(x["game_id"]) not in selected_ids]
+                by_team=Counter(str(p["team"]) for x,p in all_played)
+                item={"player":r["player"],"player_id":pid,"game_id":gid,"old_prior_boxes":r["prior_box_games"],"repaired_history_gate":ledger.get(pid),
+                      "full_current_played_games":len(all_played),"full_current_by_team":dict(by_team),"played_in_selected_window":len(inside),
+                      "played_in_quarantined_games":sum(str(x["game_id"]) not in verified_ids for x,p in inside),
+                      "played_outside_selected_window":len(outside),"outside_dates":[x["date"] for x,p in outside],
+                      "last_played_date":max((x["date"] for x,p in all_played),default=None)}
                 restored.append(item)
                 if pid in players:players[pid]["repaired_role_gate"]=ledger.get(pid)
     result["role_gate_replay"]={"v5_only_identities":len(restored),"now_eligible_without_injury_override":sum((r["repaired_history_gate"] or {}).get("reason")=="ELIGIBLE_ROLE_POOL" for r in restored),"rows":restored}
@@ -114,7 +124,7 @@ try:
                 for a in group.get("athletes",[]):
                     vals=a.get("stats") or []
                     fields={label:value for label,value in zip(labels,vals) if str(value)=="--"}
-                    if fields:bad.append({"player":(a.get("athlete") or {}).get("displayName"),"team":(t.get("team") or {}).get("id"),"fields":fields,"minutes":dict(zip(labels,vals)).get("MIN"),"didNotPlay":a.get("didNotPlay"),"active":a.get("active")})
+                    if fields:bad.append({"player":(a.get("athlete") or {}).get("displayName"),"team":(t.get("team") or {}).get("id"),"fields":fields,"minutes":dict(zip(labels,vals)).get("MIN"),"didNotPlay":a.get("didNotPlay"),"active":a.get("active"),"full_stats":dict(zip(labels,vals))})
         malformed[gid]=bad
     result["malformed_final_box_fields"]=malformed
 except Exception as e:result["fixed_reconstruction_error"]=repr(e)
