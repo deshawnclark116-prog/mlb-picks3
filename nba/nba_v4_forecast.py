@@ -60,6 +60,7 @@ def main() -> int:
     ap.add_argument("--history", action="append", required=True)
     ap.add_argument("--v3", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--shared-availability", default="", help="Research-only exact V3 availability envelope")
     a = ap.parse_args()
     games = load(a.history)
     rows = build_rows(games)
@@ -69,6 +70,13 @@ def main() -> int:
         state.add_game(g)
     v3 = json.loads(Path(a.v3).read_text())
     now = dt.datetime.now(dt.timezone.utc)
+    shared = None
+    if a.shared_availability or v3.get("shared_availability_sha256"):
+        if not a.shared_availability:
+            raise ValueError("NBA_SHARED_V4_REQUIRED_ENVELOPE")
+        from nba.nba_shared_availability import validate_parent
+        shared = json.loads(Path(a.shared_availability).read_text())
+        validate_parent(shared, v3, now)
     out_games, skipped = [], []
     for g3 in v3["games"]:
         tip = dt.datetime.fromisoformat(g3["tipoff_utc"])
@@ -125,6 +133,8 @@ def main() -> int:
                 "v4_history_through": games[-1]["date"], "v3_source_sha256": sha(Path(a.v3)),
                 "note": "NBA V4 shadow. Projections and percentages are conditional on playing; availability layer is V3's. "
                         "Research only, not validated for 2026-27, no sportsbook input."})
+    if shared is not None:
+        validate_parent(shared, doc, now)
     Path(a.out).write_text(json.dumps(doc, separators=(",", ":")))
     print("games", len(out_games), "rows", sum(len(g["rows"]) for g in out_games), "skipped", skipped)
     return 0
