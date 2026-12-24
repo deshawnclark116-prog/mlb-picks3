@@ -7,7 +7,7 @@ SCHEMA="NBA_POINTS_CONDITIONAL_EVAL_V1"
 def _base(cdf,tail,kind):
     if len(cdf)!=CAP or any(not math.isfinite(p) or p<0 or p>1 for p in cdf) or any(a>b for a,b in zip(cdf,cdf[1:])) or abs(cdf[-1]+tail-1)>1e-10:
         raise ValueError("NBA_POINTS_INVALID_GRID")
-    return {"schema":SCHEMA,"conditioning":"PLAYED","cap":CAP,"cdf_0_to_59":cdf,"p_ge_60":tail,"kind":kind}
+    return {"schema":SCHEMA,"conditioning":"PLAYED","cap":CAP,"cdf_0_to_59":cdf,"p_ge_60":tail,"upper_tail_probability_gt_005":tail>.005,"kind":kind}
 def empirical(samples):
     counts=Counter()
     for value in samples:
