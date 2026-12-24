@@ -63,6 +63,7 @@ export function composeNbaSpecialists(
   const base=indexed(originals),by3=indexed(v3),by4=indexed(v4),by5=indexed(v5);
   const ids=new Set([...base.keys(),...by3.keys(),...by4.keys(),...by5.keys()]);
   const games:any[]=[];
+  const quarantined_out_rows:any[]=[];
   for(const id of ids){
     const canonical=base.get(id)??by5.get(id)??by3.get(id)??by4.get(id);
     if(!canonical)continue;
@@ -77,6 +78,24 @@ export function composeNbaSpecialists(
       const selected=source.rows.filter(r=>r.market===market);
       if(!selected.length){missing_markets.push(market);continue;}
       for(const r of selected){
+        const identityVerified=String(r.game_id)===id&&Boolean(source.home_id&&source.away_id)&&
+          [String(source.home_id),String(source.away_id)].includes(String(r.team_id))&&
+          r.research_only===true&&r.not_an_official_bet===true;
+        const noteOut=(reason:string)=>{
+          const cdf=r.cdf_lattice?.cdf;
+          quarantined_out_rows.push({game_id:id,team_id:r.team_id,player_id:r.player_id,
+            player:r.player,market,expected_owner:owner,source_model_version:r.model_version,
+            reported_status:r.reported_status,p_active:r.p_active,mean:r.mean,
+            source_forecast_at_utc:source.forecast_at_utc,source_age_minutes:(now-Date.parse(source.forecast_at_utc))/60000,
+            starter_evidence:r.starter_evidence??null,
+            reason,nonzero_projection_anomaly:r.mean!==0||!Array.isArray(cdf)||cdf.some((n:any)=>n!==1),
+            availability_anomaly:r.p_active!==0});
+        };
+        // Only exact, identity-verified zero-participation OUT rows bypass owner
+        // validation. They are never served. Every active row retains all guards.
+        if(identityVerified&&r.reported_status==='OUT'&&r.p_active===0){
+          noteOut('EXPLICIT_OUT_ZERO_PARTICIPATION');continue;
+        }
         if(String(r.game_id)!==id||
            (source.home_id&&source.away_id&&
             ![String(source.home_id),String(source.away_id)].includes(String(r.team_id)))||
@@ -90,7 +109,7 @@ export function composeNbaSpecialists(
           throw Error('NBA_SPECIALIST_INVALID_OR_UNVERIFIED_SOURCE_ROW');
         }
         // A reported OUT player is not a qualified specialist projection.
-        if(r.reported_status==='OUT')continue;
+        if(r.reported_status==='OUT'){noteOut('VALIDATED_OUT_ROW_NONZERO_OR_UNVERIFIED_IDENTITY');continue;}
         const key=[r.team_id,r.player_id,market].join('|');
         if(used.has(key))throw Error('NBA_SPECIALIST_DUPLICATE_PLAYER_MARKET');
         used.add(key);
@@ -120,6 +139,7 @@ export function composeNbaSpecialists(
     originals_immutable:true,
     research_only:true,official_bets:0,
     games,
+    quarantined_out_rows,
     disclaimer:'Primary NBA system picks: each stat is produced by its selected source model, not an average. Accuracy has not been established on a new forward holdout; model chances are not calibrated wagering probabilities.'
   };
 }
