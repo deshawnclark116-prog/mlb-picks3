@@ -78,7 +78,8 @@ def historically_observed_pace(games,boxes,team_ids):
            for tid in team_ids}
 
 def build(fixtures,rosters,receipts,games,boxes,asof,seen,
-          injury_snapshot=None,draws=8000,daily_roster_snapshot=None):
+          injury_snapshot=None,draws=8000,daily_roster_snapshot=None,
+          shared_official_snapshot=None,shared_availability_out=None):
     validate_fixture_source(fixtures,asof)
     _source_rosters(rosters,receipts,asof)
     if injury_snapshot:verify_injuries(injury_snapshot,asof)
@@ -98,6 +99,35 @@ def build(fixtures,rosters,receipts,games,boxes,asof,seen,
           "status":"OUT","independently_verified":True,
           "source_url":injury_snapshot["source_url"],
           "published_at_utc":injury_snapshot["captured_at_utc"]})
+    shared=None;prepped={}
+    if shared_official_snapshot is not None or shared_availability_out is not None:
+        if shared_official_snapshot is None or shared_availability_out is None or not injury_snapshot:
+            raise ValueError("NBA_SHARED_REQUIRES_ALL_SOURCES_AND_OUTPUT")
+        from nba.nba_shared_availability import build_snapshot,write_once,v3_statuses
+        roster_doc={"games":[]};confirmed={}
+        for g in fixtures["games"]:
+            gid=g["game_id"];tip=datetime_utc(g["tipoff_utc"])
+            if gid in seen or tip-asof<MIN_PREGAME_GAP:continue
+            supplemental,nba_active,roster_audit=supplement_daily_roster(g,rosters,histories,daily_roster_snapshot,asof)
+            prepped[gid]=(supplemental,nba_active,roster_audit)
+            rows=[]
+            for tid in (str(g["away_id"]),str(g["home_id"])):
+                names={str(x["player_id"]):x["player"] for x in rosters[tid]}
+                names.update({str(x["player_id"]):x["player_name"] for x in roster_audit["added_by_team"][tid]})
+                for pid in sorted(supplemental[tid]):
+                    name=names.get(str(pid))
+                    if not name:
+                        histories_with_name=[h[-1].get("player") for (ht,hp),h in histories.items() if str(hp)==str(pid) and h]
+                        name=histories_with_name[-1] if histories_with_name else None
+                    if not name:raise ValueError("NBA_SHARED_UNNAMED_ROSTER_ID")
+                    rows.append({"team_id":tid,"player_id":str(pid),"player":name})
+            roster_doc["games"].append({**g,"rows":rows})
+            confirmed[str(gid)]=[r for tid in (str(g["home_id"]),str(g["away_id"])) for r in nba_active[tid]]
+        if roster_doc["games"]:
+            shared=build_snapshot(roster_doc=roster_doc,espn_snapshot=injury_snapshot,
+                official_snapshot=shared_official_snapshot,confirmed=confirmed,freeze_at=asof)
+            # Immutable source sidecar exists before the first role_pool or simulation.
+            write_once(shared_availability_out,shared)
     projected=[];skipped=[]
     for g in sorted(fixtures["games"],key=lambda x:(x["tipoff_utc"],x["game_id"])):
         gid=g["game_id"];tip=datetime_utc(g["tipoff_utc"])
@@ -108,7 +138,7 @@ def build(fixtures,rosters,receipts,games,boxes,asof,seen,
         # This NBA daily feed was ACTUALLY observed before tipoff. It
         # corroborates current team membership when ESPN's roster omits a
         # historically verified player. Expected is not confirmed ACTIVE.
-        supplemental, nba_active, roster_audit = supplement_daily_roster(
+        supplemental, nba_active, roster_audit = prepped[gid] if gid in prepped else supplement_daily_roster(
             g,rosters,histories,daily_roster_snapshot,asof)
         teams={}
         for tid in (g["away_id"],g["home_id"]):
@@ -123,6 +153,8 @@ def build(fixtures,rosters,receipts,games,boxes,asof,seen,
                 # specific than a stale ESPN OUT report for the same person.
                 statuses=[x for x in statuses if x["player_id"] != officially_confirmed["player_id"]]
                 statuses.append(officially_confirmed)
+            if shared is not None:
+                statuses=v3_statuses(shared,gid,tid,asof)
             teams[tid]=role_pool(tid,subset,team_games,first,last,roster,
                 asof_utc=asof.isoformat(),tipoff_utc=g["tipoff_utc"],
                 statuses=statuses)
@@ -192,6 +224,11 @@ def build(fixtures,rosters,receipts,games,boxes,asof,seen,
         "no_lookahead_or_retrospective_backfill":True,
         "note":"NBA V3 firstseen shadow. Player and team opportunity full-game Monte Carlo, original source hash receipt, independent historical data only. No bookmaker required; probabilities not validated for 2026-27, not live betting picks."
     }
+    if shared is not None:
+        from nba.nba_shared_availability import validate_parent
+        result['shared_availability_sha256']=shared['sha256']
+        result['shared_availability_frozen_at_utc']=shared['payload']['frozen_at_utc']
+        validate_parent(shared,result,asof)
     return result
 
 
@@ -233,6 +270,8 @@ def main():
     parser.add_argument("--history-cache",type=Path,default=Path(".cache/nba-v3-phase1"))
     parser.add_argument("--archive-root",type=Path,default=Path(ROOT))
     parser.add_argument("--injury-snapshot",type=Path)
+    parser.add_argument("--shared-official-snapshot",type=Path,help="Research-only pre-captured official report")
+    parser.add_argument("--shared-availability-out",type=Path,help="Research-only immutable availability sidecar written before simulation")
     parser.add_argument("--draws",type=int,default=8000)
     parser.add_argument("--window-hours",type=float,default=None,help="Optional strict near-tip horizon to avoid re-simulating the entire two-day fixture slate")
     parser.add_argument("--no-daily-roster-bridge",action="store_true",help="Disable optional independently observed NBA pretip roster corroboration")
@@ -264,7 +303,9 @@ def main():
               if args.injury_snapshot and args.injury_snapshot.is_file() else None)
     doc=build(fixture,rosters,receipts,games,boxes,newer,seen,
               injury_snapshot=injuries,draws=args.draws,
-              daily_roster_snapshot=daily_roster_snapshot)
+              daily_roster_snapshot=daily_roster_snapshot,
+              shared_official_snapshot=json.loads(args.shared_official_snapshot.read_text()) if args.shared_official_snapshot else None,
+              shared_availability_out=args.shared_availability_out)
     if doc["games_forecast"]:
         args.out.parent.mkdir(parents=True,exist_ok=True)
         args.out.write_text(json.dumps(doc,indent=2,sort_keys=True,allow_nan=False)+"\n")
