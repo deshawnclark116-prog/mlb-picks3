@@ -4,9 +4,10 @@ import datetime as dt,gzip,json,os,sys
 from collections import Counter,defaultdict
 from pathlib import Path
 from nba.nba_v1_team_model import extract_events,datetime_utc,UTC
-from nba.nba_v1_player_model import parse_final_boxscore
+from nba.nba_v1_player_model import parse_final_boxscore,fetch_summary
 from nba.nba_v2_rolling_predictions import select_recent_games
-from nba.nba_v3_phase1_engine import source_hash
+from nba.nba_v3_phase1_engine import source_hash,role_pool
+from nba.nba_v2_firstseen_player_opening import compile_histories
 from nba.nba_v3_history_source import ET,prior_eastern_day,history_summary,collect_v3_history
 asof=datetime_utc("2026-12-24T00:49:05.683Z")
 cache=Path(".cache/nba-v3-phase1")
@@ -84,7 +85,39 @@ try:
     current_ids=[g["game_id"] for g in selected if cut(g["start_utc"]) and datetime_utc(g["start_utc"]).date()>=dt.date(2026,10,20)]
     for pid,n in player_counts(boxes,[g["game_id"] for g in selected]).items():players[pid]["fixed_v3_selected_counts"]=n
     for pid,n in player_counts(boxes,current_ids).items():players[pid]["fixed_v3_current_selected_counts"]=n
+    histories,team_games,first,last,_=compile_histories(selected,boxes)
+    restored=[]
+    for g in v3["games"]:
+        gid=str(g["game_id"])
+        other=next((x for x in v5["games"] if str(x["game_id"])==gid),None)
+        if not other:continue
+        existing={(str(r["team_id"]),str(r["player_id"])) for r in g["rows"]}
+        v5_only={(str(r["team_id"]),str(r["player_id"])):r for r in other["rows"] if (str(r["team_id"]),str(r["player_id"])) not in existing}
+        for team,roster in g["source_roster"].items():
+            team=str(team);ids={str(r["player_id"]) for r in roster}
+            subset={key:rows for key,rows in histories.items() if key[1] in ids}
+            ledger={}
+            role_pool(team,subset,team_games,first,last,ids,asof_utc=asof.isoformat(),tipoff_utc=g["tipoff_utc"],eligibility_audit=ledger)
+            for r in roster:
+                pid=str(r["player_id"])
+                if (team,pid) not in v5_only:continue
+                item={"player":r["player"],"player_id":pid,"game_id":gid,"old_prior_boxes":r["prior_box_games"],"repaired_history_gate":ledger.get(pid)}
+                restored.append(item)
+                if pid in players:players[pid]["repaired_role_gate"]=ledger.get(pid)
+    result["role_gate_replay"]={"v5_only_identities":len(restored),"now_eligible_without_injury_override":sum((r["repaired_history_gate"] or {}).get("reason")=="ELIGIBLE_ROLE_POOL" for r in restored),"rows":restored}
+    malformed={}
+    for gid in missing:
+        raw=fetch_summary(gid);bad=[]
+        for t in (raw.get("boxscore") or {}).get("players",[]):
+            for group in t.get("statistics",[]):
+                labels=group.get("labels") or group.get("names") or []
+                for a in group.get("athletes",[]):
+                    vals=a.get("stats") or []
+                    fields={label:value for label,value in zip(labels,vals) if str(value)=="--"}
+                    if fields:bad.append({"player":(a.get("athlete") or {}).get("displayName"),"team":(t.get("team") or {}).get("id"),"fields":fields,"minutes":dict(zip(labels,vals)).get("MIN"),"didNotPlay":a.get("didNotPlay"),"active":a.get("active")})
+        malformed[gid]=bad
+    result["malformed_final_box_fields"]=malformed
 except Exception as e:result["fixed_reconstruction_error"]=repr(e)
 (out/"v3_history_audit.json").write_text(json.dumps(result,indent=2))
-print("NBA_V3_LOADER_FIXED_DIAGNOSTIC "+json.dumps({"fixed":result.get("fixed_reconstruction"),"error":result.get("fixed_reconstruction_error"),"players":players},separators=(",",":")),flush=True)
+print("NBA_V3_LOADER_FIXED_DIAGNOSTIC "+json.dumps({"fixed":result.get("fixed_reconstruction"),"error":result.get("fixed_reconstruction_error"),"players":players,"role_gate_replay":result.get("role_gate_replay"),"malformed_final_box_fields":result.get("malformed_final_box_fields")},separators=(",",":")),flush=True)
 if result.get("fixed_reconstruction_error"):raise RuntimeError(result["fixed_reconstruction_error"])
