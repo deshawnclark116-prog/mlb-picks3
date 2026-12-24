@@ -16,11 +16,14 @@ jobs:
           sparse-checkout: |
             nba/nba_v5_exact_card_audit.py
             research/nba_phase0_v5_reconciliation.py
+            research/nba_phase0_contract_audit.py
             docs/nba_v5_archive/last
             docs/nba_v5_grades/last
           sparse-checkout-cone-mode: false
       - name: Historical immutable V5 denominator and candidate pool
         run: PYTHONPATH=. python -u research/nba_phase0_v5_reconciliation.py
+      - name: Pure probability-contract frozen replay
+        run: PYTHONPATH=. python -u research/nba_phase0_contract_audit.py
       - name: Inventory persisted NBA board and grade sources
         run: |
           python - <<'PY'
