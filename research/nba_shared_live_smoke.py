@@ -114,18 +114,23 @@ def main():
     run("fixtures","nba.nba_rolling_future_fixtures","--days",2,"--out",fixture)
     run("espn","nba.nba_live_injury_source","--out",espn)
     run("official","nba.nba_v5_official_injuries","--out",official)
-    run("V3","nba.nba_v3_shadow_publish","--fixture",fixture,"--injury-snapshot",espn,"--shared-official-snapshot",official,"--shared-availability-out",shared,"--archive-root",archive,"--history-cache",a.history_cache,"--window-hours",a.window_hours,"--draws",8000,"--out",paths["V3"])
+    run("V3","nba.nba_v3_shadow_publish","--fixture",fixture,"--injury-snapshot",espn,"--shared-official-snapshot",official,"--shared-availability-out",shared,"--shared-complete-history","--archive-root",archive,"--history-cache",a.history_cache,"--window-hours",a.window_hours,"--draws",8000,"--out",paths["V3"])
     if not shared.exists() or not paths["V3"].exists():
         write_new(out/"status.json",{"status":"NO_ELIGIBLE_PRETIP_GAMES","certified_games":0});return
     run("V4","nba.nba_v4_forecast","--history",a.prior_history,"--history",a.history,"--v3",paths["V3"],"--shared-availability",shared,"--out",paths["V4"])
     extra=["--calibration",a.calibration] if a.calibration and a.calibration.exists() else []
     run("V5","nba.nba_v5_forecast","--games",a.prior_history,"--games",a.history,"--pbp",a.prior_pbp,"--pbp",a.pbp,"--v3",paths["V3"],"--shared-availability",shared,"--sims",10000,"--grades",a.grades,"--features",a.features,"--out",paths["V5"],*extra)
     envelope=read(shared);docs={m:read(p) for m,p in paths.items()}
+    v3_history=docs["V3"].get("research_history_source_audit") or {}
+    if v3_history.get("collector")!="COMPLETE_EASTERN_V1":raise ValueError("NBA_LIVE_MISSING_REPAIRED_HISTORY_AUDIT")
     # Check raw source payloads against canonical evidence hashes; not just matching strings in outputs.
     for fname,k in [(espn,"espn_payload_sha256"),(official,"official_payload_sha256")]:
         if digest(read(fname))!=envelope["payload"][k]:raise ValueError("NBA_LIVE_RAW_SOURCE_HASH_MISMATCH")
     history=sorted((json.loads(x) for x in a.history.read_text().splitlines() if x),key=lambda g:utc(g["date"]),reverse=True)
-    source_hashes={**{m:sha(p) for m,p in paths.items()},"espn":sha(espn),"official":sha(official),"fixture":sha(fixture),"availability":sha(shared),"current_history":sha(a.history),"prior_history":sha(a.prior_history),"current_pbp":sha(a.pbp),"prior_pbp":sha(a.prior_pbp),"features":sha(a.features),"grades":sha(a.grades)}
+    v5_dates=[utc(g["date"]).date().isoformat() for g in history]
+    history_receipt=out/"history_source_comparison.json"
+    write_new(history_receipt,{"schema":"NBA_LIVE_HISTORY_SOURCE_COMPARISON_V1","v3":v3_history,"v5_current_input":{"min_game_date_utc":min(v5_dates,default=None),"max_game_date_utc":max(v5_dates,default=None),"distinct_game_dates":len(set(v5_dates)),"games":len(history),"played_box_rows":sum(len(g["players"]) for g in history)},"v5_current_input_sha256":sha(a.history)})
+    source_hashes={"history_source_comparison":sha(history_receipt),**{m:sha(p) for m,p in paths.items()},"espn":sha(espn),"official":sha(official),"fixture":sha(fixture),"availability":sha(shared),"current_history":sha(a.history),"prior_history":sha(a.prior_history),"current_pbp":sha(a.pbp),"prior_pbp":sha(a.prior_pbp),"features":sha(a.features),"grades":sha(a.grades)}
     result={"status":"RESEARCH_ONLY","certified_games":[],"rejected":{}}
     for gid in envelope["payload"]["games"]:
         try:
