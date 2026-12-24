@@ -273,6 +273,7 @@ def main():
     parser.add_argument("--injury-snapshot",type=Path)
     parser.add_argument("--shared-official-snapshot",type=Path,help="Research-only pre-captured official report")
     parser.add_argument("--shared-availability-out",type=Path,help="Research-only immutable availability sidecar written before simulation")
+    parser.add_argument("--shared-complete-history",action="store_true",help="Opt-in research complete Eastern-day source loader; legacy serving path unchanged")
     parser.add_argument("--draws",type=int,default=8000)
     parser.add_argument("--window-hours",type=float,default=None,help="Optional strict near-tip horizon to avoid re-simulating the entire two-day fixture slate")
     parser.add_argument("--no-daily-roster-bridge",action="store_true",help="Disable optional independently observed NBA pretip roster corroboration")
@@ -292,8 +293,13 @@ def main():
     if not upcoming:
         print("NBA_V3_NO_NEW_GAME_NEEDS_FROZEN_SHADOW",flush=True)
         return
-    games,boxes,meta,missing=collect(asof.date(),args.history_cache,
-        asof_utc=asof)
+    if args.shared_complete_history:
+        if not args.shared_official_snapshot or not args.shared_availability_out:
+            raise ValueError("NBA_COMPLETE_HISTORY_RESEARCH_SHARED_ONLY")
+        from nba.nba_v3_history_source import collect_v3_history
+        games,boxes,meta,missing=collect_v3_history(asof.date(),args.history_cache,asof_utc=asof)
+    else:
+        games,boxes,meta,missing=collect(asof.date(),args.history_cache,asof_utc=asof)
     rosters,receipts=live_rosters()
     # Fetch before the V3 player pool is assembled, not after V3 has
     # already filtered out players missing from ESPN's roster.
@@ -307,6 +313,11 @@ def main():
               daily_roster_snapshot=daily_roster_snapshot,
               shared_official_snapshot=json.loads(args.shared_official_snapshot.read_text()) if args.shared_official_snapshot else None,
               shared_availability_out=args.shared_availability_out)
+    if args.shared_availability_out and doc["games_forecast"]:
+        from nba.nba_v3_history_source import history_summary
+        doc["research_history_source_audit"]={"collector":"COMPLETE_EASTERN_V1" if args.shared_complete_history else "LEGACY",
+            "actual_selected_game_ids":[{"game_id":g["game_id"],"start_utc":g["start_utc"],"verified_box":g["game_id"] in boxes} for g in games],
+            "history_summary":history_summary(games,boxes),"collector_metadata":meta,"missing_box_reasons":missing}
     if doc["games_forecast"]:
         args.out.parent.mkdir(parents=True,exist_ok=True)
         args.out.write_text(json.dumps(doc,indent=2,sort_keys=True,allow_nan=False)+"\n")
