@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 from collections import defaultdict
 from pathlib import Path
 from nba.nba_v1_team_model import UTC,datetime_utc
@@ -306,6 +307,7 @@ def main():
         if not args.shared_complete_history:raise ValueError("NBA_HISTORY_CROSSOVER_REQUIRES_H2")
         if args.history_crossover_out.exists():raise ValueError("NBA_H1_WRITE_ONCE")
         try:
+            if not os.environ.get("RESTORED_CACHE_KEY"):raise ValueError("NBA_H1_LEGACY_CACHE_NOT_RESTORED")
             legacy=collect(asof.date(),args.history_cache,asof_utc=asof)
         except Exception as e:legacy_error=repr(e)
     if args.shared_complete_history:
@@ -343,7 +345,7 @@ def main():
             h1=build(fixture,rosters,receipts,lg,lb,newer,seen,injury_snapshot=injuries,draws=args.draws,
                      daily_roster_snapshot=daily_roster_snapshot,research_shared_context=context)
             h1["research_history_source_audit"]={"collector":"LEGACY","actual_selected_game_ids":[{"game_id":g["game_id"],"start_utc":g["start_utc"],"verified_box":g["game_id"] in lb} for g in lg],
-                 "history_summary":history_summary(lg,lb),"collector_metadata":lmeta,"missing_box_reasons":lmissing}
+                 "history_summary":history_summary(lg,lb),"collector_metadata":lmeta,"restored_cache_key":os.environ.get("RESTORED_CACHE_KEY"),"missing_box_reasons":lmissing}
             from nba.nba_shared_availability import write_once
             write_once(args.history_crossover_out,h1)
             doc["research_h1_status"]="WRITTEN"
