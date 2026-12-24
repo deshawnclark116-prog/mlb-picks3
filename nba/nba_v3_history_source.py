@@ -48,16 +48,24 @@ def collect_complete_current(first,last,root,asof,fetcher=get_scoreboard):
         return str(day),raw
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
         for tag,raw in ex.map(retrieve,need):data[tag]=raw
-    records={}
+    records={};day_details={}
+    expected_year=first.year+1
     for day in days:
-        for g in extract_events(data[str(day)]):
+        raw=data[str(day)]
+        regular=[e for e in raw["events"] if str((e.get("season") or {}).get("type"))=="2"]
+        for e in regular:
+            if str((e.get("season") or {}).get("year"))!=str(expected_year):
+                raise ValueError("NBA_FIXED_WRONG_OR_MISSING_SEASON_YEAR:"+str(day)+":"+str(e.get("id")))
+        extracted=extract_events(raw)
+        day_details[str(day)]={"regular_events":len(regular),"completed_regular_events":sum(bool((((e.get("competitions") or [{}])[0].get("status") or e.get("status") or {}).get("type") or {}).get("completed")) for e in regular),"eligible_completed_games":sum(g["completed"] for g in extracted)}
+        for g in extracted:
             if not g["completed"]:continue
             if datetime_utc(g["start_utc"])>=asof:raise ValueError("NBA_FIXED_FUTURE_HISTORY")
             gid=g["game_id"]
             if gid in records and records[gid]!=g:raise ValueError("NBA_FIXED_SCOREBOARD_CONFLICT")
             records[gid]=g
     selected=sorted(records.values(),key=lambda g:(g["start_utc"],g["game_id"]))
-    return selected,{"first_provider_day":str(first),"last_provider_day":str(last),"cached_days":len(days)-len(need),"refetched_days":len(need),"games":len(selected)}
+    return selected,{"first_provider_day":str(first),"last_provider_day":str(last),"cached_days":len(days)-len(need),"refetched_days":len(need),"games":len(selected),"season_end_year":expected_year,"per_provider_day":day_details}
 def verify_box(raw,g):
     header=raw.get("header") or {};comps=header.get("competitions") or []
     if len(comps)!=1 or not (comps[0].get("status") or {}).get("type",{}).get("completed"):
@@ -106,6 +114,29 @@ def history_summary(games,boxes):
     return {"selected":stats(games),"verified":stats(dates),"current_verified":stats(current),
             "team_selected":{k:len(v) for k,v in sorted(by.items())},
             "team_verified":{k:sum(g["game_id"] in boxes for g in v) for k,v in sorted(by.items())}}
+def freshness_gate(current,selected,boxes,missing):
+    """Check season identity separately from retrieval and report all missing teams."""
+    current_ids={g["game_id"] for g in current}
+    old=[g["game_id"] for g in selected if g["game_id"] not in current_ids]
+    if old:raise ValueError("NBA_FIXED_NON_CURRENT_SEASON_SELECTION:"+str(old))
+    by=defaultdict(list)
+    for g in sorted(current,key=lambda x:(x["start_utc"],x["game_id"])):
+        for t in (g["home_id"],g["away_id"]):by[t].append(g)
+    team={}
+    for t,seq in sorted(by.items()):
+        verified=[g for g in seq if g["game_id"] in boxes]
+        last=verified[-1] if verified else None
+        lag=sum(last is None or (g["start_utc"],g["game_id"])>(last["start_utc"],last["game_id"]) for g in seq)
+        team[t]={"latest_completed_game_id":seq[-1]["game_id"],"latest_completed_utc":seq[-1]["start_utc"],
+                 "latest_verified_game_id":last["game_id"] if last else None,"latest_verified_utc":last["start_utc"] if last else None,
+                 "completed_games_since_latest_verified":lag,"alert":lag>1}
+    quarantine=[{"game_id":g["game_id"],"home_id":g["home_id"],"away_id":g["away_id"],
+                 "home":g.get("home"),"away":g.get("away"),"start_utc":g["start_utc"],"reason":missing[g["game_id"]]}
+                for g in selected if g["game_id"] in missing]
+    return {"current_season_share":len([gid for gid in boxes if gid in current_ids])/len(boxes) if boxes else 0,
+            "all_selected_current_season":not old,"max_team_lag_completed_games":max((r["completed_games_since_latest_verified"] for r in team.values()),default=None),
+            "teams":team,"quarantined_games":quarantine,"quarantined_team_ids":sorted({t for q in quarantine for t in (q["home_id"],q["away_id"])}),
+            "status":"ALERT" if any(r["alert"] for r in team.values()) else "PASS"}
 def collect_v3_history(asof_day,cache_root,*,asof_utc,per_team=HISTORY_GAMES_PER_TEAM):
     if asof_utc.tzinfo is None or asof_utc.astimezone(UTC).date()!=asof_day:raise ValueError("NBA_FIXED_ASOF_MISMATCH")
     last=prior_eastern_day(asof_utc)
@@ -114,5 +145,6 @@ def collect_v3_history(asof_day,cache_root,*,asof_utc,per_team=HISTORY_GAMES_PER
     selected,team=select_recent_games(old,current,asof_utc,per_team)
     boxes,missing,sources=load_fixed_boxes(selected,cache_root/"verified_boxes_complete_et_v1",cache_root/"verified_boxes")
     if len(boxes)/len(selected)<.95:raise ValueError("NBA_FIXED_VERIFIED_BOX_COVERAGE:"+str(len(boxes))+"/"+str(len(selected)))
-    return selected,boxes,{"history_source":"COMPLETE_PREVIOUS_EASTERN_DAYS_NEW_CACHE_V1","prior_scoreboard":oldreceipt,
+    freshness=freshness_gate(current,selected,boxes,missing)
+    return selected,boxes,{"freshness":freshness,"history_source":"COMPLETE_PREVIOUS_EASTERN_DAYS_NEW_CACHE_V1","prior_scoreboard":oldreceipt,
         "current_scoreboard":receipt,"team_games":team,"box_source_counts":sources,"history_summary":history_summary(selected,boxes)},missing
