@@ -79,7 +79,8 @@ def historically_observed_pace(games,boxes,team_ids):
 
 def build(fixtures,rosters,receipts,games,boxes,asof,seen,
           injury_snapshot=None,draws=8000,daily_roster_snapshot=None,
-          shared_official_snapshot=None,shared_availability_out=None):
+          shared_official_snapshot=None,shared_availability_out=None,
+          research_shared_context=None):
     validate_fixture_source(fixtures,asof)
     _source_rosters(rosters,receipts,asof)
     if injury_snapshot:verify_injuries(injury_snapshot,asof)
@@ -100,7 +101,11 @@ def build(fixtures,rosters,receipts,games,boxes,asof,seen,
           "source_url":injury_snapshot["source_url"],
           "published_at_utc":injury_snapshot["captured_at_utc"]})
     shared=None;prepped={}
-    if shared_official_snapshot is not None or shared_availability_out is not None:
+    if research_shared_context and research_shared_context.get('envelope') is not None:
+        from nba.nba_shared_availability import validate_envelope,v3_statuses
+        shared=research_shared_context['envelope'];prepped=research_shared_context['prepped']
+        validate_envelope(shared,consumer_asof=asof)
+    elif shared_official_snapshot is not None or shared_availability_out is not None:
         if shared_official_snapshot is None or shared_availability_out is None or not injury_snapshot:
             raise ValueError("NBA_SHARED_REQUIRES_ALL_SOURCES_AND_OUTPUT")
         from nba.nba_shared_availability import build_snapshot,write_once,v3_statuses
@@ -128,6 +133,8 @@ def build(fixtures,rosters,receipts,games,boxes,asof,seen,
                 official_snapshot=shared_official_snapshot,confirmed=confirmed,freeze_at=asof)
             # Immutable source sidecar exists before the first role_pool or simulation.
             write_once(shared_availability_out,shared)
+            if research_shared_context is not None:
+                research_shared_context.update({'envelope':shared,'prepped':prepped})
     projected=[];skipped=[]
     for g in sorted(fixtures["games"],key=lambda x:(x["tipoff_utc"],x["game_id"])):
         gid=g["game_id"];tip=datetime_utc(g["tipoff_utc"])
@@ -274,6 +281,7 @@ def main():
     parser.add_argument("--shared-official-snapshot",type=Path,help="Research-only pre-captured official report")
     parser.add_argument("--shared-availability-out",type=Path,help="Research-only immutable availability sidecar written before simulation")
     parser.add_argument("--shared-complete-history",action="store_true",help="Opt-in research complete Eastern-day source loader; legacy serving path unchanged")
+    parser.add_argument("--history-crossover-out",type=Path,help="Research-only H1 output, same as-of and canonical roster as repaired H2")
     parser.add_argument("--draws",type=int,default=8000)
     parser.add_argument("--window-hours",type=float,default=None,help="Optional strict near-tip horizon to avoid re-simulating the entire two-day fixture slate")
     parser.add_argument("--no-daily-roster-bridge",action="store_true",help="Disable optional independently observed NBA pretip roster corroboration")
@@ -293,6 +301,13 @@ def main():
     if not upcoming:
         print("NBA_V3_NO_NEW_GAME_NEEDS_FROZEN_SHADOW",flush=True)
         return
+    legacy=None;legacy_error=None
+    if args.history_crossover_out:
+        if not args.shared_complete_history:raise ValueError("NBA_HISTORY_CROSSOVER_REQUIRES_H2")
+        if args.history_crossover_out.exists():raise ValueError("NBA_H1_WRITE_ONCE")
+        try:
+            legacy=collect(asof.date(),args.history_cache,asof_utc=asof)
+        except Exception as e:legacy_error=repr(e)
     if args.shared_complete_history:
         if not args.shared_official_snapshot or not args.shared_availability_out:
             raise ValueError("NBA_COMPLETE_HISTORY_RESEARCH_SHARED_ONLY")
@@ -308,16 +323,32 @@ def main():
     newer=dt.datetime.now(UTC)
     injuries=(json.loads(args.injury_snapshot.read_text())
               if args.injury_snapshot and args.injury_snapshot.is_file() else None)
+    context={} if args.history_crossover_out else None
     doc=build(fixture,rosters,receipts,games,boxes,newer,seen,
               injury_snapshot=injuries,draws=args.draws,
               daily_roster_snapshot=daily_roster_snapshot,
               shared_official_snapshot=json.loads(args.shared_official_snapshot.read_text()) if args.shared_official_snapshot else None,
-              shared_availability_out=args.shared_availability_out)
+              shared_availability_out=args.shared_availability_out,research_shared_context=context)
     if args.shared_availability_out and doc["games_forecast"]:
         from nba.nba_v3_history_source import history_summary
         doc["research_history_source_audit"]={"collector":"COMPLETE_EASTERN_V1" if args.shared_complete_history else "LEGACY",
             "actual_selected_game_ids":[{"game_id":g["game_id"],"start_utc":g["start_utc"],"verified_box":g["game_id"] in boxes} for g in games],
             "history_summary":history_summary(games,boxes),"collector_metadata":meta,"missing_box_reasons":missing}
+    if args.history_crossover_out and doc["games_forecast"]:
+        try:
+            if legacy_error:raise ValueError(legacy_error)
+            if not context or not context.get("envelope"):raise ValueError("NBA_H1_SHARED_CONTEXT_MISSING")
+            lg,lb,lmeta,lmissing=legacy
+            from nba.nba_v3_history_source import history_summary
+            h1=build(fixture,rosters,receipts,lg,lb,newer,seen,injury_snapshot=injuries,draws=args.draws,
+                     daily_roster_snapshot=daily_roster_snapshot,research_shared_context=context)
+            h1["research_history_source_audit"]={"collector":"LEGACY","actual_selected_game_ids":[{"game_id":g["game_id"],"start_utc":g["start_utc"],"verified_box":g["game_id"] in lb} for g in lg],
+                 "history_summary":history_summary(lg,lb),"collector_metadata":lmeta,"missing_box_reasons":lmissing}
+            from nba.nba_shared_availability import write_once
+            write_once(args.history_crossover_out,h1)
+            doc["research_h1_status"]="WRITTEN"
+        except Exception as e:
+            doc["research_h1_status"]="NOT_CERTIFIED:"+repr(e)
     if doc["games_forecast"]:
         args.out.parent.mkdir(parents=True,exist_ok=True)
         args.out.write_text(json.dumps(doc,indent=2,sort_keys=True,allow_nan=False)+"\n")
