@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_03_00PM.pdf",
-  "published_at_utc": "2026-12-25T20:00:00+00:00",
-  "captured_at_utc": "2026-12-25T20:03:56.967521+00:00",
-  "source_sha256": "a05892fa1ba8dd1411134ed99e84fbb023f30bec4ea3acc98ba72e4d99aca39d",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_03_30PM.pdf",
+  "published_at_utc": "2026-12-25T20:30:00+00:00",
+  "captured_at_utc": "2026-12-25T20:35:57.566546+00:00",
+  "source_sha256": "6bf7c92761dfa1cdf8edde18b5a478ad8f332ba9894372e7aafbf41a99addb00",
   "reports": [
     {
       "matchup": "MIA@BOS",
@@ -27,7 +27,7 @@
       "team_abbr": "PHI",
       "player": "Bona, Adem",
       "normalized_player": "adem bona",
-      "status": "PROBABLE",
+      "status": "AVAILABLE",
       "reason": ""
     },
     {
@@ -193,6 +193,14 @@
     {
       "matchup": "DEN@GSW",
       "team_abbr": "DEN",
+      "player": "Hachimura, Rui",
+      "normalized_player": "rui hachimura",
+      "status": "OUT",
+      "reason": "Injury/Illness - Illness"
+    },
+    {
+      "matchup": "DEN@GSW",
+      "team_abbr": "DEN",
       "player": "Jones, Spencer",
       "normalized_player": "spencer jones",
       "status": "OUT",
@@ -228,7 +236,7 @@
       "player": "Melton, De'Anthony",
       "normalized_player": "de anthony melton",
       "status": "OUT",
-      "reason": "Injury/Illness - Left Knee Injury"
+      "reason": ""
     },
     {
       "matchup": "DEN@GSW",
@@ -303,7 +311,7 @@
       "reason": "Injury/Illness - Right Calf Strain"
     }
   ],
-  "rows": 37,
+  "rows": 38,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
