@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "3b5fa9244d7c85a347e5406a01850597",
+  "captured_at_utc": "2026-12-25T01:22:07.739Z",
+  "catalog_generated_at_utc": "2026-12-24T14:23:37Z",
+  "original_code_sha": "6c8b3746d6ad71538e26d1579ac51b88baadc06f",
+  "source_results_sha256": "c4c460090c2ba67a0f9b0a030323f375f31417b274e3c9a1aaeb4acce80fd695",
+  "source_fixtures_sha256": "38123e343c561bab2a29ba8ac42c99559104ad4156d6cbe61ccdec55b3ed920e",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "MAR_1_botola-pro",
+    "season": "2026-27",
+    "date": "2026-12-27",
+    "home": "Amal Tiznit",
+    "away": "Raja Casablanca",
+    "expectedHomeGoals": 1.1919,
+    "expectedAwayGoals": 1.2098,
+    "baselineHomeGoals": 1.178,
+    "baselineAwayGoals": 1.0333,
+    "probabilities": {
+      "home": 0.3574,
+      "draw": 0.2765,
+      "away": 0.3661,
+      "over25": 0.4308,
+      "btts": 0.4887
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 9.3221,
+    "awayWeightedMatches": 7.7717,
+    "source": "open-matchday/fixture/MAR_1_botola-pro",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-27T16:00:00.000Z"
+  }
+}

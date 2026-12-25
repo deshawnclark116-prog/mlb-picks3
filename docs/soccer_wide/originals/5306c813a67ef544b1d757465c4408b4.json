@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "5306c813a67ef544b1d757465c4408b4",
+  "captured_at_utc": "2026-12-25T01:22:07.739Z",
+  "catalog_generated_at_utc": "2026-12-24T14:23:37Z",
+  "original_code_sha": "6c8b3746d6ad71538e26d1579ac51b88baadc06f",
+  "source_results_sha256": "fed5fbb5e5dfbb7e70be5e5d0cde98feda2a2364c955bd511855b246f73f21d5",
+  "source_fixtures_sha256": "5c4db0e7cb1eb0fe59917b6db4ba4367aad919797c286af13f1b4f386fe63060",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "AUS_1_a-league",
+    "season": "2026-27",
+    "date": "2026-12-27",
+    "home": "Melbourne City FC",
+    "away": "Auckland FC",
+    "expectedHomeGoals": 1.4815,
+    "expectedAwayGoals": 1.3161,
+    "baselineHomeGoals": 1.3947,
+    "baselineAwayGoals": 1.2562,
+    "probabilities": {
+      "home": 0.4115,
+      "draw": 0.252,
+      "away": 0.3366,
+      "over25": 0.53,
+      "btts": 0.5655
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 5.0517,
+    "awayWeightedMatches": 6.6943,
+    "source": "open-matchday/fixture/AUS_1_a-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-27T07:00:00.000Z"
+  }
+}

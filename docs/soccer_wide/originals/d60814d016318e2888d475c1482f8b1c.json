@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "d60814d016318e2888d475c1482f8b1c",
+  "captured_at_utc": "2026-12-25T01:22:07.739Z",
+  "catalog_generated_at_utc": "2026-12-24T14:23:37Z",
+  "original_code_sha": "6c8b3746d6ad71538e26d1579ac51b88baadc06f",
+  "source_results_sha256": "2bd67e91b10a3de0d4bb0fe67250973d0507969acabbc15e8ba0d64d61f78a57",
+  "source_fixtures_sha256": "cfe772c9730590b8e94880601bd3958b653b8584c9329802f7db7e7608c31914",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "THA_1_thai-league-1",
+    "season": "2026-27",
+    "date": "2026-12-27",
+    "home": "Sisaket United",
+    "away": "Pattani",
+    "expectedHomeGoals": 1.7024,
+    "expectedAwayGoals": 1.2897,
+    "baselineHomeGoals": 1.572,
+    "baselineAwayGoals": 1.3701,
+    "probabilities": {
+      "home": 0.4714,
+      "draw": 0.2378,
+      "away": 0.2908,
+      "over25": 0.575,
+      "btts": 0.5926
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.3378,
+    "awayWeightedMatches": 9.4519,
+    "source": "open-matchday/fixture/THA_1_thai-league-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-27T11:30:00.000Z"
+  }
+}

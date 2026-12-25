@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "6acd9e8fb2ffaabc3fba1dd3bfeaa53f",
+  "captured_at_utc": "2026-12-25T01:22:07.739Z",
+  "catalog_generated_at_utc": "2026-12-24T14:23:37Z",
+  "original_code_sha": "6c8b3746d6ad71538e26d1579ac51b88baadc06f",
+  "source_results_sha256": "b619f1339687e14ee27ba9cb7da266aea98b7573d44719b2c2de618d5f0d504d",
+  "source_fixtures_sha256": "be16010d32afa120637e9d591d4fd41d3762d66413bdb2edefc7f22bf04d464e",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "EGY_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-27",
+    "home": "Enppi",
+    "away": "National Bank Egypt",
+    "expectedHomeGoals": 1.2077,
+    "expectedAwayGoals": 1.0656,
+    "baselineHomeGoals": 1.2586,
+    "baselineAwayGoals": 1.1231,
+    "probabilities": {
+      "home": 0.3929,
+      "draw": 0.2847,
+      "away": 0.3224,
+      "over25": 0.3969,
+      "btts": 0.4596
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.686,
+    "awayWeightedMatches": 7.4574,
+    "source": "open-matchday/fixture/EGY_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-27T15:00:00.000Z"
+  }
+}

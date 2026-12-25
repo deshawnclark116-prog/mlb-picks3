@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "ac24d010e6339e729dce3ad8583d6f5c",
+  "captured_at_utc": "2026-12-25T01:22:07.739Z",
+  "catalog_generated_at_utc": "2026-12-24T14:23:37Z",
+  "original_code_sha": "6c8b3746d6ad71538e26d1579ac51b88baadc06f",
+  "source_results_sha256": "8243b6abe8d0bf652ae7aebd592a311a7ee7dab8c0fad52e6ab098396da7a727",
+  "source_fixtures_sha256": "937bb3cad115909ff00df03354d8e752f07336bdb3b9a03a46a09dd945b02aa9",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ITA_2_serie-b",
+    "season": "2026-27",
+    "date": "2026-12-27",
+    "home": "Virtus Entella",
+    "away": "Benevento",
+    "expectedHomeGoals": 1.3687,
+    "expectedAwayGoals": 1.1323,
+    "baselineHomeGoals": 1.5157,
+    "baselineAwayGoals": 1.1747,
+    "probabilities": {
+      "home": 0.4224,
+      "draw": 0.2677,
+      "away": 0.31,
+      "over25": 0.4564,
+      "btts": 0.5053
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 13.7337,
+    "awayWeightedMatches": 12.5924,
+    "source": "open-matchday/fixture/ITA_2_serie-b",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-27T14:00:00.000Z"
+  }
+}

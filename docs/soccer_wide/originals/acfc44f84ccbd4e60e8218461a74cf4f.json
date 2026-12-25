@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "acfc44f84ccbd4e60e8218461a74cf4f",
+  "captured_at_utc": "2026-12-25T01:22:07.739Z",
+  "catalog_generated_at_utc": "2026-12-24T14:23:37Z",
+  "original_code_sha": "6c8b3746d6ad71538e26d1579ac51b88baadc06f",
+  "source_results_sha256": "4cd6e109bd2668fb8d7bc007761b09215709d885e493a1e0648a917f7f2c8577",
+  "source_fixtures_sha256": "84823f38e5446174ca4688a43bae2c3d751a1803f343c91bd56f484e846cb6eb",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "BHR_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-27",
+    "home": "Al Muharraq",
+    "away": "Al Hidd",
+    "expectedHomeGoals": 1.4157,
+    "expectedAwayGoals": 1.2112,
+    "baselineHomeGoals": 1.316,
+    "baselineAwayGoals": 1.3868,
+    "probabilities": {
+      "home": 0.4173,
+      "draw": 0.2607,
+      "away": 0.322,
+      "over25": 0.4883,
+      "btts": 0.5317
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.1555,
+    "awayWeightedMatches": 7.1518,
+    "source": "open-matchday/fixture/BHR_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-27T16:00:00.000Z"
+  }
+}

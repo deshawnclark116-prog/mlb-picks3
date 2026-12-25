@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "8ff304a98e73fe418514ad6679818a36",
+  "captured_at_utc": "2026-12-25T01:22:07.739Z",
+  "catalog_generated_at_utc": "2026-12-24T14:23:37Z",
+  "original_code_sha": "6c8b3746d6ad71538e26d1579ac51b88baadc06f",
+  "source_results_sha256": "2bd67e91b10a3de0d4bb0fe67250973d0507969acabbc15e8ba0d64d61f78a57",
+  "source_fixtures_sha256": "cfe772c9730590b8e94880601bd3958b653b8584c9329802f7db7e7608c31914",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "THA_1_thai-league-1",
+    "season": "2026-27",
+    "date": "2026-12-27",
+    "home": "Ratchaburi",
+    "away": "Rasisalai Utd",
+    "expectedHomeGoals": 1.8193,
+    "expectedAwayGoals": 1.2748,
+    "baselineHomeGoals": 1.572,
+    "baselineAwayGoals": 1.3701,
+    "probabilities": {
+      "home": 0.502,
+      "draw": 0.2296,
+      "away": 0.2685,
+      "over25": 0.5976,
+      "btts": 0.6037
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.1357,
+    "awayWeightedMatches": 11.0331,
+    "source": "open-matchday/fixture/THA_1_thai-league-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-27T11:00:00.000Z"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "e6e850b6b043112a1149eb6b23f87237",
+  "captured_at_utc": "2026-12-25T01:22:07.739Z",
+  "catalog_generated_at_utc": "2026-12-24T14:23:37Z",
+  "original_code_sha": "6c8b3746d6ad71538e26d1579ac51b88baadc06f",
+  "source_results_sha256": "dfe3ebb49f10beb51f386b4a89327ff15c37eb8c531b83fd46db670ad22b61ab",
+  "source_fixtures_sha256": "e0a38e9862592d648bce669241b06d1deae03e8325fd9443a41255ccbcb6236a",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SCO_1_premiership",
+    "season": "2026-27",
+    "date": "2026-12-27",
+    "home": "Heart of Midlothian",
+    "away": "Hibernian",
+    "expectedHomeGoals": 1.8004,
+    "expectedAwayGoals": 1.4569,
+    "baselineHomeGoals": 1.5819,
+    "baselineAwayGoals": 1.5217,
+    "probabilities": {
+      "home": 0.4582,
+      "draw": 0.2285,
+      "away": 0.3133,
+      "over25": 0.6319,
+      "btts": 0.6403
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 13.3069,
+    "awayWeightedMatches": 11.4221,
+    "source": "open-matchday/fixture/SCO_1_premiership",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-27T12:00:00.000Z"
+  }
+}
