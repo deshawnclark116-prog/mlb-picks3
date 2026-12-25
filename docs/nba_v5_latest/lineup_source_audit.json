@@ -1,22 +1,21 @@
 {
-  "confirmed_teams": 1,
+  "confirmed_teams": 0,
   "dates_requested": [
-    "20261223"
+    "20261225"
   ],
   "expected_teams": 0,
   "feed_timestamp_timezone_not_assumed": true,
   "games_checked": 1,
-  "http_dates_ok": [
-    "20261223"
-  ],
-  "http_errors_by_date": {},
-  "not_posted_teams": 1,
-  "observed_at_utc": "2026-12-24T03:13:12.094595+00:00",
+  "http_dates_ok": [],
+  "http_errors_by_date": {
+    "20261225": "HTTPError"
+  },
+  "not_posted_teams": 2,
+  "observed_at_utc": "2026-12-25T09:26:53.104383+00:00",
   "post_tip_inferences": 0,
   "provider": "NBA_OFFICIAL_DAILY_LINEUPS",
   "reasons": {
-    "MATCHED_FIVE_CONFIRMED_POSITIONAL_STARTERS": 1,
-    "NBA_STARTER_UNMATCHED_OR_AMBIGUOUS_ESPN_ROSTER": 1
+    "PREGAME_MATCHUP_NOT_UNIQUE_OR_POSTED": 2
   },
-  "source_url": "https://stats.nba.com/js/data/leaders/00_daily_lineups_20261223.json"
+  "source_url": "https://stats.nba.com/js/data/leaders/00_daily_lineups_20261225.json"
 }
