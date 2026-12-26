@@ -1,5 +1,7 @@
 import unittest
-from nba.nba_settlement_shadow import parse_final,state_actual
+import urllib.error
+from unittest.mock import patch,MagicMock
+from nba.nba_settlement_shadow import parse_final,state_actual,fetch_bytes
 def fixture():
     g={"game_id":"42","home_id":"1","away_id":"2","tipoff_utc":"2026-12-25T19:00:00Z"}
     comp={"id":"42","date":g["tipoff_utc"],"status":{"type":{"name":"STATUS_FINAL","completed":True,"state":"post"}},"competitors":[{"homeAway":"home","team":{"id":"1"},"score":"8"},{"homeAway":"away","team":{"id":"2"},"score":"5"}]}
@@ -25,6 +27,14 @@ class T(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"POINT_TOTAL"):parse_final(p,g)
         g,p=fixture();p["header"]["id"]="999"
         with self.assertRaisesRegex(ValueError,"EVENT_ID"):parse_final(p,g)
+    def test_retry_transient_and_not_contract_error(self):
+        response=MagicMock();response.__enter__.return_value.read.return_value=b"ok"
+        with patch("urllib.request.urlopen",side_effect=[OSError("TLS"),response]) as opener,patch("time.sleep"):
+            self.assertEqual(fetch_bytes("https://example.invalid"),(b"ok",2));self.assertEqual(opener.call_count,2)
+        err=urllib.error.HTTPError("https://example.invalid",400,"contract",None,None)
+        with patch("urllib.request.urlopen",side_effect=err) as opener,patch("time.sleep"):
+            with self.assertRaises(urllib.error.HTTPError):fetch_bytes("https://example.invalid")
+            self.assertEqual(opener.call_count,1)
     def test_future_not_final(self):
         g,p=fixture();p["header"]["competitions"][0]["status"]["type"]={"name":"STATUS_SCHEDULED","completed":False,"state":"pre"}
         self.assertEqual(parse_final(p,g)["status"],"PENDING_START")

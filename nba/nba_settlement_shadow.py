@@ -17,6 +17,9 @@ import math
 import os
 from pathlib import Path
 import subprocess
+import time
+import random
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -114,6 +117,20 @@ def parse_final(raw,g):
         raise ValueError("PLAYER_POINT_TOTAL_DOES_NOT_MATCH_FINAL")
     return {"status":"FINAL","scores":scores,"actual":actual,"missing_fields":dict(placeholder_fields),"row_errors":errors}
 
+def fetch_bytes(url, attempts=3):
+    """Retry only transient HTTP/transport failures; never retry a bad schema."""
+    req=urllib.request.Request(url,headers={"User-Agent":"PropEdgeNBAShadow/1.0","Accept":"application/json"})
+    for trial in range(attempts):
+        try:
+            with urllib.request.urlopen(req,timeout=25) as r:
+                return r.read(),trial+1
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (429,500,502,503,504) or trial==attempts-1:raise
+        except (OSError,TimeoutError):
+            if trial==attempts-1:raise
+        time.sleep(0.5*(2**trial)+random.uniform(0,0.25))
+    raise RuntimeError("unreachable")
+
 def proof(path):
     token=os.environ.get("GITHUB_TOKEN")
     if not token:return None
@@ -181,10 +198,11 @@ def main():
     if set(before)-{r["forecast_id"] for r in inventory}:raise ValueError("PRIOR_WITHOUT_ORIGINAL")
     def fetch(gid):
         try:
-            req=urllib.request.Request(ESPN+gid,headers={"User-Agent":"PropEdgeNBAShadow/1.0","Accept":"application/json"})
-            with urllib.request.urlopen(req,timeout=25) as r:b=r.read()
+            b,attempts=fetch_bytes(ESPN+gid)
             with (rawdir/(gid+".json")).open("xb") as f:f.write(b)
-            return gid,(parse_final(json.loads(b),originals[gid][0]),sha(b),dt.datetime.now(UTC).isoformat()),None
+            parsed=parse_final(json.loads(b),originals[gid][0])
+            parsed["fetch_attempts"]=attempts
+            return gid,(parsed,sha(b),dt.datetime.now(UTC).isoformat()),None
         except (ValueError,KeyError,TypeError,OSError) as e:return gid,None,str(e)
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:results=dict((gid,(v,err)) for gid,v,err in pool.map(fetch,sorted(pending)))
     proofs={};per_game={};conflicts=[];comparison=collections.Counter()
