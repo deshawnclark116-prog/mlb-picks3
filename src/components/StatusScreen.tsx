@@ -6,6 +6,8 @@
 import React, { useState } from "react";
 import { motion } from "motion/react";
 import { Health } from "../types";
+import GradingHealthPanel from "./GradingHealthPanel";
+import type {GradingHealthState} from "../grading/useGradingHealth";
 import { formatRelativeTime, formatToEasternTime } from "../utils";
 import { 
   ShieldCheck, 
@@ -23,6 +25,7 @@ import {
 } from "lucide-react";
 
 interface StatusScreenProps {
+  gradingHealth: GradingHealthState;
   health: Health | null;
   loading: boolean;
   error: string | null;
@@ -30,6 +33,7 @@ interface StatusScreenProps {
 }
 
 export default function StatusScreen({
+  gradingHealth,
   health,
   loading,
   error,
@@ -46,7 +50,7 @@ export default function StatusScreen({
   const isOk = health?.status?.toLowerCase() === "ok";
 
   return (
-    <div id="status-screen-wrapper" className="flex flex-col min-h-full bg-[#0B0E10] text-[#E0E0E0]">
+    <div id="status-screen-wrapper" className="flex flex-col h-full overflow-y-auto bg-[#0B0E10] text-[#E0E0E0]">
       {/* Header section */}
       <div id="status-header" className="py-4 px-4 sm:px-6 md:px-8 bg-[#0D1216] border-b border-white/10">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
@@ -56,7 +60,7 @@ export default function StatusScreen({
                 SYSTEM <span className="text-[#00FF41]">STATUS</span>
               </h1>
               <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                TELEMETRY ACTIVE
+                FEED TELEMETRY
               </span>
             </div>
             <p className="text-[10px] text-gray-400 uppercase tracking-widest mt-1 font-mono">
@@ -77,6 +81,7 @@ export default function StatusScreen({
 
       {/* Main Stats Panel */}
       <div id="status-scroll-area" className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 md:px-8 py-6 space-y-6 pb-24">
+        <GradingHealthPanel state={gradingHealth}/>
         {loading && !health ? (
           <div id="status-loading-box" className="flex flex-col items-center justify-center py-20 space-y-3">
             <RefreshCw className="w-8 h-8 text-[#00FF41] animate-spin" />
@@ -110,7 +115,7 @@ export default function StatusScreen({
                 <div>
                   <span className="text-[10px] uppercase font-mono tracking-widest text-gray-400 font-bold">Model Engine Status</span>
                   <h3 className="text-xl font-bold text-white mt-1 leading-snug">
-                    {isOk ? "All Systems Operational" : "System Alert Action Required"}
+                    {isOk ? "Feed endpoint responding" : "Feed error: action required"}
                   </h3>
                 </div>
                 
@@ -229,3 +234,4 @@ export default function StatusScreen({
     </div>
   );
 }
+

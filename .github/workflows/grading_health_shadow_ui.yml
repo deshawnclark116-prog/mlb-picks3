@@ -1,0 +1,36 @@
+name: Grading-health shadow UI
+on:
+  pull_request:
+    paths:
+      - src/grading/**
+      - src/components/GradingHealthPanel.tsx
+      - src/components/StatusScreen.tsx
+      - src/App.tsx
+      - tests/gradingHealth.test.ts
+      - tests/browser/gradingHealth.spec.ts
+      - .github/workflows/grading_health_shadow_ui.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: node --import tsx --test tests/gradingHealth.test.ts
+      - run: npm run build
+      - run: npx playwright install chromium --with-deps
+      - run: npx playwright test tests/browser/gradingHealth.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: grading-health-ui-verification
+          path: test-results/
+          if-no-files-found: warn
