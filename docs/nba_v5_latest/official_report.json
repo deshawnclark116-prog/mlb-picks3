@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_03_15PM.pdf",
-  "published_at_utc": "2026-12-26T20:15:00+00:00",
-  "captured_at_utc": "2026-12-26T20:22:27.166477+00:00",
-  "source_sha256": "b8317456484e4e95f9f043cd1ae037e1a56fa56235ce55794c29c4f1ab4c47d4",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_04_30PM.pdf",
+  "published_at_utc": "2026-12-26T21:30:00+00:00",
+  "captured_at_utc": "2026-12-26T21:42:56.279100+00:00",
+  "source_sha256": "071d629a6dfd4ce510e881d6bc1a4b80fe43aa2fbf98b76d688c699f0f436aaa",
   "reports": [
     {
       "matchup": "POR@WAS",
@@ -185,6 +185,14 @@
     {
       "matchup": "IND@UTA",
       "team_abbr": "IND",
+      "player": "Brown, Kobe",
+      "normalized_player": "kobe brown",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "IND@UTA",
+      "team_abbr": "IND",
       "player": "Haliburton, Tyrese",
       "normalized_player": "tyrese haliburton",
       "status": "OUT",
@@ -205,6 +213,14 @@
       "normalized_player": "ben sheppard",
       "status": "OUT",
       "reason": "Injury/Illness - Left Meniscus Tear"
+    },
+    {
+      "matchup": "IND@UTA",
+      "team_abbr": "IND",
+      "player": "Smith, Braden",
+      "normalized_player": "braden smith",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
     },
     {
       "matchup": "IND@UTA",
@@ -243,7 +259,7 @@
       "team_abbr": "UTA",
       "player": "Markkanen, Lauri",
       "normalized_player": "lauri markkanen",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": "Injury/Illness - Left Calf Contusion"
     },
     {
@@ -251,7 +267,7 @@
       "team_abbr": "UTA",
       "player": "Nurkic, Jusuf",
       "normalized_player": "jusuf nurkic",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": ""
     },
     {
@@ -396,7 +412,7 @@
       "player": "Banchero, Paolo",
       "normalized_player": "paolo banchero",
       "status": "OUT",
-      "reason": ""
+      "reason": "Injury/Illness - Right High Ankle"
     },
     {
       "matchup": "TOR@ORL",
@@ -404,7 +420,7 @@
       "player": "Bitadze, Goga",
       "normalized_player": "goga bitadze",
       "status": "OUT",
-      "reason": "Injury/Illness - Left Ruptured pectoral"
+      "reason": ""
     },
     {
       "matchup": "TOR@ORL",
@@ -628,7 +644,7 @@
       "player": "Jackson, GG",
       "normalized_player": "gg jackson",
       "status": "OUT",
-      "reason": ""
+      "reason": "Injury/Illness - Left 5th Metatarsal"
     },
     {
       "matchup": "MEM@LAC",
@@ -695,6 +711,30 @@
       "reason": ""
     },
     {
+      "matchup": "BKN@NYK",
+      "team_abbr": "NYK",
+      "player": "Diawara, Mohamed",
+      "normalized_player": "mohamed diawara",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Calf Strain"
+    },
+    {
+      "matchup": "BKN@NYK",
+      "team_abbr": "NYK",
+      "player": "McBride, Miles",
+      "normalized_player": "miles mcbride",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Athletic Pubalgia"
+    },
+    {
+      "matchup": "BKN@NYK",
+      "team_abbr": "NYK",
+      "player": "Shamet, Landry",
+      "normalized_player": "landry shamet",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Right Calf Strain"
+    },
+    {
       "matchup": "WAS@CLE",
       "team_abbr": "CLE",
       "player": "Austin, Zack",
@@ -735,7 +775,7 @@
       "reason": "G League - Two-Way"
     }
   ],
-  "rows": 91,
+  "rows": 96,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
