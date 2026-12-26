@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_08_00PM.pdf",
-  "published_at_utc": "2026-12-26T01:00:00+00:00",
-  "captured_at_utc": "2026-12-26T01:14:00.672750+00:00",
-  "source_sha256": "4c4c9147251550bfba20899f53730a86f67303675fad38debf2ba4d5f09131a3",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_09_45PM.pdf",
+  "published_at_utc": "2026-12-26T02:45:00+00:00",
+  "captured_at_utc": "2026-12-26T02:55:27.270004+00:00",
+  "source_sha256": "1b1579882254e232f3fc8346231508fdd9bab3ed20b829dd818101bf8aeaf2f7",
   "reports": [
     {
       "matchup": "MIA@BOS",
@@ -219,7 +219,7 @@
       "team_abbr": "GSW",
       "player": "Curry, Stephen",
       "normalized_player": "stephen curry",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": ""
     },
     {
@@ -227,7 +227,7 @@
       "team_abbr": "GSW",
       "player": "Green, Draymond",
       "normalized_player": "draymond green",
-      "status": "PROBABLE",
+      "status": "AVAILABLE",
       "reason": ""
     },
     {
@@ -949,9 +949,41 @@
       "normalized_player": "richie saunders",
       "status": "OUT",
       "reason": "Injury/Illness - Right Knee Surgery"
+    },
+    {
+      "matchup": "MEM@LAC",
+      "team_abbr": "LAC",
+      "player": "Beal, Bradley",
+      "normalized_player": "bradley beal",
+      "status": "OUT",
+      "reason": ""
+    },
+    {
+      "matchup": "MEM@LAC",
+      "team_abbr": "LAC",
+      "player": "Garland, Darius",
+      "normalized_player": "darius garland",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Ankle Sprain"
+    },
+    {
+      "matchup": "MEM@LAC",
+      "team_abbr": "LAC",
+      "player": "Jackson, Isaiah",
+      "normalized_player": "isaiah jackson",
+      "status": "OUT",
+      "reason": "Injury/Illness - Illness"
+    },
+    {
+      "matchup": "MEM@LAC",
+      "team_abbr": "LAC",
+      "player": "Miller, Jordan",
+      "normalized_player": "jordan miller",
+      "status": "OUT",
+      "reason": ""
     }
   ],
-  "rows": 118,
+  "rows": 122,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
