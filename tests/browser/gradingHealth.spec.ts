@@ -1,5 +1,6 @@
 import {test,expect} from "@playwright/test";
-import snapshot from "../../src/grading/initial-health.json";
+import {readFileSync} from "node:fs";
+const snapshot=JSON.parse(readFileSync(new URL("../../src/grading/initial-health.json",import.meta.url),"utf8"));
 
 test("mobile alert opens grading health independently of the model feed",async({page})=>{
   await page.route("**/api/**",route=>route.fulfill({status:503,contentType:"application/json",body:'{"error":"test offline"}'}));
