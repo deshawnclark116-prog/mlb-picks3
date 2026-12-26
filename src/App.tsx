@@ -8,6 +8,8 @@ import { Prediction, Game, Health, RecordData, CfbPrediction, CfbPredictionsDoc,
 import TodayScreen from "./components/TodayScreen";
 import GamesScreen from "./components/GamesScreen";
 import StatusScreen from "./components/StatusScreen";
+import { useGradingHealth } from "./grading/useGradingHealth";
+import { healthAlertCount } from "./grading/health";
 import RecordScreen from "./components/RecordScreen";
 import NflTodayScreen from "./components/NflTodayScreen";
 import CfbTodayScreen from "./components/CfbTodayScreen";
@@ -19,13 +21,15 @@ import type {ScheduleSport} from "../server/upcomingFixtures.ts";
 import SportProjectionScreen from "./components/SportProjectionScreen";
 import { deduplicatePredictions, deduplicateCfbPredictions, deduplicateTennisPredictions, deduplicateNhlPredictions } from "./utils";
 import { readNhlPublishedPregame, type VisibleNhlPublished } from "./nhl/publishedPregame";
-import { Home, Trophy, Activity, Waves, Menu, X, ChevronRight, LayoutGrid, CalendarDays, BarChart3 } from "lucide-react";
+import { Home, Trophy, Activity, Waves, Menu, X, ChevronRight, LayoutGrid, CalendarDays, BarChart3, AlertTriangle } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
 type TabType = "TODAY" | "GAMES" | "STATUS" | "RECORD" | "NFL" | "CFB" | "TENNIS" | "NHL" | "NBA" | "SOCCER";
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabType>("TODAY");
+  const gradingHealth = useGradingHealth();
+  const gradingAlerts = healthAlertCount(gradingHealth.data);
   const [moreOpen, setMoreOpen] = useState(false);
   const sportRailRef=useRef<HTMLElement|null>(null);
   // After choosing Soccer from More, reveal the selected sport chip rather
@@ -237,6 +241,7 @@ export default function App() {
       case "STATUS":
         return (
           <StatusScreen 
+            gradingHealth={gradingHealth}
             health={health} 
             loading={loading} 
             error={error} 
@@ -320,7 +325,7 @@ export default function App() {
     ]},
     {label:'Your system',items:[
       {tab:'RECORD' as TabType,label:'Model record',desc:'Graded results and history',Icon:BarChart3},
-      {tab:'STATUS' as TabType,label:'System health',desc:'Feeds, connections and diagnostics',Icon:Activity}
+      {tab:'STATUS' as TabType,label:'Grading & system health',desc:'Grading incidents, feeds and diagnostics',Icon:Activity}
     ]}
   ];
   const activeLabel:Record<TabType,string>={
@@ -341,10 +346,17 @@ export default function App() {
                 <p className="truncate text-[11px] text-gray-400">{activeLabel[activeTab]} · Model projections</p>
               </div>
             </div>
+            <div className="flex shrink-0 items-center gap-2">
+            <button type="button" id="grading-health-alert-btn" onClick={()=>navigateTo("STATUS")}
+              aria-label={`Open grading health: ${gradingAlerts} sports require review${gradingHealth.stale?", snapshot stale":""}`} title="Grading health"
+              className={`flex min-h-11 items-center gap-1.5 rounded-xl border px-2.5 text-xs font-bold ${gradingHealth.error||gradingHealth.stale||gradingAlerts>0?"border-amber-500/30 bg-amber-500/10 text-amber-200":"border-white/10 bg-white/5 text-gray-200"}`}>
+              <AlertTriangle size={17}/><span className="hidden sm:inline">Grading</span><span>{gradingHealth.error||gradingHealth.stale?"!":gradingAlerts}</span>
+            </button>
             <button type="button" onClick={()=>setMoreOpen(true)}
               aria-label="Open all sports and settings" className="flex min-h-11 items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 text-[12px] font-semibold text-gray-200 active:bg-white/10">
               <LayoutGrid size={17}/> <span>Explore</span>
             </button>
+            </div>
           </div>
           <nav ref={sportRailRef} aria-label="Switch sport" className="flex gap-2 overflow-x-auto px-4 pb-3 pt-1 sm:px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {quickSports.map(({tab,label})=><button key={tab} type="button" id={'sport-chip-'+tab.toLowerCase()}
@@ -418,3 +430,4 @@ export default function App() {
     </div>
   );
 }
+
