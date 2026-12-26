@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-forward-original-v1",
+  "id": "8a2d899cbd7708c01ade5daf1c6d0b06",
+  "captured_at_utc": "2026-12-26T08:31:55.507Z",
+  "capture_code_sha": "15ca87b45775dad713a0706d814e35acbc56bee6",
+  "source_set_sha256": "5ac72c08bc46bcdba605381067081113c32c233edadba15daae1e52b8d82a28a",
+  "fixture_source_sha256": "07fab65d4a1de8ce4c8472da9ccf4d1d2b145ecd5abdc5b6d4250a5c119d7681",
+  "source_receipts_count": 20,
+  "model_version": "soccer-v1-raw-goal-poisson-historical-walkforward-20261018",
+  "forecast": {
+    "league": "Bundesliga",
+    "season": "2026-27",
+    "date": "2027-01-09",
+    "home": "TSG 1899 Hoffenheim",
+    "away": "SV 07 Elversberg",
+    "expectedHomeGoals": 1.9503,
+    "expectedAwayGoals": 1.5467,
+    "baselineHomeGoals": 1.9091,
+    "baselineAwayGoals": 1.4688,
+    "probabilities": {
+      "home": 0.473,
+      "draw": 0.2186,
+      "away": 0.3084,
+      "over25": 0.6786,
+      "btts": 0.6751
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.5412,
+    "awayWeightedMatches": 1.1173,
+    "source": "openfootball/football.json/2026-27/de.1.json",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  },
+  "eligibility": "FROZEN_ON_PRIOR_UTC_CALENDAR_DAY_NO_VERIFIED_KICKOFF"
+}

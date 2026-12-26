@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-forward-original-v1",
+  "id": "33363e5369ab8baf2bd5bebfec4afec0",
+  "captured_at_utc": "2026-12-26T08:31:55.507Z",
+  "capture_code_sha": "15ca87b45775dad713a0706d814e35acbc56bee6",
+  "source_set_sha256": "5ac72c08bc46bcdba605381067081113c32c233edadba15daae1e52b8d82a28a",
+  "fixture_source_sha256": "07fab65d4a1de8ce4c8472da9ccf4d1d2b145ecd5abdc5b6d4250a5c119d7681",
+  "source_receipts_count": 20,
+  "model_version": "soccer-v1-raw-goal-poisson-historical-walkforward-20261018",
+  "forecast": {
+    "league": "Bundesliga",
+    "season": "2026-27",
+    "date": "2027-01-09",
+    "home": "VfB Stuttgart",
+    "away": "FC Augsburg",
+    "expectedHomeGoals": 1.9286,
+    "expectedAwayGoals": 1.4014,
+    "baselineHomeGoals": 1.9091,
+    "baselineAwayGoals": 1.4688,
+    "probabilities": {
+      "home": 0.4989,
+      "draw": 0.2212,
+      "away": 0.2799,
+      "over25": 0.6466,
+      "btts": 0.6442
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.2128,
+    "awayWeightedMatches": 10.6618,
+    "source": "openfootball/football.json/2026-27/de.1.json",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  },
+  "eligibility": "FROZEN_ON_PRIOR_UTC_CALENDAR_DAY_NO_VERIFIED_KICKOFF"
+}
