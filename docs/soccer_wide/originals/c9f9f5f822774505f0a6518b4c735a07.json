@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "c9f9f5f822774505f0a6518b4c735a07",
+  "captured_at_utc": "2026-12-26T01:13:16.255Z",
+  "catalog_generated_at_utc": "2026-12-24T14:23:37Z",
+  "original_code_sha": "f318057fde401a9f0c9f714a21c9734f7a895b1b",
+  "source_results_sha256": "c148f5d55ec65e1eafcafc9bc9d05b6bb09187f8086444c73b00a5e4d8ff33c2",
+  "source_fixtures_sha256": "34682f7d3d3781a3523753bfaf7659fca543aaf708211efa1ecd7035bdd2d10f",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_1_primeira-liga",
+    "season": "2026-27",
+    "date": "2026-12-28",
+    "home": "Marítimo M.",
+    "away": "SC Braga",
+    "expectedHomeGoals": 1.2719,
+    "expectedAwayGoals": 1.4265,
+    "baselineHomeGoals": 1.4127,
+    "baselineAwayGoals": 1.3945,
+    "probabilities": {
+      "home": 0.3357,
+      "draw": 0.2574,
+      "away": 0.4069,
+      "over25": 0.506,
+      "btts": 0.5469
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 9.8414,
+    "awayWeightedMatches": 11.4051,
+    "source": "open-matchday/fixture/POR_1_primeira-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-28T18:00:00.000Z"
+  }
+}

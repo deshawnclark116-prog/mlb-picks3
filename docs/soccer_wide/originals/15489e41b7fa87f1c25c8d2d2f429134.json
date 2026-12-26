@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "15489e41b7fa87f1c25c8d2d2f429134",
+  "captured_at_utc": "2026-12-26T01:13:16.255Z",
+  "catalog_generated_at_utc": "2026-12-24T14:23:37Z",
+  "original_code_sha": "f318057fde401a9f0c9f714a21c9734f7a895b1b",
+  "source_results_sha256": "b619f1339687e14ee27ba9cb7da266aea98b7573d44719b2c2de618d5f0d504d",
+  "source_fixtures_sha256": "be16010d32afa120637e9d591d4fd41d3762d66413bdb2edefc7f22bf04d464e",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "EGY_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-28",
+    "home": "Al Qanah",
+    "away": "Petrojet",
+    "expectedHomeGoals": 1.3583,
+    "expectedAwayGoals": 1.1849,
+    "baselineHomeGoals": 1.2587,
+    "baselineAwayGoals": 1.1231,
+    "probabilities": {
+      "home": 0.4079,
+      "draw": 0.2661,
+      "away": 0.326,
+      "over25": 0.4672,
+      "btts": 0.5157
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.131,
+    "awayWeightedMatches": 7.4491,
+    "source": "open-matchday/fixture/EGY_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-28T18:00:00.000Z"
+  }
+}

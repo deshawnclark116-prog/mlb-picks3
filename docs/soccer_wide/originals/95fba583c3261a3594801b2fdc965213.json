@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "95fba583c3261a3594801b2fdc965213",
+  "captured_at_utc": "2026-12-26T01:13:16.255Z",
+  "catalog_generated_at_utc": "2026-12-24T14:23:37Z",
+  "original_code_sha": "f318057fde401a9f0c9f714a21c9734f7a895b1b",
+  "source_results_sha256": "cbe8d7f7a33d8519fd6c7ca16bb02d01de425f9cb02bc2cdc6467a43168abe35",
+  "source_fixtures_sha256": "8af0978b926885a82c65306bbd7ab4faefe4309d38d6f0736099a80c3300fb04",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "NGA_1_npfl",
+    "season": "2026-27",
+    "date": "2026-12-28",
+    "home": "Enyimba",
+    "away": "Kwara",
+    "expectedHomeGoals": 1.1904,
+    "expectedAwayGoals": 0.8383,
+    "baselineHomeGoals": 1.4239,
+    "baselineAwayGoals": 0.8745,
+    "probabilities": {
+      "home": 0.4414,
+      "draw": 0.2993,
+      "away": 0.2592,
+      "over25": 0.3311,
+      "btts": 0.395
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.2323,
+    "awayWeightedMatches": 9.7646,
+    "source": "open-matchday/fixture/NGA_1_npfl",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-28T15:00:00.000Z"
+  }
+}

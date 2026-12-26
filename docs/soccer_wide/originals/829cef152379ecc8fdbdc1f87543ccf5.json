@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "829cef152379ecc8fdbdc1f87543ccf5",
+  "captured_at_utc": "2026-12-26T01:13:16.255Z",
+  "catalog_generated_at_utc": "2026-12-24T14:23:37Z",
+  "original_code_sha": "f318057fde401a9f0c9f714a21c9734f7a895b1b",
+  "source_results_sha256": "8184fe1ac3b253897e0ed31ba75be8844aa482abb926308e0e7d715639a1fab6",
+  "source_fixtures_sha256": "de7625a2f2d71b05a50b53a521ffd08abab7e1de12371f73b36dcde5085305aa",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_5_national-league",
+    "season": "2026-27",
+    "date": "2026-12-28",
+    "home": "Altrincham",
+    "away": "Barrow",
+    "expectedHomeGoals": 1.6157,
+    "expectedAwayGoals": 1.4243,
+    "baselineHomeGoals": 1.7284,
+    "baselineAwayGoals": 1.4045,
+    "probabilities": {
+      "home": 0.4218,
+      "draw": 0.24,
+      "away": 0.3382,
+      "over25": 0.5857,
+      "btts": 0.6084
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 15.684,
+    "awayWeightedMatches": 16.9565,
+    "source": "open-matchday/fixture/ENG_5_national-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-28T15:00:00.000Z"
+  }
+}

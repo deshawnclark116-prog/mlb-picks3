@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "0a62c496d9b639e64119e798a6bb4fb9",
+  "captured_at_utc": "2026-12-26T01:13:16.255Z",
+  "catalog_generated_at_utc": "2026-12-24T14:23:37Z",
+  "original_code_sha": "f318057fde401a9f0c9f714a21c9734f7a895b1b",
+  "source_results_sha256": "d29a9aad8ab93c05f1606b3891883feb2b77b8787717dcdef085161d0025a7e2",
+  "source_fixtures_sha256": "e371a72031de627e0c7fb157e0983455dac122bac0a29b0501768be2d614fda1",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_6_national-league-south",
+    "season": "2026-27",
+    "date": "2026-12-28",
+    "home": "Farnham",
+    "away": "Dorking",
+    "expectedHomeGoals": 1.8425,
+    "expectedAwayGoals": 1.5327,
+    "baselineHomeGoals": 1.7042,
+    "baselineAwayGoals": 1.4523,
+    "probabilities": {
+      "home": 0.452,
+      "draw": 0.2247,
+      "away": 0.3233,
+      "over25": 0.6554,
+      "btts": 0.6598
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 6.5115,
+    "awayWeightedMatches": 6.9603,
+    "source": "open-matchday/fixture/ENG_6_national-league-south",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-28T15:00:00.000Z"
+  }
+}

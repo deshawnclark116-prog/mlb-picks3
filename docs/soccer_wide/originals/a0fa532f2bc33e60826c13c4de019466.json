@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "a0fa532f2bc33e60826c13c4de019466",
+  "captured_at_utc": "2026-12-26T01:13:16.255Z",
+  "catalog_generated_at_utc": "2026-12-24T14:23:37Z",
+  "original_code_sha": "f318057fde401a9f0c9f714a21c9734f7a895b1b",
+  "source_results_sha256": "300bc6185f888a3b47064c6ffaae627b82244c32aad3471c015c42a19a1a9e5a",
+  "source_fixtures_sha256": "a5c57471278404b96d2d4dc464e8373b5bf14f4906140a98a118b279a2c90d28",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_7_isthmian-league-premier",
+    "season": "2026-27",
+    "date": "2026-12-28",
+    "home": "Leatherhead",
+    "away": "Carshalton",
+    "expectedHomeGoals": 2.1172,
+    "expectedAwayGoals": 1.5362,
+    "baselineHomeGoals": 1.8684,
+    "baselineAwayGoals": 1.5063,
+    "probabilities": {
+      "home": 0.5109,
+      "draw": 0.2092,
+      "away": 0.2799,
+      "over25": 0.7066,
+      "btts": 0.6903
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 6.5258,
+    "awayWeightedMatches": 5.1284,
+    "source": "open-matchday/fixture/ENG_7_isthmian-league-premier",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-28T15:00:00.000Z"
+  }
+}

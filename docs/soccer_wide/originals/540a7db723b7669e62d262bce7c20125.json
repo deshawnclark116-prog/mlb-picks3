@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "540a7db723b7669e62d262bce7c20125",
+  "captured_at_utc": "2026-12-26T01:13:16.255Z",
+  "catalog_generated_at_utc": "2026-12-24T14:23:37Z",
+  "original_code_sha": "f318057fde401a9f0c9f714a21c9734f7a895b1b",
+  "source_results_sha256": "ebbf3d9953afae3546c92f982f9ebc0661751485a2d9e62c12094b6c37c1aab2",
+  "source_fixtures_sha256": "64b1814b6c55fa3a2445cabd4aa1d14516de7bcf3819ade40788a657118e8c72",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_7_southern-league-premier-south",
+    "season": "2026-27",
+    "date": "2026-12-28",
+    "home": "Uxbridge",
+    "away": "Chertsey",
+    "expectedHomeGoals": 2.0845,
+    "expectedAwayGoals": 1.2453,
+    "baselineHomeGoals": 1.8601,
+    "baselineAwayGoals": 1.3827,
+    "probabilities": {
+      "home": 0.5669,
+      "draw": 0.2096,
+      "away": 0.2236,
+      "over25": 0.6465,
+      "btts": 0.6236
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 6.2716,
+    "awayWeightedMatches": 10.0607,
+    "source": "open-matchday/fixture/ENG_7_southern-league-premier-south",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-28T15:00:00.000Z"
+  }
+}

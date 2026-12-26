@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "16dc9679602b4fe23565d50f0cd69307",
+  "captured_at_utc": "2026-12-26T01:13:16.255Z",
+  "catalog_generated_at_utc": "2026-12-24T14:23:37Z",
+  "original_code_sha": "f318057fde401a9f0c9f714a21c9734f7a895b1b",
+  "source_results_sha256": "216881a57862cc7de46539858db4ab4178a5c5578d09e357b801b197f43a903a",
+  "source_fixtures_sha256": "7e740f6f5b77dfdef3cdff10ec512abccea24532802cfd651ba23410519605cb",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "IDN_1_liga-1",
+    "season": "2026-27",
+    "date": "2026-12-28",
+    "home": "Arema FC",
+    "away": "Persita",
+    "expectedHomeGoals": 1.5669,
+    "expectedAwayGoals": 1.7246,
+    "baselineHomeGoals": 1.6444,
+    "baselineAwayGoals": 1.2761,
+    "probabilities": {
+      "home": 0.3518,
+      "draw": 0.2299,
+      "away": 0.4183,
+      "over25": 0.6389,
+      "btts": 0.6503
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 8.5262,
+    "awayWeightedMatches": 10.5342,
+    "source": "open-matchday/fixture/IDN_1_liga-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-28T08:30:00.000Z"
+  }
+}

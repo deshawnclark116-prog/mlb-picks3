@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "218127b76edb5d95a76069d8902ca021",
+  "captured_at_utc": "2026-12-26T01:13:16.255Z",
+  "catalog_generated_at_utc": "2026-12-24T14:23:37Z",
+  "original_code_sha": "f318057fde401a9f0c9f714a21c9734f7a895b1b",
+  "source_results_sha256": "5e8dfda69314864adb0b191fb421c21d874e2cc73fc8a9a985089b371cda4ac5",
+  "source_fixtures_sha256": "1e9ce6937b49ab57d8a111c6a701756bba88aeb966ec02b1de1dc94dd67d5ddb",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_6_national-league-north",
+    "season": "2026-27",
+    "date": "2026-12-28",
+    "home": "Bedford",
+    "away": "King’s Lynn",
+    "expectedHomeGoals": 1.6492,
+    "expectedAwayGoals": 1.5622,
+    "baselineHomeGoals": 1.5969,
+    "baselineAwayGoals": 1.439,
+    "probabilities": {
+      "home": 0.4018,
+      "draw": 0.2336,
+      "away": 0.3647,
+      "over25": 0.6225,
+      "btts": 0.6384
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.9938,
+    "awayWeightedMatches": 8.339,
+    "source": "open-matchday/fixture/ENG_6_national-league-north",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-28T15:00:00.000Z"
+  }
+}

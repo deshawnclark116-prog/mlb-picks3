@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "1555f207ddd6e75bc43bf9990bf60c86",
+  "captured_at_utc": "2026-12-26T01:13:16.255Z",
+  "catalog_generated_at_utc": "2026-12-24T14:23:37Z",
+  "original_code_sha": "f318057fde401a9f0c9f714a21c9734f7a895b1b",
+  "source_results_sha256": "300bc6185f888a3b47064c6ffaae627b82244c32aad3471c015c42a19a1a9e5a",
+  "source_fixtures_sha256": "a5c57471278404b96d2d4dc464e8373b5bf14f4906140a98a118b279a2c90d28",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_7_isthmian-league-premier",
+    "season": "2026-27",
+    "date": "2026-12-28",
+    "home": "Dartford",
+    "away": "Dulwich Hamlet",
+    "expectedHomeGoals": 2.0768,
+    "expectedAwayGoals": 1.4246,
+    "baselineHomeGoals": 1.8684,
+    "baselineAwayGoals": 1.5063,
+    "probabilities": {
+      "home": 0.526,
+      "draw": 0.2116,
+      "away": 0.2624,
+      "over25": 0.6794,
+      "btts": 0.6642
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 6.6617,
+    "awayWeightedMatches": 8.2895,
+    "source": "open-matchday/fixture/ENG_7_isthmian-league-premier",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-28T15:00:00.000Z"
+  }
+}
