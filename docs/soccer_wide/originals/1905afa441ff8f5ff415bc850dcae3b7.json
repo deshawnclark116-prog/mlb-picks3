@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "1905afa441ff8f5ff415bc850dcae3b7",
+  "captured_at_utc": "2026-12-27T00:51:34.464Z",
+  "catalog_generated_at_utc": "2026-12-26T07:30:44Z",
+  "original_code_sha": "40de7653ac86b828042caed9633565f63b8dd645",
+  "source_results_sha256": "abf640e62139f5c073e0993b0e4fcd7929434262ea4bc228d1b3eda1c0de8766",
+  "source_fixtures_sha256": "878729f060e4b99119594de154ca496211bdf7f4543191569988a77d54129551",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "IRQ_1_stars-league",
+    "season": "2026-27",
+    "date": "2026-12-29",
+    "home": "Al Talaba",
+    "away": "Al Mosul",
+    "expectedHomeGoals": 0.9883,
+    "expectedAwayGoals": 0.986,
+    "baselineHomeGoals": 1.152,
+    "baselineAwayGoals": 0.9845,
+    "probabilities": {
+      "home": 0.3451,
+      "draw": 0.3109,
+      "away": 0.3439,
+      "over25": 0.3164,
+      "btts": 0.3936
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.113,
+    "awayWeightedMatches": 8.2587,
+    "source": "open-matchday/fixture/IRQ_1_stars-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-29T15:00:00.000Z"
+  }
+}

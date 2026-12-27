@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "f251bf0ccdc87bbea271309510f28724",
+  "captured_at_utc": "2026-12-27T00:51:34.464Z",
+  "catalog_generated_at_utc": "2026-12-26T07:30:44Z",
+  "original_code_sha": "40de7653ac86b828042caed9633565f63b8dd645",
+  "source_results_sha256": "2cb2c4dc8c2a55a0041ecb2f35b2b3983a1395bdf722c86f1bfc715b37135562",
+  "source_fixtures_sha256": "559e6965557b794a9b8841118199d3053c78e23046362035d9ed116318385dc1",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "JOR_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-29",
+    "home": "Al Wehdat",
+    "away": "Al Jazeera Amman",
+    "expectedHomeGoals": 0.8526,
+    "expectedAwayGoals": 1.2924,
+    "baselineHomeGoals": 1.0856,
+    "baselineAwayGoals": 1.2626,
+    "probabilities": {
+      "home": 0.246,
+      "draw": 0.2863,
+      "away": 0.4677,
+      "over25": 0.3625,
+      "btts": 0.4162
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 8.927,
+    "awayWeightedMatches": 8.9194,
+    "source": "open-matchday/fixture/JOR_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-29T16:00:00.000Z"
+  }
+}

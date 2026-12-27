@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "f22738d71f746b9e888d8540a5e426f0",
+  "captured_at_utc": "2026-12-27T00:51:34.464Z",
+  "catalog_generated_at_utc": "2026-12-26T07:30:44Z",
+  "original_code_sha": "40de7653ac86b828042caed9633565f63b8dd645",
+  "source_results_sha256": "b5c947c082a096e0fe548c00d4929bf4100a93e8b5460f0c309731939ee87888",
+  "source_fixtures_sha256": "b8d506bb968c9a03e21097db0e70b6161e52b9213416434975cf69b20ced2776",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_3_league-one",
+    "season": "2026-27",
+    "date": "2026-12-29",
+    "home": "Cambridge United",
+    "away": "Doncaster Rovers",
+    "expectedHomeGoals": 1.5737,
+    "expectedAwayGoals": 1.2926,
+    "baselineHomeGoals": 1.4423,
+    "baselineAwayGoals": 1.2583,
+    "probabilities": {
+      "home": 0.4395,
+      "draw": 0.2467,
+      "away": 0.3138,
+      "over25": 0.5462,
+      "btts": 0.5751
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 14.354,
+    "awayWeightedMatches": 14.4631,
+    "source": "open-matchday/fixture/ENG_3_league-one",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-29T19:45:00.000Z"
+  }
+}

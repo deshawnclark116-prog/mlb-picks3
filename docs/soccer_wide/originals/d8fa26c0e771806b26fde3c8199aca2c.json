@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "d8fa26c0e771806b26fde3c8199aca2c",
+  "captured_at_utc": "2026-12-27T00:51:34.464Z",
+  "catalog_generated_at_utc": "2026-12-26T07:30:44Z",
+  "original_code_sha": "40de7653ac86b828042caed9633565f63b8dd645",
+  "source_results_sha256": "37719ebc9054dcd44c4510f9a58e74ae21a5283c69a30c4a8c5cd1d4cf136226",
+  "source_fixtures_sha256": "dcd205c9c2ce3e329b758b80dcf4024c8b22e0d8dad315f9e3ea1c3e9f62e8a8",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_4_league-two",
+    "season": "2026-27",
+    "date": "2026-12-29",
+    "home": "Newport County",
+    "away": "Shrewsbury Town",
+    "expectedHomeGoals": 1.7836,
+    "expectedAwayGoals": 1.1101,
+    "baselineHomeGoals": 1.5611,
+    "baselineAwayGoals": 1.1464,
+    "probabilities": {
+      "home": 0.5314,
+      "draw": 0.2328,
+      "away": 0.2358,
+      "over25": 0.5526,
+      "btts": 0.5578
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 14.3843,
+    "awayWeightedMatches": 14.2548,
+    "source": "open-matchday/fixture/ENG_4_league-two",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-29T19:45:00.000Z"
+  }
+}

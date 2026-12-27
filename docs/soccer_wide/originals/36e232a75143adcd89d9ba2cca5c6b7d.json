@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "36e232a75143adcd89d9ba2cca5c6b7d",
+  "captured_at_utc": "2026-12-27T00:51:34.464Z",
+  "catalog_generated_at_utc": "2026-12-26T07:30:44Z",
+  "original_code_sha": "40de7653ac86b828042caed9633565f63b8dd645",
+  "source_results_sha256": "37719ebc9054dcd44c4510f9a58e74ae21a5283c69a30c4a8c5cd1d4cf136226",
+  "source_fixtures_sha256": "dcd205c9c2ce3e329b758b80dcf4024c8b22e0d8dad315f9e3ea1c3e9f62e8a8",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_4_league-two",
+    "season": "2026-27",
+    "date": "2026-12-29",
+    "home": "Accrington Stanley",
+    "away": "Rotherham United",
+    "expectedHomeGoals": 1.6126,
+    "expectedAwayGoals": 1.0065,
+    "baselineHomeGoals": 1.5611,
+    "baselineAwayGoals": 1.1464,
+    "probabilities": {
+      "home": 0.515,
+      "draw": 0.2487,
+      "away": 0.2363,
+      "over25": 0.4864,
+      "btts": 0.508
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 14.2834,
+    "awayWeightedMatches": 14.2834,
+    "source": "open-matchday/fixture/ENG_4_league-two",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-29T19:45:00.000Z"
+  }
+}

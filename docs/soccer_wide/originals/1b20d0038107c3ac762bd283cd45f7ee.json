@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "1b20d0038107c3ac762bd283cd45f7ee",
+  "captured_at_utc": "2026-12-27T00:51:34.464Z",
+  "catalog_generated_at_utc": "2026-12-26T07:30:44Z",
+  "original_code_sha": "40de7653ac86b828042caed9633565f63b8dd645",
+  "source_results_sha256": "d0de1ddabce3532e012b6a42ddc30c714db51d4ebed15c7dd66ee64d30945ca7",
+  "source_fixtures_sha256": "83fab16dc83ab3933bec76fb1e32094811aa41ff3259f46e03deb300f9695276",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "EGY_1_premier-league",
+    "season": "2026-27",
+    "date": "2026-12-29",
+    "home": "El Gaish",
+    "away": "Ceramica Cleopatra",
+    "expectedHomeGoals": 1.1458,
+    "expectedAwayGoals": 1.1756,
+    "baselineHomeGoals": 1.2612,
+    "baselineAwayGoals": 1.1193,
+    "probabilities": {
+      "home": 0.3516,
+      "draw": 0.2821,
+      "away": 0.3663,
+      "over25": 0.4096,
+      "btts": 0.4715
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 7.351,
+    "awayWeightedMatches": 7.3035,
+    "source": "open-matchday/fixture/EGY_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-29T15:00:00.000Z"
+  }
+}
