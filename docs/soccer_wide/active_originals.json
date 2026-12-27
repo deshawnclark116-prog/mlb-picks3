@@ -1803,6 +1803,74 @@
   },
   {
     "schema": "soccer-wide-original-v1",
+    "id": "169c50169dec4242918ce4b1a8843bd4",
+    "captured_at_utc": "2026-12-27T10:18:59.170Z",
+    "catalog_generated_at_utc": "2026-12-27T05:09:54Z",
+    "original_code_sha": "4d9342813f61fdf7db2b513727d6f77b050888d5",
+    "source_results_sha256": "2a8793c6de2bb49d3bda91d911832b2a273eb20b9f1bb9900c778141d9a2109c",
+    "source_fixtures_sha256": "cf94f522e0a1d96401ac185db1bf25965122575a1c3eeee249a911a729c16fec",
+    "model_version": "soccer-wide-prior-result-poisson-v1",
+    "forecast": {
+      "league": "JAM_1_premier-league",
+      "season": "2026-27",
+      "date": "2026-12-28",
+      "home": "Tru-Juice",
+      "away": "Molynes",
+      "expectedHomeGoals": 1.5718,
+      "expectedAwayGoals": 1.2546,
+      "baselineHomeGoals": 1.5328,
+      "baselineAwayGoals": 1.4228,
+      "probabilities": {
+        "home": 0.4474,
+        "draw": 0.2479,
+        "away": 0.3047,
+        "over25": 0.5368,
+        "btts": 0.5664
+      },
+      "mostLikely": "H",
+      "homeWeightedMatches": 9.3233,
+      "awayWeightedMatches": 9.4274,
+      "source": "open-matchday/fixture/JAM_1_premier-league",
+      "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+      "sourceListedKickoffUtc": "2026-12-28T22:05:00.000Z"
+    }
+  },
+  {
+    "schema": "soccer-wide-original-v1",
+    "id": "889ca70b2b8060abd263a452bb950ab0",
+    "captured_at_utc": "2026-12-27T10:18:59.170Z",
+    "catalog_generated_at_utc": "2026-12-27T05:09:54Z",
+    "original_code_sha": "4d9342813f61fdf7db2b513727d6f77b050888d5",
+    "source_results_sha256": "2a8793c6de2bb49d3bda91d911832b2a273eb20b9f1bb9900c778141d9a2109c",
+    "source_fixtures_sha256": "cf94f522e0a1d96401ac185db1bf25965122575a1c3eeee249a911a729c16fec",
+    "model_version": "soccer-wide-prior-result-poisson-v1",
+    "forecast": {
+      "league": "JAM_1_premier-league",
+      "season": "2026-27",
+      "date": "2026-12-28",
+      "home": "Montego Bay",
+      "away": "Racing United",
+      "expectedHomeGoals": 1.6959,
+      "expectedAwayGoals": 1.4169,
+      "baselineHomeGoals": 1.5328,
+      "baselineAwayGoals": 1.4228,
+      "probabilities": {
+        "home": 0.4424,
+        "draw": 0.2355,
+        "away": 0.3221,
+        "over25": 0.6016,
+        "btts": 0.6186
+      },
+      "mostLikely": "H",
+      "homeWeightedMatches": 10.2131,
+      "awayWeightedMatches": 10.7945,
+      "source": "open-matchday/fixture/JAM_1_premier-league",
+      "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+      "sourceListedKickoffUtc": "2026-12-28T00:00:00.000Z"
+    }
+  },
+  {
+    "schema": "soccer-wide-original-v1",
     "id": "1d872fa9ccc2c9cc538e253658ffebdf",
     "captured_at_utc": "2026-12-26T01:13:16.255Z",
     "catalog_generated_at_utc": "2026-12-24T14:23:37Z",
@@ -4145,6 +4213,40 @@
       "source": "open-matchday/fixture/ISR_1_premier-league",
       "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
       "sourceListedKickoffUtc": "2026-12-29T17:30:00.000Z"
+    }
+  },
+  {
+    "schema": "soccer-wide-original-v1",
+    "id": "02360c06cc66fb3241381e9b5a50ea87",
+    "captured_at_utc": "2026-12-27T10:18:59.170Z",
+    "catalog_generated_at_utc": "2026-12-27T05:09:54Z",
+    "original_code_sha": "4d9342813f61fdf7db2b513727d6f77b050888d5",
+    "source_results_sha256": "2a8793c6de2bb49d3bda91d911832b2a273eb20b9f1bb9900c778141d9a2109c",
+    "source_fixtures_sha256": "cf94f522e0a1d96401ac185db1bf25965122575a1c3eeee249a911a729c16fec",
+    "model_version": "soccer-wide-prior-result-poisson-v1",
+    "forecast": {
+      "league": "JAM_1_premier-league",
+      "season": "2026-27",
+      "date": "2026-12-29",
+      "home": "Arnett Gardens",
+      "away": "Cavalier",
+      "expectedHomeGoals": 1.5314,
+      "expectedAwayGoals": 1.1099,
+      "baselineHomeGoals": 1.5327,
+      "baselineAwayGoals": 1.4226,
+      "probabilities": {
+        "home": 0.47,
+        "draw": 0.2547,
+        "away": 0.2753,
+        "over25": 0.4919,
+        "btts": 0.5254
+      },
+      "mostLikely": "H",
+      "homeWeightedMatches": 10.9701,
+      "awayWeightedMatches": 10.9247,
+      "source": "open-matchday/fixture/JAM_1_premier-league",
+      "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+      "sourceListedKickoffUtc": "2026-12-29T01:00:00.000Z"
     }
   },
   {
