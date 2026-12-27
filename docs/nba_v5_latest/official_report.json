@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_06_30PM.pdf",
-  "published_at_utc": "2026-12-26T23:30:00+00:00",
-  "captured_at_utc": "2026-12-26T23:48:38.531994+00:00",
-  "source_sha256": "f2eb9193edae8ad10f370e95a420bb220cd64c0b5e597fce88bbf8af42f31318",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_07_30PM.pdf",
+  "published_at_utc": "2026-12-27T00:30:00+00:00",
+  "captured_at_utc": "2026-12-27T00:36:32.613670+00:00",
+  "source_sha256": "2cbd343004209bf00a7a9c0ca05d972e45225ca960275546919e86516244aa0b",
   "reports": [
     {
       "matchup": "POR@WAS",
@@ -515,8 +515,8 @@
       "team_abbr": "CHI",
       "player": "Essengue, Noa",
       "normalized_player": "noa essengue",
-      "status": "PROBABLE",
-      "reason": "Injury/Illness - Left Hip Contusion"
+      "status": "AVAILABLE",
+      "reason": "-"
     },
     {
       "matchup": "DET@CHI",
@@ -539,8 +539,8 @@
       "team_abbr": "CHI",
       "player": "Wilson, Caleb",
       "normalized_player": "caleb wilson",
-      "status": "PROBABLE",
-      "reason": ""
+      "status": "AVAILABLE",
+      "reason": "-"
     },
     {
       "matchup": "PHX@DAL",
@@ -555,7 +555,7 @@
       "team_abbr": "PHX",
       "player": "Gillespie, Collin",
       "normalized_player": "collin gillespie",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": "Injury/Illness - Right Ankle Sprain"
     },
     {
@@ -565,6 +565,22 @@
       "normalized_player": "koa peat",
       "status": "OUT",
       "reason": ""
+    },
+    {
+      "matchup": "PHX@DAL",
+      "team_abbr": "PHX",
+      "player": "Spencer, Pat",
+      "normalized_player": "pat spencer",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "PHX@DAL",
+      "team_abbr": "PHX",
+      "player": "Timme, Drew",
+      "normalized_player": "drew timme",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
     },
     {
       "matchup": "PHX@DAL",
@@ -579,7 +595,7 @@
       "team_abbr": "DAL",
       "player": "Biberovic, Tarik",
       "normalized_player": "tarik biberovic",
-      "status": "PROBABLE",
+      "status": "AVAILABLE",
       "reason": "Injury/Illness - Right Heel Bursitis"
     },
     {
@@ -603,7 +619,7 @@
       "team_abbr": "DAL",
       "player": "Lawal, Tobi",
       "normalized_player": "tobi lawal",
-      "status": "DOUBTFUL",
+      "status": "OUT",
       "reason": ""
     },
     {
@@ -619,7 +635,7 @@
       "team_abbr": "DAL",
       "player": "Marshall, Naji",
       "normalized_player": "naji marshall",
-      "status": "PROBABLE",
+      "status": "AVAILABLE",
       "reason": "Injury/Illness - Right Shoulder Stinger"
     },
     {
@@ -644,7 +660,7 @@
       "player": "Jackson, GG",
       "normalized_player": "gg jackson",
       "status": "OUT",
-      "reason": "Injury/Illness - Left 5th Metatarsal"
+      "reason": ""
     },
     {
       "matchup": "MEM@LAC",
@@ -1005,9 +1021,41 @@
       "normalized_player": "victor wembanyama",
       "status": "DOUBTFUL",
       "reason": "Injury/Illness - Left Ankle Sprain"
+    },
+    {
+      "matchup": "IND@DEN",
+      "team_abbr": "DEN",
+      "player": "Brazile, Trevon",
+      "normalized_player": "trevon brazile",
+      "status": "OUT",
+      "reason": "Injury/Illness - Right Thumb Sprain"
+    },
+    {
+      "matchup": "IND@DEN",
+      "team_abbr": "DEN",
+      "player": "DeRozan, DeMar",
+      "normalized_player": "demar derozan",
+      "status": "OUT",
+      "reason": "Personal Reasons"
+    },
+    {
+      "matchup": "IND@DEN",
+      "team_abbr": "DEN",
+      "player": "Hachimura, Rui",
+      "normalized_player": "rui hachimura",
+      "status": "DOUBTFUL",
+      "reason": "Injury/Illness - Illness"
+    },
+    {
+      "matchup": "IND@DEN",
+      "team_abbr": "DEN",
+      "player": "Jones, Spencer",
+      "normalized_player": "spencer jones",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Thumb Sprain"
     }
   ],
-  "rows": 125,
+  "rows": 131,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
