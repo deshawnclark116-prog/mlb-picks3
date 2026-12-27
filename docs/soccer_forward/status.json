@@ -1,16 +1,16 @@
 {
   "schema": "soccer-forward-scorecard-v1",
   "status": "RESEARCH_FIRSTSEEN_NEEDS_GITHUB_COMMIT_TIME_PROOF",
-  "originallyFrozen": 380,
-  "graded": 183,
-  "ungraded": 197,
-  "gradedTeamScores": 366,
-  "modelGoalMAE": 1.0083,
-  "baselineGoalMAE": 1.0295,
-  "exactRoundedGoalRate": 0.3115,
-  "withinOneGoalRate": 0.5656,
-  "model3wayBrier": 0.6302,
-  "baseline3wayBrier": 0.6474,
+  "originallyFrozen": 400,
+  "graded": 190,
+  "ungraded": 210,
+  "gradedTeamScores": 380,
+  "modelGoalMAE": 1.0112,
+  "baselineGoalMAE": 1.0322,
+  "exactRoundedGoalRate": 0.3053,
+  "withinOneGoalRate": 0.5632,
+  "model3wayBrier": 0.632,
+  "baseline3wayBrier": 0.6491,
   "byLeague": {
     "Ligue1": {
       "n": 37,
@@ -22,15 +22,15 @@
       "modelGoalMAE": 1.1581,
       "baselineGoalMAE": 1.2154
     },
+    "EPL": {
+      "n": 46,
+      "modelGoalMAE": 0.9592,
+      "baselineGoalMAE": 0.9743
+    },
     "Bundesliga": {
       "n": 43,
       "modelGoalMAE": 1.0311,
       "baselineGoalMAE": 1.0469
-    },
-    "EPL": {
-      "n": 39,
-      "modelGoalMAE": 0.9364,
-      "baselineGoalMAE": 0.9514
     },
     "SerieA": {
       "n": 38,
@@ -38,15 +38,15 @@
       "baselineGoalMAE": 1.0547
     }
   },
-  "asofDateUTC": "2026-12-26",
+  "asofDateUTC": "2026-12-27",
   "evidence": "Github earliest original commit BEFORE fixture date; no same-day freeze. Independent result source matches exact names/date/league and records source SHA",
   "finalSourceAudit": {
     "providerAudit": {
       "EPL": {
         "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ENG_1_premier-league/results_2627.csv",
-        "sha256": "08d1b4752f8099ed378fd6baefe3288d0e00412060cf0e71195a55a663f72036",
-        "rows": 160,
-        "latest": "2026-12-21"
+        "sha256": "8c5c448be7b6293fac7d21d63517415bb91e7150a51ab10571d3287a1a02c5df",
+        "rows": 167,
+        "latest": "2026-12-26"
       },
       "LaLiga": {
         "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ESP_1_la-liga/results_2627.csv",
@@ -73,7 +73,7 @@
         "latest": "2026-12-13"
       }
     },
-    "independentGraded": 0,
+    "independentGraded": 7,
     "primaryGraded": 0,
     "conflicted": 0,
     "unresolved": 109,

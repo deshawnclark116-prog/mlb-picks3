@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-forward-original-v1",
+  "id": "c3c0f7c6a39b8e63ca3db5e764d8dde4",
+  "captured_at_utc": "2026-12-27T08:42:08.239Z",
+  "capture_code_sha": "7a5ec41a27651a06d956eca021dd0b04fad63e92",
+  "source_set_sha256": "5ac72c08bc46bcdba605381067081113c32c233edadba15daae1e52b8d82a28a",
+  "fixture_source_sha256": "4b1a9906e3f2b279a1f25497a38f2f58e21ec19ea726b882fa646da7c07bc0e0",
+  "source_receipts_count": 20,
+  "model_version": "soccer-v1-raw-goal-poisson-historical-walkforward-20261018",
+  "forecast": {
+    "league": "LaLiga",
+    "season": "2026-27",
+    "date": "2027-01-10",
+    "home": "RC Deportivo La Coruña",
+    "away": "Rayo Vallecano de Madrid",
+    "expectedHomeGoals": 1.6804,
+    "expectedAwayGoals": 1.1665,
+    "baselineHomeGoals": 1.6627,
+    "baselineAwayGoals": 1.2374,
+    "probabilities": {
+      "home": 0.4938,
+      "draw": 0.2412,
+      "away": 0.2649,
+      "over25": 0.5416,
+      "btts": 0.5603
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 4.4625,
+    "awayWeightedMatches": 13.0369,
+    "source": "openfootball/football.json/2026-27/es.1.json",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  },
+  "eligibility": "FROZEN_ON_PRIOR_UTC_CALENDAR_DAY_NO_VERIFIED_KICKOFF"
+}
