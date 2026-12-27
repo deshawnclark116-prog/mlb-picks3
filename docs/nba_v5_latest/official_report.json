@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_07_45PM.pdf",
-  "published_at_utc": "2026-12-27T00:45:00+00:00",
-  "captured_at_utc": "2026-12-27T00:51:25.658174+00:00",
-  "source_sha256": "63d1bf9560428ffa68d25f8a09ed32bd5eeffbf176aa710468d239c60b224184",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_09_45PM.pdf",
+  "published_at_utc": "2026-12-27T02:45:00+00:00",
+  "captured_at_utc": "2026-12-27T02:49:43.599361+00:00",
+  "source_sha256": "994aba7c5a0785e38264694326f59f8b3ad5975867f93e82f1a41aa8e9aea9fe",
   "reports": [
     {
       "matchup": "POR@WAS",
@@ -681,6 +681,14 @@
     {
       "matchup": "MEM@LAC",
       "team_abbr": "MEM",
+      "player": "Mashack, Jahmai",
+      "normalized_player": "jahmai mashack",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "MEM@LAC",
+      "team_abbr": "MEM",
       "player": "Post, Quinten",
       "normalized_player": "quinten post",
       "status": "OUT",
@@ -1056,11 +1064,67 @@
     },
     {
       "matchup": "MIN@GSW",
+      "team_abbr": "MIN",
+      "player": "Beringer, Joan",
+      "normalized_player": "joan beringer",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Knee Sprain"
+    },
+    {
+      "matchup": "MIN@GSW",
+      "team_abbr": "MIN",
+      "player": "Clark, Jaylen",
+      "normalized_player": "jaylen clark",
+      "status": "OUT",
+      "reason": "Injury/Illness - Right Hamstring Strain"
+    },
+    {
+      "matchup": "MIN@GSW",
+      "team_abbr": "MIN",
+      "player": "DiVincenzo, Donte",
+      "normalized_player": "donte divincenzo",
+      "status": "OUT",
+      "reason": ""
+    },
+    {
+      "matchup": "MIN@GSW",
+      "team_abbr": "MIN",
+      "player": "Edwards, Anthony",
+      "normalized_player": "anthony edwards",
+      "status": "OUT",
+      "reason": ""
+    },
+    {
+      "matchup": "MIN@GSW",
+      "team_abbr": "MIN",
+      "player": "Hyland, Bones",
+      "normalized_player": "bones hyland",
+      "status": "OUT",
+      "reason": "Injury/Illness - Right Ankle Sprain"
+    },
+    {
+      "matchup": "MIN@GSW",
+      "team_abbr": "MIN",
+      "player": "Kuminga, Jonathan",
+      "normalized_player": "jonathan kuminga",
+      "status": "QUESTIONABLE",
+      "reason": ""
+    },
+    {
+      "matchup": "MIN@GSW",
+      "team_abbr": "MIN",
+      "player": "Shannon Jr, Terrence",
+      "normalized_player": "terrence shannon",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Wrist Contusion"
+    },
+    {
+      "matchup": "MIN@GSW",
       "team_abbr": "GSW",
       "player": "Butler III, Jimmy",
       "normalized_player": "jimmy butler",
       "status": "OUT",
-      "reason": ""
+      "reason": "Injury/Illness - Right ACL Repair /"
     },
     {
       "matchup": "MIN@GSW",
@@ -1093,9 +1157,57 @@
       "normalized_player": "kristaps porzingis",
       "status": "OUT",
       "reason": "Not With Team"
+    },
+    {
+      "matchup": "MEM@LAL",
+      "team_abbr": "LAL",
+      "player": "Carr, Cameron",
+      "normalized_player": "cameron carr",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Right Hip Contusion"
+    },
+    {
+      "matchup": "MEM@LAL",
+      "team_abbr": "LAL",
+      "player": "Doncic, Luka",
+      "normalized_player": "luka doncic",
+      "status": "DOUBTFUL",
+      "reason": ""
+    },
+    {
+      "matchup": "MEM@LAL",
+      "team_abbr": "LAL",
+      "player": "Grimes, Quentin",
+      "normalized_player": "quentin grimes",
+      "status": "AVAILABLE",
+      "reason": "Injury/Illness - Right Finger Splint"
+    },
+    {
+      "matchup": "MEM@LAL",
+      "team_abbr": "LAL",
+      "player": "Thiero, Adou",
+      "normalized_player": "adou thiero",
+      "status": "AVAILABLE",
+      "reason": "Injury/Illness - Face Mask"
+    },
+    {
+      "matchup": "PHI@LAC",
+      "team_abbr": "PHI",
+      "player": "Embiid, Joel",
+      "normalized_player": "joel embiid",
+      "status": "DOUBTFUL",
+      "reason": ""
+    },
+    {
+      "matchup": "PHI@LAC",
+      "team_abbr": "PHI",
+      "player": "Hukporti, Ariel",
+      "normalized_player": "ariel hukporti",
+      "status": "OUT",
+      "reason": ""
     }
   ],
-  "rows": 136,
+  "rows": 150,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
