@@ -8302,6 +8302,115 @@
       "report_is_postgame_diagnostic_only": true
     },
     {
+      "away": "Charlotte Hornets",
+      "forecast_at_utc": "2026-12-26T20:14:02.192783+00:00",
+      "forecast_player_id_count": 23,
+      "game_id": "401910188",
+      "home": "Atlanta Hawks",
+      "missing_minutes_by_side": {
+        "away": 0.0,
+        "home": 0.0
+      },
+      "missing_players": [],
+      "omitted_played_starters": 0,
+      "played_minutes_missing_from_v5": 0.0,
+      "played_players": 20,
+      "played_players_missing_from_v5": 0,
+      "report_is_postgame_diagnostic_only": true
+    },
+    {
+      "away": "Indiana Pacers",
+      "forecast_at_utc": "2026-12-26T21:43:39.624481+00:00",
+      "forecast_player_id_count": 26,
+      "game_id": "401910189",
+      "home": "Utah Jazz",
+      "missing_minutes_by_side": {
+        "away": 12.0,
+        "home": 24.0
+      },
+      "missing_players": [
+        {
+          "actual_minutes": 12.0,
+          "actually_started": false,
+          "cause": "ABSENT_FROM_FROZEN_V5_INPUT",
+          "frozen_availability_source": null,
+          "frozen_model_version": null,
+          "frozen_p_active": null,
+          "frozen_reported_status": null,
+          "player": "Johnny Furphy",
+          "player_id": "5157066",
+          "side": "away",
+          "team_id": "11"
+        },
+        {
+          "actual_minutes": 24.0,
+          "actually_started": false,
+          "cause": "ABSENT_FROM_FROZEN_V5_INPUT",
+          "frozen_availability_source": null,
+          "frozen_model_version": null,
+          "frozen_p_active": null,
+          "frozen_reported_status": null,
+          "player": "Cam Thomas",
+          "player_id": "4432174",
+          "side": "home",
+          "team_id": "26"
+        }
+      ],
+      "omitted_played_starters": 0,
+      "played_minutes_missing_from_v5": 36.0,
+      "played_players": 21,
+      "played_players_missing_from_v5": 2,
+      "report_is_postgame_diagnostic_only": true
+    },
+    {
+      "away": "New Orleans Pelicans",
+      "forecast_at_utc": "2026-12-26T22:43:42.891637+00:00",
+      "forecast_player_id_count": 29,
+      "game_id": "401910190",
+      "home": "Brooklyn Nets",
+      "missing_minutes_by_side": {
+        "away": 0.0,
+        "home": 0.0
+      },
+      "missing_players": [],
+      "omitted_played_starters": 0,
+      "played_minutes_missing_from_v5": 0.0,
+      "played_players": 23,
+      "played_players_missing_from_v5": 0,
+      "report_is_postgame_diagnostic_only": true
+    },
+    {
+      "away": "Toronto Raptors",
+      "forecast_at_utc": "2026-12-26T23:43:21.041017+00:00",
+      "forecast_player_id_count": 23,
+      "game_id": "401910191",
+      "home": "Orlando Magic",
+      "missing_minutes_by_side": {
+        "away": 0.0,
+        "home": 5.0
+      },
+      "missing_players": [
+        {
+          "actual_minutes": 5.0,
+          "actually_started": false,
+          "cause": "ABSENT_FROM_FROZEN_V5_INPUT",
+          "frozen_availability_source": null,
+          "frozen_model_version": null,
+          "frozen_p_active": null,
+          "frozen_reported_status": null,
+          "player": "Kevin Porter Jr.",
+          "player_id": "4397140",
+          "side": "home",
+          "team_id": "19"
+        }
+      ],
+      "omitted_played_starters": 0,
+      "played_minutes_missing_from_v5": 5.0,
+      "played_players": 19,
+      "played_players_missing_from_v5": 1,
+      "report_is_postgame_diagnostic_only": true
+    },
+    {
       "away": "Boston Celtics",
       "forecast_at_utc": "2026-12-08T23:43:30.476013+00:00",
       "forecast_player_id_count": 29,
@@ -9001,10 +9110,10 @@
       "report_is_postgame_diagnostic_only": true
     }
   ],
-  "games_graded": 338,
-  "games_with_missing_played_players": 147,
+  "games_graded": 342,
+  "games_with_missing_played_players": 149,
   "purpose": "Postgame validation only; cannot supply a future pretip roster",
   "schema": "NBA_V5_POSTGAME_ROSTER_OMISSION_AUDIT_V1",
-  "total_missing_played_minutes": 3253.0,
-  "total_missing_played_players": 239
+  "total_missing_played_minutes": 3294.0,
+  "total_missing_played_players": 242
 }
