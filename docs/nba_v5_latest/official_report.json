@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_07_00PM.pdf",
-  "published_at_utc": "2026-12-28T00:00:00+00:00",
-  "captured_at_utc": "2026-12-28T00:04:50.890128+00:00",
-  "source_sha256": "f2c1403450dd88f5b101ddda9d2180007d3f7def6dab8c4e26d60d9050bfd9fd",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_07_30PM.pdf",
+  "published_at_utc": "2026-12-28T00:30:00+00:00",
+  "captured_at_utc": "2026-12-28T00:33:02.714080+00:00",
+  "source_sha256": "f3c73dc4cca99b5361511f5cbb4e1bce92d5485b60fac5d3e2eb22ab3431735e",
   "reports": [
     {
       "matchup": "OKC@HOU",
@@ -843,7 +843,7 @@
       "team_abbr": "GSW",
       "player": "Curry, Stephen",
       "normalized_player": "stephen curry",
-      "status": "PROBABLE",
+      "status": "AVAILABLE",
       "reason": ""
     },
     {
@@ -931,7 +931,7 @@
       "team_abbr": "LAL",
       "player": "Carr, Cameron",
       "normalized_player": "cameron carr",
-      "status": "DOUBTFUL",
+      "status": "OUT",
       "reason": "Injury/Illness - Right Hip Contusion"
     },
     {
@@ -939,7 +939,7 @@
       "team_abbr": "LAL",
       "player": "Doncic, Luka",
       "normalized_player": "luka doncic",
-      "status": "DOUBTFUL",
+      "status": "OUT",
       "reason": ""
     },
     {
@@ -971,7 +971,7 @@
       "team_abbr": "PHI",
       "player": "Embiid, Joel",
       "normalized_player": "joel embiid",
-      "status": "DOUBTFUL",
+      "status": "QUESTIONABLE",
       "reason": ""
     },
     {
@@ -1027,7 +1027,7 @@
       "team_abbr": "LAC",
       "player": "Miller, Baba",
       "normalized_player": "baba miller",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Right Foot"
     },
     {
@@ -1133,9 +1133,33 @@
       "normalized_player": "amari williams",
       "status": "QUESTIONABLE",
       "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "GSW@PHX",
+      "team_abbr": "PHX",
+      "player": "Brooks, Dillon",
+      "normalized_player": "dillon brooks",
+      "status": "OUT",
+      "reason": ""
+    },
+    {
+      "matchup": "GSW@PHX",
+      "team_abbr": "PHX",
+      "player": "Peat, Koa",
+      "normalized_player": "koa peat",
+      "status": "OUT",
+      "reason": ""
+    },
+    {
+      "matchup": "GSW@PHX",
+      "team_abbr": "PHX",
+      "player": "Williams, Mark",
+      "normalized_player": "mark williams",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Shoulder Surgery"
     }
   ],
-  "rows": 141,
+  "rows": 144,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
