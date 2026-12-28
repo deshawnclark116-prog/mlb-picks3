@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "7cd050ec158c123e81278682874f206d",
+  "captured_at_utc": "2026-12-28T01:08:13.326Z",
+  "catalog_generated_at_utc": "2026-12-27T05:09:54Z",
+  "original_code_sha": "5dc6c4ec33545c2554b48d529bf5a01ae51aac08",
+  "source_results_sha256": "98b4d6ccf018a42a28b4a48931ed4c071ad314d03cf09a6cafc00c42642d9fdf",
+  "source_fixtures_sha256": "4628c714cdd0b72e74a5991ab42b50d842c9b67ebb951b7c290dff9f905fbe18",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SCO_1_premiership",
+    "season": "2026-27",
+    "date": "2026-12-30",
+    "home": "Aberdeen",
+    "away": "Motherwell",
+    "expectedHomeGoals": 1.4176,
+    "expectedAwayGoals": 1.4613,
+    "baselineHomeGoals": 1.5726,
+    "baselineAwayGoals": 1.5547,
+    "probabilities": {
+      "home": 0.3658,
+      "draw": 0.2487,
+      "away": 0.3854,
+      "over25": 0.5491,
+      "btts": 0.582
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 14.5833,
+    "awayWeightedMatches": 14.6073,
+    "source": "open-matchday/fixture/SCO_1_premiership",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-30T19:45:00.000Z"
+  }
+}

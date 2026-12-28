@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "e9e79befa579dddd27af3c872903c876",
+  "captured_at_utc": "2026-12-28T01:08:13.326Z",
+  "catalog_generated_at_utc": "2026-12-27T05:09:54Z",
+  "original_code_sha": "5dc6c4ec33545c2554b48d529bf5a01ae51aac08",
+  "source_results_sha256": "f6aa48758b74d261f208e619cd859bfc85b695693e97a02aa0f87a045763508b",
+  "source_fixtures_sha256": "bbb705aefcd59a6c5a65db0857da46ca2450e6a4a3bea5c80885d95c70271cbb",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "IRQ_1_stars-league",
+    "season": "2026-27",
+    "date": "2026-12-30",
+    "home": "Al Quwa Al Jawiya",
+    "away": "Al Golan",
+    "expectedHomeGoals": 0.9519,
+    "expectedAwayGoals": 1.036,
+    "baselineHomeGoals": 1.1575,
+    "baselineAwayGoals": 0.9753,
+    "probabilities": {
+      "home": 0.3233,
+      "draw": 0.3093,
+      "away": 0.3675,
+      "over25": 0.3201,
+      "btts": 0.3961
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 9.3422,
+    "awayWeightedMatches": 9.407,
+    "source": "open-matchday/fixture/IRQ_1_stars-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-30T16:00:00.000Z"
+  }
+}

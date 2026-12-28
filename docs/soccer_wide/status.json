@@ -1,17 +1,17 @@
 {
   "schema": "soccer-wide-firstseen-score-v1",
-  "asofDateUTC": "2026-12-27",
+  "asofDateUTC": "2026-12-28",
   "listedCompetitions": 150,
   "sourceVerifiedCompetitions": 150,
-  "upcomingFixtures": 1855,
-  "upcomingQuantitativeForecasts": 1691,
-  "originallyFrozen": 3263,
-  "graded": 3011,
-  "ungraded": 252,
-  "modelGoalMAE": 0.97832,
-  "baselineGoalMAE": 1.00257,
-  "model3wayBrier": 0.62616,
-  "baseline3wayBrier": 0.64687,
+  "upcomingFixtures": 1876,
+  "upcomingQuantitativeForecasts": 1708,
+  "originallyFrozen": 3302,
+  "graded": 3012,
+  "ungraded": 290,
+  "modelGoalMAE": 0.97842,
+  "baselineGoalMAE": 1.00269,
+  "model3wayBrier": 0.62609,
+  "baseline3wayBrier": 0.64682,
   "byLeague": {
     "ITA_1_serie-a": {
       "n": 50,
@@ -783,6 +783,13 @@
       "model3wayBrier": 0.55688,
       "baseline3wayBrier": 0.5512
     },
+    "CRC_1_primera-division": {
+      "n": 2,
+      "modelGoalMAE": 1.04187,
+      "baselineGoalMAE": 1.10833,
+      "model3wayBrier": 0.43298,
+      "baseline3wayBrier": 0.47699
+    },
     "GRE_3_gamma-ethniki-group-5": {
       "n": 9,
       "modelGoalMAE": 1.41421,
@@ -824,13 +831,6 @@
       "baselineGoalMAE": 1.67455,
       "model3wayBrier": 0.50768,
       "baseline3wayBrier": 0.53942
-    },
-    "CRC_1_primera-division": {
-      "n": 1,
-      "modelGoalMAE": 0.8034,
-      "baselineGoalMAE": 0.85915,
-      "model3wayBrier": 0.45098,
-      "baseline3wayBrier": 0.47862
     }
   },
   "no_market_or_profitability_promotion": true,
@@ -910,7 +910,7 @@
       "status": "NON_REGULATION_SCORE",
       "reason": "CUP_OR_UEFA_REGULATION_SCORE_UNVERIFIED",
       "pastResults": 70,
-      "upcomingFixtures": 16
+      "upcomingFixtures": 17
     },
     {
       "league": "SCO_CUP_league-cup",
@@ -1225,7 +1225,7 @@
       "status": "NON_REGULATION_SCORE",
       "reason": "CUP_OR_UEFA_REGULATION_SCORE_UNVERIFIED",
       "pastResults": 112,
-      "upcomingFixtures": 26
+      "upcomingFixtures": 29
     },
     {
       "league": "ENG_U21_professional-development-league",

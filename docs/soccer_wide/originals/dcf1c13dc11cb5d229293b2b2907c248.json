@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "dcf1c13dc11cb5d229293b2b2907c248",
+  "captured_at_utc": "2026-12-28T01:08:13.326Z",
+  "catalog_generated_at_utc": "2026-12-27T05:09:54Z",
+  "original_code_sha": "5dc6c4ec33545c2554b48d529bf5a01ae51aac08",
+  "source_results_sha256": "f6aa48758b74d261f208e619cd859bfc85b695693e97a02aa0f87a045763508b",
+  "source_fixtures_sha256": "bbb705aefcd59a6c5a65db0857da46ca2450e6a4a3bea5c80885d95c70271cbb",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "IRQ_1_stars-league",
+    "season": "2026-27",
+    "date": "2026-12-30",
+    "home": "Al Minaa",
+    "away": "Al Shorta",
+    "expectedHomeGoals": 1.1475,
+    "expectedAwayGoals": 0.942,
+    "baselineHomeGoals": 1.1575,
+    "baselineAwayGoals": 0.9753,
+    "probabilities": {
+      "home": 0.4036,
+      "draw": 0.2983,
+      "away": 0.2981,
+      "over25": 0.3475,
+      "btts": 0.4165
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 6.3268,
+    "awayWeightedMatches": 8.0595,
+    "source": "open-matchday/fixture/IRQ_1_stars-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-30T13:30:00.000Z"
+  }
+}

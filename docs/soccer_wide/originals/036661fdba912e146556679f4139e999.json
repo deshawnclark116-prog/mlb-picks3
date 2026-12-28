@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "036661fdba912e146556679f4139e999",
+  "captured_at_utc": "2026-12-28T01:08:13.326Z",
+  "catalog_generated_at_utc": "2026-12-27T05:09:54Z",
+  "original_code_sha": "5dc6c4ec33545c2554b48d529bf5a01ae51aac08",
+  "source_results_sha256": "40daed86cf9d41b1b60b9df712402090035284db4c22535c767ea385c6a9e982",
+  "source_fixtures_sha256": "3dd89f5bdb172f29d5978875f1ffb71928fdd4a399f3a5919a4fd106a2015789",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ALG_1_ligue-1",
+    "season": "2026-27",
+    "date": "2026-12-30",
+    "home": "CR Belouizdad",
+    "away": "Constantine",
+    "expectedHomeGoals": 1.3413,
+    "expectedAwayGoals": 0.6965,
+    "baselineHomeGoals": 1.2307,
+    "baselineAwayGoals": 0.7515,
+    "probabilities": {
+      "home": 0.5224,
+      "draw": 0.2836,
+      "away": 0.194,
+      "over25": 0.3335,
+      "btts": 0.3705
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.9802,
+    "awayWeightedMatches": 8.6139,
+    "source": "open-matchday/fixture/ALG_1_ligue-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-30T19:00:00.000Z"
+  }
+}
