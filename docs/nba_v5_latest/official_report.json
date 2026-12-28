@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_06_45PM.pdf",
-  "published_at_utc": "2026-12-27T23:45:00+00:00",
-  "captured_at_utc": "2026-12-27T23:56:29.579691+00:00",
-  "source_sha256": "2c92607a02e8388f9bf026fd36e506c3768beb5e34c11c26beecfcb43b1e2b93",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_07_00PM.pdf",
+  "published_at_utc": "2026-12-28T00:00:00+00:00",
+  "captured_at_utc": "2026-12-28T00:04:50.890128+00:00",
+  "source_sha256": "f2c1403450dd88f5b101ddda9d2180007d3f7def6dab8c4e26d60d9050bfd9fd",
   "reports": [
     {
       "matchup": "OKC@HOU",
@@ -676,14 +676,14 @@
       "player": "Smith, Tolu",
       "normalized_player": "tolu smith",
       "status": "OUT",
-      "reason": "Injury/Illness - Left Knee Sprain"
+      "reason": "Injury/Illness - Right Knee Sprain"
     },
     {
       "matchup": "IND@DEN",
       "team_abbr": "IND",
       "player": "Furphy, Johnny",
       "normalized_player": "johnny furphy",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": ""
     },
     {
@@ -707,7 +707,7 @@
       "team_abbr": "IND",
       "player": "McConnell, T.J.",
       "normalized_player": "t j mcconnell",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": ""
     },
     {
@@ -755,7 +755,7 @@
       "team_abbr": "DEN",
       "player": "Hachimura, Rui",
       "normalized_player": "rui hachimura",
-      "status": "DOUBTFUL",
+      "status": "OUT",
       "reason": "Injury/Illness - Illness"
     },
     {
@@ -931,7 +931,7 @@
       "team_abbr": "LAL",
       "player": "Carr, Cameron",
       "normalized_player": "cameron carr",
-      "status": "QUESTIONABLE",
+      "status": "DOUBTFUL",
       "reason": "Injury/Illness - Right Hip Contusion"
     },
     {
@@ -949,6 +949,14 @@
       "normalized_player": "quentin grimes",
       "status": "AVAILABLE",
       "reason": "Injury/Illness - Right Finger Splint"
+    },
+    {
+      "matchup": "MEM@LAL",
+      "team_abbr": "LAL",
+      "player": "Reaves, Austin",
+      "normalized_player": "austin reaves",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Illness"
     },
     {
       "matchup": "MEM@LAL",
@@ -1020,7 +1028,7 @@
       "player": "Miller, Baba",
       "normalized_player": "baba miller",
       "status": "QUESTIONABLE",
-      "reason": ""
+      "reason": "Injury/Illness - Right Foot"
     },
     {
       "matchup": "PHI@LAC",
@@ -1127,7 +1135,7 @@
       "reason": "G League - Two-Way"
     }
   ],
-  "rows": 140,
+  "rows": 141,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
