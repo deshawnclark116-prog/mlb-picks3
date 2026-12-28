@@ -10,22 +10,22 @@
   },
   "limitation": "Known original 11-game retrospective audit identified this underconfidence; candidate is exploratory, not an untouched forward holdout.",
   "no_production_model_weight_or_frontend_change": true,
-  "original_frozen_players_scored_all_including_DNP": 9157,
+  "original_frozen_players_scored_all_including_DNP": 9310,
   "other_statuses_unchanged": {
-    "actual_play_fraction": 0.97092,
-    "candidate_Brier": 0.022291,
-    "candidate_logloss": 0.109502,
-    "candidate_mean_P_play": 0.98652,
+    "actual_play_fraction": 0.97113,
+    "candidate_Brier": 0.022248,
+    "candidate_logloss": 0.109555,
+    "candidate_mean_P_play": 0.98684,
     "changed": 41,
-    "games": 301,
-    "incumbent_Brier": 0.022291,
-    "incumbent_logloss": 0.109502,
-    "incumbent_mean_P_play": 0.98652,
-    "n": 1788,
-    "played": 1736,
+    "games": 306,
+    "incumbent_Brier": 0.022248,
+    "incumbent_logloss": 0.109555,
+    "incumbent_mean_P_play": 0.98684,
+    "n": 1836,
+    "played": 1783,
     "reasons": {
-      "KEEP_OFFICIAL_OR_REPORTED_STATUS_UNCHANGED": 284,
-      "OVERRIDDEN_BY_VERIFIED_LINEUP": 1488,
+      "KEEP_OFFICIAL_OR_REPORTED_STATUS_UNCHANGED": 287,
+      "OVERRIDDEN_BY_VERIFIED_LINEUP": 1533,
       "UNCHANGED_EXPLICIT_OR_UNVERIFIED_STATUS": 16
     }
   },
@@ -5597,6 +5597,113 @@
         "RECENCY_SHRUNK_SAME_TEAM_PRIOR_APPEARANCES": 14
       }
     },
+    "401910195": {
+      "actual_play_fraction": 0.89474,
+      "candidate_Brier": 0.091597,
+      "candidate_logloss": 0.264788,
+      "candidate_mean_P_play": 0.85486,
+      "changed": 12,
+      "games": 1,
+      "incumbent_Brier": 0.119525,
+      "incumbent_logloss": 0.369034,
+      "incumbent_mean_P_play": 0.75555,
+      "n": 19,
+      "played": 17,
+      "reasons": {
+        "KEEP_OFFICIAL_OR_REPORTED_STATUS_UNCHANGED": 3,
+        "NO_CURRENT_TEAM_PRIOR_APPEARANCE": 1,
+        "OVERRIDDEN_BY_VERIFIED_LINEUP": 5,
+        "RECENCY_SHRUNK_SAME_TEAM_PRIOR_APPEARANCES": 10
+      }
+    },
+    "401910196": {
+      "actual_play_fraction": 0.5625,
+      "candidate_Brier": 0.198182,
+      "candidate_logloss": 0.557972,
+      "candidate_mean_P_play": 0.66638,
+      "changed": 14,
+      "games": 1,
+      "incumbent_Brier": 0.198562,
+      "incumbent_logloss": 0.574442,
+      "incumbent_mean_P_play": 0.63149,
+      "n": 16,
+      "played": 9,
+      "reasons": {
+        "KEEP_OFFICIAL_OR_REPORTED_STATUS_UNCHANGED": 7,
+        "NO_CURRENT_TEAM_PRIOR_APPEARANCE": 1,
+        "RECENCY_SHRUNK_SAME_TEAM_PRIOR_APPEARANCES": 8
+      }
+    },
+    "401910197": {
+      "actual_play_fraction": 0.55556,
+      "candidate_Brier": 0.27879,
+      "candidate_logloss": 0.771426,
+      "candidate_mean_P_play": 0.86091,
+      "changed": 18,
+      "games": 1,
+      "incumbent_Brier": 0.221985,
+      "incumbent_logloss": 0.638467,
+      "incumbent_mean_P_play": 0.63853,
+      "n": 18,
+      "played": 10,
+      "reasons": {
+        "KEEP_OFFICIAL_OR_REPORTED_STATUS_UNCHANGED": 3,
+        "RECENCY_SHRUNK_SAME_TEAM_PRIOR_APPEARANCES": 15
+      }
+    },
+    "401910198": {
+      "actual_play_fraction": 0.9375,
+      "candidate_Brier": 0.072696,
+      "candidate_logloss": 0.245673,
+      "candidate_mean_P_play": 0.82472,
+      "changed": 16,
+      "games": 1,
+      "incumbent_Brier": 0.136537,
+      "incumbent_logloss": 0.438586,
+      "incumbent_mean_P_play": 0.68384,
+      "n": 16,
+      "played": 15,
+      "reasons": {
+        "KEEP_OFFICIAL_OR_REPORTED_STATUS_UNCHANGED": 5,
+        "NO_CURRENT_TEAM_PRIOR_APPEARANCE": 1,
+        "RECENCY_SHRUNK_SAME_TEAM_PRIOR_APPEARANCES": 10
+      }
+    },
+    "401910199": {
+      "actual_play_fraction": 0.90909,
+      "candidate_Brier": 0.12354,
+      "candidate_logloss": 0.382761,
+      "candidate_mean_P_play": 0.78705,
+      "changed": 10,
+      "games": 1,
+      "incumbent_Brier": 0.184596,
+      "incumbent_logloss": 0.552036,
+      "incumbent_mean_P_play": 0.66305,
+      "n": 11,
+      "played": 10,
+      "reasons": {
+        "KEEP_OFFICIAL_OR_REPORTED_STATUS_UNCHANGED": 3,
+        "RECENCY_SHRUNK_SAME_TEAM_PRIOR_APPEARANCES": 8
+      }
+    },
+    "401910200": {
+      "actual_play_fraction": 0.84,
+      "candidate_Brier": 0.041625,
+      "candidate_logloss": 0.150172,
+      "candidate_mean_P_play": 0.83684,
+      "changed": 14,
+      "games": 1,
+      "incumbent_Brier": 0.055416,
+      "incumbent_logloss": 0.207349,
+      "incumbent_mean_P_play": 0.7884,
+      "n": 25,
+      "played": 21,
+      "reasons": {
+        "KEEP_OFFICIAL_OR_REPORTED_STATUS_UNCHANGED": 6,
+        "OVERRIDDEN_BY_VERIFIED_LINEUP": 10,
+        "RECENCY_SHRUNK_SAME_TEAM_PRIOR_APPEARANCES": 9
+      }
+    },
     "401937079": {
       "actual_play_fraction": 0.42105,
       "candidate_Brier": 0.28253,
@@ -6065,22 +6172,22 @@
   },
   "schema": "NBA_V5_UNLISTED_PPLAY_FIXED_RESEARCH_TRIAL_V1",
   "true_forward_frozen_unlisted": {
-    "actual_play_fraction": 0.74508,
-    "candidate_Brier": 0.125346,
-    "candidate_logloss": 0.39159,
-    "candidate_mean_P_play": 0.80996,
-    "changed": 6236,
-    "games": 333,
-    "incumbent_Brier": 0.134261,
-    "incumbent_logloss": 0.424835,
-    "incumbent_mean_P_play": 0.71324,
-    "n": 7116,
-    "played": 5302,
+    "actual_play_fraction": 0.7456,
+    "candidate_Brier": 0.125391,
+    "candidate_logloss": 0.3914,
+    "candidate_mean_P_play": 0.80998,
+    "changed": 6320,
+    "games": 339,
+    "incumbent_Brier": 0.134392,
+    "incumbent_logloss": 0.425023,
+    "incumbent_mean_P_play": 0.7131,
+    "n": 7221,
+    "played": 5384,
     "reasons": {
-      "KEEP_OFFICIAL_OR_REPORTED_STATUS_UNCHANGED": 1852,
-      "NO_CURRENT_TEAM_PRIOR_APPEARANCE": 192,
-      "OVERRIDDEN_BY_VERIFIED_LINEUP": 327,
-      "RECENCY_SHRUNK_SAME_TEAM_PRIOR_APPEARANCES": 4745
+      "KEEP_OFFICIAL_OR_REPORTED_STATUS_UNCHANGED": 1879,
+      "NO_CURRENT_TEAM_PRIOR_APPEARANCE": 195,
+      "OVERRIDDEN_BY_VERIFIED_LINEUP": 342,
+      "RECENCY_SHRUNK_SAME_TEAM_PRIOR_APPEARANCES": 4805
     }
   },
   "unlisted_reconstructed_old_archive": {
@@ -6101,27 +6208,27 @@
     }
   },
   "unlisted_status_challenger": {
-    "Brier_reduction_positive_better": 0.009355,
-    "actual_play_fraction": 0.75031,
-    "candidate_Brier": 0.123562,
-    "candidate_logloss": 0.387303,
-    "candidate_mean_P_play": 0.81343,
-    "changed": 6484,
+    "Brier_reduction_positive_better": 0.009432,
+    "actual_play_fraction": 0.75074,
+    "candidate_Brier": 0.123631,
+    "candidate_logloss": 0.387179,
+    "candidate_mean_P_play": 0.8134,
+    "changed": 6568,
     "game_cluster_bootstrap_95pct_interval": [
-      0.006119,
-      0.01232
+      0.006334,
+      0.012485
     ],
-    "games": 345,
-    "incumbent_Brier": 0.132917,
-    "incumbent_logloss": 0.421646,
-    "incumbent_mean_P_play": 0.71573,
-    "n": 7369,
-    "played": 5529,
+    "games": 351,
+    "incumbent_Brier": 0.133063,
+    "incumbent_logloss": 0.421873,
+    "incumbent_mean_P_play": 0.71556,
+    "n": 7474,
+    "played": 5611,
     "reasons": {
-      "KEEP_OFFICIAL_OR_REPORTED_STATUS_UNCHANGED": 1852,
-      "NO_CURRENT_TEAM_PRIOR_APPEARANCE": 197,
-      "OVERRIDDEN_BY_VERIFIED_LINEUP": 327,
-      "RECENCY_SHRUNK_SAME_TEAM_PRIOR_APPEARANCES": 4993
+      "KEEP_OFFICIAL_OR_REPORTED_STATUS_UNCHANGED": 1879,
+      "NO_CURRENT_TEAM_PRIOR_APPEARANCE": 200,
+      "OVERRIDDEN_BY_VERIFIED_LINEUP": 342,
+      "RECENCY_SHRUNK_SAME_TEAM_PRIOR_APPEARANCES": 5053
     }
   }
 }
