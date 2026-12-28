@@ -3401,6 +3401,40 @@
   },
   {
     "schema": "soccer-wide-original-v1",
+    "id": "9487fefd4236cacbada242d5d07c0b87",
+    "captured_at_utc": "2026-12-28T11:32:22.591Z",
+    "catalog_generated_at_utc": "2026-12-28T05:37:03Z",
+    "original_code_sha": "99e4073bd30662032f44d95c4d6e2403a486baaf",
+    "source_results_sha256": "dfe3345da5ab9d1a7f88c2bda1ead3516551aae822fa5add91424cf93ba52e8a",
+    "source_fixtures_sha256": "27ddbadb7902cfcdc4e07b22538024064a4af25695419d917ecffaa84c6c95e3",
+    "model_version": "soccer-wide-prior-result-poisson-v1",
+    "forecast": {
+      "league": "TAN_1_ligi-kuu-bara",
+      "season": "2026-27",
+      "date": "2026-12-30",
+      "home": "Young Africans",
+      "away": "Azam",
+      "expectedHomeGoals": 1.5091,
+      "expectedAwayGoals": 1.07,
+      "baselineHomeGoals": 1.3917,
+      "baselineAwayGoals": 1.1097,
+      "probabilities": {
+        "home": 0.4736,
+        "draw": 0.2576,
+        "away": 0.2688,
+        "over25": 0.4763,
+        "btts": 0.5117
+      },
+      "mostLikely": "H",
+      "homeWeightedMatches": 7.5576,
+      "awayWeightedMatches": 5.156,
+      "source": "open-matchday/fixture/TAN_1_ligi-kuu-bara",
+      "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+      "sourceListedKickoffUtc": "2026-12-30T16:00:00.000Z"
+    }
+  },
+  {
+    "schema": "soccer-wide-original-v1",
     "id": "0266a68bd33d951c5b3ddf675a157c85",
     "captured_at_utc": "2026-12-28T01:08:13.326Z",
     "catalog_generated_at_utc": "2026-12-27T05:09:54Z",
