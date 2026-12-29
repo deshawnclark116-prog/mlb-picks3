@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_04_45PM.pdf",
-  "published_at_utc": "2026-12-29T21:45:00+00:00",
-  "captured_at_utc": "2026-12-29T21:52:47.458385+00:00",
-  "source_sha256": "be616ac32ef8457a327fba6f671d4733ff8a3037ffa16ebb209073bf24311d41",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_05_15PM.pdf",
+  "published_at_utc": "2026-12-29T22:15:00+00:00",
+  "captured_at_utc": "2026-12-29T22:27:21.861336+00:00",
+  "source_sha256": "9f98b68fec420d293bd5fbbe4d86382da8b2c016fb9cc440b036010fa7c04b45",
   "reports": [
     {
       "matchup": "CHI@ATL",
@@ -19,16 +19,16 @@
       "team_abbr": "CHI",
       "player": "Claxton, Nic",
       "normalized_player": "nic claxton",
-      "status": "PROBABLE",
-      "reason": "Injury/Illness - Left Midfoot Sprain"
+      "status": "AVAILABLE",
+      "reason": "-"
     },
     {
       "matchup": "CHI@ATL",
       "team_abbr": "CHI",
       "player": "Collins, Zach",
       "normalized_player": "zach collins",
-      "status": "QUESTIONABLE",
-      "reason": "Injury/Illness - Illness"
+      "status": "AVAILABLE",
+      "reason": "-"
     },
     {
       "matchup": "CHI@ATL",
@@ -83,7 +83,7 @@
       "team_abbr": "ATL",
       "player": "Kispert, Corey",
       "normalized_player": "corey kispert",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": "Personal Reasons"
     },
     {
@@ -91,7 +91,7 @@
       "team_abbr": "ATL",
       "player": "McCollum, CJ",
       "normalized_player": "cj mccollum",
-      "status": "PROBABLE",
+      "status": "AVAILABLE",
       "reason": "Injury/Illness - Left Calf Strain"
     },
     {
@@ -864,6 +864,54 @@
     },
     {
       "matchup": "WAS@TOR",
+      "team_abbr": "WAS",
+      "player": "Champagnie, Justin",
+      "normalized_player": "justin champagnie",
+      "status": "OUT",
+      "reason": "Injury/Illness - Right Foot Surgery"
+    },
+    {
+      "matchup": "WAS@TOR",
+      "team_abbr": "WAS",
+      "player": "Davis, Anthony",
+      "normalized_player": "anthony davis",
+      "status": "OUT",
+      "reason": "Not With Team"
+    },
+    {
+      "matchup": "WAS@TOR",
+      "team_abbr": "WAS",
+      "player": "George, Kyshawn",
+      "normalized_player": "kyshawn george",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Right Groin Soreness"
+    },
+    {
+      "matchup": "WAS@TOR",
+      "team_abbr": "WAS",
+      "player": "Riley, Will",
+      "normalized_player": "will riley",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Migraine"
+    },
+    {
+      "matchup": "WAS@TOR",
+      "team_abbr": "WAS",
+      "player": "Vukcevic, Tristan",
+      "normalized_player": "tristan vukcevic",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Hip Impingement"
+    },
+    {
+      "matchup": "WAS@TOR",
+      "team_abbr": "WAS",
+      "player": "Watkins, Jamir",
+      "normalized_player": "jamir watkins",
+      "status": "OUT",
+      "reason": ""
+    },
+    {
+      "matchup": "WAS@TOR",
       "team_abbr": "TOR",
       "player": "Barnes, Scottie",
       "normalized_player": "scottie barnes",
@@ -901,9 +949,17 @@
       "normalized_player": "immanuel quickley",
       "status": "QUESTIONABLE",
       "reason": "Injury/Illness - Right Finger Sprain"
+    },
+    {
+      "matchup": "BOS@CHI",
+      "team_abbr": "BOS",
+      "player": "Carter, Devin",
+      "normalized_player": "devin carter",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Right Wrist Sprain"
     }
   ],
-  "rows": 112,
+  "rows": 119,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
