@@ -545,6 +545,40 @@
   },
   {
     "schema": "soccer-wide-original-v1",
+    "id": "e817fb4fff3ea95ee768a2e19739c944",
+    "captured_at_utc": "2026-12-29T21:52:05.224Z",
+    "catalog_generated_at_utc": "2026-12-29T19:02:25Z",
+    "original_code_sha": "b3397a807e47f7179dcc55ac0378c0c3bec1e8dd",
+    "source_results_sha256": "c89c4f2917e455c08076cb184396210c8a67bba9139d481a494b9ff5ff2c684b",
+    "source_fixtures_sha256": "0415c8076843e1e3b963aafa49988066d98dac18e065219fbc6794c742d3110c",
+    "model_version": "soccer-wide-prior-result-poisson-v1",
+    "forecast": {
+      "league": "JAM_1_premier-league",
+      "season": "2026-27",
+      "date": "2026-12-30",
+      "home": "Dunbeholden",
+      "away": "Montego Bay",
+      "expectedHomeGoals": 1.4404,
+      "expectedAwayGoals": 1.5241,
+      "baselineHomeGoals": 1.5727,
+      "baselineAwayGoals": 1.4481,
+      "probabilities": {
+        "home": 0.3593,
+        "draw": 0.2444,
+        "away": 0.3963,
+        "over25": 0.5688,
+        "btts": 0.5969
+      },
+      "mostLikely": "A",
+      "homeWeightedMatches": 10.7171,
+      "awayWeightedMatches": 11.3866,
+      "source": "open-matchday/fixture/JAM_1_premier-league",
+      "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+      "sourceListedKickoffUtc": "2026-12-30T20:00:00.000Z"
+    }
+  },
+  {
+    "schema": "soccer-wide-original-v1",
     "id": "72118f3f49cf43345577e8eb571fc8f9",
     "captured_at_utc": "2026-12-28T01:08:13.326Z",
     "catalog_generated_at_utc": "2026-12-27T05:09:54Z",
