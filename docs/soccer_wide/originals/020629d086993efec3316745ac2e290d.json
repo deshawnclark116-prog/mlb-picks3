@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "020629d086993efec3316745ac2e290d",
+  "captured_at_utc": "2026-12-29T00:13:37.781Z",
+  "catalog_generated_at_utc": "2026-12-28T05:37:03Z",
+  "original_code_sha": "4f12edc07f417aae8d3ad91cceadc441ad4ed3f8",
+  "source_results_sha256": "9493210cd6813aee9360d8cd4cda3e75140b2c551e315c441a5794e52b2e9f3b",
+  "source_fixtures_sha256": "bc1dcb4c9fcd2329efac0c68eac21deb6996f0920be203b5624e8e758bbe7400",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "WAL_1_cymru-premier",
+    "season": "2026-27",
+    "date": "2026-12-31",
+    "home": "Cardiff Metropolitan",
+    "away": "Barry",
+    "expectedHomeGoals": 1.7626,
+    "expectedAwayGoals": 1.6699,
+    "baselineHomeGoals": 1.6837,
+    "baselineAwayGoals": 1.5089,
+    "probabilities": {
+      "home": 0.4067,
+      "draw": 0.225,
+      "away": 0.3683,
+      "over25": 0.6665,
+      "btts": 0.6724
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.7038,
+    "awayWeightedMatches": 9.0147,
+    "source": "open-matchday/fixture/WAL_1_cymru-premier",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2026-12-31T12:30:00.000Z"
+  }
+}
