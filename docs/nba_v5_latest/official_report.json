@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_10_45AM.pdf",
-  "published_at_utc": "2026-12-29T15:45:00+00:00",
-  "captured_at_utc": "2026-12-29T15:59:08.446176+00:00",
-  "source_sha256": "e81569e6dc5022d722351b9ef3790c2404bcd14028197d06fac379a1a6fd26e6",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_11_30AM.pdf",
+  "published_at_utc": "2026-12-29T16:30:00+00:00",
+  "captured_at_utc": "2026-12-29T16:46:22.639984+00:00",
+  "source_sha256": "3076d88f3d0a0db4a3a51d74de0082c19385db17d4c3b3d3ac4ed7eb98cd6351",
   "reports": [
     {
       "matchup": "CHI@ATL",
@@ -19,8 +19,16 @@
       "team_abbr": "CHI",
       "player": "Claxton, Nic",
       "normalized_player": "nic claxton",
-      "status": "QUESTIONABLE",
+      "status": "PROBABLE",
       "reason": "Injury/Illness - Left Midfoot Sprain"
+    },
+    {
+      "matchup": "CHI@ATL",
+      "team_abbr": "CHI",
+      "player": "Collins, Zach",
+      "normalized_player": "zach collins",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Illness"
     },
     {
       "matchup": "CHI@ATL",
@@ -37,6 +45,14 @@
       "normalized_player": "jalen smith",
       "status": "OUT",
       "reason": "Injury/Illness - Left Calf Strain"
+    },
+    {
+      "matchup": "CHI@ATL",
+      "team_abbr": "CHI",
+      "player": "Swain, Dailyn",
+      "normalized_player": "dailyn swain",
+      "status": "OUT",
+      "reason": "G League - On Assignment"
     },
     {
       "matchup": "CHI@ATL",
@@ -644,7 +660,7 @@
       "player": "Murray, Keegan",
       "normalized_player": "keegan murray",
       "status": "OUT",
-      "reason": "Injury/Illness - Left Ankle Injury"
+      "reason": ""
     },
     {
       "matchup": "PHI@SAC",
@@ -719,7 +735,7 @@
       "reason": "Injury/Illness - Face Mask"
     }
   ],
-  "rows": 89,
+  "rows": 91,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
