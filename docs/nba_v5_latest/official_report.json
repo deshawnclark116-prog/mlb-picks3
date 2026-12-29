@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_12_00PM.pdf",
-  "published_at_utc": "2026-12-29T17:00:00+00:00",
-  "captured_at_utc": "2026-12-29T17:09:03.842505+00:00",
-  "source_sha256": "d54e1cf59b07f3fd0d0f12d13e678204900bace72b3d0fade9e4c17e08f20621",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_01_45PM.pdf",
+  "published_at_utc": "2026-12-29T18:45:00+00:00",
+  "captured_at_utc": "2026-12-29T18:59:54.108350+00:00",
+  "source_sha256": "b74fd774c9dc0dd4fa72a4401354d5b70944814d582bfe59199d65fdb445ac7e",
   "reports": [
     {
       "matchup": "CHI@ATL",
@@ -131,7 +131,7 @@
       "team_abbr": "LAC",
       "player": "Garland, Darius",
       "normalized_player": "darius garland",
-      "status": "QUESTIONABLE",
+      "status": "DOUBTFUL",
       "reason": "Injury/Illness - Left Ankle Sprain"
     },
     {
@@ -139,7 +139,7 @@
       "team_abbr": "LAC",
       "player": "Jackson, Isaiah",
       "normalized_player": "isaiah jackson",
-      "status": "QUESTIONABLE",
+      "status": "PROBABLE",
       "reason": "Injury/Illness - Illness"
     },
     {
@@ -155,7 +155,7 @@
       "team_abbr": "LAC",
       "player": "Miller, Baba",
       "normalized_player": "baba miller",
-      "status": "QUESTIONABLE",
+      "status": "PROBABLE",
       "reason": ""
     },
     {
@@ -251,7 +251,7 @@
       "team_abbr": "ORL",
       "player": "Richardson, Jase",
       "normalized_player": "jase richardson",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": "Injury/Illness - Concussion Protocol"
     },
     {
@@ -381,6 +381,14 @@
       "normalized_player": "kyle kuzma",
       "status": "OUT",
       "reason": ""
+    },
+    {
+      "matchup": "MIL@OKC",
+      "team_abbr": "MIL",
+      "player": "Rollins, Ryan",
+      "normalized_player": "ryan rollins",
+      "status": "OUT",
+      "reason": "Injury/Illness - Lumbar Spine Spasm"
     },
     {
       "matchup": "MIL@OKC",
@@ -617,6 +625,14 @@
     {
       "matchup": "PHI@SAC",
       "team_abbr": "PHI",
+      "player": "Brown, Jaylen",
+      "normalized_player": "jaylen brown",
+      "status": "QUESTIONABLE",
+      "reason": ""
+    },
+    {
+      "matchup": "PHI@SAC",
+      "team_abbr": "PHI",
       "player": "Embiid, Joel",
       "normalized_player": "joel embiid",
       "status": "QUESTIONABLE",
@@ -636,7 +652,7 @@
       "player": "James, LeBron",
       "normalized_player": "lebron james",
       "status": "QUESTIONABLE",
-      "reason": ""
+      "reason": "Injury/Illness - Low Back/Sciatica"
     },
     {
       "matchup": "PHI@SAC",
@@ -735,7 +751,7 @@
       "reason": "Injury/Illness - Face Mask"
     }
   ],
-  "rows": 91,
+  "rows": 93,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
