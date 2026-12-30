@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_45PM.pdf",
-  "published_at_utc": "2026-12-30T22:45:00+00:00",
-  "captured_at_utc": "2026-12-30T22:58:25.009755+00:00",
-  "source_sha256": "9dc468cd1582ccb56c71eef883d3e1f558910948884231ceaace014bdcebe029",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_06_30PM.pdf",
+  "published_at_utc": "2026-12-30T23:30:00+00:00",
+  "captured_at_utc": "2026-12-30T23:35:47.641647+00:00",
+  "source_sha256": "3b20a55b91a741ca0dad7ca6c02b5aed0cd7ce15097b2edda28f092fbbe20663",
   "reports": [
     {
       "matchup": "NOP@DET",
@@ -75,7 +75,7 @@
       "team_abbr": "DET",
       "player": "Duren, Jalen",
       "normalized_player": "jalen duren",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": ""
     },
     {
@@ -99,7 +99,7 @@
       "team_abbr": "DET",
       "player": "Smith, Tolu",
       "normalized_player": "tolu smith",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": "Injury/Illness - Right Knee Sprain"
     },
     {
@@ -163,7 +163,7 @@
       "team_abbr": "TOR",
       "player": "Bittle, Nate",
       "normalized_player": "nate bittle",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": ""
     },
     {
@@ -195,7 +195,7 @@
       "team_abbr": "TOR",
       "player": "Quickley, Immanuel",
       "normalized_player": "immanuel quickley",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Right Finger Sprain"
     },
     {
@@ -903,6 +903,30 @@
       "reason": "Injury/Illness - Left Wrist Contusion"
     },
     {
+      "matchup": "LAL@NOP",
+      "team_abbr": "LAL",
+      "player": "Carr, Cameron",
+      "normalized_player": "cameron carr",
+      "status": "PROBABLE",
+      "reason": "Injury/Illness - Right Hip Contusion"
+    },
+    {
+      "matchup": "LAL@NOP",
+      "team_abbr": "LAL",
+      "player": "Grimes, Quentin",
+      "normalized_player": "quentin grimes",
+      "status": "AVAILABLE",
+      "reason": "Injury/Illness - Right Finger Splint"
+    },
+    {
+      "matchup": "LAL@NOP",
+      "team_abbr": "LAL",
+      "player": "Thiero, Adou",
+      "normalized_player": "adou thiero",
+      "status": "AVAILABLE",
+      "reason": "Injury/Illness - Face Mask"
+    },
+    {
       "matchup": "MIA@OKC",
       "team_abbr": "MIA",
       "player": "Donaldson, Tre",
@@ -917,9 +941,49 @@
       "normalized_player": "vladislav goldin",
       "status": "OUT",
       "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "MIA@OKC",
+      "team_abbr": "OKC",
+      "player": "Holmgren, Chet",
+      "normalized_player": "chet holmgren",
+      "status": "OUT",
+      "reason": ""
+    },
+    {
+      "matchup": "MIA@OKC",
+      "team_abbr": "OKC",
+      "player": "Mitchell, Ajay",
+      "normalized_player": "ajay mitchell",
+      "status": "OUT",
+      "reason": ""
+    },
+    {
+      "matchup": "MIA@OKC",
+      "team_abbr": "OKC",
+      "player": "Sorber, Thomas",
+      "normalized_player": "thomas sorber",
+      "status": "OUT",
+      "reason": "Injury/Illness - Right Knee Surgery"
+    },
+    {
+      "matchup": "MIA@OKC",
+      "team_abbr": "OKC",
+      "player": "Wallace, Cason",
+      "normalized_player": "cason wallace",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Shoulder Surgery"
+    },
+    {
+      "matchup": "MIA@OKC",
+      "team_abbr": "OKC",
+      "player": "Williams, Jalen",
+      "normalized_player": "jalen williams",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Ankle Surgery"
     }
   ],
-  "rows": 114,
+  "rows": 122,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
