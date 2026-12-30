@@ -8,8 +8,23 @@ from collections import Counter, defaultdict
 import json
 import math
 from pathlib import Path
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
-def audit(doc):
+def frozen_game_dates(root):
+    mapping={}
+    for path in sorted(root.glob("*.json")):
+        d=json.loads(path.read_text())
+        for p in d.get("predictions",[]):
+            g=str(p["game_id"])
+            value=(p.get("game_date"),p.get("scheduled_start"))
+            if not all(value): continue
+            if g in mapping and mapping[g]!=value: raise ValueError("conflicting game schedule metadata "+g)
+            mapping[g]=value
+    return mapping
+
+def audit(doc, game_dates=None):
+    game_dates=game_dates or {}
     if doc.get("schema")!="NHL_V2_PROSPECTIVE_SHOT_PROBABILITY_GRADE_V1":
         raise ValueError("wrong archive schema")
     clusters=defaultdict(list)
@@ -61,7 +76,14 @@ def audit(doc):
         for r in rows: groups[r["game_id"]]+=r[metric]-m
         G=len(groups)
         se=math.sqrt(G/(G-1)*sum(v*v for v in groups.values()))/n if G>1 else None
-        return {"mean":m,"game_cluster_se":se,"games":G,"player_game_horizon_rows":n}
+        result={"mean":m,"game_cluster_se":se,"games":G,"player_game_horizon_rows":n}
+        if all(r["game_id"] in game_dates for r in rows):
+            dates=defaultdict(float)
+            for r in rows: dates[game_dates[r["game_id"]][0]]+=r[metric]-m
+            D=len(dates)
+            result["game_date_clusters"]=D
+            result["game_date_cluster_se"]=math.sqrt(D/(D-1)*sum(v*v for v in dates.values()))/n if D>1 else None
+        return result
     horizons={}
     for h in sorted({k[2] for k in clusters}):
         rr=[r for r in valid if r["horizon"]==h]
@@ -79,7 +101,18 @@ def audit(doc):
             x,y=v["T24H"],v["T90"]
             paired.append({"game_id":g,"brier":y["brier"]-x["brier"],
                            "logloss":None if x["logloss"] is None or y["logloss"] is None else y["logloss"]-x["logloss"]})
-    return {"schema":"NHL_HORIZON_CLUSTER_DIAGNOSTIC_V1","status":"RESEARCH_ONLY_NO_PROMOTION",
+    game_set={g for g,p in seen}
+    def distribution(gs):
+        date=Counter();window=Counter()
+        for g in gs:
+            if g not in game_dates: continue
+            day,start=game_dates[g]
+            hour=datetime.fromisoformat(start.replace("Z","+00:00")).astimezone(ZoneInfo("America/New_York")).hour
+            date[day]+=1; window["before_6pm" if hour<18 else "6_to_before_9pm" if hour<21 else "9pm_or_later"]+=1
+        return {"covered_games":sum(date.values()),"dates":dict(date),"ET_start_windows":dict(window)}
+    return {"game_date_selection":{"all_games":distribution(game_set),"paired_games":distribution(paired_by_game),
+                 "scope":"Frozen archive schedule fields, not independently sourced national broadcast or back-to-back status."},
+            "schema":"NHL_HORIZON_CLUSTER_DIAGNOSTIC_V1","status":"RESEARCH_ONLY_NO_PROMOTION",
             "source_asof":doc["graded_at_utc"],"milestone_rows":doc["original_milestone_predictions"],
             "player_game_horizon_clusters":len(clusters),"unique_player_games":len(seen),
             "distinct_verified_player_games":sum(any(x is not None for x in v.values()) for v in seen.values()),
@@ -89,10 +122,10 @@ def audit(doc):
             "paired_game_counts":dict(paired_by_game),
             "distinct_archive_games":len({g for g,p in seen}),
             "horizons":horizons,"paired_T90_minus_T24H":{"n":len(paired),"brier":stats(paired,"brier"),"logloss":stats(paired,"logloss")},
-            "uncertainty":"Game-cluster sandwich SE over per-player-game five-threshold mean loss, horizon-specific; no independence assumed across thresholds. Game-date correlation not estimated without independently verified game dates."}
+            "uncertainty":"Game-cluster sandwich SE over per-player-game five-threshold mean loss, horizon-specific; no independence assumed across thresholds. Game-date cluster uncertainty reported when the original frozen archive supplies complete game-date mapping."}
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--input",type=Path,default=Path("docs/nhl_v2_probability_forward_grade.json"));p.add_argument("--out",type=Path,default=Path("docs/nhl_clustered_probability_audit.json"));a=p.parse_args()
-    result=audit(json.loads(a.input.read_text()))
+    p=argparse.ArgumentParser();p.add_argument("--input",type=Path,default=Path("docs/nhl_v2_probability_forward_grade.json"));p.add_argument("--out",type=Path,default=Path("docs/nhl_clustered_probability_audit.json"));p.add_argument("--source-originals",type=Path);a=p.parse_args()
+    result=audit(json.loads(a.input.read_text()),frozen_game_dates(a.source_originals) if a.source_originals else None)
     a.out.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
     print(json.dumps(result,indent=2))
