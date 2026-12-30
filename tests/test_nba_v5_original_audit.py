@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from nba.nba_v5_original_audit import original_probability, audit_game, build
+from nba.nba_v5_original_audit import original_probability, audit_game, build, summarize
 
 
 def original_row(pid, mk="points", mean=5.6, p=.65, frontend_rank=None):
@@ -95,6 +95,21 @@ class OriginalAuditTests(unittest.TestCase):
             self.assertEqual(r["summary"]["graded_games"],1)
             self.assertEqual(r["summary"]["gradable_rows"],1)
             self.assertEqual(r["summary"]["groups"]["all_original_rows"]["n"],1)
+
+    def test_zero_threshold_excluded_from_brier_not_numeric_mae(self):
+        low=original_row("1",mk="blocks",mean=.31)
+        zero=original_row("2",mk="blocks",mean=0)
+        bad=original_row("3",mk="blocks",mean=-1)
+        normal=original_row("4",mk="blocks",mean=1.1)
+        original,grade=docs([low,zero,bad,normal],[graded_row(r,True,0) for r in [low,zero,bad,normal]])
+        g=audit_game(original,grade,"sha")
+        result=summarize([g],[])
+        self.assertEqual(result["gradable_rows"],1)
+        self.assertEqual(result["ungradable_rows"],3)
+        classes={x["category"]:x["rows"] for x in result["threshold_exclusion_diagnostics"]}
+        self.assertEqual(classes,{"POSITIVE_MEAN_ROUNDED_TO_ZERO":1,"EXACT_ZERO_OR_UPSTREAM_COERCION_UNVERIFIED":1,"NEGATIVE_FROZEN_MEAN_INVALID_OR_SENTINEL":1})
+        self.assertEqual(result["full_played_numeric_error_by_market"]["blocks"]["n"],3)
+        self.assertEqual(result["full_played_numeric_error_by_market"]["blocks"]["excluded_from_probability_calibration_n"],2)
 
     def test_grade_missing_player_row_is_error(self):
         r=original_row("1")
