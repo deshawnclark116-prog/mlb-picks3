@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_30PM.pdf",
-  "published_at_utc": "2026-12-30T22:30:00+00:00",
-  "captured_at_utc": "2026-12-30T22:45:38.514346+00:00",
-  "source_sha256": "572b65e8565802111b81ae7cbcd11f6a14d2884c5e955790fb15ae3b590339fe",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_05_45PM.pdf",
+  "published_at_utc": "2026-12-30T22:45:00+00:00",
+  "captured_at_utc": "2026-12-30T22:54:12.148358+00:00",
+  "source_sha256": "9dc468cd1582ccb56c71eef883d3e1f558910948884231ceaace014bdcebe029",
   "reports": [
     {
       "matchup": "NOP@DET",
@@ -227,7 +227,7 @@
       "team_abbr": "CHI",
       "player": "Claxton, Nic",
       "normalized_player": "nic claxton",
-      "status": "PROBABLE",
+      "status": "AVAILABLE",
       "reason": "Injury/Illness - Left Midfoot Sprain"
     },
     {
@@ -235,8 +235,8 @@
       "team_abbr": "CHI",
       "player": "Collins, Zach",
       "normalized_player": "zach collins",
-      "status": "PROBABLE",
-      "reason": "Injury/Illness - Illness"
+      "status": "AVAILABLE",
+      "reason": "-"
     },
     {
       "matchup": "BOS@CHI",
@@ -824,6 +824,38 @@
     },
     {
       "matchup": "DEN@MIN",
+      "team_abbr": "DEN",
+      "player": "Brazile, Trevon",
+      "normalized_player": "trevon brazile",
+      "status": "OUT",
+      "reason": "Injury/Illness - Right Thumb Sprain"
+    },
+    {
+      "matchup": "DEN@MIN",
+      "team_abbr": "DEN",
+      "player": "Hachimura, Rui",
+      "normalized_player": "rui hachimura",
+      "status": "OUT",
+      "reason": "Injury/Illness - Illness"
+    },
+    {
+      "matchup": "DEN@MIN",
+      "team_abbr": "DEN",
+      "player": "Jones Jr., Derrick",
+      "normalized_player": "derrick jones",
+      "status": "OUT",
+      "reason": "Injury/Illness - Right Adductor Strain"
+    },
+    {
+      "matchup": "DEN@MIN",
+      "team_abbr": "DEN",
+      "player": "Jones, Spencer",
+      "normalized_player": "spencer jones",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Thumb Sprain"
+    },
+    {
+      "matchup": "DEN@MIN",
       "team_abbr": "MIN",
       "player": "Beringer, Joan",
       "normalized_player": "joan beringer",
@@ -887,7 +919,7 @@
       "reason": "G League - Two-Way"
     }
   ],
-  "rows": 110,
+  "rows": 114,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
