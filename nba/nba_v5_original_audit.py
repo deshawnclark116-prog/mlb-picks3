@@ -57,7 +57,8 @@ def original_probability(row):
             "probability_including_dnp": p * cond, "p_active": p}, None
 
 
-def audit_game(original, grade, source_sha256):
+def audit_game(original, grade, source_sha256, archive_meta=None):
+    archive_meta = archive_meta or {}
     gid = str(original.get("game_id"))
     if gid != str(grade.get("game_id")) or grade.get("kind") != "first":
         raise ValueError("Wrong game or not the immutable first-seen grade: " + gid)
@@ -107,7 +108,8 @@ def audit_game(original, grade, source_sha256):
             ungraded_class = reason
         out.append({
             "threshold_exclusion_class": ungraded_class,
-            "capture_run_id": row.get("capture_run_id") or original.get("capture_run_id"),
+            "capture_run_id": row.get("capture_run_id") or original.get("capture_run_id") or archive_meta.get("capture_run_id"),
+            "capture_time_proxy": archive_meta.get("generated_at_utc") or original.get("forecast_at_utc"),
             "raw_frozen_mean_type": type(row.get("mean")).__name__,
             "frozen_rounded_threshold_diagnostic": whole(frozen_mean) if math.isfinite(frozen_mean) else None,
             "player": row.get("player"), "player_id": key[0], "market": key[1],
@@ -153,7 +155,7 @@ def summarize(games, pending):
                 mb = "UNKNOWN" if not math.isfinite(m) or m < 0 else "0-9" if m < 10 else "10-19" if m < 20 else "20-27" if m < 28 else "28+"
             except (TypeError, ValueError): mb = "UNKNOWN"
             if not row["gradable"]:
-                cross[(category,row["market"],mb,str(row.get("capture_run_id") or "UNRECORDED"))] += 1
+                cross[(category,row["market"],mb,str(row.get("capture_run_id") or "UNRECORDED"),str(row.get("capture_time_proxy") or "UNRECORDED"))] += 1
             # Numerical error can remain evaluable even when a forecast of
             # reaching a zero threshold is not useful for binary calibration.
             if (row["played"] and isinstance(row.get("actual"), (int,float))
@@ -198,8 +200,8 @@ def summarize(games, pending):
     if sum(conservation.values()) != allrows or conservation["GRADABLE"] != gradable or sum(cross.values()) != allrows-gradable:
         raise ValueError("Row conservation failed")
     return {"row_conservation": dict(conservation), "cross_tab": [
-            {"category": c, "market": m, "minutes_bin": b, "capture_run_id": run, "n": n}
-            for (c,m,b,run),n in sorted(cross.items())],
+            {"category": c, "market": m, "minutes_bin": b, "capture_run_id": run, "capture_time_proxy": time, "n": n}
+            for (c,m,b,run,time),n in sorted(cross.items())],
             "schema":"NBA_V5_FIRST_SEEN_ALL_ROW_CALIBRATION_V1",
             "source":"immutable original pregame archive + first-seen completed final grades",
             "graded_games":len(games),"pending_or_not_final_games":sorted(pending),
@@ -216,7 +218,7 @@ def summarize(games, pending):
                    "positive_threshold_n":sum(r["gradable"] for r in rr),
                    "excluded_from_probability_calibration_n":sum(not r["gradable"] for r in rr)}
                 for m,rr in sorted(numeric_rows.items())},
-            "threshold_provenance_limit": "Exact frozen zero cannot distinguish genuine zero from an upstream coercion without raw producer receipts; null inputs are not converted to zero. Zero thresholds remain outside binary calibration, but eligible played numeric rows are included in separate numeric error.",
+            "threshold_provenance_limit": "Exact frozen zero cannot distinguish genuine zero from an upstream coercion without raw producer receipts; null inputs are not converted to zero. Current producer rounds sampled mean to 4 decimals at write time. Exact raw means below that precision are not recoverable. Capture timestamp is a grouping proxy only, not a real run ID. Zero thresholds remain outside binary calibration, but eligible played numeric rows are included in separate numeric error.",
             "promote_a_new_model_from_this_audit":False,
             "needs_more_independent_forward_games":len(games)<100,
             "by_game":games_list,"groups":grouped}
@@ -240,7 +242,7 @@ def build(archive_dir, grade_dir):
                 pending.append(gid)
                 continue
             grade = json.loads(gradefile.read_text())
-            games.append(audit_game(original, grade, sha))
+            games.append(audit_game(original, grade, sha, doc))
     return {"summary":summarize(games,pending),"games":games}
 
 
