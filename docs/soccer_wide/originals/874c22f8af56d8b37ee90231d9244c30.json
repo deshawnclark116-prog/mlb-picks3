@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "874c22f8af56d8b37ee90231d9244c30",
+  "captured_at_utc": "2026-12-30T10:47:23.163Z",
+  "catalog_generated_at_utc": "2026-12-29T19:02:25Z",
+  "original_code_sha": "c271bca01a7719a73dda736f546d442de33d414d",
+  "source_results_sha256": "437b5a52f7ae0f4c63c14b366f9b7931dd554647cdeba8ab19d67b2ad4e073d7",
+  "source_fixtures_sha256": "ccba5fdaec04cb7c7d592454c825207f9ac0f69b4fcaa3afa9f968f448d8900b",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SAU_1_pro-league",
+    "season": "2026-27",
+    "date": "2027-01-01",
+    "home": "Al Nassr",
+    "away": "Al Hilal",
+    "expectedHomeGoals": 1.5387,
+    "expectedAwayGoals": 1.6545,
+    "baselineHomeGoals": 1.5704,
+    "baselineAwayGoals": 1.4924,
+    "probabilities": {
+      "home": 0.3582,
+      "draw": 0.2341,
+      "away": 0.4077,
+      "over25": 0.6187,
+      "btts": 0.6352
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 11.203,
+    "awayWeightedMatches": 11.4179,
+    "source": "open-matchday/fixture/SAU_1_pro-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-01T16:30:00.000Z"
+  }
+}
