@@ -1,0 +1,62 @@
+{
+  "schema": "NHL_HORIZON_CLUSTER_DIAGNOSTIC_V1",
+  "status": "RESEARCH_ONLY_NO_PROMOTION",
+  "source_asof": "2026-12-30T07:55:27.845Z",
+  "milestone_rows": 17395,
+  "player_game_horizon_clusters": 3479,
+  "unique_player_games": 3179,
+  "distinct_verified_player_games": 2698,
+  "distinct_unverified_player_games": 481,
+  "player_games_with_multiple_horizons": 300,
+  "horizons": {
+    "T24H": {
+      "verified_player_games": 2695,
+      "unverified_player_games": 481,
+      "brier": {
+        "mean": 0.12907635805046383,
+        "game_cluster_se": 0.0016124887716991473,
+        "games": 82,
+        "player_game_horizon_rows": 2695
+      },
+      "logloss": {
+        "mean": 0.40088933064549753,
+        "game_cluster_se": 0.004635978169645792,
+        "games": 82,
+        "player_game_horizon_rows": 2695
+      }
+    },
+    "T90": {
+      "verified_player_games": 303,
+      "unverified_player_games": 0,
+      "brier": {
+        "mean": 0.13042923129372938,
+        "game_cluster_se": 0.0054694157480983455,
+        "games": 9,
+        "player_game_horizon_rows": 303
+      },
+      "logloss": {
+        "mean": 0.40493563346206296,
+        "game_cluster_se": 0.01538176457358449,
+        "games": 9,
+        "player_game_horizon_rows": 303
+      }
+    }
+  },
+  "paired_T90_minus_T24H": {
+    "n": 300,
+    "brier": {
+      "mean": -0.00027559455333333465,
+      "game_cluster_se": 0.0004084693009919079,
+      "games": 9,
+      "player_game_horizon_rows": 300
+    },
+    "logloss": {
+      "mean": -0.0002798138306517367,
+      "game_cluster_se": 0.0009739119298078751,
+      "games": 9,
+      "player_game_horizon_rows": 300
+    }
+  },
+  "uncertainty": "Game-cluster sandwich SE over per-player-game five-threshold mean loss, horizon-specific; no independence assumed across thresholds. Game-date correlation not estimated without independently verified game dates.",
+  "source_git_blob": "73754bf0ddcb181cf72970f60ad98406fc5b678f"
+}
