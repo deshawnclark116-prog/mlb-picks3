@@ -32,6 +32,7 @@ jobs:
           print('NBA_ROW_TOTALS',s['original_rows'],s['graded_games'],s['pending_or_not_final_games'])
           json.dump({k:s[k] for k in ['row_conservation','cross_tab','original_rows','graded_games','pending_or_not_final_games','threshold_provenance_limit']},open('/tmp/nba-diagnostics.json','w'),indent=2)
           PY
+      - run: python nhl_clustered_probability_audit.py --source-originals docs/nhl_v2_probability_firstseen --out /tmp/nhl-clustered.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -39,3 +40,4 @@ jobs:
           path: |
             /tmp/soccer-bounds.json
             /tmp/nba-diagnostics.json
+            /tmp/nhl-clustered.json
