@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_12_30PM.pdf",
-  "published_at_utc": "2026-12-30T17:30:00+00:00",
-  "captured_at_utc": "2026-12-30T17:37:34.074494+00:00",
-  "source_sha256": "69d650600d4bda4c56053b163f8f449f928ace70a53bbc7b7822c1dceb07263c",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_01_30PM.pdf",
+  "published_at_utc": "2026-12-30T18:30:00+00:00",
+  "captured_at_utc": "2026-12-30T18:38:54.615842+00:00",
+  "source_sha256": "eeac0b441051f5ac37c647205eb7c7393d857a49ab57aa583dc49eded0aa289b",
   "reports": [
     {
       "matchup": "NOP@DET",
@@ -123,15 +123,15 @@
       "team_abbr": "WAS",
       "player": "George, Kyshawn",
       "normalized_player": "kyshawn george",
-      "status": "QUESTIONABLE",
-      "reason": "Injury/Illness - Right Groin Soreness"
+      "status": "OUT",
+      "reason": "Injury/Illness - Right Groin Strain"
     },
     {
       "matchup": "WAS@TOR",
       "team_abbr": "WAS",
       "player": "Riley, Will",
       "normalized_player": "will riley",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Migraine"
     },
     {
@@ -211,8 +211,56 @@
       "team_abbr": "BOS",
       "player": "Carter, Devin",
       "normalized_player": "devin carter",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Right Wrist Sprain"
+    },
+    {
+      "matchup": "BOS@CHI",
+      "team_abbr": "CHI",
+      "player": "Awaka, Tobe",
+      "normalized_player": "tobe awaka",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "BOS@CHI",
+      "team_abbr": "CHI",
+      "player": "Claxton, Nic",
+      "normalized_player": "nic claxton",
+      "status": "PROBABLE",
+      "reason": "Injury/Illness - Left Midfoot Sprain"
+    },
+    {
+      "matchup": "BOS@CHI",
+      "team_abbr": "CHI",
+      "player": "Collins, Zach",
+      "normalized_player": "zach collins",
+      "status": "PROBABLE",
+      "reason": "Injury/Illness - Illness"
+    },
+    {
+      "matchup": "BOS@CHI",
+      "team_abbr": "CHI",
+      "player": "Sellers, Jaylin",
+      "normalized_player": "jaylin sellers",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "BOS@CHI",
+      "team_abbr": "CHI",
+      "player": "Smith, Jalen",
+      "normalized_player": "jalen smith",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Calf Strain"
+    },
+    {
+      "matchup": "BOS@CHI",
+      "team_abbr": "CHI",
+      "player": "Swain, Dailyn",
+      "normalized_player": "dailyn swain",
+      "status": "OUT",
+      "reason": "G League - On Assignment"
     },
     {
       "matchup": "NYK@UTA",
@@ -253,6 +301,14 @@
       "normalized_player": "josh green",
       "status": "OUT",
       "reason": "Injury/Illness - Right Ankle Sprain"
+    },
+    {
+      "matchup": "NYK@UTA",
+      "team_abbr": "UTA",
+      "player": "Hayes, Jaxson",
+      "normalized_player": "jaxson hayes",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Left Knee Tendinitis"
     },
     {
       "matchup": "NYK@UTA",
@@ -367,7 +423,7 @@
       "reason": ""
     }
   ],
-  "rows": 45,
+  "rows": 52,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
