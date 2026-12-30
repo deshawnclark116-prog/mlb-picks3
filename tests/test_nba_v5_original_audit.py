@@ -106,6 +106,8 @@ class OriginalAuditTests(unittest.TestCase):
         result=summarize([g],[])
         self.assertEqual(result["gradable_rows"],1)
         self.assertEqual(result["ungradable_rows"],3)
+        self.assertEqual(sum(result["row_conservation"].values()),4)
+        self.assertEqual(sum(x["n"] for x in result["cross_tab"]),3)
         classes={x["category"]:x["rows"] for x in result["threshold_exclusion_diagnostics"]}
         self.assertEqual(classes,{"POSITIVE_MEAN_ROUNDED_TO_ZERO":1,"EXACT_ZERO_OR_UPSTREAM_COERCION_UNVERIFIED":1,"NEGATIVE_FROZEN_MEAN_INVALID_OR_SENTINEL":1})
         self.assertEqual(result["full_played_numeric_error_by_market"]["blocks"]["n"],3)
