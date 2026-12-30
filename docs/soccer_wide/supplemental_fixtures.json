@@ -1,6 +1,6 @@
 {
   "schema": "supplemental-soccer-partial-fixtures-v1",
-  "generated_at_utc": "2026-12-29T20:22:55.125Z",
+  "generated_at_utc": "2026-12-30T19:52:32.726Z",
   "coverage": "FIVE_EXPLICIT_MISSING_LEAGUES_PARTIAL_NEXT_EVENT_ONLY",
   "competitions": [
     {
@@ -21,8 +21,8 @@
       "league": "CRI_1_primera",
       "name": "Costa Rican Primera División",
       "providerLeagueId": "4815",
-      "status": "NO_NEXT_FIXTURE",
-      "count": 0
+      "status": "OK_NEXT_FIXTURE",
+      "count": 1
     },
     {
       "league": "KOR_2_k-league",
@@ -39,7 +39,21 @@
       "count": 0
     }
   ],
-  "fixtures": [],
+  "fixtures": [
+    {
+      "id": "tsdb:2941345",
+      "league": "CRI_1_primera",
+      "season": "2026",
+      "date": "2026-12-31",
+      "home": "Cartaginés",
+      "away": "Deportivo Saprissa",
+      "kickoffUtc": "2026-12-31T02:00:00Z",
+      "source": "THESPORTSDB_PUBLIC_NEXT_EVENT",
+      "providerStatus": "NS",
+      "coverage": "PARTIAL_NEXT_EVENT_ONLY",
+      "sourceCapturedAtUtc": "2026-12-30T19:52:32.726Z"
+    }
+  ],
   "guardrails": {
     "official_bets": 0,
     "calibrated": false,
