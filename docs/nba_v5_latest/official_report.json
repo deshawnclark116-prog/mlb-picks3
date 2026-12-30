@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_07_00PM.pdf",
-  "published_at_utc": "2026-12-30T00:00:00+00:00",
-  "captured_at_utc": "2026-12-30T00:04:29.966138+00:00",
-  "source_sha256": "3f1f2e4a65408c0f111c7cf732b16780bc5c5d921717618ac87d3f5b9a1289f7",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-29_07_15PM.pdf",
+  "published_at_utc": "2026-12-30T00:15:00+00:00",
+  "captured_at_utc": "2026-12-30T00:20:35.459029+00:00",
+  "source_sha256": "7e553b0a3a8c0592f82d86be361b65a87e8b2dcd4507036423557aea362e7b2e",
   "reports": [
     {
       "matchup": "CHI@ATL",
@@ -449,6 +449,14 @@
     {
       "matchup": "SAS@MEM",
       "team_abbr": "SAS",
+      "player": "Brown, Maliq",
+      "normalized_player": "maliq brown",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "SAS@MEM",
+      "team_abbr": "SAS",
       "player": "Fox, De'Aaron",
       "normalized_player": "de aaron fox",
       "status": "OUT",
@@ -461,6 +469,14 @@
       "normalized_player": "keldon johnson",
       "status": "OUT",
       "reason": "Injury/Illness - Right Hamstring Strain"
+    },
+    {
+      "matchup": "SAS@MEM",
+      "team_abbr": "SAS",
+      "player": "Jones Garcia, David",
+      "normalized_player": "david jones garcia",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
     },
     {
       "matchup": "SAS@MEM",
@@ -483,8 +499,8 @@
       "team_abbr": "SAS",
       "player": "Wembanyama, Victor",
       "normalized_player": "victor wembanyama",
-      "status": "QUESTIONABLE",
-      "reason": "Injury/Illness - Left Ankle Sprain"
+      "status": "AVAILABLE",
+      "reason": "-"
     },
     {
       "matchup": "SAS@MEM",
@@ -523,7 +539,7 @@
       "team_abbr": "MEM",
       "player": "Murray, Kris",
       "normalized_player": "kris murray",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Low Back Soreness"
     },
     {
@@ -660,7 +676,7 @@
       "player": "Embiid, Joel",
       "normalized_player": "joel embiid",
       "status": "QUESTIONABLE",
-      "reason": ""
+      "reason": "Sprain/Bone Bruise Injury"
     },
     {
       "matchup": "PHI@SAC",
@@ -916,7 +932,7 @@
       "player": "Watkins, Jamir",
       "normalized_player": "jamir watkins",
       "status": "OUT",
-      "reason": ""
+      "reason": "Injury/Illness - Left ACL Repair /"
     },
     {
       "matchup": "WAS@TOR",
@@ -1044,7 +1060,7 @@
       "player": "Brooks, Dillon",
       "normalized_player": "dillon brooks",
       "status": "OUT",
-      "reason": "Injury/Illness - Left Knee Tendon"
+      "reason": ""
     },
     {
       "matchup": "PHI@PHX",
@@ -1063,7 +1079,7 @@
       "reason": "Injury/Illness - Left Shoulder Surgery"
     }
   ],
-  "rows": 132,
+  "rows": 134,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
