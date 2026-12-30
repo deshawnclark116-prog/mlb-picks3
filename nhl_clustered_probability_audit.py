@@ -68,7 +68,13 @@ def audit(doc):
         horizons[h]={"verified_player_games":len(rr),"unverified_player_games":sum(k[2]==h for k,v in clusters.items() if not any(x["result"] in ("HIT","MISS") for x in v)),
                      "brier":stats(rr,"brier"),"logloss":stats(rr,"logloss")}
     paired=[]
+    pair_states=Counter()
+    paired_by_game=Counter()
     for (g,p),v in seen.items():
+        if "T24H" in v and "T90" in v:
+            pair_states[("VERIFIED" if v["T24H"] else "MISSING") + "_" +
+                        ("VERIFIED" if v["T90"] else "MISSING")] += 1
+            paired_by_game[g] += 1
         if v.get("T24H") and v.get("T90"):
             x,y=v["T24H"],v["T90"]
             paired.append({"game_id":g,"brier":y["brier"]-x["brier"],
@@ -79,6 +85,9 @@ def audit(doc):
             "distinct_verified_player_games":sum(any(x is not None for x in v.values()) for v in seen.values()),
             "distinct_unverified_player_games":sum(all(x is None for x in v.values()) for v in seen.values()),
             "player_games_with_multiple_horizons":sum(len(v)>1 for v in seen.values()),
+            "paired_horizon_verification_states":dict(pair_states),
+            "paired_game_counts":dict(paired_by_game),
+            "distinct_archive_games":len({g for g,p in seen}),
             "horizons":horizons,"paired_T90_minus_T24H":{"n":len(paired),"brier":stats(paired,"brier"),"logloss":stats(paired,"logloss")},
             "uncertainty":"Game-cluster sandwich SE over per-player-game five-threshold mean loss, horizon-specific; no independence assumed across thresholds. Game-date correlation not estimated without independently verified game dates."}
 

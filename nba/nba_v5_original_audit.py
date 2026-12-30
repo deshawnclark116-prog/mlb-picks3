@@ -107,6 +107,7 @@ def audit_game(original, grade, source_sha256):
             ungraded_class = reason
         out.append({
             "threshold_exclusion_class": ungraded_class,
+            "capture_run_id": row.get("capture_run_id") or original.get("capture_run_id"),
             "raw_frozen_mean_type": type(row.get("mean")).__name__,
             "frozen_rounded_threshold_diagnostic": whole(frozen_mean) if math.isfinite(frozen_mean) else None,
             "player": row.get("player"), "player_id": key[0], "market": key[1],
@@ -134,9 +135,25 @@ def summarize(games, pending):
     causes = collections.Counter()
     threshold_exclusions = collections.defaultdict(list)
     numeric_rows = collections.defaultdict(list)
+    conservation = collections.Counter()
+    cross = collections.Counter()
     games_list = []
     for game in games:
+        if len(game["rows"]) != game["original_row_count"]:
+            raise ValueError("Original game row count mismatch")
+        if sum(bool(r["gradable"]) for r in game["rows"]) != game["gradable_row_count"]:
+            raise ValueError("Gradable game row count mismatch")
         for row in game["rows"]:
+            category = "GRADABLE" if row["gradable"] else (row.get("threshold_exclusion_class") or row["ungradable_reason"])
+            if not category: raise ValueError("Unclassified row")
+            conservation[category] += 1
+            minutes = row.get("minutes_forecast")
+            try:
+                m = float(minutes)
+                mb = "UNKNOWN" if not math.isfinite(m) or m < 0 else "0-9" if m < 10 else "10-19" if m < 20 else "20-27" if m < 28 else "28+"
+            except (TypeError, ValueError): mb = "UNKNOWN"
+            if not row["gradable"]:
+                cross[(category,row["market"],mb,str(row.get("capture_run_id") or "UNRECORDED"))] += 1
             # Numerical error can remain evaluable even when a forecast of
             # reaching a zero threshold is not useful for binary calibration.
             if (row["played"] and isinstance(row.get("actual"), (int,float))
@@ -178,7 +195,12 @@ def summarize(games, pending):
                       "p10_p90_coverage_when_playing":round(sum(r["p10"] <= r["actual"] <= r["p90"] for r in covered)/len(covered),5) if covered else None}
     allrows = sum(g["original_row_count"] for g in games)
     gradable = sum(g["gradable_row_count"] for g in games)
-    return {"schema":"NBA_V5_FIRST_SEEN_ALL_ROW_CALIBRATION_V1",
+    if sum(conservation.values()) != allrows or conservation["GRADABLE"] != gradable or sum(cross.values()) != allrows-gradable:
+        raise ValueError("Row conservation failed")
+    return {"row_conservation": dict(conservation), "cross_tab": [
+            {"category": c, "market": m, "minutes_bin": b, "capture_run_id": run, "n": n}
+            for (c,m,b,run),n in sorted(cross.items())],
+            "schema":"NBA_V5_FIRST_SEEN_ALL_ROW_CALIBRATION_V1",
             "source":"immutable original pregame archive + first-seen completed final grades",
             "graded_games":len(games),"pending_or_not_final_games":sorted(pending),
             "original_rows":allrows,"gradable_rows":gradable,
