@@ -8887,6 +8887,98 @@
       "report_is_postgame_diagnostic_only": true
     },
     {
+      "away": "Chicago Bulls",
+      "forecast_at_utc": "2026-12-29T23:42:02.639864+00:00",
+      "forecast_player_id_count": 27,
+      "game_id": "401910211",
+      "home": "Atlanta Hawks",
+      "missing_minutes_by_side": {
+        "away": 0.0,
+        "home": 0.0
+      },
+      "missing_players": [],
+      "omitted_played_starters": 0,
+      "played_minutes_missing_from_v5": 0.0,
+      "played_players": 20,
+      "played_players_missing_from_v5": 0,
+      "report_is_postgame_diagnostic_only": true
+    },
+    {
+      "away": "Orlando Magic",
+      "forecast_at_utc": "2026-12-29T23:42:02.639864+00:00",
+      "forecast_player_id_count": 25,
+      "game_id": "401910212",
+      "home": "Charlotte Hornets",
+      "missing_minutes_by_side": {
+        "away": 24.0,
+        "home": 0.0
+      },
+      "missing_players": [
+        {
+          "actual_minutes": 24.0,
+          "actually_started": false,
+          "cause": "ABSENT_FROM_FROZEN_V5_INPUT",
+          "frozen_availability_source": null,
+          "frozen_model_version": null,
+          "frozen_p_active": null,
+          "frozen_reported_status": null,
+          "player": "Kevin Porter Jr.",
+          "player_id": "4397140",
+          "side": "away",
+          "team_id": "19"
+        }
+      ],
+      "omitted_played_starters": 0,
+      "played_minutes_missing_from_v5": 24.0,
+      "played_players": 24,
+      "played_players_missing_from_v5": 1,
+      "report_is_postgame_diagnostic_only": true
+    },
+    {
+      "away": "LA Clippers",
+      "forecast_at_utc": "2026-12-29T23:42:02.639864+00:00",
+      "forecast_player_id_count": 27,
+      "game_id": "401910213",
+      "home": "Indiana Pacers",
+      "missing_minutes_by_side": {
+        "away": 17.0,
+        "home": 9.0
+      },
+      "missing_players": [
+        {
+          "actual_minutes": 17.0,
+          "actually_started": false,
+          "cause": "ABSENT_FROM_FROZEN_V5_INPUT",
+          "frozen_availability_source": null,
+          "frozen_model_version": null,
+          "frozen_p_active": null,
+          "frozen_reported_status": null,
+          "player": "Yanic Konan Niederhauser",
+          "player_id": "5108024",
+          "side": "away",
+          "team_id": "12"
+        },
+        {
+          "actual_minutes": 9.0,
+          "actually_started": false,
+          "cause": "ABSENT_FROM_FROZEN_V5_INPUT",
+          "frozen_availability_source": null,
+          "frozen_model_version": null,
+          "frozen_p_active": null,
+          "frozen_reported_status": null,
+          "player": "Johnny Furphy",
+          "player_id": "5157066",
+          "side": "home",
+          "team_id": "11"
+        }
+      ],
+      "omitted_played_starters": 0,
+      "played_minutes_missing_from_v5": 26.0,
+      "played_players": 22,
+      "played_players_missing_from_v5": 2,
+      "report_is_postgame_diagnostic_only": true
+    },
+    {
       "away": "Boston Celtics",
       "forecast_at_utc": "2026-12-08T23:43:30.476013+00:00",
       "forecast_player_id_count": 29,
@@ -9586,10 +9678,10 @@
       "report_is_postgame_diagnostic_only": true
     }
   ],
-  "games_graded": 361,
-  "games_with_missing_played_players": 159,
+  "games_graded": 364,
+  "games_with_missing_played_players": 161,
   "purpose": "Postgame validation only; cannot supply a future pretip roster",
   "schema": "NBA_V5_POSTGAME_ROSTER_OMISSION_AUDIT_V1",
-  "total_missing_played_minutes": 3455.0,
-  "total_missing_played_players": 253
+  "total_missing_played_minutes": 3505.0,
+  "total_missing_played_players": 256
 }
