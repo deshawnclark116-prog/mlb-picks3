@@ -76,7 +76,46 @@ def rate(history,market):
             exposure+=w*r["minutes"];count+=w*r["stats"][market]
     return count/exposure
 
-def preview(game,history):
+def minute_features(history,row,roster):
+    h=history[-12:]
+    def avg(k):
+        x=h[-k:]
+        return sum(r["minutes"] for r in x)/len(x) if x else role_prior(row)
+    a=avg(12)
+    sd=math.sqrt(sum((r["minutes"]-a)**2 for r in h)/len(h)) if h else 8.
+    ev=str(row.get("starter_evidence") or "").upper()
+    return [float(row["p_active"]),float(ev=="CONFIRMED_STARTER"),float(ev=="CONFIRMED_NONSTARTER"),
+            len(h),avg(3),avg(8),a,sd,h[-1]["minutes"] if h else role_prior(row),
+            sum(float(r["p_active"]) for r in roster.values()),
+            sum(str(r.get("starter_evidence") or "").upper()=="CONFIRMED_STARTER" for r in roster.values()),
+            rate(h,"points"),rate(h,"rebounds"),rate(h,"assists")]
+
+def training_examples(g,final,history):
+    teams=collections.defaultdict(dict);src={}
+    for r in g["rows"]:
+        if r.get("mean_basis")=="CONDITIONAL_ON_PLAYING" and r.get("market")=="points":
+            tid,pid=str(r["team_id"]),str(r["player_id"])
+            teams[tid][pid]=r;src[pid]=r
+    out=[]
+    for f in final["rows"]:
+        if f["market"]!="points" or f.get("played") is not True:continue
+        pid=str(f["player_id"]);r=src.get(pid)
+        if r is None:continue
+        m=float(f["minutes_actual"])
+        if not math.isfinite(m) or m<=0:continue
+        tid=str(r["team_id"])
+        out.append((minute_features(history.get((tid,pid),[]),r,teams[tid]),min(48.,m)))
+    return out
+
+def fit_minutes(examples):
+    if len(examples)<500:raise ValueError("INSUFFICIENT_PRIOR_TRAINING_PLAYERS")
+    from sklearn.ensemble import HistGradientBoostingRegressor
+    model=HistGradientBoostingRegressor(max_iter=85,max_leaf_nodes=12,min_samples_leaf=35,
+        learning_rate=.05,l2_regularization=20.,random_state=20261231)
+    model.fit([x[0] for x in examples],[x[1] for x in examples])
+    return model
+
+def preview(game,history,minute_model=None):
     rows=[r for r in game["rows"] if r.get("mean_basis")=="CONDITIONAL_ON_PLAYING" and r.get("market") in MARKETS]
     by_team=collections.defaultdict(dict)
     seen=set()
@@ -94,7 +133,7 @@ def preview(game,history):
     projections={}
     for tid,players in by_team.items():
         items=sorted(players.items())
-        prior=[historical_minutes(history.get((tid,pid),[]),r) for pid,r in items]
+        prior=[historical_minutes(history.get((tid,pid),[]),r) for pid,r in items] if minute_model is None else [max(1.,min(48.,float(x))) for x in minute_model.predict([minute_features(history.get((tid,pid),[]),r,players) for pid,r in items])]
         probs=[float(r["p_active"]) for _,r in items]
         allocation=allocate([m*p for m,p in zip(prior,probs)],[48*p for p in probs])
         if allocation is None:return None,"INSUFFICIENT_FROZEN_ROSTER_CAPACITY"
@@ -167,18 +206,23 @@ def summary(rows):
     out["game_dates"]=len(blocks)
     return out
 
-def run(archive,grades):
+def run(archive,grades,learned=False):
     games=load_games(archive,grades)
-    history=collections.defaultdict(list);eligible=[];i=0;rows=[];counts=collections.Counter();unmatched=collections.Counter()
+    history=collections.defaultdict(list);i=0;rows=[];counts=collections.Counter();unmatched=collections.Counter()
+    examples=[];minute_model=None
     past=sorted([x for x in games if x[3] is not None],key=lambda x:x[1])
     for stamp,tip,g,final,sha in games:
         while i<len(past) and past[i][1]+LAG<=stamp:
             history_update(past[i][2],past[i][3],history);i+=1
-        if final is None or stamp<EVAL_START:continue
+        if final is None:continue
+        if stamp<EVAL_START:
+            if learned and tip+LAG<=EVAL_START:examples.extend(training_examples(g,final,history))
+            continue
+        if learned and minute_model is None:minute_model=fit_minutes(examples)
         counts["candidate_games"]+=1
         src={(str(r["player_id"]),r["market"]):r for r in g["rows"] if r.get("mean_basis")=="CONDITIONAL_ON_PLAYING" and r.get("market") in MARKETS}
         counts["candidate_core_rows"]+=len(src)
-        forecast,reason=preview(g,history)
+        forecast,reason=preview(g,history,minute_model)
         if forecast is None:
             unmatched[reason]+=len(src);counts["candidate_games_unpaired"]+=1;continue
         finals={(str(r["player_id"]),r["market"]):r for r in final["rows"] if r["market"] in MARKETS}
@@ -200,15 +244,15 @@ def run(archive,grades):
                 "incumbent_mean":float(r["mean"]),"challenger_mean":z["raw_mean"],
                 "incumbent_minutes":r.get("minutes_mean"),"challenger_minutes":z["minutes_mean"]})
     if counts["candidate_core_rows"]!=len(rows)+sum(unmatched.values()):raise ValueError("row conservation")
-    return {"version":VERSION,"production_changed":False,"promotion_eligible":False,"historical_reconstruction":True,
+    return {"version":VERSION+("_LEARNED_MINUTES" if learned else ""),"training_examples":len(examples),"production_changed":False,"promotion_eligible":False,"historical_reconstruction":True,
             "availability_shared_with_frozen_incumbent":True,"history_grade_availability_not_contemporaneously_proven":True,
             "history_lag_hours":48,"protocol":PROTOCOL,"counts":dict(counts),"unmatched_rows":dict(unmatched),
             "markets":{m:summary([r for r in rows if r["market"]==m]) for m in MARKETS},
             "pooled_probability_diagnostic_not_promotion_metric":summary(rows)}
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--archive-first",required=True);p.add_argument("--grades-first",required=True);p.add_argument("--out",required=True)
-    a=p.parse_args();r=run(a.archive_first,a.grades_first)
+    p.add_argument("--archive-first",required=True);p.add_argument("--grades-first",required=True);p.add_argument("--out",required=True);p.add_argument("--learned",action="store_true")
+    a=p.parse_args();r=run(a.archive_first,a.grades_first,a.learned)
     Path(a.out).write_text(json.dumps(r,indent=2,allow_nan=False)+"\n")
     print("NBA_HIERARCHICAL_ROTATION_REAL_REPLAY",json.dumps(r,sort_keys=True))
 if __name__=="__main__":main()

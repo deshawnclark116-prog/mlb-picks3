@@ -1,5 +1,5 @@
 import unittest
-from nba.nba_hierarchical_rotation_research import allocate,preview,survival,rate,MARKETS
+from nba.nba_hierarchical_rotation_research import allocate,preview,survival,rate,MARKETS,minute_features
 class RotationTests(unittest.TestCase):
     def test_budget_and_caps(self):
         a=allocate([30]*10,[48]*10)
@@ -26,6 +26,11 @@ class RotationTests(unittest.TestCase):
         b,_=preview(g,{})
         self.assertEqual(b[("A0","points")]["expected_regulation_minutes"],0)
         self.assertGreater(b[("A1","points")]["expected_regulation_minutes"],a[("A1","points")]["expected_regulation_minutes"])
+    def test_learned_features_do_not_read_incumbent(self):
+        r={"p_active":.9,"starter_evidence":"CONFIRMED_STARTER","mean":30,"minutes_mean":31}
+        before=minute_features([],r,{"p":r})
+        r["mean"]=999;r["minutes_mean"]=999
+        self.assertEqual(before,minute_features([],r,{"p":r}))
     def test_distribution_monotonic_and_unrounded(self):
         self.assertEqual(survival(0,4,1),0)
         self.assertTrue(all(survival(.27,3,k)>=survival(.27,3,k+1) for k in range(1,12)))
