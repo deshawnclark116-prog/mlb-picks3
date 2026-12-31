@@ -1,0 +1,27 @@
+name: Soccer joint shot intensity research
+on:
+  pull_request:
+    paths:
+      - scripts/soccer_joint_shot_research.py
+      - tests/test_soccer_joint_shot_research.py
+      - .github/workflows/soccer_joint_shot_research.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  real-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - run: python -m unittest discover -s tests -p test_soccer_joint_shot_research.py -v
+      - run: python -m scripts.soccer_joint_shot_research --root docs/soccer_wide --out /tmp/soccer_joint_shot_research.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soccer-joint-shot-research
+          path: /tmp/soccer_joint_shot_research.json
+          if-no-files-found: error
