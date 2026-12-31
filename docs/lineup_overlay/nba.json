@@ -1,21 +1,33 @@
 {
  "schema": "LATE_LINEUP_PUBLISHED_V1",
  "sport": "nba",
- "generated_at": "2026-12-31T11:38:30.377Z",
+ "generated_at": "2026-12-31T19:02:45.171Z",
  "note": "Injury/scratch/starter statuses only. Never a forecast; applied by server/lineupOverlay.ts.",
  "games": {
   "401910226": {
-   "lineupPosted": false,
+   "lineupPosted": true,
    "sources": [
-    "espn_injuries"
+    "espn_injuries",
+    "espn_starters"
    ],
    "players": {
+    "30|grantwilliams": "OUT",
     "30|konknueppel": "OUT",
     "30|cobywhite": "OUT",
     "24|jaydenquaintance": "OUT",
     "24|keldonjohnson": "OUT",
     "24|maliqbrown": "QUESTIONABLE",
-    "24|deaaronfox": "OUT"
+    "24|deaaronfox": "OUT",
+    "24|julianchampagnie": "IN",
+    "24|victorwembanyama": "IN",
+    "24|devinvassell": "IN",
+    "24|stephoncastle": "IN",
+    "24|dylanharper": "IN",
+    "30|moussadiabate": "IN",
+    "30|brandonmiller": "IN",
+    "30|nazreid": "IN",
+    "30|dennisschroder": "IN",
+    "30|graysonallen": "IN"
    }
   },
   "401910227": {
@@ -43,7 +55,7 @@
    "players": {
     "5|jaylontyson": "OUT",
     "5|naeqwantomlin": "OUT",
-    "12|babamiller": "QUESTIONABLE",
+    "12|babamiller": "OUT",
     "12|keatonwagler": "QUESTIONABLE",
     "12|dariusgarland": "OUT",
     "12|bradleybeal": "OUT",
@@ -56,8 +68,9 @@
     "espn_injuries"
    ],
    "players": {
-    "11|tyresehaliburton": "OUT",
     "11|quentonjackson": "OUT",
+    "11|tjmcconnell": "QUESTIONABLE",
+    "11|tyresehaliburton": "OUT",
     "11|bensheppard": "OUT",
     "19|franzwagner": "OUT",
     "19|noahpenda": "OUT",
@@ -89,10 +102,9 @@
     "espn_injuries"
    ],
    "players": {
+    "23|deandrehunter": "OUT",
     "23|leakyblack": "OUT",
     "23|gabevincent": "OUT",
-    "23|deandrehunter": "QUESTIONABLE",
-    "23|keeganmurray": "OUT",
     "23|bensimmons": "OUT",
     "17|nolantraore": "OUT"
    }
@@ -105,6 +117,7 @@
    "players": {
     "3|michaelporter": "QUESTIONABLE",
     "3|saddiqbey": "QUESTIONABLE",
+    "13|chrismanon": "QUESTIONABLE",
     "13|cameroncarr": "QUESTIONABLE"
    }
   },
@@ -118,7 +131,8 @@
     "25|ajaymitchell": "OUT",
     "25|jalenwilliams": "OUT",
     "25|thomassorber": "OUT",
-    "25|casonwallace": "OUT"
+    "25|casonwallace": "OUT",
+    "14|timhardaway": "QUESTIONABLE"
    }
   },
   "401910234": {
@@ -144,12 +158,93 @@
     "27|willriley": "QUESTIONABLE",
     "27|draymondgreen": "OUT",
     "27|kyshawngeorge": "OUT",
-    "27|felixokpara": "QUESTIONABLE",
     "27|kristapsporzingis": "OUT",
+    "27|mosesmoody": "OUT",
     "24|jaydenquaintance": "OUT",
     "24|keldonjohnson": "OUT",
     "24|maliqbrown": "QUESTIONABLE",
     "24|deaaronfox": "OUT"
+   }
+  },
+  "401910236": {
+   "lineupPosted": false,
+   "sources": [
+    "espn_injuries"
+   ],
+   "players": {
+    "8|ugonnaonyenso": "QUESTIONABLE",
+    "8|johncollins": "OUT",
+    "8|taureanprince": "OUT",
+    "8|cadecunningham": "OUT",
+    "19|franzwagner": "OUT",
+    "19|noahpenda": "OUT",
+    "19|jonathanisaac": "OUT",
+    "19|paolobanchero": "OUT",
+    "19|gogabitadze": "OUT"
+   }
+  },
+  "401910237": {
+   "lineupPosted": false,
+   "sources": [
+    "espn_injuries"
+   ],
+   "players": {
+    "28|immanuelquickley": "QUESTIONABLE",
+    "28|scottiebarnes": "OUT",
+    "28|traycejacksondavis": "OUT",
+    "28|kawhileonard": "OUT",
+    "12|babamiller": "OUT",
+    "12|keatonwagler": "QUESTIONABLE",
+    "12|dariusgarland": "OUT",
+    "12|bradleybeal": "OUT",
+    "12|jordanmiller": "OUT"
+   }
+  },
+  "401910238": {
+   "lineupPosted": false,
+   "sources": [
+    "espn_injuries"
+   ],
+   "players": {
+    "15|ryanrollins": "OUT",
+    "15|kylekuzma": "OUT",
+    "15|jaimejaquez": "OUT",
+    "15|mylesturner": "OUT",
+    "20|vjedgecombe": "QUESTIONABLE",
+    "20|lebronjames": "QUESTIONABLE",
+    "20|joelembiid": "QUESTIONABLE",
+    "20|arielhukporti": "OUT"
+   }
+  },
+  "401910239": {
+   "lineupPosted": false,
+   "sources": [
+    "espn_injuries"
+   ],
+   "players": {
+    "10|fredvanvleet": "QUESTIONABLE",
+    "10|tarieason": "QUESTIONABLE",
+    "10|kevindurant": "QUESTIONABLE",
+    "10|julianphillips": "QUESTIONABLE",
+    "6|kyrieirving": "OUT",
+    "6|cooperflagg": "QUESTIONABLE",
+    "6|derecklively": "OUT",
+    "6|tobilawal": "OUT",
+    "6|pjwashington": "OUT"
+   }
+  },
+  "401910240": {
+   "lineupPosted": false,
+   "sources": [
+    "espn_injuries"
+   ],
+   "players": {
+    "26|chuckyhepburn": "QUESTIONABLE",
+    "26|harrisoningram": "QUESTIONABLE",
+    "26|jaxsonhayes": "QUESTIONABLE",
+    "26|jusufnurkic": "OUT",
+    "26|joshgreen": "OUT",
+    "2|devincarter": "QUESTIONABLE"
    }
   }
  }
