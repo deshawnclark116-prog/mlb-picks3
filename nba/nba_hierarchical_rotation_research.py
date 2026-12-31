@@ -115,7 +115,7 @@ def fit_minutes(examples):
     model.fit([x[0] for x in examples],[x[1] for x in examples])
     return model
 
-def preview(game,history,minute_model=None):
+def preview(game,history,minute_model=None,scenario=False):
     rows=[r for r in game["rows"] if r.get("mean_basis")=="CONDITIONAL_ON_PLAYING" and r.get("market") in MARKETS]
     by_team=collections.defaultdict(dict)
     seen=set()
@@ -135,14 +135,27 @@ def preview(game,history,minute_model=None):
         items=sorted(players.items())
         prior=[historical_minutes(history.get((tid,pid),[]),r) for pid,r in items] if minute_model is None else [max(1.,min(48.,float(x))) for x in minute_model.predict([minute_features(history.get((tid,pid),[]),r,players) for pid,r in items])]
         probs=[float(r["p_active"]) for _,r in items]
-        allocation=allocate([m*p for m,p in zip(prior,probs)],[48*p for p in probs])
-        if allocation is None:return None,"INSUFFICIENT_FROZEN_ROSTER_CAPACITY"
-        for (pid,r),m,p,a in zip(items,prior,probs,allocation):
-            conditional=a/p if p>0 else m
+        if scenario:
+            from nba.nba_rotation_scenario_evidence import scenario_allocations,seed_for
+            sim=scenario_allocations(prior,probs,seed_for(game["game_id"],tid))
+            if sim is None:return None,"NO_VALID_ACTIVE_SCENARIO"
+            allocation=sim["minutes"].mean(axis=0)
+        else:
+            allocation=allocate([m*p for m,p in zip(prior,probs)],[48*p for p in probs])
+            if allocation is None:return None,"INSUFFICIENT_FROZEN_ROSTER_CAPACITY"
+        for ix,((pid,r),m,p,a) in enumerate(zip(items,prior,probs,allocation)):
+            if scenario:
+                active_minutes=sim["minutes"][sim["active"][:,ix],ix]
+                scenario_fallback=not len(active_minutes)
+                if scenario_fallback:active_minutes=[m]
+                conditional=float(sum(active_minutes)/len(active_minutes))
+            else:conditional=a/p if p>0 else m
             for market in MARKETS:
                 projections[(pid,market)]={"minutes_mean":conditional,"expected_regulation_minutes":a,
                     "p_active":p,"raw_mean":conditional*rate(history.get((tid,pid),[]),market),
                     "unallocated_minutes":m,"stat_rate":rate(history.get((tid,pid),[]),market)}
+                if scenario:projections[(pid,market)].update({"scenario_minutes":active_minutes,"scenario_fallback":scenario_fallback,
+                    "scenario_accepted":sim["accepted"],"scenario_requested":sim["requested"],"scenario_max_marginal_drift":sim["max_marginal_drift"]})
     return {key:projections[key] for key in seen},None
 
 def load_games(archive,grades):
@@ -213,10 +226,24 @@ def summary(rows):
     out["game_dates"]=len(blocks)
     return out
 
-def run(archive,grades,learned=False):
+def points_diagnostics(rows):
+    from nba.nba_rotation_scenario_evidence import calibrated_slope
+    p=[r for r in rows if r["market"]=="points" and r["threshold"] is not None]
+    played=[r for r in rows if r["market"]=="points" and r["played"] and r.get("point_crps") is not None]
+    def avg(xs):return sum(xs)/len(xs) if xs else None
+    out={"probability_rows":len(p),"played_crps_rows":len(played),"same_mean_dispersion_arms_not_tuned":True,
+        "incumbent_conditional_mean_substitution_is_diagnostic_not_causal_decomposition":True}
+    for arm in ("incumbent","challenger","nb_shape4","nb_shape16","incumbent_mean_nb_shape8"):
+        vals=[r["point_probs"][arm] for r in p]
+        out[arm]={"logloss":avg([loss(x,r["hit"]) for x,r in zip(vals,p)]),
+                  "calibration":calibrated_slope(vals,[r["hit"] for r in p]) if p else None,
+                  "played_crps":avg([r["point_crps"][arm] for r in played])}
+    return out
+
+def run(archive,grades,learned=False,scenario=False):
     games=load_games(archive,grades)
     history=collections.defaultdict(list);i=0;rows=[];counts=collections.Counter();unmatched=collections.Counter()
-    examples=[];minute_model=None
+    examples=[];minute_model=None;scenario_games=[]
     past=sorted([x for x in games if x[3] is not None],key=lambda x:x[1])
     for stamp,tip,g,final,sha in games:
         while i<len(past) and past[i][1]+LAG<=stamp:
@@ -229,12 +256,15 @@ def run(archive,grades,learned=False):
         counts["candidate_games"]+=1
         src={(str(r["player_id"]),r["market"]):r for r in g["rows"] if r.get("mean_basis")=="CONDITIONAL_ON_PLAYING" and r.get("market") in MARKETS}
         counts["candidate_core_rows"]+=len(src)
-        forecast,reason=preview(g,history,minute_model)
+        forecast,reason=preview(g,history,minute_model,scenario)
         if forecast is None:
             unmatched[reason]+=len(src);counts["candidate_games_unpaired"]+=1;continue
         finals={(str(r["player_id"]),r["market"]):r for r in final["rows"] if r["market"] in MARKETS}
         if set(src)!=set(finals) or set(src)!=set(forecast):raise ValueError("common key missing")
         counts["paired_games"]+=1
+        if scenario:
+            scenario_games.append({"game":str(g["game_id"]),"min_acceptance":min(z["scenario_accepted"]/z["scenario_requested"] for z in forecast.values()),
+               "max_marginal_drift":max(z["scenario_max_marginal_drift"] for z in forecast.values()),"fallback_rows":sum(z["scenario_fallback"] for z in forecast.values())})
         for key,r in src.items():
             f=finals[key];z=forecast[key]
             if abs(float(r["mean"])-float(f["projection"]))>0.00011:raise ValueError("original projection mismatch")
@@ -243,11 +273,25 @@ def run(archive,grades,learned=False):
             actual=float(f["actual"]) if played else None
             old,reason=original_probability(r)
             threshold=old["whole_projection"] if old else None
-            p=(z["p_active"]*survival(z["raw_mean"],DISPERSION[key[1]],threshold)) if threshold is not None else None
+            from nba.nba_rotation_scenario_evidence import mixture_probability,count_crps,crps_cdf
+            means=[float(m)*z["stat_rate"] for m in z["scenario_minutes"]] if scenario else [z["raw_mean"]]
+            p=(z["p_active"]*mixture_probability(means,DISPERSION[key[1]],threshold)) if threshold is not None else None
             im=r.get("minutes_mean")
             ir_mean=float(im)*z["stat_rate"] if im is not None else None
             ir_p=(z["p_active"]*survival(ir_mean,DISPERSION[key[1]],threshold)) if threshold is not None and ir_mean is not None else None
-            rows.append({"unallocated_minutes":z["unallocated_minutes"],"unallocated_mean":z["unallocated_minutes"]*z["stat_rate"],
+            point_probs=None;point_crps=None
+            if key[1]=="points":
+                if threshold is not None:
+                    point_probs={"incumbent":old["probability_including_dnp"],"challenger":p,
+                        "nb_shape4":z["p_active"]*mixture_probability(means,4.,threshold),
+                        "nb_shape16":z["p_active"]*mixture_probability(means,16.,threshold),
+                        "incumbent_mean_nb_shape8":z["p_active"]*mixture_probability([float(r["mean"])],8.,threshold)}
+                cdf=(r.get("cdf_lattice") or {}).get("cdf")
+                if played and isinstance(cdf,list) and cdf and all(isinstance(x,(int,float)) and math.isfinite(x) and 0<=x<=1 for x in cdf) and all(a<=b+1e-7 for a,b in zip(cdf,cdf[1:])):
+                    point_crps={"incumbent":crps_cdf(cdf,actual),"challenger":count_crps(means,8.,actual),
+                        "nb_shape4":count_crps(means,4.,actual),"nb_shape16":count_crps(means,16.,actual),
+                        "incumbent_mean_nb_shape8":count_crps([float(r["mean"])],8.,actual)}
+            rows.append({"point_probs":point_probs,"point_crps":point_crps,"unallocated_minutes":z["unallocated_minutes"],"unallocated_mean":z["unallocated_minutes"]*z["stat_rate"],
                 "inc_minutes_rate_mean":ir_mean,"inc_minutes_rate_p":ir_p,"game":str(g["game_id"]),"date":tip.date().isoformat(),"player":key[0],"market":key[1],
                 "played":played,"actual":actual,"minutes_actual":float(f["minutes_actual"]) if played else None,
                 "threshold":threshold,"hit":int(played and actual>=threshold) if threshold is not None else None,
@@ -255,15 +299,16 @@ def run(archive,grades,learned=False):
                 "incumbent_mean":float(r["mean"]),"challenger_mean":z["raw_mean"],
                 "incumbent_minutes":r.get("minutes_mean"),"challenger_minutes":z["minutes_mean"]})
     if counts["candidate_core_rows"]!=len(rows)+sum(unmatched.values()):raise ValueError("row conservation")
-    return {"version":VERSION+("_LEARNED_MINUTES" if learned else ""),"training_examples":len(examples),"production_changed":False,"promotion_eligible":False,"historical_reconstruction":True,
+    return {"version":VERSION+("_LEARNED_MINUTES" if learned else "")+("_ACTIVE_SCENARIO" if scenario else ""),"training_examples":len(examples),"production_changed":False,"promotion_eligible":False,"historical_reconstruction":True,
             "availability_shared_with_frozen_incumbent":True,"history_grade_availability_not_contemporaneously_proven":True,
-            "history_lag_hours":48,"protocol":PROTOCOL,"counts":dict(counts),"unmatched_rows":dict(unmatched),
+            "history_lag_hours":48,"protocol":PROTOCOL,"points_diagnostics":points_diagnostics(rows),
+            "scenario_diagnostics":({"games":len(scenario_games),"draws_per_team":256,"min_accepted_fraction":min(x["min_acceptance"] for x in scenario_games),"max_marginal_drift":max(x["max_marginal_drift"] for x in scenario_games),"fallback_rows":sum(x["fallback_rows"] for x in scenario_games),"independent_availability_no_ot_or_game_script":True,"probability_uses_frozen_p_active_and_conditional_valid_draws":True} if scenario_games else None),"counts":dict(counts),"unmatched_rows":dict(unmatched),
             "markets":{m:summary([r for r in rows if r["market"]==m]) for m in MARKETS},
             "pooled_probability_diagnostic_not_promotion_metric":summary(rows)}
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--archive-first",required=True);p.add_argument("--grades-first",required=True);p.add_argument("--out",required=True);p.add_argument("--learned",action="store_true")
-    a=p.parse_args();r=run(a.archive_first,a.grades_first,a.learned)
+    p.add_argument("--archive-first",required=True);p.add_argument("--grades-first",required=True);p.add_argument("--out",required=True);p.add_argument("--learned",action="store_true");p.add_argument("--scenario",action="store_true")
+    a=p.parse_args();r=run(a.archive_first,a.grades_first,a.learned,a.scenario)
     Path(a.out).write_text(json.dumps(r,indent=2,allow_nan=False)+"\n")
     print("NBA_HIERARCHICAL_ROTATION_REAL_REPLAY",json.dumps(r,sort_keys=True))
 if __name__=="__main__":main()
