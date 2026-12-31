@@ -80,6 +80,37 @@ def row_diagnostics(original,z,threshold,played,actual,old_p,new_p):
     return {"probabilities":probs,"played_metrics":metrics,"hybrid_feasible":hy is not None,
             "incumbent_lattice_mean_gap":abs(means["incumbent"]-sum(1-cdfs["incumbent"])) if cdfs["incumbent"] is not None else None}
 
+def calibration_control(rows):
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.model_selection import GroupKFold
+    from scipy.special import logit
+    y=np.asarray([r["hit"] for r in rows]);dates=np.asarray([r["date"] for r in rows])
+    p={a:np.asarray([r["three_diag"]["probabilities"][a] for r in rows]) for a in ARMS}
+    x=logit(np.clip(p["incumbent"],1e-6,1-1e-6)).reshape(-1,1)
+    def fit(tr,te):
+        return LogisticRegression(C=1e6,max_iter=1000).fit(x[tr],y[tr]).predict_proba(x[te])[:,1]
+    cv=np.empty(len(y))
+    for tr,te in GroupKFold(5).split(x,y,dates):cv[te]=fit(tr,te)
+    p["v5_cal_group_cv"]=cv
+    def summarize(m):
+        return {a:binned_murphy(v[m],y[m]) for a,v in p.items()}
+    allm=np.ones(len(y),bool)
+    out={"grouped_cv_all_rows":summarize(allm),"by_threshold":{}}
+    k=np.array([r["threshold"] for r in rows])
+    for name,m in (("0.5",k==1),("1.5",k==2),("2.5plus",k>=3)):
+        if m.any():out["by_threshold"][name]={"n":int(m.sum()),"actual_over":float(y[m].mean()),"mean_predicted":{a:float(v[m].mean()) for a,v in p.items()}}
+    forward=np.full(len(y),np.nan)
+    import datetime as dt
+    for d in sorted(set(dates)):
+        cutoff=(dt.date.fromisoformat(d)-dt.timedelta(days=2)).isoformat()
+        tr=np.where(dates<=cutoff)[0];te=np.where(dates==d)[0]
+        if len(tr)>=200 and len(set(y[tr]))==2:forward[te]=fit(tr,te)
+    mask=np.isfinite(forward);p["v5_cal_forward"]=forward
+    out["forward_n"]=int(mask.sum())
+    if mask.any():out["forward_matched"]=summarize(mask)
+    out["cv_not_prospective"]=True;out["forward_grade_availability_reconstructed"]=True
+    return out
+
 def summarize(rows):
     rows=[r for r in rows if r.get("three_diag") is not None]
     all_prob=[r for r in rows if r["threshold"] is not None]
@@ -106,7 +137,7 @@ def summarize(rows):
         for _ in range(2000):
             draw=[v[rng.randrange(len(v))] for _ in v];res.append(sum(x[0] for x in draw)/sum(x[1] for x in draw))
         res.sort();return [res[49],res[1949]]
-    return {"full_threshold_n":len(all_prob),"hybrid_common_n":len(common),
+    return {"calibration_control":calibration_control(common),"full_threshold_n":len(all_prob),"hybrid_common_n":len(common),
         "hybrid_infeasible_threshold_n":len(all_prob)-len(common),"all_threshold_arms":all_arms,"common_threshold_arms":common_arms,
         "common_date_cluster_delta_95":{"hybrid_vs_incumbent":delta_ci(common,"mean_tilt_hybrid","incumbent"),
             "hybrid_vs_challenger":delta_ci(common,"mean_tilt_hybrid","challenger"),
