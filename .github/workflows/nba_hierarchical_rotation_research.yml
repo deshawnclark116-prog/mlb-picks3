@@ -6,6 +6,8 @@ on:
       - tests/test_nba_hierarchical_rotation_research.py
       - nba/nba_rotation_scenario_evidence.py
       - nba/nba_shot_opportunity_research.py
+      - nba/nba_three_hybrid_diagnostics.py
+      - tests/test_nba_three_hybrid_diagnostics.py
       - tests/test_nba_shot_opportunity_research.py
       - .github/workflows/nba_hierarchical_rotation_research.yml
   workflow_dispatch:
@@ -25,6 +27,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p test_nba_hierarchical_rotation_research.py -v
           python -m unittest discover -s tests -p test_nba_shot_opportunity_research.py -v
+          python -m unittest discover -s tests -p test_nba_three_hybrid_diagnostics.py -v
       - name: Compare actual immutable December forecasts on common rows
         run: |
           python -m nba.nba_hierarchical_rotation_research --archive-first docs/nba_v5_archive/first --grades-first docs/nba_v5_grades/first --out /tmp/nba_hierarchical_rotation_research.json

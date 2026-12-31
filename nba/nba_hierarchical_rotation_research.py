@@ -165,7 +165,11 @@ def preview(game,history,minute_model=None,scenario=False,shooting_history=None)
                     "scenario_accepted":sim["accepted"],"scenario_requested":sim["requested"],"scenario_max_marginal_drift":sim["max_marginal_drift"]})
                 if scenario and shots is not None and market in ("points","three_pointers_made"):
                     ss=shots[market][shots["active"][:,ix],ix]
-                    if len(ss):projections[(pid,market)].update({"shooting_samples":ss,"raw_mean":float(ss.mean())})
+                    if len(ss):
+                        projections[(pid,market)].update({"shooting_samples":ss,"raw_mean":float(ss.mean())})
+                        if market=="three_pointers_made":
+                            from nba.nba_three_hybrid_diagnostics import mixture_pmf
+                            projections[(pid,market)]["three_pmf"]=mixture_pmf(shots["attempts"][shots["active"][:,ix],ix,1],shots["alpha"][ix,1],shots["beta"][ix,1])
     return {key:projections[key] for key in seen},None
 
 def load_games(archive,grades):
@@ -314,7 +318,12 @@ def run(archive,grades,learned=False,scenario=False,shot_games=None):
                         "nb_shape4":count_crps(means,4.,actual),"nb_shape16":count_crps(means,16.,actual),
                         "incumbent_mean_nb_shape8":count_crps([float(r["mean"])],8.,actual)}
                     if shot_samples is not None:point_crps["challenger"]=sample_crps(shot_samples,actual)
-            rows.append({"point_probs":point_probs,"point_crps":point_crps,"unallocated_minutes":z["unallocated_minutes"],"unallocated_mean":z["unallocated_minutes"]*z["stat_rate"],
+            three_diag=None
+            if key[1]=="three_pointers_made" and shot_games:
+                from nba.nba_three_hybrid_diagnostics import row_diagnostics
+                if "three_pmf" not in z:raise ValueError("missing 3PM opportunity distribution")
+                three_diag=row_diagnostics(r,z,threshold,played,actual,old["probability_including_dnp"] if old else None,p)
+            rows.append({"three_diag":three_diag,"point_probs":point_probs,"point_crps":point_crps,"unallocated_minutes":z["unallocated_minutes"],"unallocated_mean":z["unallocated_minutes"]*z["stat_rate"],
                 "inc_minutes_rate_mean":ir_mean,"inc_minutes_rate_p":ir_p,"game":str(g["game_id"]),"date":tip.date().isoformat(),"player":key[0],"market":key[1],
                 "played":played,"actual":actual,"minutes_actual":float(f["minutes_actual"]) if played else None,
                 "threshold":threshold,"hit":int(played and actual>=threshold) if threshold is not None else None,
@@ -322,7 +331,8 @@ def run(archive,grades,learned=False,scenario=False,shot_games=None):
                 "incumbent_mean":float(r["mean"]),"challenger_mean":z["raw_mean"],
                 "incumbent_minutes":r.get("minutes_mean"),"challenger_minutes":z["minutes_mean"]})
     if counts["candidate_core_rows"]!=len(rows)+sum(unmatched.values()):raise ValueError("row conservation")
-    return {"version":VERSION+("_LEARNED_MINUTES" if learned else "")+("_ACTIVE_SCENARIO" if scenario else "")+("_SHOT_OPPORTUNITY" if shot_games else ""),"training_examples":len(examples),"production_changed":False,"promotion_eligible":False,"historical_reconstruction":True,
+    from nba.nba_three_hybrid_diagnostics import summarize as three_summary
+    return {"three_pointers_hybrid_diagnostics":three_summary(rows) if shot_games else None,"version":VERSION+("_LEARNED_MINUTES" if learned else "")+("_ACTIVE_SCENARIO" if scenario else "")+("_SHOT_OPPORTUNITY" if shot_games else ""),"training_examples":len(examples),"production_changed":False,"promotion_eligible":False,"historical_reconstruction":True,
             "availability_shared_with_frozen_incumbent":True,"history_grade_availability_not_contemporaneously_proven":True,
             "history_lag_hours":48,"protocol":PROTOCOL,"shot_opportunity_diagnostic_only":bool(shot_games),"points_diagnostics":points_diagnostics(rows,bool(shot_games)),
             "scenario_diagnostics":({"games":len(scenario_games),"draws_per_team":256,"min_accepted_fraction":min(x["min_acceptance"] for x in scenario_games),"max_marginal_drift":max(x["max_marginal_drift"] for x in scenario_games),"fallback_rows":sum(x["fallback_rows"] for x in scenario_games),"independent_availability_no_ot_or_game_script":True,"probability_uses_frozen_p_active_and_conditional_valid_draws":True} if scenario_games else None),"counts":dict(counts),"unmatched_rows":dict(unmatched),

@@ -73,7 +73,7 @@ def shooting_draws(minutes,budgets,params,seed,replicates=4):
     made=rng.binomial(attempts,conversion)
     points=2*made[:,:,0]+3*made[:,:,1]+made[:,:,2]
     return {"points":points,"three_pointers_made":made[:,:,1],"active":minutes>0,
-            "attempts":attempts,"budgets":budgets}
+            "attempts":attempts,"budgets":budgets,"alpha":alpha,"beta":beta}
 
 def sample_crps(values,actual):
     x=np.sort(np.asarray(values,dtype=float));n=len(x)
