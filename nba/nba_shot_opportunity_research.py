@@ -55,16 +55,20 @@ class ShootingHistory:
         shrunk=(len(obs)*obs[idx]+4*TEAM_PRIOR)/(len(obs)+4)
         return np.maximum(0,np.rint(shrunk)).astype(int)
 
-def shooting_draws(minutes,budgets,params,seed,replicates=4):
+def shooting_draws(minutes,budgets,params,seed,replicates=4,role_multipliers=None):
     rng=np.random.default_rng(seed)
     minutes=np.repeat(np.asarray(minutes,float),replicates,axis=0)
     budgets=np.repeat(np.asarray(budgets,int),replicates,axis=0)
+    if role_multipliers is not None:
+        role_multipliers=np.repeat(np.asarray(role_multipliers,float),replicates,axis=0)
+        if role_multipliers.shape!=(*minutes.shape,3) or np.any(~np.isfinite(role_multipliers)) or np.any(role_multipliers<=0):raise ValueError("invalid role multipliers")
     k=minutes.shape[1]
     rates=np.stack([x[0] for x in params]);alpha=np.stack([x[1] for x in params]);beta=np.stack([x[2] for x in params])
     attempts=np.zeros((len(minutes),k,3),dtype=int)
     for d,(m,b) in enumerate(zip(minutes,budgets)):
         for j in range(3):
             weights=m*rates[:,j]
+            if role_multipliers is not None:weights=weights*role_multipliers[d,:,j]
             if weights.sum()<=0:raise ValueError("no active shot exposure")
             attempts[d,:,j]=rng.multinomial(int(b[j]),weights/weights.sum())
     if not np.array_equal(attempts.sum(axis=1),budgets) or np.any(attempts[minutes==0]!=0):
