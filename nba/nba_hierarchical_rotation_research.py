@@ -115,7 +115,7 @@ def fit_minutes(examples):
     model.fit([x[0] for x in examples],[x[1] for x in examples])
     return model
 
-def preview(game,history,minute_model=None,scenario=False):
+def preview(game,history,minute_model=None,scenario=False,shooting_history=None):
     rows=[r for r in game["rows"] if r.get("mean_basis")=="CONDITIONAL_ON_PLAYING" and r.get("market") in MARKETS]
     by_team=collections.defaultdict(dict)
     seen=set()
@@ -140,6 +140,13 @@ def preview(game,history,minute_model=None,scenario=False):
             sim=scenario_allocations(prior,probs,seed_for(game["game_id"],tid))
             if sim is None:return None,"NO_VALID_ACTIVE_SCENARIO"
             allocation=sim["minutes"].mean(axis=0)
+            shots=None
+            if shooting_history is not None:
+                import numpy as np
+                from nba.nba_shot_opportunity_research import shooting_draws
+                rng=np.random.default_rng(seed_for(game["game_id"],tid)+1)
+                budgets=shooting_history.budgets(tid,rng,len(sim["minutes"]))
+                shots=shooting_draws(sim["minutes"],budgets,[shooting_history.player_params(tid,pid) for pid,_ in items],seed_for(game["game_id"],tid)+2)
         else:
             allocation=allocate([m*p for m,p in zip(prior,probs)],[48*p for p in probs])
             if allocation is None:return None,"INSUFFICIENT_FROZEN_ROSTER_CAPACITY"
@@ -156,6 +163,9 @@ def preview(game,history,minute_model=None,scenario=False):
                     "unallocated_minutes":m,"stat_rate":rate(history.get((tid,pid),[]),market)}
                 if scenario:projections[(pid,market)].update({"scenario_minutes":active_minutes,"scenario_fallback":scenario_fallback,
                     "scenario_accepted":sim["accepted"],"scenario_requested":sim["requested"],"scenario_max_marginal_drift":sim["max_marginal_drift"]})
+                if scenario and shots is not None and market in ("points","three_pointers_made"):
+                    ss=shots[market][shots["active"][:,ix],ix]
+                    if len(ss):projections[(pid,market)].update({"shooting_samples":ss,"raw_mean":float(ss.mean())})
     return {key:projections[key] for key in seen},None
 
 def load_games(archive,grades):
@@ -226,12 +236,12 @@ def summary(rows):
     out["game_dates"]=len(blocks)
     return out
 
-def points_diagnostics(rows):
+def points_diagnostics(rows,shot_opportunity=False):
     from nba.nba_rotation_scenario_evidence import calibrated_slope
     p=[r for r in rows if r["market"]=="points" and r["threshold"] is not None]
     played=[r for r in rows if r["market"]=="points" and r["played"] and r.get("point_crps") is not None]
     def avg(xs):return sum(xs)/len(xs) if xs else None
-    out={"probability_rows":len(p),"played_crps_rows":len(played),"same_mean_dispersion_arms_not_tuned":True,
+    out={"probability_rows":len(p),"played_crps_rows":len(played),"same_mean_dispersion_arms_not_tuned":not shot_opportunity,
         "incumbent_conditional_mean_substitution_is_diagnostic_not_causal_decomposition":True}
     for arm in ("incumbent","challenger","nb_shape4","nb_shape16","incumbent_mean_nb_shape8"):
         vals=[r["point_probs"][arm] for r in p]
@@ -240,8 +250,14 @@ def points_diagnostics(rows):
                   "played_crps":avg([r["point_crps"][arm] for r in played])}
     return out
 
-def run(archive,grades,learned=False,scenario=False):
+def run(archive,grades,learned=False,scenario=False,shot_games=None):
     games=load_games(archive,grades)
+    shooting_history=None
+    if shot_games:
+        if not scenario or not learned:raise ValueError("shooting ablation requires learned active scenarios")
+        from nba.nba_v4_backtest import load
+        from nba.nba_shot_opportunity_research import ShootingHistory
+        shooting_history=ShootingHistory(load(shot_games))
     history=collections.defaultdict(list);i=0;rows=[];counts=collections.Counter();unmatched=collections.Counter()
     examples=[];minute_model=None;scenario_games=[]
     past=sorted([x for x in games if x[3] is not None],key=lambda x:x[1])
@@ -256,7 +272,8 @@ def run(archive,grades,learned=False,scenario=False):
         counts["candidate_games"]+=1
         src={(str(r["player_id"]),r["market"]):r for r in g["rows"] if r.get("mean_basis")=="CONDITIONAL_ON_PLAYING" and r.get("market") in MARKETS}
         counts["candidate_core_rows"]+=len(src)
-        forecast,reason=preview(g,history,minute_model,scenario)
+        if shooting_history is not None:shooting_history.advance(stamp)
+        forecast,reason=preview(g,history,minute_model,scenario,shooting_history)
         if forecast is None:
             unmatched[reason]+=len(src);counts["candidate_games_unpaired"]+=1;continue
         finals={(str(r["player_id"]),r["market"]):r for r in final["rows"] if r["market"] in MARKETS}
@@ -276,6 +293,11 @@ def run(archive,grades,learned=False,scenario=False):
             from nba.nba_rotation_scenario_evidence import mixture_probability,count_crps,crps_cdf
             means=[float(m)*z["stat_rate"] for m in z["scenario_minutes"]] if scenario else [z["raw_mean"]]
             p=(z["p_active"]*mixture_probability(means,DISPERSION[key[1]],threshold)) if threshold is not None else None
+            shot_samples=z.get("shooting_samples")
+            if shot_samples is not None:
+                from nba.nba_shot_opportunity_research import sample_probability,sample_crps
+                if threshold is not None:p=z["p_active"]*sample_probability(shot_samples,threshold)
+                counts["shot_opportunity_rows"]+=1
             im=r.get("minutes_mean")
             ir_mean=float(im)*z["stat_rate"] if im is not None else None
             ir_p=(z["p_active"]*survival(ir_mean,DISPERSION[key[1]],threshold)) if threshold is not None and ir_mean is not None else None
@@ -291,6 +313,7 @@ def run(archive,grades,learned=False,scenario=False):
                     point_crps={"incumbent":crps_cdf(cdf,actual),"challenger":count_crps(means,8.,actual),
                         "nb_shape4":count_crps(means,4.,actual),"nb_shape16":count_crps(means,16.,actual),
                         "incumbent_mean_nb_shape8":count_crps([float(r["mean"])],8.,actual)}
+                    if shot_samples is not None:point_crps["challenger"]=sample_crps(shot_samples,actual)
             rows.append({"point_probs":point_probs,"point_crps":point_crps,"unallocated_minutes":z["unallocated_minutes"],"unallocated_mean":z["unallocated_minutes"]*z["stat_rate"],
                 "inc_minutes_rate_mean":ir_mean,"inc_minutes_rate_p":ir_p,"game":str(g["game_id"]),"date":tip.date().isoformat(),"player":key[0],"market":key[1],
                 "played":played,"actual":actual,"minutes_actual":float(f["minutes_actual"]) if played else None,
@@ -299,16 +322,16 @@ def run(archive,grades,learned=False,scenario=False):
                 "incumbent_mean":float(r["mean"]),"challenger_mean":z["raw_mean"],
                 "incumbent_minutes":r.get("minutes_mean"),"challenger_minutes":z["minutes_mean"]})
     if counts["candidate_core_rows"]!=len(rows)+sum(unmatched.values()):raise ValueError("row conservation")
-    return {"version":VERSION+("_LEARNED_MINUTES" if learned else "")+("_ACTIVE_SCENARIO" if scenario else ""),"training_examples":len(examples),"production_changed":False,"promotion_eligible":False,"historical_reconstruction":True,
+    return {"version":VERSION+("_LEARNED_MINUTES" if learned else "")+("_ACTIVE_SCENARIO" if scenario else "")+("_SHOT_OPPORTUNITY" if shot_games else ""),"training_examples":len(examples),"production_changed":False,"promotion_eligible":False,"historical_reconstruction":True,
             "availability_shared_with_frozen_incumbent":True,"history_grade_availability_not_contemporaneously_proven":True,
-            "history_lag_hours":48,"protocol":PROTOCOL,"points_diagnostics":points_diagnostics(rows),
+            "history_lag_hours":48,"protocol":PROTOCOL,"shot_opportunity_diagnostic_only":bool(shot_games),"points_diagnostics":points_diagnostics(rows,bool(shot_games)),
             "scenario_diagnostics":({"games":len(scenario_games),"draws_per_team":256,"min_accepted_fraction":min(x["min_acceptance"] for x in scenario_games),"max_marginal_drift":max(x["max_marginal_drift"] for x in scenario_games),"fallback_rows":sum(x["fallback_rows"] for x in scenario_games),"independent_availability_no_ot_or_game_script":True,"probability_uses_frozen_p_active_and_conditional_valid_draws":True} if scenario_games else None),"counts":dict(counts),"unmatched_rows":dict(unmatched),
             "markets":{m:summary([r for r in rows if r["market"]==m]) for m in MARKETS},
             "pooled_probability_diagnostic_not_promotion_metric":summary(rows)}
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--archive-first",required=True);p.add_argument("--grades-first",required=True);p.add_argument("--out",required=True);p.add_argument("--learned",action="store_true");p.add_argument("--scenario",action="store_true")
-    a=p.parse_args();r=run(a.archive_first,a.grades_first,a.learned,a.scenario)
+    p.add_argument("--archive-first",required=True);p.add_argument("--grades-first",required=True);p.add_argument("--out",required=True);p.add_argument("--learned",action="store_true");p.add_argument("--scenario",action="store_true");p.add_argument("--shot-games",action="append")
+    a=p.parse_args();r=run(a.archive_first,a.grades_first,a.learned,a.scenario,a.shot_games)
     Path(a.out).write_text(json.dumps(r,indent=2,allow_nan=False)+"\n")
     print("NBA_HIERARCHICAL_ROTATION_REAL_REPLAY",json.dumps(r,sort_keys=True))
 if __name__=="__main__":main()

@@ -5,6 +5,8 @@ on:
       - nba/nba_hierarchical_rotation_research.py
       - tests/test_nba_hierarchical_rotation_research.py
       - nba/nba_rotation_scenario_evidence.py
+      - nba/nba_shot_opportunity_research.py
+      - tests/test_nba_shot_opportunity_research.py
       - .github/workflows/nba_hierarchical_rotation_research.yml
   workflow_dispatch:
 permissions:
@@ -20,7 +22,9 @@ jobs:
           python-version: '3.12'
       - run: pip install 'numpy>=2.1,<3' 'scikit-learn>=1.5,<2'
       - name: Test roster constraint and independence from incumbent projections
-        run: python -m unittest discover -s tests -p test_nba_hierarchical_rotation_research.py -v
+        run: |
+          python -m unittest discover -s tests -p test_nba_hierarchical_rotation_research.py -v
+          python -m unittest discover -s tests -p test_nba_shot_opportunity_research.py -v
       - name: Compare actual immutable December forecasts on common rows
         run: |
           python -m nba.nba_hierarchical_rotation_research --archive-first docs/nba_v5_archive/first --grades-first docs/nba_v5_grades/first --out /tmp/nba_hierarchical_rotation_research.json
@@ -34,6 +38,8 @@ jobs:
         run: python -m nba.nba_hierarchical_rotation_research --archive-first docs/nba_v5_archive/first --grades-first docs/nba_v5_grades/first --out /tmp/nba_hierarchical_learned_minutes.json --learned
       - name: Test learned active-roster scenario allocation and full count mixture
         run: python -m nba.nba_hierarchical_rotation_research --archive-first docs/nba_v5_archive/first --grades-first docs/nba_v5_grades/first --out /tmp/nba_hierarchical_active_scenario.json --learned --scenario
+      - name: Test team shot-attempt allocation and beta-binomial conversion
+        run: python -m nba.nba_hierarchical_rotation_research --archive-first docs/nba_v5_archive/first --grades-first docs/nba_v5_grades/first --out /tmp/nba_shot_opportunity.json --learned --scenario --shot-games nba/data/nba_v4_games_2025_26.jsonl.gz --shot-games nba/data/nba_v4_games_2026_27.jsonl
       - uses: actions/upload-artifact@v4
         with:
           name: nba-hierarchical-rotation-research
@@ -41,5 +47,6 @@ jobs:
             /tmp/nba_hierarchical_rotation_research.json
             /tmp/nba_hierarchical_learned_minutes.json
             /tmp/nba_hierarchical_active_scenario.json
+            /tmp/nba_shot_opportunity.json
           if-no-files-found: error
           retention-days: 90
