@@ -1,11 +1,19 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_06_30AM.pdf",
-  "published_at_utc": "2026-12-31T11:30:00+00:00",
-  "captured_at_utc": "2026-12-31T11:37:35.851771+00:00",
-  "source_sha256": "1cdd8a59a4ed209901840992fe986746fd9d4c5a127fecc9d91357f4e210bd66",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_12_00PM.pdf",
+  "published_at_utc": "2026-12-31T17:00:00+00:00",
+  "captured_at_utc": "2026-12-31T17:07:45.739235+00:00",
+  "source_sha256": "67a2c9226d6521bcab5d1c359bdff8e14301792eca8ae3079503366567925526",
   "reports": [
+    {
+      "matchup": "SAS@CHA",
+      "team_abbr": "SAS",
+      "player": "Brown, Maliq",
+      "normalized_player": "maliq brown",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
     {
       "matchup": "SAS@CHA",
       "team_abbr": "SAS",
@@ -21,6 +29,14 @@
       "normalized_player": "keldon johnson",
       "status": "OUT",
       "reason": "Injury/Illness - Right Hamstring Strain"
+    },
+    {
+      "matchup": "SAS@CHA",
+      "team_abbr": "SAS",
+      "player": "Jones Garcia, David",
+      "normalized_player": "david jones garcia",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
     },
     {
       "matchup": "SAS@CHA",
@@ -61,6 +77,14 @@
       "normalized_player": "coby white",
       "status": "OUT",
       "reason": "Injury/Illness - Left Groin Strain"
+    },
+    {
+      "matchup": "SAS@CHA",
+      "team_abbr": "CHA",
+      "player": "Williams, Grant",
+      "normalized_player": "grant williams",
+      "status": "OUT",
+      "reason": "Personal Reasons"
     },
     {
       "matchup": "LAC@CLE",
@@ -108,7 +132,7 @@
       "player": "Wagler, Keaton",
       "normalized_player": "keaton wagler",
       "status": "QUESTIONABLE",
-      "reason": ""
+      "reason": "Injury/Illness - Left Shoulder"
     },
     {
       "matchup": "LAC@CLE",
@@ -492,7 +516,7 @@
       "player": "Simmons, Ben",
       "normalized_player": "ben simmons",
       "status": "OUT",
-      "reason": ""
+      "reason": "Injury/Illness - Right Achilles Tendon"
     },
     {
       "matchup": "BKN@SAC",
@@ -583,7 +607,7 @@
       "reason": "Injury/Illness - Left Ankle Surgery"
     }
   ],
-  "rows": 72,
+  "rows": 75,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
