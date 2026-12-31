@@ -1327,6 +1327,40 @@
   },
   {
     "schema": "soccer-wide-original-v1",
+    "id": "0ca9e1f39920fe0ba84d0bc73fd82338",
+    "captured_at_utc": "2026-12-31T21:25:56.310Z",
+    "catalog_generated_at_utc": "2026-12-31T12:01:36Z",
+    "original_code_sha": "e479ab63405ccdd6d0288b1154793a0f010509fb",
+    "source_results_sha256": "3254d345447d00c089d3f26f221aacfeaa278700dc5a11243a8ccc3bf4c9ea13",
+    "source_fixtures_sha256": "6774a6e2ef56c956535f3ab1e6f5cdfa45043dc1e6565d73726a1e07a33cfa3f",
+    "model_version": "soccer-wide-prior-result-poisson-v1",
+    "forecast": {
+      "league": "TAN_1_ligi-kuu-bara",
+      "season": "2026-27",
+      "date": "2027-01-01",
+      "home": "Coastal Union",
+      "away": "Mbeya City",
+      "expectedHomeGoals": 1.2377,
+      "expectedAwayGoals": 0.9201,
+      "baselineHomeGoals": 1.3834,
+      "baselineAwayGoals": 1.1083,
+      "probabilities": {
+        "home": 0.4353,
+        "draw": 0.2898,
+        "away": 0.2749,
+        "over25": 0.3659,
+        "btts": 0.427
+      },
+      "mostLikely": "H",
+      "homeWeightedMatches": 9.7747,
+      "awayWeightedMatches": 8.0113,
+      "source": "open-matchday/fixture/TAN_1_ligi-kuu-bara",
+      "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+      "sourceListedKickoffUtc": "2027-01-01T13:00:00.000Z"
+    }
+  },
+  {
+    "schema": "soccer-wide-original-v1",
     "id": "1a329a7c85c4510e80211b32c272a986",
     "captured_at_utc": "2026-12-30T10:47:23.163Z",
     "catalog_generated_at_utc": "2026-12-29T19:02:25Z",
