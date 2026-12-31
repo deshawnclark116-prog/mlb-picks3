@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "e87e99f905774984a0381ccd42459f1d",
+  "captured_at_utc": "2026-12-31T10:57:12.990Z",
+  "catalog_generated_at_utc": "2026-12-29T19:02:25Z",
+  "original_code_sha": "28f8b9293af426c8a9f4d9cdf1f5635eb7a909d2",
+  "source_results_sha256": "322d099d218b9afc211d4af0a0acc2efa90277e2faab81b649efed48777a3a6c",
+  "source_fixtures_sha256": "ca3a49234e24ec377468d53cc742d5620f3d2ce6048c66f1f0deb7107d907cfb",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_7_northern-premier-league",
+    "season": "2026-27",
+    "date": "2027-01-02",
+    "home": "Cleethorpes",
+    "away": "Gainsborough",
+    "expectedHomeGoals": 1.7519,
+    "expectedAwayGoals": 1.8059,
+    "baselineHomeGoals": 1.6489,
+    "baselineAwayGoals": 1.7513,
+    "probabilities": {
+      "home": 0.3786,
+      "draw": 0.2207,
+      "away": 0.4006,
+      "over25": 0.6897,
+      "btts": 0.6907
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 6.5813,
+    "awayWeightedMatches": 8.4933,
+    "source": "open-matchday/fixture/ENG_7_northern-premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-02T15:00:00.000Z"
+  }
+}

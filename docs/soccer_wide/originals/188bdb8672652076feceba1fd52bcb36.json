@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "188bdb8672652076feceba1fd52bcb36",
+  "captured_at_utc": "2026-12-31T10:57:12.990Z",
+  "catalog_generated_at_utc": "2026-12-29T19:02:25Z",
+  "original_code_sha": "28f8b9293af426c8a9f4d9cdf1f5635eb7a909d2",
+  "source_results_sha256": "3b4c826a97dc568504879acfd2f86430c850b2b67d0a08c5b6eb76331c5fe3e0",
+  "source_fixtures_sha256": "cfb9d688658078530fe107b72e3aedf2c16acedfd5cd5c5cd78ce2863609c2ab",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_7_southern-league-premier-central",
+    "season": "2026-27",
+    "date": "2027-01-02",
+    "home": "Hitchin",
+    "away": "Bishop's Stortford",
+    "expectedHomeGoals": 1.8808,
+    "expectedAwayGoals": 1.3634,
+    "baselineHomeGoals": 1.7271,
+    "baselineAwayGoals": 1.4211,
+    "probabilities": {
+      "home": 0.4964,
+      "draw": 0.2246,
+      "away": 0.2789,
+      "over25": 0.6292,
+      "btts": 0.6307
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 6.9493,
+    "awayWeightedMatches": 6.785,
+    "source": "open-matchday/fixture/ENG_7_southern-league-premier-central",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-02T15:00:00.000Z"
+  }
+}

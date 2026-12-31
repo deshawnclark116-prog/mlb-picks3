@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "aad4e8f44ba3a2ab65b1506422f4ebe8",
+  "captured_at_utc": "2026-12-31T10:57:12.990Z",
+  "catalog_generated_at_utc": "2026-12-29T19:02:25Z",
+  "original_code_sha": "28f8b9293af426c8a9f4d9cdf1f5635eb7a909d2",
+  "source_results_sha256": "3b4c826a97dc568504879acfd2f86430c850b2b67d0a08c5b6eb76331c5fe3e0",
+  "source_fixtures_sha256": "cfb9d688658078530fe107b72e3aedf2c16acedfd5cd5c5cd78ce2863609c2ab",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_7_southern-league-premier-central",
+    "season": "2026-27",
+    "date": "2027-01-02",
+    "home": "Halesowen",
+    "away": "Redditch",
+    "expectedHomeGoals": 1.7622,
+    "expectedAwayGoals": 1.431,
+    "baselineHomeGoals": 1.7271,
+    "baselineAwayGoals": 1.4211,
+    "probabilities": {
+      "home": 0.4549,
+      "draw": 0.2313,
+      "away": 0.3138,
+      "over25": 0.6187,
+      "btts": 0.6303
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.6865,
+    "awayWeightedMatches": 8.4933,
+    "source": "open-matchday/fixture/ENG_7_southern-league-premier-central",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-02T15:00:00.000Z"
+  }
+}

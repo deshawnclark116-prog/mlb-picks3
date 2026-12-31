@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "1189f3eb281245ced19a5c2d7316ac1e",
+  "captured_at_utc": "2026-12-31T10:57:12.990Z",
+  "catalog_generated_at_utc": "2026-12-29T19:02:25Z",
+  "original_code_sha": "28f8b9293af426c8a9f4d9cdf1f5635eb7a909d2",
+  "source_results_sha256": "b508263f3409f4ca5413dced16b60f8b52ed6e1cf4feee76079afa9354743b5b",
+  "source_fixtures_sha256": "969ddcfb56654e96f581e5e91dd2b6d7d9c179511a8b8597e291c80710ec0e1d",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_6_national-league-south",
+    "season": "2026-27",
+    "date": "2027-01-02",
+    "home": "Torquay",
+    "away": "Farnborough",
+    "expectedHomeGoals": 1.8427,
+    "expectedAwayGoals": 1.3101,
+    "baselineHomeGoals": 1.7074,
+    "baselineAwayGoals": 1.3783,
+    "probabilities": {
+      "home": 0.4995,
+      "draw": 0.2276,
+      "away": 0.2729,
+      "over25": 0.6102,
+      "btts": 0.6146
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.0409,
+    "awayWeightedMatches": 8.7445,
+    "source": "open-matchday/fixture/ENG_6_national-league-south",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-02T15:00:00.000Z"
+  }
+}

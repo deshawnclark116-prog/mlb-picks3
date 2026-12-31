@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "b25ee3e07f6496a15b7f893c3124d8b0",
+  "captured_at_utc": "2026-12-31T10:57:12.990Z",
+  "catalog_generated_at_utc": "2026-12-29T19:02:25Z",
+  "original_code_sha": "28f8b9293af426c8a9f4d9cdf1f5635eb7a909d2",
+  "source_results_sha256": "3b4c826a97dc568504879acfd2f86430c850b2b67d0a08c5b6eb76331c5fe3e0",
+  "source_fixtures_sha256": "cfb9d688658078530fe107b72e3aedf2c16acedfd5cd5c5cd78ce2863609c2ab",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_7_southern-league-premier-central",
+    "season": "2026-27",
+    "date": "2027-01-02",
+    "home": "Banbury",
+    "away": "Anstey Nomads",
+    "expectedHomeGoals": 1.5263,
+    "expectedAwayGoals": 1.6208,
+    "baselineHomeGoals": 1.7271,
+    "baselineAwayGoals": 1.4211,
+    "probabilities": {
+      "home": 0.3616,
+      "draw": 0.2362,
+      "away": 0.4022,
+      "over25": 0.6089,
+      "btts": 0.6279
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 6.7672,
+    "awayWeightedMatches": 10.5999,
+    "source": "open-matchday/fixture/ENG_7_southern-league-premier-central",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-02T15:00:00.000Z"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "12e5a0234284fc23b4f149b531b53685",
+  "captured_at_utc": "2026-12-31T10:57:12.990Z",
+  "catalog_generated_at_utc": "2026-12-29T19:02:25Z",
+  "original_code_sha": "28f8b9293af426c8a9f4d9cdf1f5635eb7a909d2",
+  "source_results_sha256": "1123ac846609c5cece66ac1e115bc966525d03dbbf81431c3f659037da000174",
+  "source_fixtures_sha256": "906f5999c61f89040c3200a1504913f35f3d53891b059c13805d863ae5070821",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SCO_2_championship",
+    "season": "2026-27",
+    "date": "2027-01-02",
+    "home": "Greenock Morton",
+    "away": "Livingston",
+    "expectedHomeGoals": 1.243,
+    "expectedAwayGoals": 1.3438,
+    "baselineHomeGoals": 1.4147,
+    "baselineAwayGoals": 1.0864,
+    "probabilities": {
+      "home": 0.3442,
+      "draw": 0.2643,
+      "away": 0.3915,
+      "over25": 0.4782,
+      "btts": 0.5259
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 12.3716,
+    "awayWeightedMatches": 12.4742,
+    "source": "open-matchday/fixture/SCO_2_championship",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-02T15:00:00.000Z"
+  }
+}

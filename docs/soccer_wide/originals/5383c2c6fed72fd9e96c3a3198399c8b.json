@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "5383c2c6fed72fd9e96c3a3198399c8b",
+  "captured_at_utc": "2026-12-31T10:57:12.990Z",
+  "catalog_generated_at_utc": "2026-12-29T19:02:25Z",
+  "original_code_sha": "28f8b9293af426c8a9f4d9cdf1f5635eb7a909d2",
+  "source_results_sha256": "939f6ee5ffd209ff7cf22a31c903e815e17fe5ec7b3c14ed50ee37b2cb04d70a",
+  "source_fixtures_sha256": "640893923449e03d5308cd43213e168d0e6216e0c8bf9e38b4b3dfc54047e14c",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_6_national-league-north",
+    "season": "2026-27",
+    "date": "2027-01-02",
+    "home": "AFC Telford",
+    "away": "Marine",
+    "expectedHomeGoals": 1.4219,
+    "expectedAwayGoals": 1.6564,
+    "baselineHomeGoals": 1.5133,
+    "baselineAwayGoals": 1.475,
+    "probabilities": {
+      "home": 0.3303,
+      "draw": 0.2377,
+      "away": 0.432,
+      "over25": 0.5941,
+      "btts": 0.614
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 7.2005,
+    "awayWeightedMatches": 8.7061,
+    "source": "open-matchday/fixture/ENG_6_national-league-north",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-02T15:00:00.000Z"
+  }
+}

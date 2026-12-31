@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "5329962a765d792701489a377b45f6fa",
+  "captured_at_utc": "2026-12-31T10:57:12.990Z",
+  "catalog_generated_at_utc": "2026-12-29T19:02:25Z",
+  "original_code_sha": "28f8b9293af426c8a9f4d9cdf1f5635eb7a909d2",
+  "source_results_sha256": "9c0838719825c1b19612add06a41d410dfede4e5b4e15686b00ab68a57558b41",
+  "source_fixtures_sha256": "a17bc5dd55fe213661fc1faf16e61f8041bda3a37e882276b27ddb054c18e9af",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ITA_1_serie-a",
+    "season": "2026-27",
+    "date": "2027-01-02",
+    "home": "Cagliari",
+    "away": "Genoa",
+    "expectedHomeGoals": 1.4351,
+    "expectedAwayGoals": 1.1418,
+    "baselineHomeGoals": 1.6547,
+    "baselineAwayGoals": 1.4199,
+    "probabilities": {
+      "home": 0.4378,
+      "draw": 0.2619,
+      "away": 0.3003,
+      "over25": 0.4758,
+      "btts": 0.5187
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.1735,
+    "awayWeightedMatches": 10.4503,
+    "source": "open-matchday/fixture/ITA_1_serie-a",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-02T11:30:00.000Z"
+  }
+}

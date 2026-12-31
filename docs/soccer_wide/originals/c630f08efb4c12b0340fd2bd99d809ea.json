@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "c630f08efb4c12b0340fd2bd99d809ea",
+  "captured_at_utc": "2026-12-31T10:57:12.990Z",
+  "catalog_generated_at_utc": "2026-12-29T19:02:25Z",
+  "original_code_sha": "28f8b9293af426c8a9f4d9cdf1f5635eb7a909d2",
+  "source_results_sha256": "d5bb9a6383d089bfee229cc64a0937cf35b414ccb9f0b47a47593ff3f83c1166",
+  "source_fixtures_sha256": "c0db7e8a3fa46718878d2c41fa2b9be745f66ad73fd6932dd8da6d834979bc7a",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "WAL_3_cymru-south",
+    "season": "2026-27",
+    "date": "2027-01-02",
+    "home": "Ynyshir Albions",
+    "away": "Caerau Ely",
+    "expectedHomeGoals": 1.8609,
+    "expectedAwayGoals": 1.6455,
+    "baselineHomeGoals": 1.7876,
+    "baselineAwayGoals": 1.6789,
+    "probabilities": {
+      "home": 0.4334,
+      "draw": 0.2213,
+      "away": 0.3453,
+      "over25": 0.6803,
+      "btts": 0.6816
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.2789,
+    "awayWeightedMatches": 8.7879,
+    "source": "open-matchday/fixture/WAL_3_cymru-south",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-02T14:00:00.000Z"
+  }
+}

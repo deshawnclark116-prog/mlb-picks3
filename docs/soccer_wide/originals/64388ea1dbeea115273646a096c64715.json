@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "64388ea1dbeea115273646a096c64715",
+  "captured_at_utc": "2026-12-31T10:57:12.990Z",
+  "catalog_generated_at_utc": "2026-12-29T19:02:25Z",
+  "original_code_sha": "28f8b9293af426c8a9f4d9cdf1f5635eb7a909d2",
+  "source_results_sha256": "b2637b2043515a012df5662396b5c0287a558050c5434407c88c255c946a29bc",
+  "source_fixtures_sha256": "1d4774d1e857a8c6742f573805f1ac8923be1e1fe2c1d2359d6affab174c3662",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SCO_4_league-two",
+    "season": "2026-27",
+    "date": "2027-01-02",
+    "home": "Stirling",
+    "away": "Dumbarton",
+    "expectedHomeGoals": 1.7892,
+    "expectedAwayGoals": 1.5892,
+    "baselineHomeGoals": 1.6764,
+    "baselineAwayGoals": 1.6363,
+    "probabilities": {
+      "home": 0.4286,
+      "draw": 0.2261,
+      "away": 0.3453,
+      "over25": 0.6561,
+      "btts": 0.6629
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 12.5268,
+    "awayWeightedMatches": 12.4832,
+    "source": "open-matchday/fixture/SCO_4_league-two",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-02T15:00:00.000Z"
+  }
+}

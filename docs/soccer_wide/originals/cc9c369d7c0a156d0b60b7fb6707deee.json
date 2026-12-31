@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "cc9c369d7c0a156d0b60b7fb6707deee",
+  "captured_at_utc": "2026-12-31T10:57:12.990Z",
+  "catalog_generated_at_utc": "2026-12-29T19:02:25Z",
+  "original_code_sha": "28f8b9293af426c8a9f4d9cdf1f5635eb7a909d2",
+  "source_results_sha256": "e4b368ae621c805bc9b78fd6e74cc4696b2c1ba4ddd408853e5c2ce780b16f6a",
+  "source_fixtures_sha256": "df97e7b510e1372a509996b148a9bd69e4323d319234c6edd1b4588042b02fb8",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SCO_3_league-one",
+    "season": "2026-27",
+    "date": "2027-01-02",
+    "home": "East Fife",
+    "away": "Hamilton",
+    "expectedHomeGoals": 1.215,
+    "expectedAwayGoals": 1.4524,
+    "baselineHomeGoals": 1.56,
+    "baselineAwayGoals": 1.3015,
+    "probabilities": {
+      "home": 0.3162,
+      "draw": 0.2579,
+      "away": 0.4259,
+      "over25": 0.4983,
+      "btts": 0.5387
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 13.807,
+    "awayWeightedMatches": 12.4489,
+    "source": "open-matchday/fixture/SCO_3_league-one",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-02T15:00:00.000Z"
+  }
+}

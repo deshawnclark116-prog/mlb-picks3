@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "e856283cf2d893d0c00088f88a3c362d",
+  "captured_at_utc": "2026-12-31T10:57:12.990Z",
+  "catalog_generated_at_utc": "2026-12-29T19:02:25Z",
+  "original_code_sha": "28f8b9293af426c8a9f4d9cdf1f5635eb7a909d2",
+  "source_results_sha256": "6e566dcffb20f3148661804a9d5e1d3f78b98a37f009e2d86b74149963079821",
+  "source_fixtures_sha256": "e3a01e561052c46a1b0cfa06e590f781d9f09665d60ed4a5a08d60340fb8844a",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "MAR_1_botola-pro",
+    "season": "2026-27",
+    "date": "2027-01-02",
+    "home": "Renaissance Zemamra",
+    "away": "Moghreb Tetouan",
+    "expectedHomeGoals": 1.1303,
+    "expectedAwayGoals": 1.027,
+    "baselineHomeGoals": 1.1489,
+    "baselineAwayGoals": 1.0187,
+    "probabilities": {
+      "home": 0.3791,
+      "draw": 0.2942,
+      "away": 0.3267,
+      "over25": 0.3658,
+      "btts": 0.4346
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.998,
+    "awayWeightedMatches": 9.6133,
+    "source": "open-matchday/fixture/MAR_1_botola-pro",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-02T18:00:00.000Z"
+  }
+}

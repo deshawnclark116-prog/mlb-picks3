@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "6560ac1ba8666cf161f5335efb55bf15",
+  "captured_at_utc": "2026-12-31T10:57:12.990Z",
+  "catalog_generated_at_utc": "2026-12-29T19:02:25Z",
+  "original_code_sha": "28f8b9293af426c8a9f4d9cdf1f5635eb7a909d2",
+  "source_results_sha256": "3a1ccfe6a5485bd4b909147def72b7107283285e6dba7ad1c6707c132815d8fa",
+  "source_fixtures_sha256": "0d4fe7461c60d9d9b307c6603587637625bb3b8b0a395caef82b1a835d3f30cb",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_2_segunda-division",
+    "season": "2026-27",
+    "date": "2027-01-02",
+    "home": "Eibar",
+    "away": "Real Sociedad II",
+    "expectedHomeGoals": 1.6122,
+    "expectedAwayGoals": 1.06,
+    "baselineHomeGoals": 1.5395,
+    "baselineAwayGoals": 1.1362,
+    "probabilities": {
+      "home": 0.5021,
+      "draw": 0.2483,
+      "away": 0.2496,
+      "over25": 0.4995,
+      "btts": 0.5232
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 12.5987,
+    "awayWeightedMatches": 12.5515,
+    "source": "open-matchday/fixture/ESP_2_segunda-division",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-02T13:00:00.000Z"
+  }
+}

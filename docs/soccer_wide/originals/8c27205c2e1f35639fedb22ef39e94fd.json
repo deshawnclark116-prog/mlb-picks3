@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "8c27205c2e1f35639fedb22ef39e94fd",
+  "captured_at_utc": "2026-12-31T10:57:12.990Z",
+  "catalog_generated_at_utc": "2026-12-29T19:02:25Z",
+  "original_code_sha": "28f8b9293af426c8a9f4d9cdf1f5635eb7a909d2",
+  "source_results_sha256": "4ba46b357dc4b790de97693b61a2865f9a9a62b5165917b05b3dfd792e19b4b2",
+  "source_fixtures_sha256": "12480f52d4e170902819f8929fc8b33cd4bd8d5c91d9ec105088aae34b75523d",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_3_primera-federacion-group-2",
+    "season": "2026-27",
+    "date": "2027-01-02",
+    "home": "Real Madrid B",
+    "away": "CE Europa",
+    "expectedHomeGoals": 1.3755,
+    "expectedAwayGoals": 1.1909,
+    "baselineHomeGoals": 1.4911,
+    "baselineAwayGoals": 1.1855,
+    "probabilities": {
+      "home": 0.4112,
+      "draw": 0.2646,
+      "away": 0.3243,
+      "over25": 0.4731,
+      "btts": 0.5201
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.6737,
+    "awayWeightedMatches": 8.1103,
+    "source": "open-matchday/fixture/ESP_3_primera-federacion-group-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-02T15:30:00.000Z"
+  }
+}

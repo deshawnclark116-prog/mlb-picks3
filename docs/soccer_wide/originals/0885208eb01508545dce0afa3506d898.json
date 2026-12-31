@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "0885208eb01508545dce0afa3506d898",
+  "captured_at_utc": "2026-12-31T10:57:12.990Z",
+  "catalog_generated_at_utc": "2026-12-29T19:02:25Z",
+  "original_code_sha": "28f8b9293af426c8a9f4d9cdf1f5635eb7a909d2",
+  "source_results_sha256": "eae2b0dd0dc2c6f9ea95c60c2fdea7871905d3c8d5549c18b4c8851aee90d83e",
+  "source_fixtures_sha256": "536b61779f99ebd9376fb957a671d6ad2f41906d9e03be8662c7aa1bd7e7e600",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_5_national-league",
+    "season": "2026-27",
+    "date": "2027-01-02",
+    "home": "Forest Green Rovers",
+    "away": "Barrow",
+    "expectedHomeGoals": 1.5351,
+    "expectedAwayGoals": 1.5819,
+    "baselineHomeGoals": 1.7075,
+    "baselineAwayGoals": 1.4575,
+    "probabilities": {
+      "home": 0.371,
+      "draw": 0.2377,
+      "away": 0.3913,
+      "over25": 0.6025,
+      "btts": 0.6233
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 16.5078,
+    "awayWeightedMatches": 18.5236,
+    "source": "open-matchday/fixture/ENG_5_national-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-02T15:00:00.000Z"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "31c317b14cf37ba80d14fa8f1cf55ddd",
+  "captured_at_utc": "2026-12-31T10:57:12.990Z",
+  "catalog_generated_at_utc": "2026-12-29T19:02:25Z",
+  "original_code_sha": "28f8b9293af426c8a9f4d9cdf1f5635eb7a909d2",
+  "source_results_sha256": "9888517508549236c6ea778c2e34e72f2a502cc0e2d64499cf52630e342a9ea3",
+  "source_fixtures_sha256": "0d491aaacdb42ac6112b8e09c4166ae5c9a40edf809bd38f6104f7bddca29cdf",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SCO_1_premiership",
+    "season": "2026-27",
+    "date": "2027-01-02",
+    "home": "Falkirk",
+    "away": "Hibernian",
+    "expectedHomeGoals": 1.3962,
+    "expectedAwayGoals": 1.3247,
+    "baselineHomeGoals": 1.5667,
+    "baselineAwayGoals": 1.5386,
+    "probabilities": {
+      "home": 0.388,
+      "draw": 0.2568,
+      "away": 0.3552,
+      "over25": 0.5115,
+      "btts": 0.5524
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 14.7657,
+    "awayWeightedMatches": 13.0551,
+    "source": "open-matchday/fixture/SCO_1_premiership",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-02T15:00:00.000Z"
+  }
+}

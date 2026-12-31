@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "ce089ab61f8b619fc052153e7dc649d0",
+  "captured_at_utc": "2026-12-31T10:57:12.990Z",
+  "catalog_generated_at_utc": "2026-12-29T19:02:25Z",
+  "original_code_sha": "28f8b9293af426c8a9f4d9cdf1f5635eb7a909d2",
+  "source_results_sha256": "f078569944b876f3e5fc28553b7157488e4fec2fb64226eaedaa490f019e1ee0",
+  "source_fixtures_sha256": "57ce4b25657c144edf485e42a4f3d69a1809607a1f59db4616b3986b58abfe8d",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "CYP_1_first-division",
+    "season": "2026-27",
+    "date": "2027-01-02",
+    "home": "Pafos",
+    "away": "AEK Larnaca",
+    "expectedHomeGoals": 1.5764,
+    "expectedAwayGoals": 1.2474,
+    "baselineHomeGoals": 1.5561,
+    "baselineAwayGoals": 1.2329,
+    "probabilities": {
+      "home": 0.4501,
+      "draw": 0.2478,
+      "away": 0.3021,
+      "over25": 0.5362,
+      "btts": 0.5654
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.6621,
+    "awayWeightedMatches": 10.5308,
+    "source": "open-matchday/fixture/CYP_1_first-division",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-02T16:00:00.000Z"
+  }
+}

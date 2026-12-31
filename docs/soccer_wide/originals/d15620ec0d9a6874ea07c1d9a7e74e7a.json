@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "d15620ec0d9a6874ea07c1d9a7e74e7a",
+  "captured_at_utc": "2026-12-31T10:57:12.990Z",
+  "catalog_generated_at_utc": "2026-12-29T19:02:25Z",
+  "original_code_sha": "28f8b9293af426c8a9f4d9cdf1f5635eb7a909d2",
+  "source_results_sha256": "93e0a7651e2ed6c1bbe5bf268836df64d44f7fa5574f20da5ff66ff5ac7b44e9",
+  "source_fixtures_sha256": "9db220d07509c4bd428f84612172bf7877c6a509bedaceaadebf24d3d891be10",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "WAL_2_cymru-north",
+    "season": "2026-27",
+    "date": "2027-01-02",
+    "home": "Caersws FC",
+    "away": "Penrhyncoch",
+    "expectedHomeGoals": 1.9926,
+    "expectedAwayGoals": 1.1785,
+    "baselineHomeGoals": 1.6479,
+    "baselineAwayGoals": 1.398,
+    "probabilities": {
+      "home": 0.5624,
+      "draw": 0.2159,
+      "away": 0.2217,
+      "over25": 0.614,
+      "btts": 0.5979
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.9796,
+    "awayWeightedMatches": 8.2736,
+    "source": "open-matchday/fixture/WAL_2_cymru-north",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-02T14:00:00.000Z"
+  }
+}

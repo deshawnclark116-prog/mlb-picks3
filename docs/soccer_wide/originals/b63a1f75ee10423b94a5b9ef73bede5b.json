@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "b63a1f75ee10423b94a5b9ef73bede5b",
+  "captured_at_utc": "2026-12-31T10:57:12.990Z",
+  "catalog_generated_at_utc": "2026-12-29T19:02:25Z",
+  "original_code_sha": "28f8b9293af426c8a9f4d9cdf1f5635eb7a909d2",
+  "source_results_sha256": "322d099d218b9afc211d4af0a0acc2efa90277e2faab81b649efed48777a3a6c",
+  "source_fixtures_sha256": "ca3a49234e24ec377468d53cc742d5620f3d2ce6048c66f1f0deb7107d907cfb",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ENG_7_northern-premier-league",
+    "season": "2026-27",
+    "date": "2027-01-02",
+    "home": "Redcar Athletic",
+    "away": "Stockton",
+    "expectedHomeGoals": 1.7969,
+    "expectedAwayGoals": 1.8614,
+    "baselineHomeGoals": 1.6489,
+    "baselineAwayGoals": 1.7513,
+    "probabilities": {
+      "home": 0.3784,
+      "draw": 0.2173,
+      "away": 0.4043,
+      "over25": 0.7074,
+      "btts": 0.7045
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 8.2312,
+    "awayWeightedMatches": 8.2312,
+    "source": "open-matchday/fixture/ENG_7_northern-premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-02T15:00:00.000Z"
+  }
+}

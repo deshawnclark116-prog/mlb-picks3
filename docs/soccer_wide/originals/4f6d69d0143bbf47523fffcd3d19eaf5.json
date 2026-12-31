@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "4f6d69d0143bbf47523fffcd3d19eaf5",
+  "captured_at_utc": "2026-12-31T10:57:12.990Z",
+  "catalog_generated_at_utc": "2026-12-29T19:02:25Z",
+  "original_code_sha": "28f8b9293af426c8a9f4d9cdf1f5635eb7a909d2",
+  "source_results_sha256": "d81e185e770622f78a3a24fd6445e6391d2bf4cc511d25f6ba84d0235173d273",
+  "source_fixtures_sha256": "fba8e017507d3e3f684897ee4c0f5d4111f076dedc34e290fee60aaa42e84eec",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ISR_1_premier-league",
+    "season": "2026-27",
+    "date": "2027-01-02",
+    "home": "Maccabi Petah Tikva",
+    "away": "Beitar Jerusalem",
+    "expectedHomeGoals": 1.406,
+    "expectedAwayGoals": 1.5118,
+    "baselineHomeGoals": 1.3396,
+    "baselineAwayGoals": 1.343,
+    "probabilities": {
+      "home": 0.3532,
+      "draw": 0.2465,
+      "away": 0.4003,
+      "over25": 0.5581,
+      "btts": 0.5884
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 11.6631,
+    "awayWeightedMatches": 10.2768,
+    "source": "open-matchday/fixture/ISR_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-02T17:30:00.000Z"
+  }
+}

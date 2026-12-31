@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "f2662a1eed760442026b019a8bc5f843",
+  "captured_at_utc": "2026-12-31T10:57:12.990Z",
+  "catalog_generated_at_utc": "2026-12-29T19:02:25Z",
+  "original_code_sha": "28f8b9293af426c8a9f4d9cdf1f5635eb7a909d2",
+  "source_results_sha256": "1828f66e79a395240e1aa870eab85cf2e4f13225ed9fcb249e6da4050dee0860",
+  "source_fixtures_sha256": "2a78d3e03e9ea909443033dce2d08acf7b70f07cb4f159c10ddff47590772501",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_1_la-liga",
+    "season": "2026-27",
+    "date": "2027-01-02",
+    "home": "Real Sociedad",
+    "away": "CA Osasuna",
+    "expectedHomeGoals": 1.8234,
+    "expectedAwayGoals": 1.3774,
+    "baselineHomeGoals": 1.5983,
+    "baselineAwayGoals": 1.4224,
+    "probabilities": {
+      "home": 0.4804,
+      "draw": 0.2283,
+      "away": 0.2913,
+      "over25": 0.6203,
+      "btts": 0.627
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 13.0919,
+    "awayWeightedMatches": 11.3455,
+    "source": "open-matchday/fixture/ESP_1_la-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-02T17:30:00.000Z"
+  }
+}
