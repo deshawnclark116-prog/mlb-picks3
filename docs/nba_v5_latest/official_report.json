@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_01_00PM.pdf",
-  "published_at_utc": "2026-12-31T18:00:00+00:00",
-  "captured_at_utc": "2026-12-31T18:15:58.972187+00:00",
-  "source_sha256": "e3cb35ee98f2b9398b55f36b2e3668310286c7ce42a5df2ec7752162d3c527c1",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_01_45PM.pdf",
+  "published_at_utc": "2026-12-31T18:45:00+00:00",
+  "captured_at_utc": "2026-12-31T18:56:02.854824+00:00",
+  "source_sha256": "efbaca73ccc25b146531883383fd1e14770824dc58227996a472851b465c83a4",
   "reports": [
     {
       "matchup": "SAS@CHA",
@@ -483,7 +483,7 @@
       "team_abbr": "SAC",
       "player": "Hunter, De'Andre",
       "normalized_player": "de andre hunter",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": ""
     },
     {
@@ -491,7 +491,7 @@
       "team_abbr": "SAC",
       "player": "Mogbo, Jonathan",
       "normalized_player": "jonathan mogbo",
-      "status": "OUT",
+      "status": "AVAILABLE",
       "reason": "G League - Two-Way"
     },
     {
@@ -499,7 +499,7 @@
       "team_abbr": "SAC",
       "player": "Murray, Keegan",
       "normalized_player": "keegan murray",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": ""
     },
     {
@@ -507,7 +507,7 @@
       "team_abbr": "SAC",
       "player": "Pedulla, Sean",
       "normalized_player": "sean pedulla",
-      "status": "OUT",
+      "status": "AVAILABLE",
       "reason": "G League - Two-Way"
     },
     {
@@ -568,6 +568,14 @@
     },
     {
       "matchup": "MIA@OKC",
+      "team_abbr": "MIA",
+      "player": "Hardaway Jr., Tim",
+      "normalized_player": "tim hardaway",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Head illness"
+    },
+    {
+      "matchup": "MIA@OKC",
       "team_abbr": "OKC",
       "player": "Holmgren, Chet",
       "normalized_player": "chet holmgren",
@@ -607,7 +615,7 @@
       "reason": "Injury/Illness - Left Ankle Surgery"
     }
   ],
-  "rows": 75,
+  "rows": 76,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
