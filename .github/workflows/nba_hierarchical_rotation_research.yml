@@ -1,0 +1,36 @@
+name: NBA independent hierarchical rotation-share accuracy experiment
+on:
+  pull_request:
+    paths:
+      - nba/nba_hierarchical_rotation_research.py
+      - tests/test_nba_hierarchical_rotation_research.py
+      - .github/workflows/nba_hierarchical_rotation_research.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  real-frozen-input-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test roster constraint and independence from incumbent projections
+        run: python -m unittest discover -s tests -p test_nba_hierarchical_rotation_research.py -v
+      - name: Compare actual immutable December forecasts on common rows
+        run: |
+          python -m nba.nba_hierarchical_rotation_research --archive-first docs/nba_v5_archive/first --grades-first docs/nba_v5_grades/first --out /tmp/nba_hierarchical_rotation_research.json
+          python - <<'PY'
+          import json
+          d=json.load(open('/tmp/nba_hierarchical_rotation_research.json'))
+          assert d['counts']['paired_games']>0
+          assert d['promotion_eligible'] is False and d['production_changed'] is False
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-hierarchical-rotation-research
+          path: /tmp/nba_hierarchical_rotation_research.json
+          if-no-files-found: error
+          retention-days: 90
