@@ -141,7 +141,8 @@ def preview(game,history,minute_model=None):
             conditional=a/p if p>0 else m
             for market in MARKETS:
                 projections[(pid,market)]={"minutes_mean":conditional,"expected_regulation_minutes":a,
-                    "p_active":p,"raw_mean":conditional*rate(history.get((tid,pid),[]),market)}
+                    "p_active":p,"raw_mean":conditional*rate(history.get((tid,pid),[]),market),
+                    "unallocated_minutes":m,"stat_rate":rate(history.get((tid,pid),[]),market)}
     return {key:projections[key] for key in seen},None
 
 def load_games(archive,grades):
@@ -194,6 +195,12 @@ def summary(rows):
             "brier":avg([(r[arm+"_p"]-r["hit"])**2 for r in probability]),
             "logloss":avg([loss(r[arm+"_p"],r["hit"]) for r in probability]),
             "minutes_mae_played":avg([abs(r[arm+"_minutes"]-r["minutes_actual"]) for r in played if r.get(arm+"_minutes") is not None])}
+    out["diagnostic_ablation"]={
+        "unallocated_minutes_mae":avg([abs(r["unallocated_minutes"]-r["minutes_actual"]) for r in played]),
+        "unallocated_minutes_rate_mae":avg([abs(r["unallocated_mean"]-r["actual"]) for r in played]),
+        "independent_rate_at_incumbent_minutes_mae":avg([abs(r["inc_minutes_rate_mean"]-r["actual"]) for r in played if r["inc_minutes_rate_mean"] is not None]),
+        "incumbent_minutes_rate_logloss":avg([loss(r["inc_minutes_rate_p"],r["hit"]) for r in probability if r["inc_minutes_rate_p"] is not None]),
+        "diagnostic_only_not_independent_challenger":True}
     blocks=collections.defaultdict(lambda:[0.,0])
     for r in probability:
         b=blocks[r["date"]];b[0]+=loss(r["challenger_p"],r["hit"])-loss(r["incumbent_p"],r["hit"]);b[1]+=1
@@ -237,7 +244,11 @@ def run(archive,grades,learned=False):
             old,reason=original_probability(r)
             threshold=old["whole_projection"] if old else None
             p=(z["p_active"]*survival(z["raw_mean"],DISPERSION[key[1]],threshold)) if threshold is not None else None
-            rows.append({"game":str(g["game_id"]),"date":tip.date().isoformat(),"player":key[0],"market":key[1],
+            im=r.get("minutes_mean")
+            ir_mean=float(im)*z["stat_rate"] if im is not None else None
+            ir_p=(z["p_active"]*survival(ir_mean,DISPERSION[key[1]],threshold)) if threshold is not None and ir_mean is not None else None
+            rows.append({"unallocated_minutes":z["unallocated_minutes"],"unallocated_mean":z["unallocated_minutes"]*z["stat_rate"],
+                "inc_minutes_rate_mean":ir_mean,"inc_minutes_rate_p":ir_p,"game":str(g["game_id"]),"date":tip.date().isoformat(),"player":key[0],"market":key[1],
                 "played":played,"actual":actual,"minutes_actual":float(f["minutes_actual"]) if played else None,
                 "threshold":threshold,"hit":int(played and actual>=threshold) if threshold is not None else None,
                 "incumbent_p":old["probability_including_dnp"] if old else None,"challenger_p":p,
