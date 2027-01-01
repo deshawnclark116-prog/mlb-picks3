@@ -1,0 +1,163 @@
+name: NBA fifth excess-probability ranking shadow
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['nba/nba_ranker5_excess.py','nba/test_nba_ranker5_excess.py','.github/workflows/nba_ranker5_excess.yml']
+  push:
+    branches: [main]
+    paths: ['nba/nba_ranker5_excess.py','nba/test_nba_ranker5_excess.py','.github/workflows/nba_ranker5_excess.yml']
+  schedule:
+    - cron: '12,27,42,57 0-7,15-23 * * *'
+  workflow_run:
+    workflows: ['NBA parallel research shadow launch']
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: nba-rank5-${{ github.event_name == 'pull_request' && github.ref || 'live' }}
+  cancel-in-progress: false
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest nba.test_nba_ranker5_excess -v
+      - uses: actions/checkout@v4
+        if: github.event_name == 'pull_request'
+        with:
+          ref: e7cab5cc58f3b7471000f3dbb42d085830c1ff04
+          path: frozen-model
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        if: github.event_name == 'pull_request'
+        with:
+          ref: shadow/nba-four-market-live-20270101
+          path: source-ledger
+          persist-credentials: false
+      - name: Real January 1 frozen-parent audit (POSTHOC ONLY)
+        if: github.event_name == 'pull_request'
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          pip install numpy scipy scikit-learn
+          python -m nba.nba_ranker5_excess --model frozen-model --parent source-ledger/docs/nba_four_market_shadow --ledger /tmp/unused --out /tmp/rank5-replay --replay
+          python - <<'PY'
+          import json,collections
+          from pathlib import Path
+          rs=[json.loads(p.read_text()) for p in Path('/tmp/rank5-replay/receipts').glob('*.json')]
+          assert len(rs)==6 and sum(r['eligible_parent_rows'] for r in rs)==241
+          assert all(r['cohort']=='POSTHOC_JAN01_ONLY' and not r['market_candidates'] for r in rs)
+          picks=[z for r in rs for z in r['empirical_selection']]
+          assert all(len({z['pid'] for z in r['empirical_selection']})==len(r['empirical_selection'])<=4 for r in rs)
+          print('RANK5_POSTHOC_SUMMARY',json.dumps(dict(games=len(rs),eligible=sum(r['eligible_parent_rows'] for r in rs),uncovered=sum(len(r['empirical_baseline_unavailable_keys']) for r in rs),candidates=sum(len(r['empirical_candidates']) for r in rs),picks=len(picks),markets=dict(collections.Counter(z['market'] for z in picks)),sides=dict(collections.Counter(z['side'] for z in picks)),mean_conditional=sum(z['p_hit_if_play'] for z in picks)/len(picks) if picks else None,mean_baseline=sum(z['p_base_if_play'] for z in picks)/len(picks) if picks else None,mean_score=sum(z['rank_score'] for z in picks)/len(picks) if picks else None)))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request' && always()
+        with:
+          name: jan1-rank5-posthoc-only
+          path: /tmp/rank5-replay/
+          if-no-files-found: warn
+  live:
+    needs: contract
+    if: >-
+      github.event_name != 'pull_request' &&
+      (github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.event != 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: e7cab5cc58f3b7471000f3dbb42d085830c1ff04
+          path: frozen-model
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: shadow/nba-four-market-live-20270101
+          path: source-ledger
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: shadow/nba-ranker5-live-20270102
+          path: rank5-ledger
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy scikit-learn
+      - id: capture
+        run: |
+          set +e
+          python -m nba.nba_ranker5_excess --model frozen-model --parent source-ledger/docs/nba_four_market_shadow --ledger rank5-ledger/docs/nba_ranker5_shadow --out /tmp/nba-rank5
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+      - name: Append only and confirm pretip persistence
+        if: always() && steps.capture.outcome == 'success'
+        run: |
+          python - <<'PY'
+          import datetime as dt,hashlib,json,subprocess
+          from pathlib import Path
+          from nba.nba_parallel_shadow_live import now,utc
+          from nba.nba_ranker5_excess import PARAM_HASH
+          root=Path('/tmp/nba-rank5')
+          manifest=root/'manifest.json';m=json.loads(manifest.read_text())
+          ledger=Path('rank5-ledger');dest=ledger/'docs/nba_ranker5_shadow/receipts';proofs=dest.parent/'confirmations'
+          accepted=[]
+          def run(*args):return subprocess.check_output(['git','-C',str(ledger),*args],text=True).strip()
+          def write(p,b):
+              p.parent.mkdir(parents=True,exist_ok=True)
+              with p.open('xb') as f:f.write(b)
+          for fp in (root/'receipts').glob('*.json'):
+              raw=fp.read_bytes();r=json.loads(raw)
+              assert r['cohort']=='PROSPECTIVE_EMPIRICAL_JAN02' and r['rank_parameters_sha256']==PARAM_HASH
+              if now()>=utc(r['tipoff_utc'])-dt.timedelta(minutes=1):
+                  m['states'][r['game_id']]='BLOCKED_LATE_PERSIST';continue
+              write(dest/fp.name,raw);accepted.append((fp,r,raw))
+          if accepted:
+              run('config','user.name','nba-rank5[bot]');run('config','user.email','41898282+github-actions[bot]@users.noreply.github.com')
+              run('add','docs/nba_ranker5_shadow/receipts');run('commit','-m','NBA ranker5 immutable pretip receipts [skip ci]')
+              commit=run('rev-parse','HEAD');run('push','origin','HEAD:refs/heads/shadow/nba-ranker5-live-20270102')
+              ack=now()
+              for fp,r,raw in accepted:
+                  doc=dict(game_id=r['game_id'],receipt_git_commit=commit,receipt_sha256=hashlib.sha256(raw).hexdigest(),push_ack_at_utc=ack.isoformat(),persisted_before_tip=ack<utc(r['tipoff_utc']))
+                  write(proofs/fp.name,(json.dumps(doc,sort_keys=True,separators=(',',':'))+'\n').encode())
+                  if not doc['persisted_before_tip']:m['states'][r['game_id']]='BLOCKED_LATE_PERSIST'
+              run('add','docs/nba_ranker5_shadow/confirmations');run('commit','-m','NBA ranker5 persistence proof [skip ci]')
+              run('push','origin','HEAD:refs/heads/shadow/nba-ranker5-live-20270102')
+          m['durable_pretip_games']=[r['game_id'] for _,r,_ in accepted if m['states'][r['game_id']]=='ACTIVE_EMITTED']
+          if m['emitted'] and not m['durable_pretip_games']:m['status']='BLOCKED_LATE_PERSIST'
+          m['coverage_complete']=m['scheduled_games'] is not None and len(m['durable_pretip_games'])+len(m['existing'])==m['scheduled_games']
+          manifest.write_text(json.dumps(m,sort_keys=True)+'\n')
+          print('NBA_RANK5_DURABLE',json.dumps(m,sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rank5-live-status
+          path: /tmp/nba-rank5/
+          if-no-files-found: error
+      - name: Fail on blocked active slate
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          m=json.loads(Path('/tmp/nba-rank5/manifest.json').read_text())
+          assert m['status'] in ('REGISTERED_NOT_STARTED','OFF_SLATE','SLATE_POSTPONED','ACTIVE_EMITTED','ACTIVE_ALREADY_CAPTURED'),m
+          if m['status']=='ACTIVE_EMITTED':assert m['durable_pretip_games'],m
+          PY
