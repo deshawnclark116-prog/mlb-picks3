@@ -1,0 +1,83 @@
+name: NBA official injury report independent timestamp archive
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['nba/nba_official_injury_observer.py','.github/workflows/nba_official_injury_observer.yml']
+  push:
+    branches: [main]
+    paths: ['nba/nba_official_injury_observer.py','.github/workflows/nba_official_injury_observer.yml']
+  schedule:
+    - cron: '2,17,32,47 0-7,12-23 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: nba-injury-observer-${{ github.event_name == 'pull_request' && github.ref || 'live' }}
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'pdfplumber>=0.11,<0.13'
+      - name: Timestamp and certification guards
+        run: |
+          python - <<'PY'
+          from nba.nba_official_injury_observer import *
+          t=utc("2027-01-01T20:00:00Z")
+          r=dict(published_at_utc="2027-01-01T19:45:00Z",rows=1,reports=[{}],game_active_roster_certified=False,absence_from_report_does_not_mean_healthy=True)
+          assert classify(r,t,t+dt.timedelta(seconds=5))=="FRESH_REPORT"
+          assert classify(r,t,t+dt.timedelta(minutes=20))=="STALE_REPORT"
+          for bad in ({**r,"published_at_utc":"2027-01-01T20:01:00Z"},{**r,"game_active_roster_certified":True},{**r,"rows":0}):
+              try:classify(bad,t,t+dt.timedelta(seconds=5))
+              except ValueError:continue
+              raise AssertionError("bad report accepted")
+          print("NBA_INJURY_OBSERVER_CONTRACT_PASS")
+          PY
+      - uses: actions/checkout@v4
+        if: github.event_name != 'pull_request'
+        with:
+          ref: shadow/nba-official-injury-snapshots-20270101
+          path: injury-ledger
+      - id: observe
+        run: |
+          set +e
+          python -m nba.nba_official_injury_observer --out /tmp/official-injury --ledger injury-ledger/docs/nba_official_injury_observations
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+      - name: Persist distinct source reports, never alter prior record
+        if: github.event_name != 'pull_request' && always() && steps.observe.outcome == 'success'
+        run: |
+          python - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          root=Path('/tmp/official-injury');m=json.loads((root/'manifest.json').read_text())
+          ledger=Path('injury-ledger');dest=ledger/'docs/nba_official_injury_observations';dest.mkdir(parents=True,exist_ok=True)
+          def run(*args):return subprocess.check_output(['git','-C',str(ledger),*args],text=True).strip()
+          files=list((root/'reports').glob('*.json'))
+          for f in files:
+              with (dest/f.name).open('xb') as o:o.write(f.read_bytes())
+          if files:
+              run('config','user.name','nba-injury-observer[bot]');run('config','user.email','41898282+github-actions[bot]@users.noreply.github.com')
+              run('add','docs/nba_official_injury_observations');run('commit','-m','Append official NBA status report observation [skip ci]')
+              run('push','origin','HEAD:refs/heads/shadow/nba-official-injury-snapshots-20270101')
+          m['persisted_new_observations']=len(files);(root/'manifest.json').write_text(json.dumps(m,sort_keys=True)+'\n')
+          print('NBA_INJURY_OBSERVER_DURABLE',json.dumps(m,sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nba-official-report-observation-status
+          path: /tmp/official-injury/
+          if-no-files-found: error
+      - name: Fail explicit near-tip stale/missing source
+        if: always()
+        env:
+          EXIT: ${{ steps.observe.outputs.exit_code }}
+        run: test "$EXIT" = 0
