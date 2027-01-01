@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_03_00PM.pdf",
-  "published_at_utc": "2027-01-01T20:00:00+00:00",
-  "captured_at_utc": "2027-01-01T20:11:57.754642+00:00",
-  "source_sha256": "678b04acac52e1f8b7b720ccd8a2e230b58dd12c71fd2f64ad0e4747f6e25e05",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_04_30PM.pdf",
+  "published_at_utc": "2027-01-01T21:30:00+00:00",
+  "captured_at_utc": "2027-01-01T21:33:02.600230+00:00",
+  "source_sha256": "1a7fdd62293e596806e80cc657fe48a56259b17a4f370fa7dd6fbdb83bdd37c2",
   "reports": [
     {
       "matchup": "SAS@WAS",
@@ -99,7 +99,7 @@
       "team_abbr": "WAS",
       "player": "Riley, Will",
       "normalized_player": "will riley",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Migraine"
     },
     {
@@ -107,7 +107,7 @@
       "team_abbr": "WAS",
       "player": "Sarr, Alex",
       "normalized_player": "alex sarr",
-      "status": "QUESTIONABLE",
+      "status": "AVAILABLE",
       "reason": "Injury/Illness - Right Thumb Sprain"
     },
     {
@@ -549,9 +549,49 @@
       "normalized_player": "darryn peterson",
       "status": "OUT",
       "reason": "Injury/Illness - Right Adductor Strain"
+    },
+    {
+      "matchup": "LAL@CHI",
+      "team_abbr": "CHI",
+      "player": "Awaka, Tobe",
+      "normalized_player": "tobe awaka",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "LAL@CHI",
+      "team_abbr": "CHI",
+      "player": "Giddey, Josh",
+      "normalized_player": "josh giddey",
+      "status": "QUESTIONABLE",
+      "reason": ""
+    },
+    {
+      "matchup": "LAL@CHI",
+      "team_abbr": "CHI",
+      "player": "Sellers, Jaylin",
+      "normalized_player": "jaylin sellers",
+      "status": "OUT",
+      "reason": "G League - Two-Way"
+    },
+    {
+      "matchup": "LAL@CHI",
+      "team_abbr": "CHI",
+      "player": "Smith, Jalen",
+      "normalized_player": "jalen smith",
+      "status": "OUT",
+      "reason": "Injury/Illness - Left Calf Strain"
+    },
+    {
+      "matchup": "LAL@CHI",
+      "team_abbr": "CHI",
+      "player": "Swain, Dailyn",
+      "normalized_player": "dailyn swain",
+      "status": "OUT",
+      "reason": "G League - On Assignment"
     }
   ],
-  "rows": 68,
+  "rows": 73,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
