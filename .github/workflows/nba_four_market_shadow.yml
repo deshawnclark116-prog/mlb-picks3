@@ -1,0 +1,56 @@
+name: NBA four-market pretip trial shadow receipts
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - nba/nba_four_market_shadow.py
+      - .github/workflows/nba_four_market_shadow.yml
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: live-source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy scikit-learn
+      - name: Test real-time eligibility and fixed selection count
+        run: |
+          python - <<'PY'
+          from datetime import datetime,timezone,timedelta
+          from nba.nba_four_market_shadow import legal,ranks
+          t=datetime.now(timezone.utc)
+          assert legal(t-timedelta(minutes=10),t+timedelta(minutes=15),t)
+          assert not legal(t-timedelta(minutes=31),t+timedelta(minutes=15),t)
+          assert not legal(t-timedelta(minutes=10),t,t)
+          assert not legal(t+timedelta(minutes=1),t+timedelta(minutes=30),t)
+          rows=[dict(pid=str(i),player=str(i),team=str(i%2),market='assists',threshold=3,eligible=True,factorized=.7-i*.01,V5=.55,uncertainty_proxy=.03,original_p_active=.9) for i in range(8)]
+          result=ranks(rows)
+          assert all(len(x)==4 and len({tuple(z) for z in x})==4 for x in result.values())
+          assert ranks(rows[:3]) is None
+          PY
+      - name: Capture only genuine currently eligible first-seen inputs
+        run: |
+          MODEL_SHA=$(git rev-parse HEAD)
+          INPUT_SHA=$(git -C live-source rev-parse HEAD)
+          python -m nba.nba_four_market_shadow --training-archive docs/nba_v5_archive/first --training-grades docs/nba_v5_grades/first --live-archive live-source/docs/nba_v5_archive/first --live-grades live-source/docs/nba_v5_grades/first --out /tmp/nba-shadow-trial --model-sha "$MODEL_SHA" --input-sha "$INPUT_SHA"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nba-four-market-pretip-trial
+          path: /tmp/nba-shadow-trial/
+          if-no-files-found: error
