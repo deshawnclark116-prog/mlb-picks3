@@ -77,6 +77,9 @@ def fit_cv(rows):
     k=np.array([r['threshold'] or 0 for r in rows]);cond=np.array([r['cond'] if r['cond'] is not None else np.nan for r in rows]);hit=np.array([r['y'] if r['y'] is not None else -1 for r in rows])
     p=np.array([r['p'] for r in rows]);m=np.array([r['minutes'] for r in rows]);actual=np.array([r['actual_m'] if r['actual_m'] is not None else np.nan for r in rows])
     X=[np.array([design(r,i) for r in rows]) for i in range(3)]
+    certified=np.array([r['status'] in ('ACTIVE','AVAILABLE','OUT','INACTIVE','DOUBTFUL','QUESTIONABLE','PROBABLE','GTD','GAME_TIME_DECISION') for r in rows])
+    certified_shrunk=np.full(len(rows),np.nan);certified_raw_guard=np.full(len(rows),np.nan)
+    cert_training_counts=[]
     plays={a:np.full(len(rows),np.nan) for a in ('base','status_minutes','status_history')};prob={a:np.full(len(rows),np.nan) for a in ('raw','pooled_control','base','status_minutes','status_history','status_history_condcal')};mpred=np.full(len(rows),np.nan)
     for day in sorted(set(d)):
         cutoff=(dt.date.fromisoformat(day)-dt.timedelta(days=2)).isoformat()
@@ -87,6 +90,18 @@ def fit_cv(rows):
         for j,a in enumerate(plays):
             model=make_pipeline(StandardScaler(),LogisticRegression(C=.3,max_iter=1000)).fit(X[j][tr],y[tr])
             pp=model.predict_proba(X[j][te])[:,1];plays[a][te]=pp;prob[a][pe]=plays[a][pe]*cond[pe]
+        # Independent certified stratum: shrink a regularized status model
+        # toward raw p_play; train only on prior certified outcomes. No
+        # threshold optimization or hindsight choice on the evaluation rows.
+        ct=tr&certified;ce=te&certified
+        certified_raw_guard[te]=np.where(certified[te],p[te],plays['status_history'][te])
+        certified_shrunk[te]=certified_raw_guard[te]
+        if ce.any():
+            cert_training_counts.append(int(ct.sum()))
+            if ct.sum()>=60 and min(sum(y[ct]),sum(1-y[ct]))>=10:
+                fc=make_pipeline(StandardScaler(),LogisticRegression(C=.05,max_iter=1000)).fit(X[1][ct],y[ct])
+                pc=fc.predict_proba(X[1][ce])[:,1]
+                certified_shrunk[ce]=.5*p[ce]+.5*pc
         z=logit(np.clip(p*cond,1e-6,1-1e-6))
         prob['raw'][pe]=p[pe]*cond[pe]
         prob['pooled_control'][pe]=LogisticRegression(C=1,max_iter=1000).fit(z[pt,None],hit[pt]).predict_proba(z[pe,None])[:,1]
@@ -101,17 +116,17 @@ def fit_cv(rows):
     if valid.sum()!=2703:raise ValueError('chronological threshold cohort changed '+str(valid.sum()))
     out={a:metrics(v[valid],hit[valid]) for a,v in prob.items()}
     ap={'raw':metrics(p[av],y[av]),**{a:metrics(v[av],y[av]) for a,v in plays.items()}}
+    ap['certified_raw_guard']=metrics(certified_raw_guard[av],y[av]);ap['certified_shrunk']=metrics(certified_shrunk[av],y[av])
     per={}
     for t in TIERS:
         q=np.array([r['tier']==t for r in rows]);mask=q&av
         if mask.any():per[t]=dict(n=int(mask.sum()),raw=metrics(p[mask],y[mask]),corrected=metrics(plays['status_history'][mask],y[mask]),floor_075=int(np.sum(np.isclose(p[mask],.75))))
     # Only explicit reported statuses count as certified; a missing player
     # or NOT_LISTED is not proof of clearance. Evaluate exactly common rows.
-    certified=np.array([r['status'] in ('ACTIVE','AVAILABLE','OUT','INACTIVE','DOUBTFUL','QUESTIONABLE','PROBABLE','GTD','GAME_TIME_DECISION') for r in rows])
     cohorts={}
     for name,mask in [('certified',av&certified),('uncertified',av&~certified),('certified_uncertain',av&certified&np.isin([r['tier'] for r in rows],['QUESTIONABLE','PROBABLE','OUT_OR_DOUBTFUL']))]:
         if mask.any():
-            cohort=dict(n=int(mask.sum()),played=int(y[mask].sum()),raw=metrics(p[mask],y[mask]),corrected=metrics(plays['status_history'][mask],y[mask]))
+            cohort=dict(n=int(mask.sum()),played=int(y[mask].sum()),raw=metrics(p[mask],y[mask]),corrected=metrics(plays['status_history'][mask],y[mask]),raw_guard=metrics(certified_raw_guard[mask],y[mask]),certified_shrunk=metrics(certified_shrunk[mask],y[mask]))
             cohorts[name]=cohort
     def ll(x):
         z=np.clip(x,1e-6,1-1e-6);return -hit*np.log(z)-(1-hit)*np.log1p(-z)
@@ -120,7 +135,7 @@ def fit_cv(rows):
         diff=ll(pv)-ll(prob['pooled_control']);a=np.array([[diff[valid&(d==day)].sum(),sum(valid&(d==day))] for day in days]);q=a[b].sum(1)
         ci[name]=np.quantile(q[:,0]/q[:,1],[.025,.975]).tolist()
     mm=np.isfinite(mpred);mr=dict(n=int(mm.sum()),V5=float(np.mean(abs(m[mm]-actual[mm]))),residual=float(np.mean(abs(mpred[mm]-actual[mm]))))
-    return dict(probability=out,availability=ap,tiers=per,certification_cohorts=cohorts,cluster_ll_vs_pooled=ci,played_minutes=mr,full_intent_n=int(valid.sum()),
+    return dict(probability=out,availability=ap,tiers=per,certification_cohorts=cohorts,certified_training_counts=cert_training_counts,cluster_ll_vs_pooled=ci,played_minutes=mr,full_intent_n=int(valid.sum()),
                 archived_team_game_b2b_proxy=True,deep_bench_bucket_not_imposed=True,verified_matchup_features=False,promotion_eligible=False)
 
 def run(archive,grades):
