@@ -1,0 +1,66 @@
+name: NBA lineup-conditioned shot opportunity research
+on:
+  pull_request:
+    paths:
+      - nba/nba_lineup_role_research.py
+      - tests/test_nba_lineup_role_research.py
+      - .github/workflows/nba_lineup_role_research.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  frozen-cohort:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=2.1,<3' 'scikit-learn>=1.5,<2'
+      - run: |
+          python - <<'PY'
+          import numpy as np
+          from nba.nba_cps_score_research import weighted_bb,allocate_states
+          np.testing.assert_allclose(weighted_bb(np.array([0,2]),np.array([.5,.5]),2,2),[.65,.2,.15])
+          np.testing.assert_allclose(allocate_states(np.array([[1,1,1,1,1,0]],dtype=bool),[20]*6),[[48,48,48,48,48,0]])
+          PY
+      - run: python -m unittest discover -s tests -p test_nba_lineup_role_research.py -v
+      - run: python -m nba.nba_cps_score_research --archive docs/nba_v5_archive/first --grades docs/nba_v5_grades/first --shot-games nba/data/nba_v4_games_2025_26.jsonl.gz --shot-games nba/data/nba_v4_games_2026_27.jsonl --out /tmp/nba_role_control.json --rows-out /tmp/nba_role_control_rows.json
+      - run: python -m nba.nba_cps_score_research --lineup --archive docs/nba_v5_archive/first --grades docs/nba_v5_grades/first --shot-games nba/data/nba_v4_games_2025_26.jsonl.gz --shot-games nba/data/nba_v4_games_2026_27.jsonl --out /tmp/nba_lineup_role_research.json --rows-out /tmp/nba_role_adjusted_rows.json
+      - run: |
+          python - <<'PY'
+          import json,collections,random,math
+          a,b=[json.load(open('/tmp/nba_role_'+n+'_rows.json')) for n in ('control','adjusted')]
+          key=lambda x:(x['game'],x['player'],x['market'])
+          a={key(r):r for r in a};b={key(r):r for r in b}
+          assert a.keys()==b.keys()
+          def loss(p,y):
+              p=min(1-1e-6,max(1e-6,p));return -math.log(p if y else 1-p)
+          blocks=collections.defaultdict(lambda:collections.defaultdict(lambda:[0.,0]))
+          for k,r in a.items():
+              s=b[k]
+              assert (r['hit'],r['threshold'],r['date'])==(s['hit'],s['threshold'],s['date'])
+              z=blocks[r['market']][r['date']]
+              z[0]+=loss(s['challenger_p'],r['hit'])-loss(r['challenger_p'],r['hit']);z[1]+=1
+          out={}
+          for m,v in blocks.items():
+              v=list(v.values());rng=random.Random(20261231);res=[]
+              for _ in range(2000):
+                  q=[v[rng.randrange(len(v))] for _ in v]
+                  res.append(sum(x[0] for x in q)/sum(x[1] for x in q))
+              res.sort();out[m]={'delta':sum(x[0] for x in v)/sum(x[1] for x in v),'CI':[res[49],res[1949]]}
+          print('NBA_LINEUP_ROLE_PAIRED_DELTA',json.dumps(out,sort_keys=True))
+          json.dump(out,open('/tmp/nba_role_pair_delta.json','w'))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-lineup-role-research
+          path: |
+            /tmp/nba_lineup_role_research.json
+            /tmp/nba_role_control.json
+            /tmp/nba_role_pair_delta.json
+          if-no-files-found: error

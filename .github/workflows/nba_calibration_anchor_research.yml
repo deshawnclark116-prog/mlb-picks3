@@ -1,0 +1,40 @@
+name: NBA calibration control and minutes anchor
+on:
+  pull_request:
+    paths:
+      - nba/nba_three_hybrid_diagnostics.py
+      - nba/nba_minutes_anchor_research.py
+      - .github/workflows/nba_calibration_anchor_research.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy scikit-learn
+      - run: |
+          python -m unittest discover -s tests -p test_nba_three_hybrid_diagnostics.py -v
+          python - <<'PY'
+          import numpy as np
+          from nba.nba_minutes_anchor_research import anchored
+          r=anchored([[1,1,1,1,1,0]],[30]*6,[.5]*6)
+          np.testing.assert_allclose(r,[[48,48,48,48,48,0]])
+          PY
+      - run: python -m nba.nba_minutes_anchor_research --archive docs/nba_v5_archive/first --grades docs/nba_v5_grades/first --out /tmp/nba_minutes_anchor.json
+      - run: python -m nba.nba_hierarchical_rotation_research --archive-first docs/nba_v5_archive/first --grades-first docs/nba_v5_grades/first --out /tmp/nba_v5_cal_control.json --learned --scenario --shot-games nba/data/nba_v4_games_2025_26.jsonl.gz --shot-games nba/data/nba_v4_games_2026_27.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-calibration-anchor
+          path: |
+            /tmp/nba_minutes_anchor.json
+            /tmp/nba_v5_cal_control.json
+          if-no-files-found: error

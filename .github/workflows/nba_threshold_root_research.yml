@@ -1,0 +1,25 @@
+name: NBA threshold probability root cause and roster coverage
+on:
+  pull_request:
+    paths:
+      - nba/nba_threshold_root_research.py
+      - .github/workflows/nba_threshold_root_research.yml
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy scikit-learn
+      - run: python -m nba.nba_threshold_root_research --archive docs/nba_v5_archive/first --grades docs/nba_v5_grades/first --out /tmp/nba_threshold_root.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-threshold-root
+          path: /tmp/nba_threshold_root.json
