@@ -51,7 +51,7 @@ def historical(archive,grades):
     for pool in (hist,players):
         for v in pool.values():v.sort(key=lambda r:(r['day'],r['game']))
     return hist,players,teamdates
-def one_game(pack,av,train,hist,players,teamdates):
+def build_game(pack,av,train,hist,players,teamdates):
     stamp,tip,g,_,sha=pack;cap=stamp.date().isoformat();day=tip.date().isoformat();cut=datecut(cap)
     avtr=[r for r in av if r['date']<=cut]
     if len(avtr)<300 or len({r['played'] for r in avtr})<2:return None,'insufficient_availability_training'
@@ -109,12 +109,20 @@ def one_game(pack,av,train,hist,players,teamdates):
         out.append(dict(pid=pid,team=t,player=str(a.get('player') or pid),market=m,threshold=k,raw_mean=mu,original_p_active=p,estimated_p_active=pp,V5=p*cond,factorized=v0,history=v1,history_blend=.5*(v0+v1),uncertainty_proxy=u,eligible=eligible))
     picks=ranks(out)
     if picks is None:return None,'insufficient_eligible_candidates'
-    # Generation takes real time; reject if the source is now outdated or tip passed.
+    return dict(game_id=str(g['game_id']),source_sha256=sha,source_forecast_at=stamp.isoformat(),tipoff_utc=tip.isoformat(),training_cutoff_date=cut,rows=out,selection=picks),None
+def one_game(pack,av,train,hist,players,teamdates):
+    stamp,tip=pack[:2]
+    if not legal(stamp,tip,now()):return None,'source_not_currently_eligible'
+    r,reason=build_game(pack,av,train,hist,players,teamdates)
+    if r is None:return None,reason
+    # Real-clock check is mandatory after fitting and before creating the receipt.
     t=now()
     if not legal(stamp,tip,t):return None,'captured_too_late'
-    return dict(game_id=str(g['game_id']),source_sha256=sha,source_forecast_at=stamp.isoformat(),tipoff_utc=tip.isoformat(),generated_at_utc=t.isoformat(),training_cutoff_date=cut,rows=out,selection=picks),None
+    r['generated_at_utc']=t.isoformat()
+    return r,None
 def run(a):
     t=now();games=load_games(a.live_archive,a.live_grades);live=[p for p in games if p[3] is None and legal(p[0],p[1],t)]
+    if not games:raise ValueError('missing or empty source archive')
     out=Path(a.out);out.mkdir(parents=True,exist_ok=True);skips={};saved=[]
     if live:
         av,train,_=collect(a.training_archive,a.training_grades);h,players,teams=historical(a.training_archive,a.training_grades)
