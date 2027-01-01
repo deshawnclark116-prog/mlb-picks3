@@ -1,10 +1,10 @@
 {
   "schema": "NBA_OFFICIAL_INJURY_REPORT_SNAPSHOT_V1",
   "source_url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_07_00PM.pdf",
-  "published_at_utc": "2027-01-01T00:00:00+00:00",
-  "captured_at_utc": "2027-01-01T00:04:21.568456+00:00",
-  "source_sha256": "2b6a6a2081536e1c5bf365058057031bf9a15d7b3d55672114819c4c080b98e4",
+  "report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_07_15PM.pdf",
+  "published_at_utc": "2027-01-01T00:15:00+00:00",
+  "captured_at_utc": "2027-01-01T00:20:54.154442+00:00",
+  "source_sha256": "dfcf012aa4342f4b65905ae16cd4cb857a4d201b2870f6dd9b081651e8cc0022",
   "reports": [
     {
       "matchup": "SAS@CHA",
@@ -595,7 +595,7 @@
       "team_abbr": "NOP",
       "player": "Jones, Herbert",
       "normalized_player": "herbert jones",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Right Ankle Soreness"
     },
     {
@@ -611,7 +611,7 @@
       "team_abbr": "NOP",
       "player": "Porter Jr., Michael",
       "normalized_player": "michael porter",
-      "status": "QUESTIONABLE",
+      "status": "OUT",
       "reason": "Injury/Illness - Illness"
     },
     {
@@ -741,6 +741,14 @@
       "normalized_player": "dillon brooks",
       "status": "OUT",
       "reason": ""
+    },
+    {
+      "matchup": "NYK@PHX",
+      "team_abbr": "PHX",
+      "player": "Murray, Dejounte",
+      "normalized_player": "dejounte murray",
+      "status": "QUESTIONABLE",
+      "reason": "Injury/Illness - Illness"
     },
     {
       "matchup": "NYK@PHX",
@@ -908,7 +916,7 @@
       "player": "Edgecombe, VJ",
       "normalized_player": "vj edgecombe",
       "status": "QUESTIONABLE",
-      "reason": "Injury/Illness - Lumbar Spine"
+      "reason": ""
     },
     {
       "matchup": "PHI@MIL",
@@ -1000,6 +1008,30 @@
     },
     {
       "matchup": "BOS@UTA",
+      "team_abbr": "BOS",
+      "player": "Carter, Devin",
+      "normalized_player": "devin carter",
+      "status": "DOUBTFUL",
+      "reason": "Injury/Illness - Right Wrist Sprain"
+    },
+    {
+      "matchup": "BOS@UTA",
+      "team_abbr": "BOS",
+      "player": "Robinson, Mitchell",
+      "normalized_player": "mitchell robinson",
+      "status": "QUESTIONABLE",
+      "reason": "Rest"
+    },
+    {
+      "matchup": "BOS@UTA",
+      "team_abbr": "BOS",
+      "player": "Tatum, Jayson",
+      "normalized_player": "jayson tatum",
+      "status": "QUESTIONABLE",
+      "reason": "Rest"
+    },
+    {
+      "matchup": "BOS@UTA",
       "team_abbr": "UTA",
       "player": "Aidoo, Jonas",
       "normalized_player": "jonas aidoo",
@@ -1063,7 +1095,7 @@
       "reason": "Injury/Illness - Right Adductor Strain"
     }
   ],
-  "rows": 132,
+  "rows": 136,
   "unparsed_name_rows": 0,
   "absence_from_report_does_not_mean_healthy": true,
   "game_active_roster_certified": false,
