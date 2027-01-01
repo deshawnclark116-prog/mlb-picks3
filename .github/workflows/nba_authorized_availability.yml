@@ -1,0 +1,21 @@
+name: NBA authorized quarter-hour availability receipt contract
+on:
+  pull_request:
+    paths:
+      - nba/nba_authorized_availability.py
+      - nba/test_nba_authorized_availability.py
+      - .github/workflows/nba_authorized_availability.yml
+permissions:
+  contents: read
+jobs:
+  synthetic-proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pypdf reportlab
+      - run: python -m unittest nba.test_nba_authorized_availability -v
