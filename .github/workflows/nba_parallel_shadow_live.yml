@@ -83,7 +83,7 @@ jobs:
         name: Generate genuine pretip receipts or report blocked input
         run: |
           set +e
-          python -m nba.nba_parallel_shadow_live --source . --model frozen-model --ledger shadow-ledger/docs/nba_four_market_shadow/receipts --out /tmp/nba-shadow-live --source-sha "$(git rev-parse HEAD)"
+          python nba/nba_parallel_shadow_live.py --source . --model frozen-model --ledger shadow-ledger/docs/nba_four_market_shadow/receipts --out /tmp/nba-shadow-live --source-sha "$(git rev-parse HEAD)"
           echo "exit_code=$?" >> "$GITHUB_OUTPUT"
       - name: Append only to dedicated shadow branch, confirm pretip persistence
         if: always() && steps.capture.outcome == 'success'
