@@ -1,0 +1,28 @@
+name: NBA four-market causal participation and conditional history
+on:
+  pull_request:
+    paths:
+      - nba/nba_four_market_availability_research.py
+      - .github/workflows/nba_four_market_availability_research.yml
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy scikit-learn
+      - run: python -m nba.nba_four_market_availability_research --archive docs/nba_v5_archive/first --grades docs/nba_v5_grades/first --out /tmp/fourmarket.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-four-market-availability
+          path: /tmp/fourmarket.json
