@@ -121,6 +121,9 @@ def simulate_empirical_game(home, away, history, date, *, worlds, seed,
         mins *= factor[:, None]
         stats = {key: np.zeros((worlds, n), float)
                  for key in (*MARKETS.keys(), *OTHER)}
+        # The empirical champion samples made threes directly. This exposure is
+        # diagnostic only, not a generative attempt count. Never consume RNG.
+        attempt_exposure = np.full((worlds, n), np.nan)
         for j, pid in enumerate(team.ids):
             h = histories[j]
             if not h:
@@ -135,6 +138,8 @@ def simulate_empirical_game(home, away, history, date, *, worlds, seed,
             stats["fgm"][:, j] = np.maximum(stats["fgm"][:, j], stats["tpm"][:, j])
             stats["fga"][:, j] = np.maximum(stats["fga"][:, j], stats["fgm"][:, j])
             stats["pts"][:, j] = np.maximum(stats["pts"][:, j], 3. * stats["tpm"][:, j])
+            if all("tpa" in p and p["tpa"] is not None and np.isfinite(float(p["tpa"])) and float(p["tpa"]) >= 0 for p in pool):
+                attempt_exposure[:, j] = np.asarray([float(p["tpa"]) for p in pool])[draws] * multiplier
             if three_attempts_model:
                 # Shadow-only alternative, not a new production switch. Predict
                 # opportunities (3PA) from the SAME past sampled player game,
@@ -158,6 +163,7 @@ def simulate_empirical_game(home, away, history, date, *, worlds, seed,
                 stats["fgm"][:,j]=np.maximum(stats["fgm"][:,j],revised)
                 stats["fga"][:,j]=np.maximum(stats["fga"][:,j],stats["fgm"][:,j])
                 stats["pts"][:,j]=np.maximum(stats["pts"][:,j],3.*revised)
+        stats["three_attempts_exposure_proxy"] = attempt_exposure
         stats["min"] = mins
         outputs.append(stats)
         avail.append(playable)

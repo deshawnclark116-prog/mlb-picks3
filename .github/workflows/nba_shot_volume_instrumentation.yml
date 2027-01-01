@@ -1,0 +1,75 @@
+name: NBA shot-volume instrumentation regression
+on:
+  push:
+    branches: ['fix/nba-shot-volume-instrumentation-20261204']
+    paths: ['.github/workflows/nba_shot_volume_instrumentation.yml', 'nba/nba_v5_sim.py', 'nba/nba_v5_empirical_stat_engine.py', 'nba/nba_v5_forecast.py']
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy scikit-learn
+      - name: Compare all old simulation outputs to pinned unmodified source
+        run: |
+          git fetch --no-tags --depth 1 origin f2c8ecabcddfb3c73e61cdcefa577b014ebc3e01
+          git show FETCH_HEAD:nba/nba_v5_sim.py > /tmp/old_sim.py
+          git show FETCH_HEAD:nba/nba_v5_empirical_stat_engine.py > /tmp/old_empirical.py
+          python -m py_compile nba/nba_v5_sim.py nba/nba_v5_empirical_stat_engine.py nba/nba_v5_forecast.py
+          python - <<'PY'
+          import importlib.util,sys,copy
+          import numpy as np
+          from tests.test_nba_v5 import league,team
+          from tests.test_nba_v5_empirical_stat_engine import inputs,DAY
+          from nba.nba_v5_sim import simulate_game
+          from nba.nba_v5_empirical_stat_engine import simulate_empirical_game
+          def load(name,path):
+              spec=importlib.util.spec_from_file_location(name,path)
+              m=importlib.util.module_from_spec(spec);sys.modules[name]=m
+              spec.loader.exec_module(m);return m
+          native=load('nba.old_sim','/tmp/old_sim.py')
+          empirical=load('nba.old_empirical','/tmp/old_empirical.py')
+          def compare(old,new):
+              for side in ['home','away']:
+                  for key,value in old[side].items():
+                      np.testing.assert_array_equal(value,new[side][key],err_msg=side+' '+key)
+              np.testing.assert_array_equal(old['score'],new['score'])
+              for k in ['avail','first5','close5']:
+                  for a,b in zip(old[k],new[k]):
+                      if a is None:assert b is None
+                      else:np.testing.assert_array_equal(a,b)
+              np.testing.assert_array_equal(old['close_mask'],new['close_mask'])
+          h,a=team(),team()
+          tables={'blow':np.ones((4,2)),'foul':np.ones((6,2))}
+          for seed in [5,42]:
+              kw=dict(S=500,pace=98.,seed=seed)
+              o=native.simulate_game(copy.deepcopy(h),copy.deepcopy(a),league(),tables,**kw)
+              n=simulate_game(copy.deepcopy(h),copy.deepcopy(a),league(),tables,**kw)
+              compare(o,n)
+              for side in ['home','away']:
+                  v=n[side];assert np.all(v['tpm']<=v['tpa']);assert np.all(v['tpa']<=v['fga'])
+          h,a,hist=inputs()
+          for v in hist.values():
+              for row in v:row['tpa']=row['tpm']+2
+          for flag in [False,True]:
+              kw=dict(worlds=10000,seed=19,three_attempts_model=flag)
+              o=empirical.simulate_empirical_game(h,a,hist,DAY,**kw)
+              n=simulate_empirical_game(h,a,hist,DAY,**kw)
+              compare(o,n)
+              for side in ['home','away']:
+                  v=n[side]['three_attempts_exposure_proxy']
+                  assert np.isfinite(v).all() and (v>=0).all()
+              future=copy.deepcopy(hist)
+              for v in future.values():v.append({**v[-1],'date':DAY,'tpa':10000})
+              f=simulate_empirical_game(h,a,future,DAY,**kw)
+              compare(n,f)
+          print('UNCHANGED_WORLD_ARRAYS verified for native and empirical; empirical 10000 worlds per arm',flush=True)
+          PY
+      - name: Existing prediction contract tests
+        run: python -m unittest tests.test_nba_v5 tests.test_nba_v5_empirical_stat_engine tests.test_nba_v5_empirical_attempts_trial tests.test_nba_v5_probability_rank -v

@@ -503,6 +503,23 @@ def main() -> int:
                 cm = played & close_mask
                 p_close = float(c5[cm, j].mean()) if c5 is not None and cm.sum() > 50 else None
                 mins = sd["min"][played, j]
+                # Preserve distinct provenance: actual native shot counts versus
+                # empirical historical-attempt exposure (not a simulated integer count).
+                shot_diagnostics = {"schema": "NBA_V5_SHOT_VOLUME_DIAGNOSTICS_V1", "model_effect": "NONE"}
+                if "tpa" in sd:
+                    shots = sd["tpa"][played, j]
+                    shot_diagnostics.update({"basis": "NATIVE_SAMPLED_SHOT_EVENTS",
+                        "three_attempts_mean": round(float(shots.mean()), 4),
+                        "three_attempts_p10": quant(shots, .10), "three_attempts_p90": quant(shots, .90),
+                        "three_attempts_zero_probability": round(float((shots == 0).mean()), 4)})
+                elif "three_attempts_exposure_proxy" in sd:
+                    shots = sd["three_attempts_exposure_proxy"][played, j]
+                    if np.isfinite(shots).all():
+                        shot_diagnostics.update({"basis": "EMPIRICAL_SAME_DRAW_SCALED_HISTORICAL_ATTEMPTS_PROXY",
+                            "three_attempts_proxy_mean": round(float(shots.mean()), 4),
+                            "three_attempts_proxy_p10": round(float(np.quantile(shots, .10)), 4),
+                            "three_attempts_proxy_p90": round(float(np.quantile(shots, .90)), 4)})
+                shot_diagnostics.setdefault("basis", "UNAVAILABLE")
                 for m, key in MARKETS.items():
                     samp = sd[key][played, j]
                     tmpl = rows_by.get((pid, m)) or rows_by.get((pid, "points"))
@@ -577,6 +594,10 @@ def main() -> int:
                                "participation_recency_trial": recency_play_trial.get(str(pid)),
                                "uncertainty_audit": forecast_uncertainty(samp, mins, float(pa.get(pid, 1.0))),
                                "calibration": calib.get(m)})
+                    if m == "three_pointers_made":
+                        nr["shot_volume_diagnostics"] = shot_diagnostics
+                        if "three_attempts_mean" in shot_diagnostics:
+                            nr["three_attempts_mean"] = shot_diagnostics["three_attempts_mean"]
                     new_rows.append(nr)
         name_of = {str(r["player_id"]): r["player"] for r in g3["rows"]}
         name_of.update({str(p["id"]):p["name"] for p in pg["players"]})
