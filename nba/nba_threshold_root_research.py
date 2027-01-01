@@ -37,8 +37,43 @@ def fit_forward(rows):
     return dict(overall=report(valid),by_line={str(i):report(valid&(k==i)) for i in (1,2,3) if (valid&(k==i)).any()},
                 train_fits=fits,loss="full_intent",embargo_days=2,prospective=False)
 
+def factorized(rows,availability):
+    # All candidate-player rows train participation, including zero rounded thresholds.
+    # Conditional over is fit on actually played prior records only.
+    from scipy.special import logit
+    y=np.asarray([r['y'] for r in rows]);d=np.asarray([r['date'] for r in rows]);k=np.asarray([group(r['k']) for r in rows])
+    p=np.asarray([r['p_active'] for r in rows]);q=np.asarray([r['cond'] for r in rows])
+    av_d=np.asarray([r['date'] for r in availability]);av_y=np.asarray([r['played'] for r in availability])
+    def xplay(r):
+        return [float(logit(np.clip(r['p_active'],1e-6,1-1e-6))),float(r['starter']=='CONFIRMED_STARTER'),float(r['starter']=='CONFIRMED_NONSTARTER')]
+    ax=np.array([xplay(r) for r in availability]);px=np.array([xplay(r) for r in rows])
+    cx=np.c_[logit(np.clip(q,1e-6,1-1e-6)),k==2,k==3]
+    played=np.array([r['played'] for r in rows],bool)
+    pred={name:np.full(len(y),np.nan) for name in ('V5','availability_cal_only','conditional_cal_only','factorized_cal','pooled_intent_cal','by_line_intent_cal')}
+    playpred=np.full(len(y),np.nan)
+    for day in sorted(set(d)):
+        co=(dt.date.fromisoformat(day)-dt.timedelta(days=2)).isoformat()
+        tr=d<=co;te=d==day;at=av_d<=co;ct=tr&played
+        if tr.sum()<200 or len(set(y[tr]))<2 or len(set(y[ct]))<2 or len(set(av_y[at]))<2:continue
+        pa=LogisticRegression(C=1.,max_iter=1000).fit(ax[at],av_y[at]).predict_proba(px[te])[:,1]
+        pc=LogisticRegression(C=1.,max_iter=1000).fit(cx[ct],y[ct]).predict_proba(cx[te])[:,1]
+        ix=logit(np.clip(p*q,1e-6,1-1e-6)).reshape(-1,1);ixline=np.c_[ix,k==2,k==3]
+        pred['V5'][te]=p[te]*q[te];pred['availability_cal_only'][te]=pa*q[te];pred['conditional_cal_only'][te]=p[te]*pc;pred['factorized_cal'][te]=pa*pc
+        pred['pooled_intent_cal'][te]=LogisticRegression(C=1.,max_iter=1000).fit(ix[tr],y[tr]).predict_proba(ix[te])[:,1]
+        pred['by_line_intent_cal'][te]=LogisticRegression(C=1.,max_iter=1000).fit(ixline[tr],y[tr]).predict_proba(ixline[te])[:,1]
+        playpred[te]=pa
+    m=np.isfinite(playpred)
+    out={name:metrics(v[m],y[m]) for name,v in pred.items()}
+    blocks=collections.defaultdict(list)
+    def ll(x):return -y*np.log(np.clip(x,1e-6,1-1e-6))-(1-y)*np.log1p(-np.clip(x,1e-6,1-1e-6))
+    delta=ll(pred['factorized_cal'])-ll(pred['pooled_intent_cal'])
+    for day,z in zip(d[m],delta[m]):blocks[day].append(z)
+    a=np.array([[sum(z),len(z)] for z in blocks.values()]);rng=np.random.default_rng(12);b=a[rng.integers(len(a),size=(2000,len(a)))].sum(axis=1)
+    return dict(n=int(m.sum()),scores=out,availability_raw=metrics(p[m],played[m]),availability_calibrated=metrics(playpred[m],played[m]),
+        factorized_vs_pooled_date_cluster_ci=np.quantile(b[:,0]/b[:,1],[.025,.975]).tolist(),training_population_availability=len(availability),promotion_eligible=False)
+
 def run(archive,grades):
-    rows=[];rosters=[];ex=collections.Counter();keys=set()
+    rows=[];rosters=[];availability=[];ex=collections.Counter();keys=set()
     for stamp,tip,g,f,sha in load_games(archive,grades):
         if stamp<EVAL_START or f is None:continue
         final={(str(r['player_id']),r['market']):r for r in f['rows']}
@@ -53,7 +88,7 @@ def run(archive,grades):
             if market!='three_pointers_made':continue
             key=(str(g['game_id']),pid,market)
             if key in keys:raise ValueError('duplicate')
-            keys.add(key);p,reason=original_probability(r)
+            keys.add(key);starter=str(r.get('starter_evidence') or '').upper();availability.append(dict(date=tip.date().isoformat(),p_active=float(r['p_active']),played=gr['played'],starter=starter));p,reason=original_probability(r)
             if p is None:ex[reason]+=1;continue
             k=p['whole_projection'];cdf=np.array(r['cdf_lattice']['cdf'],float)
             cond=1-cdf[k-1] if k<=len(cdf) else 0.
@@ -62,7 +97,7 @@ def run(archive,grades):
             if gr['played'] and (a<0 or a!=int(a)):raise ValueError('noninteger actual')
             rows.append(dict(date=tip.date().isoformat(),k=k,played=gr['played'],
                 mu=float(r['mean']),a=a,p_active=p['p_active'],cond=cond,intent=p['probability_including_dnp'],
-                pzero=float(cdf[0]),cdf_mean=float((1-cdf).sum()),y=int(gr['played'] and a>=k)))
+                starter=starter,pzero=float(cdf[0]),cdf_mean=float((1-cdf).sum()),y=int(gr['played'] and a>=k)))
         for tid,rr in teams.items():
             a=np.array(sorted(rr,reverse=True));prior,p,act=a.T
             rosters.append(dict(date=tip.date().isoformat(),n=len(a),prior_cond=float(prior.sum()),
@@ -80,7 +115,7 @@ def run(archive,grades):
             lattice_vs_archived_mean=avg([r['cdf_mean']-r['mu'] for r in played]),
             conditional_zero_mass_pred=avg([r['pzero'] for r in played]),conditional_zero_fraction_actual=avg([r['a']==0 for r in played]))
     return dict(n=len(rows),all_3pm_rows=len(keys),excluded=dict(ex),cohort_game_dates=sorted({r['date'] for r in rows}),
-        by_line={str(i):diag([r for r in rows if group(r['k'])==i]) for i in (1,2,3)},forward_line_control=fit_forward(rows),
+        by_line={str(i):diag([r for r in rows if group(r['k'])==i]) for i in (1,2,3)},forward_line_control=fit_forward(rows),factorized_probability_control=factorized(rows,availability),
         roster=dict(teams=len(rosters),means={k:avg([r[k] for r in rosters]) for k in rosters[0] if k!='date'},
                     below_235=sum(r['actual_candidate']<235 for r in rosters),
                     median_candidates=float(np.median([r['n'] for r in rosters])),
