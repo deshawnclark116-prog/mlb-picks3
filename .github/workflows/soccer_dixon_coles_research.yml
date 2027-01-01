@@ -1,0 +1,33 @@
+name: Soccer low-score correlation research challenger
+on:
+  pull_request:
+    paths:
+      - scripts/soccer_dixon_coles_research.py
+      - tests/test_soccer_dixon_coles_research.py
+      - .github/workflows/soccer_dixon_coles_research.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  real-common-cohort-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_soccer_dixon_coles_research.py -v
+      - run: python -m scripts.soccer_dixon_coles_research --root docs/soccer_wide --out /tmp/soccer_dixon_coles_research.json
+      - run: |
+          python - <<'PY'
+          import json
+          r=json.load(open('/tmp/soccer_dixon_coles_research.json'))
+          assert r['matched_rows']>0 and r['promotion_eligible'] is False
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soccer-dixon-coles-research
+          path: /tmp/soccer_dixon_coles_research.json
+          if-no-files-found: error
+          retention-days: 90
