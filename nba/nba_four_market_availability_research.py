@@ -13,6 +13,7 @@ from nba.nba_hierarchical_rotation_research import load_games,EVAL_START,MARKETS
 from nba.nba_status_minutes_research import load,design
 from nba.nba_v5_original_audit import original_probability
 from nba.nba_threshold_root_research import metrics
+from nba.nba_v5_rank import MEANINGFUL_MIN
 
 def lg(p):return logit(np.clip(p,1e-6,1-1e-6))
 def loss(p,y):
@@ -49,7 +50,10 @@ def collect(archive,grades):
             seen.add(k)
             px,reason=original_probability(a)
             if px is None:excluded[reason]+=1;continue
-            rec.update(k=px['whole_projection'],cond=px['probability_if_playing'],y=int(played and rec['actual']>=px['whole_projection']))
+            rank_eligible=(str(a.get('reported_status','')).upper()!='OUT' and rec['p']>=.75 and
+                           not (a.get('source_roster_recovered') and int(a.get('prior_history_n',0))<5)
+                           and px['whole_projection']>=MEANINGFUL_MIN[m])
+            rec.update(k=px['whole_projection'],cond=px['probability_if_playing'],y=int(played and rec['actual']>=px['whole_projection']),rank_eligible=rank_eligible,player=str(a.get('player') or pid))
             rows.append(rec)
     # The archive labels each played outcome explicitly. Absence of a row is
     # not imputed as zero and no actual minutes from the target enter features.
@@ -136,11 +140,38 @@ def run(archive,grades):
         pl=mask&played
         return dict(n=int(mask.sum()),dates=len(days),scores=scores,delta_vs_pooled_cal_ci=ci,
                     played_conditional={k:metrics(v[pl],y[pl]) for k,v in cpred.items()} if pl.any() else None)
+    # Ranking is a different estimand from common-key log loss. Pick exactly
+    # four per complete game from the identical predeclared core market pool.
+    # All selections use the original eligibility/thresholds; no odds claim.
+    groups=collections.defaultdict(list)
+    for i,r in enumerate(rows):
+        if valid[i] and r['rank_eligible']:groups[r['game']].append(i)
+    groups={g:ix for g,ix in groups.items() if len(ix)>=4}
+    rank_scores={};rank_blocks=collections.defaultdict(dict)
+    for arm in ('V5','pooled_cal','factorized','factorized_history_blend50','factorized_role_history'):
+        picks=[];by_market=collections.Counter();by_rank=collections.defaultdict(list)
+        for game,ix in groups.items():
+            keys=sorted(ix,key=lambda i:(-pred[arm][i],-rows[i]['p'],rows[i]['player'],rows[i]['market']))[:4]
+            picks.extend(keys)
+            for j,i in enumerate(keys):by_rank[j+1].append(y[i]);by_market[rows[i]['market']]+=1
+            rank_blocks[arm][game]=(int(y[keys].sum()),rows[keys[0]]['date'])
+        if not picks:continue
+        rank_scores[arm]=dict(n=len(picks),games=len(groups),hits=int(y[picks].sum()),hit_rate=float(y[picks].mean()),
+                proper_score=metrics(pred[arm][picks],y[picks]),market_mix=dict(by_market),rank_hit_rate={str(k):float(np.mean(v)) for k,v in by_rank.items()})
+    rank_ci={}
+    if rank_scores:
+        dates=sorted(set(v[1] for v in rank_blocks['V5'].values()))
+        if len(dates)>=5:
+            ix=np.random.default_rng(11).integers(len(dates),size=(2000,len(dates)))
+            for arm in rank_scores:
+                z=np.array([[sum(rank_blocks[arm][g][0]-rank_blocks['V5'][g][0] for g in groups if rank_blocks['V5'][g][1]==day),
+                             4*sum(rank_blocks['V5'][g][1]==day for g in groups)] for day in dates])
+                b=z[ix].sum(1);rank_ci[arm]=np.quantile(b[:,0]/b[:,1],[.025,.975]).tolist()
     # Fixed probability range: actual prop-reach probability, not favorite games.
     competitive=valid&(raw>=.5)&(raw<.8)
     return dict(all=report(valid),by_market={m:report(valid&(market==m)) for m in MARKETS},
                 competitive_by_market={m:report(competitive&(market==m)) for m in MARKETS},
-                availability=metrics(pa[np.isfinite(pa)],ay[np.isfinite(pa)]),all_positive_thresholds=len(rows),
+                fixed_top4_core_ranking=rank_scores,top4_hit_rate_delta_vs_V5_date_ci=rank_ci,availability=metrics(pa[np.isfinite(pa)],ay[np.isfinite(pa)]),all_positive_thresholds=len(rows),
                 excluded=dict(excluded),unevaluated_pretraining=int((~valid).sum()),folds=folds,
                 all_players_availability_n=len(av),capture_day_cutoff=True,certified_guard=True,prospective=False,promotion_eligible=False)
 if __name__=='__main__':
