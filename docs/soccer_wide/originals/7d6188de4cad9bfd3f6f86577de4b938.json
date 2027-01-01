@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "7d6188de4cad9bfd3f6f86577de4b938",
+  "captured_at_utc": "2027-01-01T11:07:01.580Z",
+  "catalog_generated_at_utc": "2027-01-01T06:10:33Z",
+  "original_code_sha": "2619882fc95af0a4be747ca265327fa2d2726f87",
+  "source_results_sha256": "c7f3df219873f89ae191248b2f44077d4cec63ee340ca09fea8be2964078ecf8",
+  "source_fixtures_sha256": "1cde19a552323194a1de1fd51885ba67280c784f7491cb9ff424c600755328a8",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "UAE_1_uae-league",
+    "season": "2026-27",
+    "date": "2027-01-03",
+    "home": "Hatta",
+    "away": "Shabab Al Ahli Dubai",
+    "expectedHomeGoals": 1.4042,
+    "expectedAwayGoals": 1.4441,
+    "baselineHomeGoals": 1.6724,
+    "baselineAwayGoals": 1.3568,
+    "probabilities": {
+      "home": 0.3659,
+      "draw": 0.2503,
+      "away": 0.3838,
+      "over25": 0.542,
+      "btts": 0.5764
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 8.5325,
+    "awayWeightedMatches": 8.4097,
+    "source": "open-matchday/fixture/UAE_1_uae-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-03T16:00:00.000Z"
+  }
+}

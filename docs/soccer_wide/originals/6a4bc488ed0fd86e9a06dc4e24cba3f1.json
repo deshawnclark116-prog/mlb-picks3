@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "6a4bc488ed0fd86e9a06dc4e24cba3f1",
+  "captured_at_utc": "2027-01-01T11:07:01.580Z",
+  "catalog_generated_at_utc": "2027-01-01T06:10:33Z",
+  "original_code_sha": "2619882fc95af0a4be747ca265327fa2d2726f87",
+  "source_results_sha256": "1828f66e79a395240e1aa870eab85cf2e4f13225ed9fcb249e6da4050dee0860",
+  "source_fixtures_sha256": "2a78d3e03e9ea909443033dce2d08acf7b70f07cb4f159c10ddff47590772501",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_1_la-liga",
+    "season": "2026-27",
+    "date": "2027-01-03",
+    "home": "Celta",
+    "away": "RC Deportivo",
+    "expectedHomeGoals": 1.4485,
+    "expectedAwayGoals": 1.3146,
+    "baselineHomeGoals": 1.5983,
+    "baselineAwayGoals": 1.4222,
+    "probabilities": {
+      "home": 0.4035,
+      "draw": 0.2541,
+      "away": 0.3424,
+      "over25": 0.5217,
+      "btts": 0.5596
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 12.6051,
+    "awayWeightedMatches": 11.1502,
+    "source": "open-matchday/fixture/ESP_1_la-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-03T20:00:00.000Z"
+  }
+}

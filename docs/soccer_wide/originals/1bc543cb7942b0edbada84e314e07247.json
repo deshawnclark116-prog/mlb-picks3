@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "1bc543cb7942b0edbada84e314e07247",
+  "captured_at_utc": "2027-01-01T11:07:01.580Z",
+  "catalog_generated_at_utc": "2027-01-01T06:10:33Z",
+  "original_code_sha": "2619882fc95af0a4be747ca265327fa2d2726f87",
+  "source_results_sha256": "4ba46b357dc4b790de97693b61a2865f9a9a62b5165917b05b3dfd792e19b4b2",
+  "source_fixtures_sha256": "74200853df9455081e09607e0d74641c8ef56804f012e9b625accb4a29518911",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_3_primera-federacion-group-2",
+    "season": "2026-27",
+    "date": "2027-01-03",
+    "home": "Teruel",
+    "away": "Antequera",
+    "expectedHomeGoals": 1.3104,
+    "expectedAwayGoals": 1.2313,
+    "baselineHomeGoals": 1.4911,
+    "baselineAwayGoals": 1.1855,
+    "probabilities": {
+      "home": 0.3851,
+      "draw": 0.2672,
+      "away": 0.3477,
+      "over25": 0.4668,
+      "btts": 0.5171
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.2405,
+    "awayWeightedMatches": 7.9289,
+    "source": "open-matchday/fixture/ESP_3_primera-federacion-group-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-03T15:00:00.000Z"
+  }
+}

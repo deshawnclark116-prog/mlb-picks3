@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "76203e76cc2b9eddf53d482448653b6b",
+  "captured_at_utc": "2027-01-01T11:07:01.580Z",
+  "catalog_generated_at_utc": "2027-01-01T06:10:33Z",
+  "original_code_sha": "2619882fc95af0a4be747ca265327fa2d2726f87",
+  "source_results_sha256": "23cf743286428dfbcda1f9cc67281bab7d0e2f10918d3fb23b09bcca8f613d2b",
+  "source_fixtures_sha256": "1627fd841f2a9ba53546544dc4e3a00ec837f5218dd71b98c8ccc4267fe8b4b7",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_3_liga-3",
+    "season": "2026-27",
+    "date": "2027-01-03",
+    "home": "Mafra",
+    "away": "Oliveirense",
+    "expectedHomeGoals": 1.3507,
+    "expectedAwayGoals": 1.0827,
+    "baselineHomeGoals": 1.3789,
+    "baselineAwayGoals": 1.2288,
+    "probabilities": {
+      "home": 0.4288,
+      "draw": 0.2713,
+      "away": 0.2999,
+      "over25": 0.439,
+      "btts": 0.49
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.5489,
+    "awayWeightedMatches": 8.9982,
+    "source": "open-matchday/fixture/POR_3_liga-3",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-03T20:30:00.000Z"
+  }
+}

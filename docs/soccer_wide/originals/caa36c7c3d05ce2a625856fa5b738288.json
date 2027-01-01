@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "caa36c7c3d05ce2a625856fa5b738288",
+  "captured_at_utc": "2027-01-01T11:07:01.580Z",
+  "catalog_generated_at_utc": "2027-01-01T06:10:33Z",
+  "original_code_sha": "2619882fc95af0a4be747ca265327fa2d2726f87",
+  "source_results_sha256": "2b5729175be218bc9d1f4b8fbb8235f1768070590b454f173e2b3401afaf94c8",
+  "source_fixtures_sha256": "108684b2ef1d988ae389866a2d2eb995c9da9b24678933c9eeeb10be944114f2",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_1_primeira-liga",
+    "season": "2026-27",
+    "date": "2027-01-03",
+    "home": "Moreirense FC",
+    "away": "Académico",
+    "expectedHomeGoals": 1.4474,
+    "expectedAwayGoals": 1.4785,
+    "baselineHomeGoals": 1.4479,
+    "baselineAwayGoals": 1.3787,
+    "probabilities": {
+      "home": 0.3699,
+      "draw": 0.2465,
+      "away": 0.3837,
+      "over25": 0.56,
+      "btts": 0.5905
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 9.7222,
+    "awayWeightedMatches": 11.1165,
+    "source": "open-matchday/fixture/POR_1_primeira-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-03T15:30:00.000Z"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "e14061958200f267dec6c986310746d5",
+  "captured_at_utc": "2027-01-01T11:07:01.580Z",
+  "catalog_generated_at_utc": "2027-01-01T06:10:33Z",
+  "original_code_sha": "2619882fc95af0a4be747ca265327fa2d2726f87",
+  "source_results_sha256": "7e33ef550d888cb02041adef776c456a3c9f61b8a274c47b3e4c8c99d48702ab",
+  "source_fixtures_sha256": "6a141c7a991be674105b56e89d2d46b4f75c4f0adb13967210d1ccfc25cfec0d",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "CRC_1_primera-division",
+    "season": "2026-27",
+    "date": "2027-01-03",
+    "home": "Saprissa",
+    "away": "Cartagines",
+    "expectedHomeGoals": 1.6775,
+    "expectedAwayGoals": 1.0468,
+    "baselineHomeGoals": 1.5031,
+    "baselineAwayGoals": 1.1881,
+    "probabilities": {
+      "home": 0.5212,
+      "draw": 0.2424,
+      "away": 0.2364,
+      "over25": 0.5123,
+      "btts": 0.5277
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 13.2722,
+    "awayWeightedMatches": 15.1966,
+    "source": "open-matchday/fixture/CRC_1_primera-division",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-03T22:00:00.000Z"
+  }
+}

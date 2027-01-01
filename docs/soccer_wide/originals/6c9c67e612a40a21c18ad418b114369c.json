@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "6c9c67e612a40a21c18ad418b114369c",
+  "captured_at_utc": "2027-01-01T11:07:01.580Z",
+  "catalog_generated_at_utc": "2027-01-01T06:10:33Z",
+  "original_code_sha": "2619882fc95af0a4be747ca265327fa2d2726f87",
+  "source_results_sha256": "9c0838719825c1b19612add06a41d410dfede4e5b4e15686b00ab68a57558b41",
+  "source_fixtures_sha256": "a17bc5dd55fe213661fc1faf16e61f8041bda3a37e882276b27ddb054c18e9af",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ITA_1_serie-a",
+    "season": "2026-27",
+    "date": "2027-01-03",
+    "home": "Parma",
+    "away": "Napoli",
+    "expectedHomeGoals": 1.382,
+    "expectedAwayGoals": 1.4549,
+    "baselineHomeGoals": 1.6547,
+    "baselineAwayGoals": 1.4198,
+    "probabilities": {
+      "home": 0.3582,
+      "draw": 0.2507,
+      "away": 0.3911,
+      "over25": 0.5393,
+      "btts": 0.5741
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 11.3286,
+    "awayWeightedMatches": 11.3897,
+    "source": "open-matchday/fixture/ITA_1_serie-a",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-03T17:00:00.000Z"
+  }
+}

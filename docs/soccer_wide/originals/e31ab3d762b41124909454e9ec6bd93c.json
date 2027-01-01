@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "e31ab3d762b41124909454e9ec6bd93c",
+  "captured_at_utc": "2027-01-01T11:07:01.580Z",
+  "catalog_generated_at_utc": "2027-01-01T06:10:33Z",
+  "original_code_sha": "2619882fc95af0a4be747ca265327fa2d2726f87",
+  "source_results_sha256": "3eb05fa62506dc180be96402243039d6b8cf28b4088eac7ac9cccc0130ccc85a",
+  "source_fixtures_sha256": "1ea40572610afd28a2364ae3db67b1faec0f8e4bc0b20a02ff1a351af43deb66",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "FRA_1_ligue-1",
+    "season": "2026-27",
+    "date": "2027-01-03",
+    "home": "RC Lens",
+    "away": "Paris Saint-Germain",
+    "expectedHomeGoals": 1.4375,
+    "expectedAwayGoals": 1.5338,
+    "baselineHomeGoals": 1.5637,
+    "baselineAwayGoals": 1.3083,
+    "probabilities": {
+      "home": 0.3567,
+      "draw": 0.244,
+      "away": 0.3993,
+      "over25": 0.5703,
+      "btts": 0.598
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 9.9429,
+    "awayWeightedMatches": 10.8684,
+    "source": "open-matchday/fixture/FRA_1_ligue-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-03T19:45:00.000Z"
+  }
+}

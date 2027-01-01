@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "6d9effb296772e73c302bfaefb0b4e74",
+  "captured_at_utc": "2027-01-01T11:07:01.580Z",
+  "catalog_generated_at_utc": "2027-01-01T06:10:33Z",
+  "original_code_sha": "2619882fc95af0a4be747ca265327fa2d2726f87",
+  "source_results_sha256": "d98e340468044c89989c13e960da189c92ccc88fbb041b1e786db9c4b4ef0d87",
+  "source_fixtures_sha256": "60936f3347bd6b6bde27c81aa7001494c020a3fcbd0e7426e65f54dbc762e214",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "MAR_1_botola-pro",
+    "season": "2026-27",
+    "date": "2027-01-03",
+    "home": "FUS Rabat",
+    "away": "FAR Rabat",
+    "expectedHomeGoals": 0.9837,
+    "expectedAwayGoals": 0.8425,
+    "baselineHomeGoals": 1.1311,
+    "baselineAwayGoals": 0.984,
+    "probabilities": {
+      "home": 0.3759,
+      "draw": 0.3248,
+      "away": 0.2993,
+      "over25": 0.2764,
+      "btts": 0.3565
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 7.7732,
+    "awayWeightedMatches": 10.3454,
+    "source": "open-matchday/fixture/MAR_1_botola-pro",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-03T20:00:00.000Z"
+  }
+}

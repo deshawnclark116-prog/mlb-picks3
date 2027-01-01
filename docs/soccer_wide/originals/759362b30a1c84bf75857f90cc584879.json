@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "759362b30a1c84bf75857f90cc584879",
+  "captured_at_utc": "2027-01-01T11:07:01.580Z",
+  "catalog_generated_at_utc": "2027-01-01T06:10:33Z",
+  "original_code_sha": "2619882fc95af0a4be747ca265327fa2d2726f87",
+  "source_results_sha256": "28311ebc7e4d4a80a89d66f3d37d6d49c3f2962b5f4abba316fd70e2167c8f00",
+  "source_fixtures_sha256": "828d08000dae148bef626a305c7303a0abed2b654b9a8d62231fa9d00da2168d",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "IND_1_super-league",
+    "season": "2026-27",
+    "date": "2027-01-03",
+    "home": "East Bengal FC",
+    "away": "Odisha FC",
+    "expectedHomeGoals": 1.3378,
+    "expectedAwayGoals": 1.3621,
+    "baselineHomeGoals": 1.3631,
+    "baselineAwayGoals": 1.3695,
+    "probabilities": {
+      "home": 0.3653,
+      "draw": 0.2582,
+      "away": 0.3765,
+      "over25": 0.5064,
+      "btts": 0.5487
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 5.0745,
+    "awayWeightedMatches": 4.293,
+    "source": "open-matchday/fixture/IND_1_super-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-03T11:30:00.000Z"
+  }
+}

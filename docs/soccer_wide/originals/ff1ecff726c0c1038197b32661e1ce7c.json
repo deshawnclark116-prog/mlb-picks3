@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "ff1ecff726c0c1038197b32661e1ce7c",
+  "captured_at_utc": "2027-01-01T11:07:01.580Z",
+  "catalog_generated_at_utc": "2027-01-01T06:10:33Z",
+  "original_code_sha": "2619882fc95af0a4be747ca265327fa2d2726f87",
+  "source_results_sha256": "95ec2c37a67f41b29ab4bf93db4354acd810cec44d644ba0ac3c7962416e7919",
+  "source_fixtures_sha256": "c788ba089d0ade566d76ebb6d0a9de74a1a6cd61c0c8995656c0d456803982c7",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "SCO_1_premiership",
+    "season": "2026-27",
+    "date": "2027-01-03",
+    "home": "St. Mirren",
+    "away": "Aberdeen",
+    "expectedHomeGoals": 1.5377,
+    "expectedAwayGoals": 1.7731,
+    "baselineHomeGoals": 1.5535,
+    "baselineAwayGoals": 1.4891,
+    "probabilities": {
+      "home": 0.3365,
+      "draw": 0.2282,
+      "away": 0.4353,
+      "over25": 0.6427,
+      "btts": 0.6518
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 14.2544,
+    "awayWeightedMatches": 14.7725,
+    "source": "open-matchday/fixture/SCO_1_premiership",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-03T14:30:00.000Z"
+  }
+}

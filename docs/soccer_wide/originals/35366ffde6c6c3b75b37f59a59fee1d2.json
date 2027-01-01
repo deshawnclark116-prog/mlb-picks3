@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "35366ffde6c6c3b75b37f59a59fee1d2",
+  "captured_at_utc": "2027-01-01T11:07:01.580Z",
+  "catalog_generated_at_utc": "2027-01-01T06:10:33Z",
+  "original_code_sha": "2619882fc95af0a4be747ca265327fa2d2726f87",
+  "source_results_sha256": "0ab76c77a16c8a5b6f2db599618a3b9e3a84a2a61fa3903bb9d0730df9684f81",
+  "source_fixtures_sha256": "98b9afe0a5c8e1da740ba23d3ba7041b6013e86137979c03293590ba05be3208",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "AUS_1_a-league",
+    "season": "2026-27",
+    "date": "2027-01-03",
+    "home": "Melbourne Victory",
+    "away": "Perth Glory FC",
+    "expectedHomeGoals": 1.4165,
+    "expectedAwayGoals": 1.2683,
+    "baselineHomeGoals": 1.4823,
+    "baselineAwayGoals": 1.3272,
+    "probabilities": {
+      "home": 0.4051,
+      "draw": 0.2582,
+      "away": 0.3367,
+      "over25": 0.5026,
+      "btts": 0.5444
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 6.6964,
+    "awayWeightedMatches": 10.0383,
+    "source": "open-matchday/fixture/AUS_1_a-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-03T06:00:00.000Z"
+  }
+}
