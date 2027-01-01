@@ -1,0 +1,38 @@
+name: Soccer league pooling and full-score dependence
+on:
+  pull_request:
+    paths:
+      - scripts/soccer_league_dependence_research.py
+      - .github/workflows/soccer_league_dependence_research.yml
+permissions:
+  contents: read
+jobs:
+  matched:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - run: |
+          python - <<'PY'
+          import numpy as np
+          from scripts.soccer_league_dependence_research import diff_probs,common_component,skellam_rates
+          p=diff_probs([1.4,1.4],[1.4,0.7]);assert np.allclose(p.sum(1),1)
+          assert abs(p[0,0]-p[0,2])<1e-10
+          lam=np.array([[2.,1.]])
+          c=common_component(lam,[0.,0.,0.]);assert 0<c[0]<1
+          h,a=skellam_rates(lam,[0.,0.,0.]);np.testing.assert_allclose(np.c_[h,a],lam)
+          PY
+          python -m scripts.soccer_league_dependence_research --root docs/soccer_wide --out /tmp/soccer_league_dependence.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soccer-league-dependence
+          path: /tmp/soccer_league_dependence.json
