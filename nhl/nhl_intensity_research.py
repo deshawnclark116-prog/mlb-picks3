@@ -39,6 +39,8 @@ def load(path):
         if k in cols and k.replace('For','Against') in cols:adj=k;break
     fields=['season','gameId','gameDate','situation','home_or_away','goalsFor','goalsAgainst','xGoalsFor','xGoalsAgainst',team,ice]
     if adj:fields+=[adj,adj.replace('For','Against')]
+    shots=choose(cols,'shotsOnGoalFor','unblockedShotAttemptsFor','shotAttemptsFor')
+    fields+=[shots,shots.replace('For','Against')]
     df=pd.read_csv(path,usecols=list(set(fields)),low_memory=False)
     df=df[df['season'].isin([2024,2025,2026])].copy()
     df['gid']=df.gameId.astype(str);df=df[df.gid.str[4:6]=='02']
@@ -52,7 +54,7 @@ def load(path):
     games=collections.defaultdict(dict);missing=0
     for (gid,t),rr in groups.items():
         if not all(k in rr for k in ('all','5on5','5on4','4on5')):missing+=1;continue
-        a=rr['all'];ev=rr['5on5'];pp=rr['5on4'];pk=rr['4on5'];vals=[a['goalsFor'],a['goalsAgainst'],ev[adj or 'xGoalsFor'],ev[(adj or 'xGoalsFor').replace('For','Against')],pp['xGoalsFor'],pk['xGoalsAgainst'],ev[ice],pp[ice],pk[ice]]
+        a=rr['all'];ev=rr['5on5'];pp=rr['5on4'];pk=rr['4on5'];vals=[a['goalsFor'],a['goalsAgainst'],ev[adj or 'xGoalsFor'],ev[(adj or 'xGoalsFor').replace('For','Against')],pp['xGoalsFor'],pk['xGoalsAgainst'],ev[ice],pp[ice],pk[ice],ev['xGoalsFor'],ev['xGoalsAgainst'],ev[shots],ev[shots.replace('For','Against')],pp[shots],pk[shots.replace('For','Against')]]
         if not all(math.isfinite(float(v)) and float(v)>=0 for v in vals):missing+=1;continue
         # Prior-game xG contributions and exposure; actual final score only as label.
         games[gid][str(a['home_or_away']).upper()]=(str(t),a['day'],np.asarray(vals,float),int(a['season']))
@@ -70,14 +72,14 @@ def features(hist,t,cutoff):
     x=np.array(rr);w=.90**np.arange(len(rr)-1,-1,-1)
     avg=(w@x)/w.sum()
     return np.r_[avg[:6],avg[2:4]*3600/np.maximum(avg[6],1),avg[4]*3600/max(avg[7],1),avg[5]*3600/max(avg[8],1),
-                 avg[7:9]/60]
+                 avg[7:9]/60,avg[9:11],avg[9:11]*3600/max(avg[6],1),avg[11:13]*3600/max(avg[6],1),avg[13]*3600/max(avg[7],1),avg[14]*3600/max(avg[8],1)]
 
 def run(path):
     games,adj,missing,rows=load(path);hist=collections.defaultdict(list);training=[];test=[]
     for d,gid,h,a,y,z,season in games:
         co=(date(d)-dt.timedelta(days=2)).isoformat();hh,aa=features(hist,h,co),features(hist,a,co)
         if hh is not None and aa is not None:
-            X=np.array([[1,*hh,*aa],[0,*aa,*hh]]);r=(d,gid,h,a,X,[y[0],z[0]])
+            X=np.array([[1,*hh[:12],*aa[:12],*hh[12:],*aa[12:]],[0,*aa[:12],*hh[:12],*aa[12:],*hh[12:]]]);r=(d,gid,h,a,X,[y[0],z[0]])
             training.append(r)
             if season==2026 and d>='2026-12-01':test.append(r)
         hist[h].append((d,y));hist[a].append((d,z))
@@ -97,7 +99,9 @@ def run(path):
         unpack[week(r[0])].append((r,fin[2],fin[3]))
     columns={'goals_only':[0,1,2,13,14],
              'five_on_five_xg':[0,1,2,3,4,7,8,13,14,15,16,19,20],
-             'special_teams':list(range(25))}
+             'special_teams':list(range(25)),
+             'raw_xg_special_teams':[k for k in range(25) if k not in (3,4,7,8,15,16,19,20)]+[25,26,27,28,33,34,35,36],
+             'event_counts_no_xg':[0,1,2,11,12,13,14,23,24,29,30,31,32,37,38,39,40]}
     results=[];folds={}
     for w,rr in sorted(unpack.items()):
         co=(date(w)-dt.timedelta(days=2)).isoformat();tr=[r for r in training if r[0]<=co]
@@ -127,7 +131,7 @@ def run(path):
     comp=[r for r in results if .5<=max(r['p']['goals_only'],1-r['p']['goals_only'])<=.8]
     return dict(source_rows=rows,source_sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest(),games=len(games),missing_team_situations=missing,
                 targets=len(test),excluded=dict(ex),five_on_five_feature=adj or 'raw xGoals (not score adjusted)',all=score(results),competitive=score(comp) if comp else None,folds=folds,
-                actual_goalie_not_used=True,no_confirmed_goalie_source=True,ot_shootout_tie_split=.5,source='MoneyPuck.com; research only',official_source_hashes=hashes,market='team moneyline; not existing NHL SOG V2',promotion_eligible=False)
+                prior_game_two_day_embargo=True,provider_xg_training_cutoff_unverified=True,actual_goalie_not_used=True,no_confirmed_goalie_source=True,ot_shootout_tie_split=.5,source='MoneyPuck.com; research only',official_source_hashes=hashes,market='team moneyline; not existing NHL SOG V2',promotion_eligible=False)
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--csv',required=True);p.add_argument('--out',required=True);a=p.parse_args()
