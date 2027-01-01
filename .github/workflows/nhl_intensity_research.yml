@@ -1,0 +1,30 @@
+name: NHL causal team goal intensity research
+on:
+  pull_request:
+    paths:
+      - nhl/nhl_intensity_research.py
+      - .github/workflows/nhl_intensity_research.yml
+permissions:
+  contents: read
+jobs:
+  real-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy scikit-learn
+      - run: |
+          curl -fLsS --retry 2 --max-time 240 https://moneypuck.com/moneypuck/playerData/careers/gameByGame/all_teams.csv -o /tmp/moneypuck_teams.csv
+          python -m nhl.nhl_intensity_research --csv /tmp/moneypuck_teams.csv --out /tmp/nhl_intensity.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-intensity
+          path: /tmp/nhl_intensity.json
