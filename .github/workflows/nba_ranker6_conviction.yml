@@ -1,0 +1,163 @@
+name: NBA sixth conviction ranking shadow
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['nba/nba_ranker6_conviction.py','nba/test_nba_ranker6_conviction.py','nba/nba_sports_game_odds_adapter.py','.github/workflows/nba_ranker6_conviction.yml']
+  push:
+    branches: [main]
+    paths: ['nba/nba_ranker6_conviction.py','nba/test_nba_ranker6_conviction.py','nba/nba_sports_game_odds_adapter.py','.github/workflows/nba_ranker6_conviction.yml']
+  schedule:
+    - cron: '14,29,44,59 0-7,15-23 * * *'
+  workflow_run:
+    workflows: ['NBA fifth excess-probability ranking shadow']
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: nba-rank6-${{ github.event_name == 'pull_request' && github.ref || 'live' }}
+  cancel-in-progress: false
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest nba.test_nba_ranker6_conviction -v
+      - uses: actions/checkout@v4
+        if: github.event_name == 'pull_request'
+        with:
+          ref: e7cab5cc58f3b7471000f3dbb42d085830c1ff04
+          path: frozen-model
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        if: github.event_name == 'pull_request'
+        with:
+          ref: shadow/nba-four-market-live-20270101
+          path: source-ledger
+          persist-credentials: false
+      - name: Real January 1 frozen-parent audit (POSTHOC ONLY)
+        if: github.event_name == 'pull_request'
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          pip install numpy scipy scikit-learn
+          python -m nba.nba_ranker6_conviction --model frozen-model --original source-ledger/docs/nba_four_market_shadow --parent /tmp/unused --injury /tmp/unused --ledger /tmp/unused --out /tmp/rank6-replay --replay
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('/tmp/rank6-replay')
+          rs=[json.loads(p.read_text()) for p in (root/'receipts').glob('*.json')]
+          audit=json.loads((root/'baseline_audit.json').read_text())
+          assert len(rs)==6 and audit['overall']['n']==241
+          assert all(r['cohort']=='POSTHOC_JAN01_DIAGNOSTIC_ONLY' and not r['market_selection'] for r in rs)
+          assert all(all(z['p_hit_if_play']>=.62 and z['p_play']>=.90 for z in r['unpriced_selection']) for r in rs)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request' && always()
+        with:
+          name: jan1-rank6-posthoc-only
+          path: /tmp/rank6-replay/
+          if-no-files-found: warn
+  live:
+    needs: contract
+    if: >-
+      github.event_name != 'pull_request' &&
+      (github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.event != 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: shadow/nba-ranker5-live-20270102
+          path: rank5-ledger
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: shadow/nba-official-injury-snapshots-20270101
+          path: injury-ledger
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: shadow/nba-ranker6-live-20270102
+          path: rank6-ledger
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: capture
+        run: |
+          set +e
+          python -m nba.nba_ranker6_conviction --model /tmp/unused --original /tmp/unused --parent rank5-ledger/docs/nba_ranker5_shadow --injury injury-ledger/docs/nba_official_injury_observations --ledger rank6-ledger/docs/nba_ranker6_shadow --out /tmp/nba-rank6
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+      - name: Append only and confirm pretip persistence
+        if: always() && steps.capture.outcome == 'success'
+        run: |
+          python - <<'PY'
+          import datetime as dt,hashlib,json,subprocess
+          from pathlib import Path
+          from nba.nba_parallel_shadow_live import now,utc
+          from nba.nba_ranker6_conviction import HASH
+          root=Path('/tmp/nba-rank6')
+          manifest=root/'manifest.json';m=json.loads(manifest.read_text())
+          ledger=Path('rank6-ledger');dest=ledger/'docs/nba_ranker6_shadow/receipts';proofs=dest.parent/'confirmations'
+          accepted=[]
+          def run(*args):return subprocess.check_output(['git','-C',str(ledger),*args],text=True).strip()
+          def write(p,b):
+              p.parent.mkdir(parents=True,exist_ok=True)
+              with p.open('xb') as f:f.write(b)
+          for fp in (root/'receipts').glob('*.json'):
+              raw=fp.read_bytes();r=json.loads(raw)
+              assert r['cohort']=='PROSPECTIVE_UNPRICED_CONVICTION_JAN02' and r['rank_parameters_sha256']==HASH
+              if now()>=utc(r['tipoff_utc'])-dt.timedelta(minutes=1):
+                  m['states'][r['game_id']]='BLOCKED_LATE_PERSIST';continue
+              write(dest/fp.name,raw);accepted.append((fp,r,raw))
+          if accepted:
+              run('config','user.name','nba-rank6[bot]');run('config','user.email','41898282+github-actions[bot]@users.noreply.github.com')
+              run('add','docs/nba_ranker6_shadow/receipts');run('commit','-m','NBA ranker6 immutable pretip receipts [skip ci]')
+              commit=run('rev-parse','HEAD');run('push','origin','HEAD:refs/heads/shadow/nba-ranker6-live-20270102')
+              ack=now()
+              for fp,r,raw in accepted:
+                  doc=dict(game_id=r['game_id'],receipt_git_commit=commit,receipt_sha256=hashlib.sha256(raw).hexdigest(),push_ack_at_utc=ack.isoformat(),persisted_before_tip=ack<utc(r['tipoff_utc']))
+                  write(proofs/fp.name,(json.dumps(doc,sort_keys=True,separators=(',',':'))+'\n').encode())
+                  if not doc['persisted_before_tip']:m['states'][r['game_id']]='BLOCKED_LATE_PERSIST'
+              run('add','docs/nba_ranker6_shadow/confirmations');run('commit','-m','NBA ranker6 persistence proof [skip ci]')
+              run('push','origin','HEAD:refs/heads/shadow/nba-ranker6-live-20270102')
+          m['durable_pretip_games']=[r['game_id'] for _,r,_ in accepted if m['states'][r['game_id']]=='UNPRICED_DIAGNOSTIC_EMITTED']
+          if m['emitted'] and not m['durable_pretip_games']:m['status']='BLOCKED_LATE_PERSIST'
+          m['coverage_complete']=m.get('scheduled_games') is not None and len(m['durable_pretip_games'])+len(m['existing'])==m['scheduled_games']
+          manifest.write_text(json.dumps(m,sort_keys=True)+'\n')
+          print('NBA_RANK6_DURABLE',json.dumps(m,sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rank6-live-status
+          path: /tmp/nba-rank6/
+          if-no-files-found: error
+      - name: Fail on blocked active slate
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          m=json.loads(Path('/tmp/nba-rank6/manifest.json').read_text())
+          assert m['status'] in ('REGISTERED_NOT_STARTED','OFF_SLATE','SLATE_POSTPONED','UNPRICED_DIAGNOSTIC_EMITTED','ACTIVE_ALREADY_CAPTURED'),m
+          assert m['market_status']=='BLOCKED_NO_AUTHORIZED_QUOTES',m
+          if m['status']=='UNPRICED_DIAGNOSTIC_EMITTED':assert m['durable_pretip_games'],m
+          PY
