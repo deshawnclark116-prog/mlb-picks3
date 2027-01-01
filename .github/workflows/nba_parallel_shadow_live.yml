@@ -1,0 +1,146 @@
+name: NBA parallel research shadow launch
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['nba/nba_parallel_shadow_live.py', '.github/workflows/nba_parallel_shadow_live.yml']
+  pull_request:
+    paths: ['nba/nba_parallel_shadow_live.py', '.github/workflows/nba_parallel_shadow_live.yml']
+  schedule:
+    - cron: '7,22,37,52 0-7,15-23 * * *'
+  workflow_run:
+    workflows: ['NBA V3 latest run (re-simulate with current injuries)']
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: nba-parallel-shadow-${{ github.event_name == 'pull_request' && github.ref || 'live' }}
+  cancel-in-progress: false
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test live status and schedule gates
+        run: |
+          python - <<'PY'
+          from nba.nba_parallel_shadow_live import *
+          t=utc("2027-01-01T20:00:00Z")
+          event={"tipoff_utc":"2027-01-01T22:00:00+00:00","state":"pre","postponed":False}
+          g=dict(forecast_at_utc="2027-01-01T19:50:00Z",tipoff_utc=event["tipoff_utc"])
+          r={**g,"ready":True,"errors":[]}
+          assert classify(g,r,event,t)=="ELIGIBLE"
+          assert classify({**g,"forecast_at_utc":"2027-01-01T19:00:00Z"},{**r,"forecast_at_utc":"2027-01-01T19:00:00Z"},event,t)=="STALE_FEED"
+          assert classify(g,r,{**event,"tipoff_utc":"2027-01-02T22:00:00+00:00"},t)=="SCHEDULE_REVISION_REQUIRED"
+          assert classify(None,None,event,t)=="NO_SOURCE_INPUT"
+          assert health({"123":event},[],[],{"123":"NO_SOURCE_INPUT"})=="BLOCKED_NO_INPUTS"
+          assert health({"123":event},[],[],{"123":"STALE_FEED"})=="STALE_FEED"
+          assert health({},[],[],{})=="OFF_SLATE"
+          assert health({"123":event},["123"],[],{"123":"ACTIVE_EMITTED"})=="ACTIVE_EMITTED"
+          assert health({"123":event},[],["123"],{"123":"ALREADY_CAPTURED"})=="ACTIVE_ALREADY_CAPTURED"
+          assert health({"123":event},[],[],{"123":"PERSISTENCE_UNVERIFIED"})=="BLOCKED_NO_INPUTS"
+          print("SHADOW_STATUS_CONTRACT_PASS")
+          PY
+  live:
+    needs: contract
+    if: >-
+      github.event_name != 'pull_request' &&
+      (github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.event != 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: e7cab5cc58f3b7471000f3dbb42d085830c1ff04
+          path: frozen-model
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: shadow/nba-four-market-live-20270101
+          path: shadow-ledger
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy scikit-learn
+      - id: capture
+        name: Generate genuine pretip receipts or report blocked input
+        run: |
+          set +e
+          python nba/nba_parallel_shadow_live.py --source . --model frozen-model --ledger shadow-ledger/docs/nba_four_market_shadow/receipts --out /tmp/nba-shadow-live --source-sha "$(git rev-parse HEAD)"
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+      - name: Append only to dedicated shadow branch, confirm pretip persistence
+        if: always() && steps.capture.outcome == 'success'
+        run: |
+          python - <<'PY'
+          import datetime as dt,hashlib,json,subprocess
+          from pathlib import Path
+          out=Path('/tmp/nba-shadow-live')
+          manifest=out/'manifest.json'
+          if not manifest.exists():raise SystemExit("Missing live health manifest")
+          m=json.loads(manifest.read_text())
+          ledger=Path('shadow-ledger');dest=ledger/'docs/nba_four_market_shadow/receipts';proofs=dest.parent/'confirmations'
+          receipts=list((out/'receipts').glob('*.json'));accepted=[]
+          def run(*args):return subprocess.check_output(['git','-C',str(ledger),*args],text=True).strip()
+          def utc(s):return dt.datetime.fromisoformat(s.replace('Z','+00:00'))
+          def now():return dt.datetime.now(dt.timezone.utc)
+          def write(p,b):
+              p.parent.mkdir(parents=True,exist_ok=True)
+              with p.open('xb') as f:f.write(b)
+          for fp in receipts:
+              raw=fp.read_bytes();r=json.loads(raw)
+              if now()>=utc(r['tipoff_utc'])-dt.timedelta(minutes=1):
+                  m['game_states'][r['game_id']]='BLOCKED_LATE_PERSIST';continue
+              write(dest/fp.name,raw);accepted.append((fp,r,raw))
+          if accepted:
+              run('config','user.name','nba-shadow[bot]');run('config','user.email','nba-shadow[bot]@users.noreply.github.com')
+              run('add','docs/nba_four_market_shadow/receipts')
+              run('commit','-m','NBA parallel shadow: append pretip forecast receipts [skip ci]')
+              commit=run('rev-parse','HEAD')
+              run('push','origin','HEAD:refs/heads/shadow/nba-four-market-live-20270101')
+              ack=now()
+              for fp,r,raw in accepted:
+                  doc={'game_id':r['game_id'],'receipt_git_commit':commit,'receipt_sha256':hashlib.sha256(raw).hexdigest(),'push_ack_at_utc':ack.isoformat(),'persisted_before_tip':ack<utc(r['tipoff_utc'])}
+                  write(proofs/fp.name,(json.dumps(doc,sort_keys=True,separators=(',',':'))+'\n').encode())
+                  if not doc['persisted_before_tip']:m['game_states'][r['game_id']]='BLOCKED_LATE_PERSIST'
+              run('add','docs/nba_four_market_shadow/confirmations')
+              run('commit','-m','NBA parallel shadow: append persistence acknowledgements [skip ci]')
+              run('push','origin','HEAD:refs/heads/shadow/nba-four-market-live-20270101')
+          m['durable_pretip_games']=[r['game_id'] for _,r,_ in accepted if m['game_states'][r['game_id']]=='ACTIVE_EMITTED']
+          if receipts and not m['durable_pretip_games']:m['status']='BLOCKED_LATE_PERSIST'
+          manifest.write_text(json.dumps(m,sort_keys=True)+'\n')
+          print('NBA_SHADOW_DURABLE',json.dumps(m,sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nba-parallel-live-shadow-status
+          path: /tmp/nba-shadow-live/
+          if-no-files-found: error
+      - name: Fail explicitly on blocked active slate
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          m=json.loads(Path('/tmp/nba-shadow-live/manifest.json').read_text())
+          print(m['status'],m.get('durable_pretip_games',[]))
+          assert m['status'] in ('ACTIVE_EMITTED','ACTIVE_ALREADY_CAPTURED','OFF_SLATE','SLATE_POSTPONED'), m
+          if m['status']=='ACTIVE_EMITTED':assert m.get('durable_pretip_games'),m
+          PY
