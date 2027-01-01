@@ -8,6 +8,7 @@ import numpy as np
 from scipy.optimize import minimize,brentq,minimize_scalar
 from scipy.special import logsumexp
 from scipy.stats import poisson,nbinom
+from sklearn.metrics import roc_auc_score
 UTC=dt.timezone.utc
 def date(s):return dt.date.fromisoformat(s)
 def utc(s):return dt.datetime.fromisoformat(s.replace('Z','+00:00')).astimezone(UTC)
@@ -89,12 +90,12 @@ def train_tilt(rr,with_history):
     if not v.success:raise ValueError('tilt fit failed')
     return v.x
 def evaluate(rs):
-    names=list(rs[0]['arms']);out={};losses={};briers={}
+    names=list(rs[0]['arms']);out={};losses={};briers={};rungs={}
     actual=np.array([r['cap'] for r in rs]);yy=actual[:,None]>=TH[None,:];d=np.array([r['day'].isoformat() for r in rs])
     for k in names:
         dist=np.array([r['arms'][k] for r in rs]);p=np.clip(survival(dist),1e-7,1-1e-7)
         loss=-yy.astype(float)*np.log(p)-(~yy).astype(float)*np.log1p(-p)
-        losses[k]=loss.mean(1);briers[k]=((p-yy)**2).mean(1)
+        losses[k]=loss.mean(1);briers[k]=((p-yy)**2).mean(1);rungs[k]=loss
         out[k]=dict(milestone_LL=float(losses[k].mean()),milestone_Brier=float(briers[k].mean()),
             capped_count_LL=float(-np.log(np.maximum(dist[np.arange(len(rs)),actual],1e-8)).mean()),
             capped_count_CRPS=float(((p-yy)**2).sum(1).mean()),
@@ -104,7 +105,22 @@ def evaluate(rs):
         ix=np.random.default_rng(17).integers(len(u),size=(2000,len(u)))
         for k in names:
             v=losses[k]-losses['V2'];a=np.array([[v[d==z].sum(),sum(d==z)] for z in u]);b=a[ix].sum(1);ci[k]=np.quantile(b[:,0]/b[:,1],[.025,.975]).tolist()
-    return dict(n=len(rs),games=len({r['g'] for r in rs}),dates=len(u),scores=out,milestone_ll_delta_vs_V2_date_cluster_ci=ci)
+    per_line={}
+    for j,th in enumerate(TH):
+        obs=yy[:,j];q={}
+        for k in names:
+            p=np.clip(survival(np.array([r['arms'][k] for r in rs]))[:,j],1e-7,1-1e-7)
+            z=rungs[k][:,j]-rungs['V2'][:,j];interval=None
+            if len(u)>=5:
+                a=np.array([[z[d==day].sum(),sum(d==day)] for day in u]);b=a[ix].sum(1);interval=np.quantile(b[:,0]/b[:,1],[.025,.975]).tolist()
+            q[k]=dict(ll=float(rungs[k][:,j].mean()),brier=float(((p-obs)**2).mean()),mean_p=float(p.mean()),auc=float(roc_auc_score(obs,p)) if len(set(obs))>1 else None,delta_vs_V2_date_ci=interval)
+        per_line[str(th-.5)]=dict(n=len(rs),observed=float(obs.mean()),scores=q)
+    # Separate exact baseline-referenced 2.5/3.5 line and probability band
+    # without treating thresholds from the same player-game as independent.
+    raw=np.array([r['surv'] for r in rs]);mask=(raw>=.5)&(raw<=.8);competitive={}
+    for j in (2,3):
+        m=mask[:,j];competitive[str(TH[j]-.5)]={'n':int(m.sum()),'observed':float(yy[m,j].mean()) if m.any() else None,'ll':{k:float(rungs[k][m,j].mean()) for k in names} if m.any() else {}}
+    return dict(n=len(rs),games=len({r['g'] for r in rs}),dates=len(u),scores=out,milestone_ll_delta_vs_V2_date_cluster_ci=ci,by_exact_line=per_line,competitive_2_5_3_5=competitive)
 def run(grade,original):
     rows,ex,ng=read(grade,original)
     # Use one observation per player-game for historical targets. Earlier T24
