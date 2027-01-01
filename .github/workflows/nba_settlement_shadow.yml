@@ -1,0 +1,55 @@
+name: NBA V2 V5 immutable coverage and settlement shadow
+on:
+  pull_request:
+    paths:
+      - nba/nba_settlement_shadow.py
+      - tests/test_nba_settlement_shadow.py
+      - .github/workflows/nba_settlement_shadow.yml
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: code
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            nba/nba_settlement_shadow.py
+            tests/test_nba_settlement_shadow.py
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 666f208624856c742fa51184c80e01216d37c955
+          path: original
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            docs/nba_rolling_predictions/
+            docs/nba_v2_rolling_player_grades.json
+            docs/nba_v5_grades/first/401909324.json
+            docs/nba_v5_grades/first/401910067.json
+            docs/nba_v5_grades/first/401909098.json
+            docs/nba_v5_grades/first/401909099.json
+            docs/nba_v5_grades/first/401909100.json
+            docs/nba_v5_grades/first/401909101.json
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test blank optional fields, partial stat isolation and explicit DNP
+        working-directory: code
+        run: PYTHONPATH=. python tests/test_nba_settlement_shadow.py
+      - name: Check archived original forecasts and fetch shared final outcomes
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -B -u code/nba/nba_settlement_shadow.py --repo original --out "$RUNNER_TEMP/nba-settlement-shadow"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nba-settlement-shadow-${{ github.run_id }}
+          path: ${{ runner.temp }}/nba-settlement-shadow
+          if-no-files-found: error
+          retention-days: 90
