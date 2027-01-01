@@ -1,0 +1,138 @@
+name: NHL SOG parallel research shadow launch
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['nhl/nhl_sog_parallel_shadow_live.py','.github/workflows/nhl_sog_parallel_shadow_live.yml']
+  pull_request:
+    paths: ['nhl/nhl_sog_parallel_shadow_live.py','.github/workflows/nhl_sog_parallel_shadow_live.yml']
+  schedule:
+    - cron: '9,39 0-7,15-23 * * *'
+  workflow_run:
+    workflows: ['NHL forward calibration of original model shot milestones','NHL verified daily SOG model delivery']
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: nhl-sog-parallel-shadow-${{ github.event_name == 'pull_request' && github.ref || 'live' }}
+  cancel-in-progress: false
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python - <<'PY'
+          from nhl.nhl_sog_parallel_shadow_live import *
+          t=utc('2027-01-01T20:00:00Z')
+          s={'tip':utc('2027-01-01T22:00:00Z'),'pre':True,'schedule_state':'OK'}
+          r={'original_forecast_horizon':'T24H','scheduled_start':'2027-01-01T22:00:00Z','original_source_generated_at':'2026-12-31T20:00:00Z','original_source_cutoff_at':'2026-12-31T21:00:00Z','captured_at_utc':'2026-12-31T20:30:00Z'}
+          assert legal(r,s,t)
+          assert not legal(r,{**s,'tip':utc('2027-01-02T22:00:00Z')},t)
+          assert not legal(r,s,s['tip'])
+          assert not legal(r,{**s,'pre':False},t)
+          assert not legal({**r,'original_forecast_horizon':'T90'},s,t)
+          assert PARAMS['rungs']==[.5,1.5,2.5,3.5,4.5]
+          print('NHL_SHADOW_CONTRACT_PASS')
+          PY
+  live:
+    needs: contract
+    if: >-
+      github.event_name != 'pull_request' &&
+      (github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.event != 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 17bf98d0c52faf949a051b9bc52b3251848caa77
+          path: frozen-model
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: shadow/nhl-sog-live-20270101
+          path: shadow-ledger
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - id: capture
+        run: |
+          set +e
+          python nhl/nhl_sog_parallel_shadow_live.py --source . --model frozen-model --ledger shadow-ledger/docs/nhl_sog_parallel_shadow/receipts --out /tmp/nhl-shadow-live --source-sha "$(git rev-parse HEAD)"
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+      - name: Append only to dedicated shadow branch, confirm pretip persistence
+        if: always() && steps.capture.outcome == 'success'
+        run: |
+          python - <<'PY'
+          import datetime as dt,hashlib,json,subprocess
+          from pathlib import Path
+          out=Path('/tmp/nhl-shadow-live')
+          manifest=out/'manifest.json'
+          if not manifest.exists():raise SystemExit("Missing live health manifest")
+          m=json.loads(manifest.read_text())
+          ledger=Path('shadow-ledger');dest=ledger/'docs/nhl_sog_parallel_shadow/receipts';proofs=dest.parent/'confirmations'
+          receipts=list((out/'receipts').glob('*.json'));accepted=[]
+          def run(*args):return subprocess.check_output(['git','-C',str(ledger),*args],text=True).strip()
+          def utc(s):return dt.datetime.fromisoformat(s.replace('Z','+00:00'))
+          def now():return dt.datetime.now(dt.timezone.utc)
+          def write(p,b):
+              p.parent.mkdir(parents=True,exist_ok=True)
+              with p.open('xb') as f:f.write(b)
+          for fp in receipts:
+              raw=fp.read_bytes();r=json.loads(raw)
+              if now()>=utc(r['tipoff_utc'])-dt.timedelta(minutes=1):
+                  m['states'][fp.stem]='BLOCKED_LATE_PERSIST';continue
+              write(dest/fp.name,raw);accepted.append((fp,r,raw))
+          if accepted:
+              run('config','user.name','nhl-sog-shadow[bot]');run('config','user.email','nhl-sog-shadow[bot]@users.noreply.github.com')
+              run('add','docs/nhl_sog_parallel_shadow/receipts')
+              run('commit','-m','NHL SOG parallel shadow: append pretip forecast receipts [skip ci]')
+              commit=run('rev-parse','HEAD')
+              run('push','origin','HEAD:refs/heads/shadow/nhl-sog-live-20270101')
+              ack=now()
+              for fp,r,raw in accepted:
+                  doc={'game_id':r['game_id'],'horizon':r['horizon'],'receipt_key':fp.stem,'receipt_git_commit':commit,'receipt_sha256':hashlib.sha256(raw).hexdigest(),'push_ack_at_utc':ack.isoformat(),'persisted_before_tip':ack<utc(r['tipoff_utc'])}
+                  write(proofs/fp.name,(json.dumps(doc,sort_keys=True,separators=(',',':'))+'\n').encode())
+                  if not doc['persisted_before_tip']:m['states'][fp.stem]='BLOCKED_LATE_PERSIST'
+              run('add','docs/nhl_sog_parallel_shadow/confirmations')
+              run('commit','-m','NHL SOG parallel shadow: append persistence acknowledgements [skip ci]')
+              run('push','origin','HEAD:refs/heads/shadow/nhl-sog-live-20270101')
+          m['durable_pretip_games']=[fp.stem for fp,r,_raw in accepted if fp.stem in m['emitted'] and m['states'].get(fp.stem)!='BLOCKED_LATE_PERSIST']
+          if receipts and not m['durable_pretip_games']:m['status']='BLOCKED_LATE_PERSIST'
+          manifest.write_text(json.dumps(m,sort_keys=True)+'\n')
+          print('NHL_SHADOW_DURABLE',json.dumps(m,sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhl-sog-parallel-live-shadow-status
+          path: /tmp/nhl-shadow-live/
+          if-no-files-found: error
+      - name: Fail explicitly on blocked scheduled slate
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          m=json.loads(Path('/tmp/nhl-shadow-live/manifest.json').read_text())
+          assert m['status'] in ('ACTIVE_EMITTED','ACTIVE_ALREADY_CAPTURED','OFF_SLATE'),m
+          if m['status']=='ACTIVE_EMITTED':assert m.get('durable_pretip_games'),m
+          PY
