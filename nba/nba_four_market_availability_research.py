@@ -208,15 +208,22 @@ def run(archive,grades):
     # misses retained in denominators, and game dates resampled as clusters.
     # Avoid claiming availability/defense/coach labels absent from archive.
     miss=collections.defaultdict(list);miss_post=collections.Counter()
+    eligible_top=np.array([i for i in range(len(rows)) if valid[i] and rows[i]['rank_eligible']])
+    tailset=set(eligible_top[np.argsort(-raw[eligible_top],kind='stable')[:math.ceil(.15*len(eligible_top))]])
+    # Freeze top 15% by original score, not by observed misses.
     for i,r in enumerate(rows):
-        if not valid[i] or raw[i]<.65:continue
+        if not valid[i] or (raw[i]<.65 and i not in tailset):continue
         a=av[ids[i]]
-        if not y[i]:miss_post['not_played' if not played[i] else 'played_below_threshold']+=1
+        cohorts=(['V5_at_least_65'] if raw[i]>=.65 else [])+(['fixed_V5_top_15pct'] if i in tailset else [])
+        if not y[i]:
+            cause='not_played' if not played[i] else 'minutes_shortfall_5plus' if r['actual_m']<r['minutes']-5 else 'played_below_threshold_other'
+            for cohort in cohorts:miss_post[cohort+'_'+cause]+=1
         bins={'market':r['market'],'minutes':'<15' if r['minutes']<15 else '15-25' if r['minutes']<25 else '25-35' if r['minutes']<35 else '35+',
               'role':r['archetype'],'availability_status':a['status'],'archive_b2b':str(a['archive_b2b']),
               'history_n':'<5' if r['history'][4]*12<5 else '5+',
               'history_residual':'negative' if r['history'][6]<-.10 else 'positive' if r['history'][6]>.10 else 'neutral'}
-        for key,val in bins.items():miss[key,str(val)].append(i)
+        for cohort in cohorts:
+            for key,val in bins.items():miss[cohort+'_'+key,str(val)].append(i)
     audit={}
     for (key,val),ix in miss.items():
         ds=sorted(set(d[ix]));r0=raw[ix]-y[ix];audit.setdefault(key,{})
