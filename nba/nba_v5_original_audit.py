@@ -57,7 +57,8 @@ def original_probability(row):
             "probability_including_dnp": p * cond, "p_active": p}, None
 
 
-def audit_game(original, grade, source_sha256):
+def audit_game(original, grade, source_sha256, archive_meta=None):
+    archive_meta = archive_meta or {}
     gid = str(original.get("game_id"))
     if gid != str(grade.get("game_id")) or grade.get("kind") != "first":
         raise ValueError("Wrong game or not the immutable first-seen grade: " + gid)
@@ -97,7 +98,20 @@ def audit_game(original, grade, source_sha256):
         shown = row.get("frontend_rank")
         if shown is None:
             shown = final.get("frontend_rank")
+        frozen_mean = float(row["mean"])
+        ungraded_class = None
+        if reason == "NONPOSITIVE_THRESHOLD":
+            ungraded_class = ("NEGATIVE_FROZEN_MEAN_INVALID_OR_SENTINEL" if frozen_mean < 0
+                              else "EXACT_ZERO_OR_UPSTREAM_COERCION_UNVERIFIED" if frozen_mean == 0
+                              else "POSITIVE_MEAN_ROUNDED_TO_ZERO")
+        elif reason is not None:
+            ungraded_class = reason
         out.append({
+            "threshold_exclusion_class": ungraded_class,
+            "capture_run_id": row.get("capture_run_id") or original.get("capture_run_id") or archive_meta.get("capture_run_id"),
+            "capture_time_proxy": archive_meta.get("generated_at_utc") or original.get("forecast_at_utc"),
+            "raw_frozen_mean_type": type(row.get("mean")).__name__,
+            "frozen_rounded_threshold_diagnostic": whole(frozen_mean) if math.isfinite(frozen_mean) else None,
             "player": row.get("player"), "player_id": key[0], "market": key[1],
             "frozen_mean": float(row["mean"]), "whole_projection": target,
             "probability_if_playing": None if probability is None else probability["probability_if_playing"],
@@ -121,11 +135,36 @@ def audit_game(original, grade, source_sha256):
 def summarize(games, pending):
     buckets = collections.defaultdict(list)
     causes = collections.Counter()
+    threshold_exclusions = collections.defaultdict(list)
+    numeric_rows = collections.defaultdict(list)
+    conservation = collections.Counter()
+    cross = collections.Counter()
     games_list = []
     for game in games:
+        if len(game["rows"]) != game["original_row_count"]:
+            raise ValueError("Original game row count mismatch")
+        if sum(bool(r["gradable"]) for r in game["rows"]) != game["gradable_row_count"]:
+            raise ValueError("Gradable game row count mismatch")
         for row in game["rows"]:
+            category = "GRADABLE" if row["gradable"] else (row.get("threshold_exclusion_class") or row["ungradable_reason"])
+            if not category: raise ValueError("Unclassified row")
+            conservation[category] += 1
+            minutes = row.get("minutes_forecast")
+            try:
+                m = float(minutes)
+                mb = "UNKNOWN" if not math.isfinite(m) or m < 0 else "0-9" if m < 10 else "10-19" if m < 20 else "20-27" if m < 28 else "28+"
+            except (TypeError, ValueError): mb = "UNKNOWN"
+            if not row["gradable"]:
+                cross[(category,row["market"],mb,str(row.get("capture_run_id") or "UNRECORDED"),str(row.get("capture_time_proxy") or "UNRECORDED"))] += 1
+            # Numerical error can remain evaluable even when a forecast of
+            # reaching a zero threshold is not useful for binary calibration.
+            if (row["played"] and isinstance(row.get("actual"), (int,float))
+                    and math.isfinite(row["actual"]) and math.isfinite(row["frozen_mean"])
+                    and row["frozen_mean"] >= 0):
+                numeric_rows[row["market"]].append(row)
             if not row["gradable"]:
                 causes[row["ungradable_reason"]] += 1
+                threshold_exclusions[(row.get("threshold_exclusion_class") or row["ungradable_reason"],row["market"])].append(row)
                 continue
             entries = ["all_original_rows", "stat_" + row["market"],
                        "displayed" if row["frontend_rank"] is not None else "not_displayed",
@@ -158,12 +197,28 @@ def summarize(games, pending):
                       "p10_p90_coverage_when_playing":round(sum(r["p10"] <= r["actual"] <= r["p90"] for r in covered)/len(covered),5) if covered else None}
     allrows = sum(g["original_row_count"] for g in games)
     gradable = sum(g["gradable_row_count"] for g in games)
-    return {"schema":"NBA_V5_FIRST_SEEN_ALL_ROW_CALIBRATION_V1",
+    if sum(conservation.values()) != allrows or conservation["GRADABLE"] != gradable or sum(cross.values()) != allrows-gradable:
+        raise ValueError("Row conservation failed")
+    return {"row_conservation": dict(conservation), "cross_tab": [
+            {"category": c, "market": m, "minutes_bin": b, "capture_run_id": run, "capture_time_proxy": time, "n": n}
+            for (c,m,b,run,time),n in sorted(cross.items())],
+            "schema":"NBA_V5_FIRST_SEEN_ALL_ROW_CALIBRATION_V1",
             "source":"immutable original pregame archive + first-seen completed final grades",
             "graded_games":len(games),"pending_or_not_final_games":sorted(pending),
             "original_rows":allrows,"gradable_rows":gradable,
             "ungradable_rows":allrows-gradable,
             "ungradable_reasons":dict(causes),
+            "threshold_exclusion_diagnostics": [
+                {"category":c,"market":m,"rows":len(rr),"played_rows":sum(r["played"] for r in rr),
+                 "dnp_rows":sum(not r["played"] for r in rr),
+                 "average_forecast_minutes":round(sum(float(r["minutes_forecast"]) for r in rr if r.get("minutes_forecast") is not None)/sum(r.get("minutes_forecast") is not None for r in rr),4) if any(r.get("minutes_forecast") is not None for r in rr) else None}
+                for (c,m),rr in sorted(threshold_exclusions.items())],
+            "full_played_numeric_error_by_market": {
+                m:{"n":len(rr),"mae":round(sum(abs(r["actual"]-r["frozen_mean"]) for r in rr)/len(rr),5),
+                   "positive_threshold_n":sum(r["gradable"] for r in rr),
+                   "excluded_from_probability_calibration_n":sum(not r["gradable"] for r in rr)}
+                for m,rr in sorted(numeric_rows.items())},
+            "threshold_provenance_limit": "Exact frozen zero cannot distinguish genuine zero from an upstream coercion without raw producer receipts; null inputs are not converted to zero. Current producer rounds sampled mean to 4 decimals at write time. Exact raw means below that precision are not recoverable. Capture timestamp is a grouping proxy only, not a real run ID. Zero thresholds remain outside binary calibration, but eligible played numeric rows are included in separate numeric error.",
             "promote_a_new_model_from_this_audit":False,
             "needs_more_independent_forward_games":len(games)<100,
             "by_game":games_list,"groups":grouped}
@@ -187,7 +242,7 @@ def build(archive_dir, grade_dir):
                 pending.append(gid)
                 continue
             grade = json.loads(gradefile.read_text())
-            games.append(audit_game(original, grade, sha))
+            games.append(audit_game(original, grade, sha, doc))
     return {"summary":summarize(games,pending),"games":games}
 
 
