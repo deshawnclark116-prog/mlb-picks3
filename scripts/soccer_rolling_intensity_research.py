@@ -14,6 +14,16 @@ ARMS={'goals': [0,1,2,8,9], 'shots':[0,1,2,5,6,8,9,12,13],
 
 def week(d):return (date(d)-dt.timedelta(days=date(d).weekday())).isoformat()
 def result(r):return [num(r.get('ft_home')),num(r.get('ft_away'))]
+def goals_design(hist,h,a,d):
+    def prof(t):
+        prior=[r for r in hist[t] if r[0]<=asof(d)][-10:]
+        if len(prior)<4:return None
+        w=.88**np.arange(len(prior)-1,-1,-1)
+        z=(w@np.array([r[1:3] for r in prior])+3*np.array([1.4,1.4]))/(w.sum()+3)
+        return z
+    x,y=prof(h),prof(a)
+    return None if x is None or y is None else np.array([[1,*x,*y],[0,*y,*x]])
+
 def source(league,url,queries):
     if not url.startswith('https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/'):raise ValueError('source URL')
     cv=collections.Counter();excluded=collections.Counter()
@@ -21,7 +31,7 @@ def source(league,url,queries):
         with urlopen(Request(url,headers={'User-Agent':'propedge-research'}),timeout=30) as f:raw=f.read(4_000_000)
         rs=list(csv.DictReader(io.StringIO(raw.decode('utf-8-sig'))))
     except Exception as e:return dict(league=league,train=[],targets=[],excluded={'source_failure':len(queries)},source_error=type(e).__name__,coverage={})
-    hist=collections.defaultdict(list);lookup={};train=[]
+    hist=collections.defaultdict(list);lookup={};train=[];goal_train=[]
     for r in sorted(rs,key=lambda x:x['date']):
         h,a,d=r['home'],r['away'],r['date'];y=result(r)
         if None in y:continue
@@ -33,6 +43,8 @@ def source(league,url,queries):
         cv['both_xg']+=int(all(num(r.get(s+'_xg')) is not None for s in ('home','away')))
         x=design(hist,h,a,d)
         if x is not None:train.append((d,x,y))
+        gx=goals_design(hist,h,a,d)
+        if gx is not None:goal_train.append((d,gx,y))
         k=(d,h,a)
         if k in lookup:raise ValueError('duplicate source match '+league)
         lookup[k]=y
@@ -48,17 +60,20 @@ def source(league,url,queries):
             s=1 if y[0]>y[1] else .5 if y[0]==y[1] else 0
             change=20*(s-e);rating[home]+=change;rating[away]-=change
         q=10**((rating[h]+55-rating[a])/400);v=np.array([q,.67*math.sqrt(q),1.]);return v/v.sum()
-    targets=[]
+    targets=[];goal_targets=[]
     for o,g in queries:
         f=o['forecast'];k=(f['date'],f['home'],f['away']);y=[g['final_home_goals'],g['final_away_goals']]
         if lookup.get(k)!=y:excluded['source_final_mismatch']+=1;continue
         d=o['captured_at_utc'][:10];x=design(hist,k[1],k[2],d)
-        if x is None:excluded['insufficient_causal_complete_shot_history']+=1;continue
         p=np.array([f['probabilities'][s] for s in ('home','draw','away')])
         if not np.isfinite(p).all() or min(p)<0 or abs(p.sum()-1)>1e-4:excluded['invalid_probability']+=1;continue
-        targets.append(dict(x=x,y=0 if y[0]>y[1] else 1 if y[0]==y[1] else 2,p=p,elo=elo(k[1],k[2],asof(d)),date=k[0],capture=d,league=league))
+        rec=dict(y=0 if y[0]>y[1] else 1 if y[0]==y[1] else 2,p=p,elo=elo(k[1],k[2],asof(d)),date=k[0],capture=d,league=league)
+        gx=goals_design(hist,k[1],k[2],d)
+        if gx is not None:goal_targets.append(dict(**rec,x=gx,has_shots=x is not None))
+        if x is None:excluded['insufficient_causal_complete_shot_history']+=1;continue
+        targets.append(dict(**rec,x=x))
     if len(targets)+sum(excluded.values())!=len(queries):raise ValueError('source row conservation')
-    return dict(league=league,train=train,targets=targets,excluded=dict(excluded),coverage=dict(cv),source_sha256=hashlib.sha256(raw).hexdigest())
+    return dict(league=league,train=train,targets=targets,goal_train=goal_train,goal_targets=goal_targets,excluded=dict(excluded),coverage=dict(cv),source_sha256=hashlib.sha256(raw).hexdigest())
 
 def score(rows):
     y=np.array([r['y'] for r in rows]);out={};losses={};base=(y==1).mean()
@@ -73,6 +88,13 @@ def score(rows):
     if len(a)>1:
         rng=np.random.default_rng(6);q=a[rng.integers(len(a),size=(2000,len(a)))].sum(axis=1);ci=np.quantile(q[:,0]/q[:,1],[.025,.975]).tolist()
     return dict(n=len(rows),dates=len(a),leagues=len({r['league'] for r in rows}),scores=out,joint_vs_incumbent_date_cluster_ci=ci)
+
+def score_fallback(rows):
+    y=np.array([r['y'] for r in rows]);out={}
+    for arm in ('incumbent','elo','goal_only'):
+        p=np.array([r[arm] for r in rows]);out[arm]=dict(ll=float(-np.log(p[np.arange(len(y)),y].clip(1e-8)).mean()),
+            brier=float(np.mean(np.sum((p-np.eye(3)[y])**2,axis=1))),draw_brier=float(np.mean((p[:,1]-(y==1))**2)))
+    return dict(n=len(rows),leagues=len({r['league'] for r in rows}),scores=out)
 
 def run(root):
     root=Path(root);b=json.loads((root/'board.json').read_text());sources={r['competition']:r['resultsUrl'] for r in b['source_receipts']}
@@ -104,11 +126,22 @@ def run(root):
         scored.extend(rows);info[w]=dict(train=len(tr),cutoff=cutoff,rho=float(models['joint_dc'][-1][-1]),**score(rows))
     if len(scored)+sum(excluded.values())!=total:raise ValueError('global row conservation')
     if not scored:raise ValueError('no rolling matched evaluation')
+    goal_training=sorted([r for v in batches for r in v.get('goal_train',[])],key=lambda r:r[0])
+    goal_windows=collections.defaultdict(list)
+    for v in batches:
+        for r in v.get('goal_targets',[]):goal_windows[week(r['capture'])].append(r)
+    fallback=[]
+    for w,rr in sorted(goal_windows.items()):
+        tr=[r for r in goal_training if r[0]<=asof(w)]
+        if len(tr)<100:continue
+        model=fit(np.array([r[1] for r in tr]),np.array([r[2] for r in tr]),False)
+        for r in rr:fallback.append(dict(**r,incumbent=r['p'],goal_only=forecast(r['x'],model)))
+    unshot=[r for r in fallback if not r['has_shots']]
     by_league={v['league']:dict(n_receipts=len(qs[v['league']]),n_eligible=len(v['targets']),excluded=v['excluded'],coverage=v['coverage'],source_sha256=v.get('source_sha256'),source_error=v.get('source_error')) for v in batches}
     return dict(total_december_graded_receipts=total,top5_receipts=top,exclusions=dict(excluded),overall=score(scored),
         top5=score([r for r in scored if r['league'] in TOP]) if any(r['league'] in TOP for r in scored) else None,
         other_leagues=score([r for r in scored if r['league'] not in TOP]) if any(r['league'] not in TOP for r in scored) else None,
-        windows=info,by_league=by_league,source_attribution='open-matchday aggregate results; live terms/latency not established',
+        windows=info,goal_only_fallback_all=score_fallback(fallback) if fallback else None,goal_only_fallback_without_shots=score_fallback(unshot) if unshot else None,by_league=by_league,source_attribution='open-matchday aggregate results; live terms/latency not established',
         same_shot_history_for_all_ladder_arms=True,prospective=False,promotion_eligible=False)
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--root',required=True);p.add_argument('--out',required=True);a=p.parse_args()
