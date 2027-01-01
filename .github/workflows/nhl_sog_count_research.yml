@@ -1,0 +1,28 @@
+name: NHL coherent player SOG count challenger
+on:
+  pull_request:
+    paths:
+      - nhl/nhl_sog_count_research.py
+      - .github/workflows/nhl_sog_count_research.yml
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - run: python -m nhl.nhl_sog_count_research --grade docs/nhl_v2_probability_forward_grade.json --originals docs/nhl_v2_probability_firstseen --out /tmp/nhl_sog_count.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-sog-count
+          path: /tmp/nhl_sog_count.json
