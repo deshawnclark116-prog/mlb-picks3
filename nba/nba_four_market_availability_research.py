@@ -167,9 +167,66 @@ def run(archive,grades):
                 z=np.array([[sum(rank_blocks[arm][g][0]-rank_blocks['V5'][g][0] for g in groups if rank_blocks['V5'][g][1]==day),
                              4*sum(rank_blocks['V5'][g][1]==day for g in groups)] for day in dates])
                 b=z[ix].sum(1);rank_ci[arm]=np.quantile(b[:,0]/b[:,1],[.025,.975]).tolist()
+    # Independent selection policy: freeze factorized probabilities, compare
+    # policies on same games and exact four picks. Fixed penalty values.
+    # Disagreement is a proxy for uncertainty, NOT a statistical confidence bound.
+    base=pred['factorized']; history=pred['factorized_role_history']
+    risk=np.array([.5*min(1.,abs(r['history'][7]))+.5*(1-r['history'][4]) for r in rows])
+    uncertainty=np.abs(base-history)+.05*risk+.05*(1-pa[ids])
+    policies={'raw':(0.,0.,0.),'uncertainty':(.5,0.,0.),'uncertainty_overlap':(.5,.025,.01)}
+    selection={};blocks={};selected={}
+    for name,(lam,same_player,same_team) in policies.items():
+        picks=[];blocks[name]={};by_rank=collections.defaultdict(list)
+        for game,ix in groups.items():
+            chosen=[]
+            for rank in range(4):
+                def score(i):
+                    return base[i]-lam*uncertainty[i]-same_player*sum(rows[i]['pid']==rows[j]['pid'] for j in chosen)-same_team*sum(rows[i]['team']==rows[j]['team'] for j in chosen)
+                i=min((i for i in ix if i not in chosen),key=lambda i:(-score(i),-rows[i]['p'],rows[i]['player'],rows[i]['market']))
+                chosen.append(i);by_rank[rank+1].append(y[i])
+            picks.extend(chosen);blocks[name][game]=(sum(y[chosen]),rows[chosen[0]]['date'])
+        selected[name]=picks
+        if picks:
+            selection[name]=dict(n=len(picks),hits=int(y[picks].sum()),hit_rate=float(y[picks].mean()),expected=float(base[picks].mean()),scores=metrics(base[picks],y[picks]),market_mix=dict(collections.Counter(rows[i]['market'] for i in picks)),rank_hit_rate={str(k):float(np.mean(v)) for k,v in by_rank.items()})
+    dates=sorted({v[1] for v in blocks['raw'].values()});policy_ci={}
+    if len(dates)>=5:
+        boot=np.random.default_rng(20270101).integers(len(dates),size=(3000,len(dates)))
+        for name in policies:
+            a=np.array([[sum(blocks[name][g][0]-blocks['raw'][g][0] for g in groups if blocks['raw'][g][1]==day),4*sum(blocks['raw'][g][1]==day for g in groups)] for day in dates])
+            b=a[boot].sum(1);policy_ci[name]=np.quantile(b[:,0]/b[:,1],[.025,.975]).tolist()
+    # The top decile is independently chosen per model from the very same
+    # eligible rows; report realized and predicted rate, never label p as truth.
+    eligible_ix=np.array([i for ix in groups.values() for i in ix]);tail={}
+    if len(eligible_ix):
+        for name in ('V5','pooled_cal','factorized','factorized_history_blend50'):
+            order=eligible_ix[np.argsort(-pred[name][eligible_ix],kind='stable')]
+            tail[name]={}
+            for frac in (.1,.2):
+                ix=order[:math.ceil(len(order)*frac)]
+                tail[name][str(frac)]=dict(n=len(ix),hits=int(y[ix].sum()),hit_rate=float(y[ix].mean()),expected=float(pred[name][ix].mean()),scores=metrics(pred[name][ix],y[ix]))
+    # Risk discovery: high-confidence frozen V5 rows only; all hits and
+    # misses retained in denominators, and game dates resampled as clusters.
+    # Avoid claiming availability/defense/coach labels absent from archive.
+    miss=collections.defaultdict(list);miss_post=collections.Counter()
+    for i,r in enumerate(rows):
+        if not valid[i] or raw[i]<.65:continue
+        a=av[ids[i]]
+        if not y[i]:miss_post['not_played' if not played[i] else 'played_below_threshold']+=1
+        bins={'market':r['market'],'minutes':'<15' if r['minutes']<15 else '15-25' if r['minutes']<25 else '25-35' if r['minutes']<35 else '35+',
+              'role':r['archetype'],'availability_status':a['status'],'archive_b2b':str(a['archive_b2b']),
+              'history_n':'<5' if r['history'][4]*12<5 else '5+',
+              'history_residual':'negative' if r['history'][6]<-.10 else 'positive' if r['history'][6]>.10 else 'neutral'}
+        for key,val in bins.items():miss[key,str(val)].append(i)
+    audit={}
+    for (key,val),ix in miss.items():
+        ds=sorted(set(d[ix]));r0=raw[ix]-y[ix];audit.setdefault(key,{})
+        ci=None
+        if len(ds)>=3 and len(ix)>=30:
+            ii=np.array(ix);a=np.array([[sum(raw[j]-y[j] for j in ii[d[ii]==day]),sum(d[ii]==day)] for day in ds]);b=a[np.random.default_rng(42).integers(len(ds),size=(2000,len(ds)))].sum(1);ci=np.quantile(b[:,0]/b[:,1],[.025,.975]).tolist()
+        audit[key][val]=dict(n=len(ix),players=len({rows[j]['pid'] for j in ix}),dates=len(ds),misses=int((1-y[ix]).sum()),predicted=float(raw[ix].mean()),actual=float(y[ix].mean()),overconfidence=float(r0.mean()),date_ci=ci)
     # Fixed probability range: actual prop-reach probability, not favorite games.
     competitive=valid&(raw>=.5)&(raw<.8)
-    return dict(all=report(valid),by_market={m:report(valid&(market==m)) for m in MARKETS},
+    return dict(selection_policy=selection,selection_policy_delta_vs_frozen_factorized_ci=policy_ci,top_tail=tail,high_confidence_miss_clusters=audit,miss_postmortem=dict(miss_post),all=report(valid),by_market={m:report(valid&(market==m)) for m in MARKETS},
                 competitive_by_market={m:report(competitive&(market==m)) for m in MARKETS},
                 fixed_top4_core_ranking=rank_scores,top4_hit_rate_delta_vs_V5_date_ci=rank_ci,availability=metrics(pa[np.isfinite(pa)],ay[np.isfinite(pa)]),all_positive_thresholds=len(rows),
                 excluded=dict(excluded),unevaluated_pretraining=int((~valid).sum()),folds=folds,
