@@ -105,6 +105,14 @@ def fit_cv(rows):
     for t in TIERS:
         q=np.array([r['tier']==t for r in rows]);mask=q&av
         if mask.any():per[t]=dict(n=int(mask.sum()),raw=metrics(p[mask],y[mask]),corrected=metrics(plays['status_history'][mask],y[mask]),floor_075=int(np.sum(np.isclose(p[mask],.75))))
+    # Only explicit reported statuses count as certified; a missing player
+    # or NOT_LISTED is not proof of clearance. Evaluate exactly common rows.
+    certified=np.array([r['status'] in ('ACTIVE','AVAILABLE','OUT','INACTIVE','DOUBTFUL','QUESTIONABLE','PROBABLE','GTD','GAME_TIME_DECISION') for r in rows])
+    cohorts={}
+    for name,mask in [('certified',av&certified),('uncertified',av&~certified),('certified_uncertain',av&certified&np.isin([r['tier'] for r in rows],['QUESTIONABLE','PROBABLE','OUT_OR_DOUBTFUL']))]:
+        if mask.any():
+            cohort=dict(n=int(mask.sum()),played=int(y[mask].sum()),raw=metrics(p[mask],y[mask]),corrected=metrics(plays['status_history'][mask],y[mask]))
+            cohorts[name]=cohort
     def ll(x):
         z=np.clip(x,1e-6,1-1e-6);return -hit*np.log(z)-(1-hit)*np.log1p(-z)
     ci={};days=sorted(set(d[valid]));rng=np.random.default_rng(9);b=rng.integers(len(days),size=(2000,len(days)))
@@ -112,7 +120,7 @@ def fit_cv(rows):
         diff=ll(pv)-ll(prob['pooled_control']);a=np.array([[diff[valid&(d==day)].sum(),sum(valid&(d==day))] for day in days]);q=a[b].sum(1)
         ci[name]=np.quantile(q[:,0]/q[:,1],[.025,.975]).tolist()
     mm=np.isfinite(mpred);mr=dict(n=int(mm.sum()),V5=float(np.mean(abs(m[mm]-actual[mm]))),residual=float(np.mean(abs(mpred[mm]-actual[mm]))))
-    return dict(probability=out,availability=ap,tiers=per,cluster_ll_vs_pooled=ci,played_minutes=mr,full_intent_n=int(valid.sum()),
+    return dict(probability=out,availability=ap,tiers=per,certification_cohorts=cohorts,cluster_ll_vs_pooled=ci,played_minutes=mr,full_intent_n=int(valid.sum()),
                 archived_team_game_b2b_proxy=True,deep_bench_bucket_not_imposed=True,verified_matchup_features=False,promotion_eligible=False)
 
 def run(archive,grades):
