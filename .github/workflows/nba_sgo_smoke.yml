@@ -1,0 +1,48 @@
+name: NBA SportsGameOdds authenticated one-shot smoke
+on:
+  pull_request:
+    paths:
+      - 'nba/nba_sports_game_odds_smoke.py'
+      - 'nba/test_nba_sports_game_odds_smoke.py'
+      - '.github/workflows/nba_sgo_smoke.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'nba/nba_sports_game_odds_smoke.py'
+      - 'nba/test_nba_sports_game_odds_smoke.py'
+      - '.github/workflows/nba_sgo_smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nba-sgo-one-shot
+  cancel-in-progress: false
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest nba.test_nba_sports_game_odds_smoke nba.test_nba_ranker6_conviction -v
+  smoke:
+    needs: contract
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check quota then at most one upcoming NBA event (no raw data)
+        env:
+          SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
+          SPORTSGAMEODDS_ENABLE_ONE_SHOT: 'true'
+        run: python -m nba.nba_sports_game_odds_smoke --one-shot
