@@ -67,6 +67,9 @@ def run(a):
     summary={"cohort":COHORT,"checked_at_utc":t.isoformat(),"production_changed":False,"status":"BLOCKED_NO_INPUTS","scheduled_games":None,"emitted_games":[],"existing_games":[],"game_states":{},"rank_parameters_sha256":sha(canonical(RANK_PARAMS))}
     try:
         events,schedule_sha,url=fetch_schedule(t);summary.update(scheduled_games=len(events),schedule_sha256=schedule_sha,schedule_source=url)
+        if not events:
+            summary.update(status="OFF_SLATE",coverage_complete=True)
+            (out/"manifest.json").write_bytes(canonical(summary)+b"\n");print("NBA_LIVE_SHADOW_STATUS",json.dumps(summary,sort_keys=True));return 0
         latest,doc_sha=file_json(Path(a.source)/"docs/nba_v5_latest/latest.json")
         readiness,ready_sha=file_json(Path(a.source)/"docs/nba_v5_latest/readiness.json")
         official,injury_sha=file_json(Path(a.source)/"docs/nba_v5_latest/official_report.json")
@@ -81,6 +84,10 @@ def run(a):
                 row,_=file_json(old)
                 if row["tipoff_utc"]!=e["tipoff_utc"]:summary["game_states"][gid]="SCHEDULE_REVISION_REQUIRED";continue
                 if row.get("cohort")!=COHORT:raise ValueError("ledger identity conflict")
+                conf=ledger.parent/"confirmations"/(gid+".json")
+                if not conf.exists():summary["game_states"][gid]="PERSISTENCE_UNVERIFIED";continue
+                proof,_=file_json(conf)
+                if proof.get("receipt_sha256")!=sha(old.read_bytes()) or not proof.get("persisted_before_tip") or utc(proof["push_ack_at_utc"])>=utc(e["tipoff_utc"]):summary["game_states"][gid]="PERSISTENCE_UNVERIFIED";continue
                 summary["existing_games"].append(gid);summary["game_states"][gid]="ALREADY_CAPTURED";continue
             g=gmap.get(gid);r=rmap.get(gid)
             state=classify(g,r,e,t);summary["game_states"][gid]=state
