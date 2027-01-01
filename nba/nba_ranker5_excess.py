@@ -186,6 +186,8 @@ def run(a):
                 pending.append((gid,p,digest))
             if pending:
                 sys.path.insert(0,str(Path(a.model).resolve()))
+                import nba
+                nba.__path__=[str(Path(a.model).resolve()/"nba"),*list(nba.__path__)]
                 from nba.nba_four_market_shadow import historical
                 hist,_,_=historical(Path(a.model)/"docs/nba_v5_archive/first",Path(a.model)/"docs/nba_v5_grades/first")
                 indexes={}
