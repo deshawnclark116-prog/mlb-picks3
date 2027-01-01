@@ -7,8 +7,11 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import minimize,brentq,minimize_scalar
 from scipy.special import logsumexp
-from scipy.stats import poisson,nbinom
-from sklearn.metrics import roc_auc_score
+from scipy.stats import poisson,nbinom,rankdata
+
+def roc_auc_score(y,p):
+    n=int(sum(y));m=len(y)-n
+    return (rankdata(p)[y].sum()-n*(n+1)/2)/(n*m)
 UTC=dt.timezone.utc
 def date(s):return dt.date.fromisoformat(s)
 def utc(s):return dt.datetime.fromisoformat(s.replace('Z','+00:00')).astimezone(UTC)
