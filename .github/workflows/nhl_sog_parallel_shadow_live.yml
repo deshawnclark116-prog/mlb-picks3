@@ -109,13 +109,13 @@ jobs:
               run('push','origin','HEAD:refs/heads/shadow/nhl-sog-live-20270101')
               ack=now()
               for fp,r,raw in accepted:
-                  doc={'game_id':fp.stem,'receipt_git_commit':commit,'receipt_sha256':hashlib.sha256(raw).hexdigest(),'push_ack_at_utc':ack.isoformat(),'persisted_before_tip':ack<utc(r['tipoff_utc'])}
+                  doc={'game_id':r['game_id'],'horizon':r['horizon'],'receipt_key':fp.stem,'receipt_git_commit':commit,'receipt_sha256':hashlib.sha256(raw).hexdigest(),'push_ack_at_utc':ack.isoformat(),'persisted_before_tip':ack<utc(r['tipoff_utc'])}
                   write(proofs/fp.name,(json.dumps(doc,sort_keys=True,separators=(',',':'))+'\n').encode())
                   if not doc['persisted_before_tip']:m['states'][fp.stem]='BLOCKED_LATE_PERSIST'
               run('add','docs/nhl_sog_parallel_shadow/confirmations')
               run('commit','-m','NHL SOG parallel shadow: append persistence acknowledgements [skip ci]')
               run('push','origin','HEAD:refs/heads/shadow/nhl-sog-live-20270101')
-          m['durable_pretip_games']=[fp.stem for _,r,_ in accepted if fp.stem in m['emitted'] and m['states'].get(fp.stem)!='BLOCKED_LATE_PERSIST']
+          m['durable_pretip_games']=[fp.stem for fp,r,_raw in accepted if fp.stem in m['emitted'] and m['states'].get(fp.stem)!='BLOCKED_LATE_PERSIST']
           if receipts and not m['durable_pretip_games']:m['status']='BLOCKED_LATE_PERSIST'
           manifest.write_text(json.dumps(m,sort_keys=True)+'\n')
           print('NHL_SHADOW_DURABLE',json.dumps(m,sort_keys=True))
