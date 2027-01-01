@@ -1,0 +1,49 @@
+name: Soccer V2 frozen receipt settlement independent of training
+on:
+  pull_request:
+    paths:
+      - scripts/soccer_moneyline_settlement_shadow.py
+      - tests/test_soccer_moneyline_settlement_shadow.py
+      - .github/workflows/soccer_moneyline_settlement_shadow.yml
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: code
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            scripts/soccer_moneyline_settlement_shadow.py
+            tests/test_soccer_moneyline_settlement_shadow.py
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 666f208624856c742fa51184c80e01216d37c955
+          path: original
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            docs/soccer_moneyline_v2/originals/
+            docs/soccer_moneyline_v2/grades/
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate strict identity, draw settlement and missing outcomes
+        working-directory: code
+        run: PYTHONPATH=. python -B tests/test_soccer_moneyline_settlement_shadow.py
+      - name: Settle original frozen V2 moneyline receipts without training
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -B -u code/scripts/soccer_moneyline_settlement_shadow.py --repo original --out "$RUNNER_TEMP/soccer-v2-shadow"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: soccer-v2-settlement-shadow-${{ github.run_id }}
+          path: ${{ runner.temp }}/soccer-v2-shadow
+          retention-days: 90
+          if-no-files-found: error
