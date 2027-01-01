@@ -43,6 +43,23 @@ jobs:
           assert all(len(x)==4 and len({tuple(z) for z in x})==4 for x in result.values())
           assert ranks(rows[:3]) is None
           PY
+      - name: Fit-only replay smoke; cannot write any pretip receipt
+        run: |
+          python - <<'PY'
+          from nba.nba_four_market_shadow import build_game,one_game,historical
+          from nba.nba_four_market_availability_research import collect
+          from nba.nba_hierarchical_rotation_research import load_games
+          a='docs/nba_v5_archive/first';g='docs/nba_v5_grades/first'
+          av,train,_=collect(a,g);h,players,teams=historical(a,g)
+          pack=next(x for x in reversed(load_games(a,g)) if x[3] is not None)
+          r,why=build_game(pack,av,train,h,players,teams)
+          assert r is not None, why
+          assert 'generated_at_utc' not in r
+          assert all(len(p)==4 for p in r['selection'].values())
+          assert all(0<=x['factorized']<=1 for x in r['rows'])
+          assert one_game(pack,av,train,h,players,teams)[0] is None
+          print('FIT_ONLY_SMOKE rows',len(r['rows']),'policies',len(r['selection']))
+          PY
       - name: Capture only genuine currently eligible first-seen inputs
         run: |
           MODEL_SHA=$(git rev-parse HEAD)
