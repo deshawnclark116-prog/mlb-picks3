@@ -1,0 +1,21 @@
+name: Soccer authorized strict shadow receipt contract
+on:
+  pull_request:
+    paths:
+      - scripts/soccer_intensity_shadow.py
+      - scripts/test_soccer_intensity_shadow.py
+      - .github/workflows/soccer_intensity_shadow.yml
+permissions:
+  contents: read
+jobs:
+  synthetic-receipt-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - run: python -m unittest scripts.test_soccer_intensity_shadow -v
