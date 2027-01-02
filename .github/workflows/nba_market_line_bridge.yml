@@ -1,0 +1,44 @@
+name: NBA market-line bridge exact frozen distribution QA
+on:
+  pull_request:
+    paths: ['nba/nba_market_line_bridge.py','nba/nba_market_line_bridge_audit.py','nba/test_nba_market_line_bridge.py','.github/workflows/nba_market_line_bridge.yml']
+  push:
+    branches: [main]
+    paths: ['nba/nba_market_line_bridge.py','nba/nba_market_line_bridge_audit.py','nba/test_nba_market_line_bridge.py','.github/workflows/nba_market_line_bridge.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nba-market-line-bridge-qa
+  cancel-in-progress: false
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: shadow/nba-four-market-live-20270101
+          path: source-ledger
+          persist-credentials: false
+          sparse-checkout: docs/nba_four_market_shadow
+      - uses: actions/checkout@v4
+        with:
+          ref: 8a7950263730e0995d237f3e92bdf9b2509162e0
+          path: exact-forecast
+          persist-credentials: false
+          sparse-checkout: docs/nba_v5_latest
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest nba.test_nba_market_line_bridge -v
+      - run: python -m nba.nba_market_line_bridge_audit --source exact-forecast/docs/nba_v5_latest/latest.json --ledger source-ledger/docs/nba_four_market_shadow
+      - name: Authorized one-shot historical coverage check (max six events)
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        env:
+          SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
+          SPORTSGAMEODDS_ENABLE_MARKET_BRIDGE: 'true'
+        run: python -m nba.nba_market_line_bridge_audit --source exact-forecast/docs/nba_v5_latest/latest.json --ledger source-ledger/docs/nba_four_market_shadow --provider
