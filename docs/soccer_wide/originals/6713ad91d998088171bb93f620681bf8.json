@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "6713ad91d998088171bb93f620681bf8",
+  "captured_at_utc": "2027-01-02T10:25:11.976Z",
+  "catalog_generated_at_utc": "2027-01-02T05:37:39Z",
+  "original_code_sha": "9615bd21c06ca4edf070a422e4287d37e940474b",
+  "source_results_sha256": "23cf743286428dfbcda1f9cc67281bab7d0e2f10918d3fb23b09bcca8f613d2b",
+  "source_fixtures_sha256": "1627fd841f2a9ba53546544dc4e3a00ec837f5218dd71b98c8ccc4267fe8b4b7",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_3_liga-3",
+    "season": "2026-27",
+    "date": "2027-01-04",
+    "home": "AD Fafe",
+    "away": "Paredes",
+    "expectedHomeGoals": 1.3531,
+    "expectedAwayGoals": 1.5493,
+    "baselineHomeGoals": 1.3789,
+    "baselineAwayGoals": 1.2287,
+    "probabilities": {
+      "home": 0.3331,
+      "draw": 0.2463,
+      "away": 0.4205,
+      "over25": 0.5546,
+      "btts": 0.5841
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 6.4318,
+    "awayWeightedMatches": 7.5091,
+    "source": "open-matchday/fixture/POR_3_liga-3",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-04T19:00:00.000Z"
+  }
+}

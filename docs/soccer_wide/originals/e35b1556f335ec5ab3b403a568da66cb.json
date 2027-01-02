@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "e35b1556f335ec5ab3b403a568da66cb",
+  "captured_at_utc": "2027-01-02T10:25:11.976Z",
+  "catalog_generated_at_utc": "2027-01-02T05:37:39Z",
+  "original_code_sha": "9615bd21c06ca4edf070a422e4287d37e940474b",
+  "source_results_sha256": "ee07e3fe26477a9e008ccbcda73eaa541107c2e872c9535c004eaf177fb59918",
+  "source_fixtures_sha256": "523b1efa5ed8fe241329cc38b4451fc1b54ea966ecd3ddfb9fb14f1abdd97f8a",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ALG_1_ligue-1",
+    "season": "2026-27",
+    "date": "2027-01-04",
+    "home": "Kabylie",
+    "away": "Constantine",
+    "expectedHomeGoals": 1.4709,
+    "expectedAwayGoals": 0.6676,
+    "baselineHomeGoals": 1.2562,
+    "baselineAwayGoals": 0.7717,
+    "probabilities": {
+      "home": 0.5659,
+      "draw": 0.2652,
+      "away": 0.1689,
+      "over25": 0.3607,
+      "btts": 0.3752
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 10.3584,
+    "awayWeightedMatches": 10.3714,
+    "source": "open-matchday/fixture/ALG_1_ligue-1",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-04T18:00:00.000Z"
+  }
+}

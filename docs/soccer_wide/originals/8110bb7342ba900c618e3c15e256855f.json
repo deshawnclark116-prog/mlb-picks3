@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "8110bb7342ba900c618e3c15e256855f",
+  "captured_at_utc": "2027-01-02T10:25:11.976Z",
+  "catalog_generated_at_utc": "2027-01-02T05:37:39Z",
+  "original_code_sha": "9615bd21c06ca4edf070a422e4287d37e940474b",
+  "source_results_sha256": "8acccf0c78c860e5745b83bd6097dcbf5a319cbe7eb6a64db25ab1f12e4da761",
+  "source_fixtures_sha256": "5bb40c82120e66b3433459f0af79a262ffeaf46cb8581427b3f112c0b9963273",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ITA_3_serie-c-group-c",
+    "season": "2026-27",
+    "date": "2027-01-04",
+    "home": "Scafatese",
+    "away": "Giugliano",
+    "expectedHomeGoals": 1.8573,
+    "expectedAwayGoals": 0.9442,
+    "baselineHomeGoals": 1.5835,
+    "baselineAwayGoals": 1.0669,
+    "probabilities": {
+      "home": 0.5881,
+      "draw": 0.224,
+      "away": 0.1878,
+      "over25": 0.5309,
+      "btts": 0.5156
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.2014,
+    "awayWeightedMatches": 8.1739,
+    "source": "open-matchday/fixture/ITA_3_serie-c-group-c",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-04T19:30:00.000Z"
+  }
+}

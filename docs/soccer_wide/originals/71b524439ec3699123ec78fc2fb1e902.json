@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "71b524439ec3699123ec78fc2fb1e902",
+  "captured_at_utc": "2027-01-02T10:25:11.976Z",
+  "catalog_generated_at_utc": "2027-01-02T05:37:39Z",
+  "original_code_sha": "9615bd21c06ca4edf070a422e4287d37e940474b",
+  "source_results_sha256": "387aeeb12191df759c22897c340b196e1baaea3e4e8b10b44d83bb0fc47c8a3b",
+  "source_fixtures_sha256": "6a81d9a8efe8282cad29a9ba0dc6dae48ecf55cee93409a1f43b6ba9dc5e1fe8",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ISR_1_premier-league",
+    "season": "2026-27",
+    "date": "2027-01-04",
+    "home": "Hapoel Tel Aviv",
+    "away": "Maccabi Tel Aviv",
+    "expectedHomeGoals": 1.3733,
+    "expectedAwayGoals": 1.3268,
+    "baselineHomeGoals": 1.3341,
+    "baselineAwayGoals": 1.3369,
+    "probabilities": {
+      "home": 0.3817,
+      "draw": 0.2581,
+      "away": 0.3602,
+      "over25": 0.5064,
+      "btts": 0.5486
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.9668,
+    "awayWeightedMatches": 8.8538,
+    "source": "open-matchday/fixture/ISR_1_premier-league",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-04T18:30:00.000Z"
+  }
+}

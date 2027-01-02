@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "116dd7d3943a1c7a4261f528b9c1741d",
+  "captured_at_utc": "2027-01-02T10:25:11.976Z",
+  "catalog_generated_at_utc": "2027-01-02T05:37:39Z",
+  "original_code_sha": "9615bd21c06ca4edf070a422e4287d37e940474b",
+  "source_results_sha256": "1828f66e79a395240e1aa870eab85cf2e4f13225ed9fcb249e6da4050dee0860",
+  "source_fixtures_sha256": "2a78d3e03e9ea909443033dce2d08acf7b70f07cb4f159c10ddff47590772501",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ESP_1_la-liga",
+    "season": "2026-27",
+    "date": "2027-01-04",
+    "home": "Real Betis",
+    "away": "Deportivo Alavés",
+    "expectedHomeGoals": 1.6693,
+    "expectedAwayGoals": 1.3587,
+    "baselineHomeGoals": 1.5982,
+    "baselineAwayGoals": 1.4221,
+    "probabilities": {
+      "home": 0.4485,
+      "draw": 0.2386,
+      "away": 0.3129,
+      "over25": 0.5831,
+      "btts": 0.603
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 11.1173,
+    "awayWeightedMatches": 11.3453,
+    "source": "open-matchday/fixture/ESP_1_la-liga",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-04T20:00:00.000Z"
+  }
+}

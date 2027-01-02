@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "99c0106c76309c03981c847cf18f7e3e",
+  "captured_at_utc": "2027-01-02T10:25:11.976Z",
+  "catalog_generated_at_utc": "2027-01-02T05:37:39Z",
+  "original_code_sha": "9615bd21c06ca4edf070a422e4287d37e940474b",
+  "source_results_sha256": "8da1f6ac2a188fe054032d5b0bc449547f61106787a192481c1e094e5cc73e09",
+  "source_fixtures_sha256": "cf478d3f047029afd114ee5afbaabc2ed1327104683659a09a02daf5d191dc20",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "ITA_3_serie-c-group-b",
+    "season": "2026-27",
+    "date": "2027-01-04",
+    "home": "Ostiamare",
+    "away": "Perugia",
+    "expectedHomeGoals": 1.2476,
+    "expectedAwayGoals": 1.5238,
+    "baselineHomeGoals": 1.4441,
+    "baselineAwayGoals": 1.2245,
+    "probabilities": {
+      "home": 0.3115,
+      "draw": 0.2515,
+      "away": 0.437,
+      "over25": 0.5237,
+      "btts": 0.5575
+    },
+    "mostLikely": "A",
+    "homeWeightedMatches": 8.1367,
+    "awayWeightedMatches": 7.8506,
+    "source": "open-matchday/fixture/ITA_3_serie-c-group-b",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-04T19:30:00.000Z"
+  }
+}

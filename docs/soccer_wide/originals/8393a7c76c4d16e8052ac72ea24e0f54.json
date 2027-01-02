@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-wide-original-v1",
+  "id": "8393a7c76c4d16e8052ac72ea24e0f54",
+  "captured_at_utc": "2027-01-02T10:25:11.976Z",
+  "catalog_generated_at_utc": "2027-01-02T05:37:39Z",
+  "original_code_sha": "9615bd21c06ca4edf070a422e4287d37e940474b",
+  "source_results_sha256": "07fd72dc6ba884f5f22a4306ce536501d8a11b455f6936b2b2a7a403a694f2ec",
+  "source_fixtures_sha256": "98039247b2a2a298d4202670fbf7278bc9bc86c29ad52cdac82318be0ba333cf",
+  "model_version": "soccer-wide-prior-result-poisson-v1",
+  "forecast": {
+    "league": "POR_2_liga-portugal-2",
+    "season": "2026-27",
+    "date": "2027-01-04",
+    "home": "Vizela",
+    "away": "Leixoes",
+    "expectedHomeGoals": 1.5307,
+    "expectedAwayGoals": 1.3387,
+    "baselineHomeGoals": 1.3962,
+    "baselineAwayGoals": 1.2814,
+    "probabilities": {
+      "home": 0.419,
+      "draw": 0.248,
+      "away": 0.333,
+      "over25": 0.5469,
+      "btts": 0.5782
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 9.2356,
+    "awayWeightedMatches": 7.6233,
+    "source": "open-matchday/fixture/POR_2_liga-portugal-2",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET",
+    "sourceListedKickoffUtc": "2027-01-04T18:00:00.000Z"
+  }
+}
