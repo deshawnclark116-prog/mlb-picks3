@@ -1,16 +1,16 @@
 {
   "schema": "soccer-forward-scorecard-v1",
   "status": "RESEARCH_FIRSTSEEN_NEEDS_GITHUB_COMMIT_TIME_PROOF",
-  "originallyFrozen": 409,
-  "graded": 203,
-  "ungraded": 206,
-  "gradedTeamScores": 406,
-  "modelGoalMAE": 1.0199,
-  "baselineGoalMAE": 1.0426,
-  "exactRoundedGoalRate": 0.303,
-  "withinOneGoalRate": 0.5616,
-  "model3wayBrier": 0.6354,
-  "baseline3wayBrier": 0.654,
+  "originallyFrozen": 437,
+  "graded": 204,
+  "ungraded": 233,
+  "gradedTeamScores": 408,
+  "modelGoalMAE": 1.019,
+  "baselineGoalMAE": 1.0417,
+  "exactRoundedGoalRate": 0.3039,
+  "withinOneGoalRate": 0.5613,
+  "model3wayBrier": 0.6345,
+  "baseline3wayBrier": 0.6531,
   "byLeague": {
     "Ligue1": {
       "n": 37,
@@ -23,9 +23,9 @@
       "baselineGoalMAE": 1.2154
     },
     "EPL": {
-      "n": 59,
-      "modelGoalMAE": 1.0008,
-      "baselineGoalMAE": 1.023
+      "n": 60,
+      "modelGoalMAE": 0.9979,
+      "baselineGoalMAE": 1.0203
     },
     "Bundesliga": {
       "n": 43,
@@ -38,15 +38,15 @@
       "baselineGoalMAE": 1.0547
     }
   },
-  "asofDateUTC": "2027-01-01",
+  "asofDateUTC": "2027-01-02",
   "evidence": "Github earliest original commit BEFORE fixture date; no same-day freeze. Independent result source matches exact names/date/league and records source SHA",
   "finalSourceAudit": {
     "providerAudit": {
       "EPL": {
         "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ENG_1_premier-league/results_2627.csv",
-        "sha256": "8675a8cba7b7f1d770c1a57a7169c7965243b2053c55721aeb795aff590b9e43",
-        "rows": 180,
-        "latest": "2026-12-30"
+        "sha256": "165cc46d209ae7f2b608a63ab64caa8b3772ed2b873769db59173ad01d5e0aae",
+        "rows": 181,
+        "latest": "2027-01-01"
       },
       "LaLiga": {
         "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ESP_1_la-liga/results_2627.csv",
@@ -73,7 +73,7 @@
         "latest": "2026-12-13"
       }
     },
-    "independentGraded": 0,
+    "independentGraded": 1,
     "primaryGraded": 0,
     "conflicted": 0,
     "unresolved": 109,

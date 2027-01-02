@@ -1,0 +1,34 @@
+{
+  "schema": "soccer-forward-original-v1",
+  "id": "3bcf9cb65c6387c40a0a577207279dd3",
+  "captured_at_utc": "2027-01-02T09:00:48.168Z",
+  "capture_code_sha": "0116ae3bafeb1ef8a9a5eedaee57f5932d01a8ad",
+  "source_set_sha256": "5ac72c08bc46bcdba605381067081113c32c233edadba15daae1e52b8d82a28a",
+  "fixture_source_sha256": "f875275f835e378fc8c4e7d48c7a2f327e7d426237bd057fe652fd47f30b5a4f",
+  "source_receipts_count": 20,
+  "model_version": "soccer-v1-raw-goal-poisson-historical-walkforward-20261018",
+  "forecast": {
+    "league": "Ligue1",
+    "season": "2026-27",
+    "date": "2027-01-16",
+    "home": "OGC Nice",
+    "away": "Le Havre AC",
+    "expectedHomeGoals": 1.6108,
+    "expectedAwayGoals": 1.3489,
+    "baselineHomeGoals": 1.6492,
+    "baselineAwayGoals": 1.3621,
+    "probabilities": {
+      "home": 0.4365,
+      "draw": 0.2426,
+      "away": 0.3209,
+      "over25": 0.5677,
+      "btts": 0.5926
+    },
+    "mostLikely": "H",
+    "homeWeightedMatches": 8.8946,
+    "awayWeightedMatches": 9.6669,
+    "source": "openfootball/football.json/2026-27/fr.1.json",
+    "status": "RESEARCH_UNCALIBRATED_NEVER_OFFICIAL_BET"
+  },
+  "eligibility": "FROZEN_ON_PRIOR_UTC_CALENDAR_DAY_NO_VERIFIED_KICKOFF"
+}
