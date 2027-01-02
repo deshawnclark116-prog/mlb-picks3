@@ -1,0 +1,52 @@
+name: NBA January 1 completed slate and historical quote coverage
+on:
+  pull_request:
+    paths: ['nba/nba_jan1_completed_audit.py','nba/test_nba_jan1_completed_audit.py','.github/workflows/nba_jan1_completed_audit.yml']
+  push:
+    branches: [main]
+    paths: ['nba/nba_jan1_completed_audit.py','nba/test_nba_jan1_completed_audit.py','.github/workflows/nba_jan1_completed_audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nba-jan1-completed-audit
+  cancel-in-progress: false
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: shadow/nba-four-market-live-20270101
+          path: source-ledger
+          persist-credentials: false
+          sparse-checkout: docs/nba_four_market_shadow
+      - uses: actions/checkout@v4
+        with:
+          ref: e7cab5cc58f3b7471000f3dbb42d085830c1ff04
+          path: frozen-model
+          persist-credentials: false
+          sparse-checkout: |
+            nba
+            docs/nba_v5_archive/first
+            docs/nba_v5_grades/first
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy scikit-learn
+      - run: python -m unittest nba.test_nba_jan1_completed_audit -v
+      - name: Grade frozen receipts and separately labeled historical replay
+        run: python -m nba.nba_jan1_completed_audit --ledger source-ledger/docs/nba_four_market_shadow --model frozen-model
+      - name: Historical close coverage, maximum six event objects, no provider data stored
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        env:
+          SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
+          SPORTSGAMEODDS_ENABLE_HISTORICAL: 'true'
+        run: python -m nba.nba_jan1_completed_audit --ledger source-ledger/docs/nba_four_market_shadow --model frozen-model --market
