@@ -1,0 +1,133 @@
+name: NBA independent early and late market-shadow sources
+on:
+  pull_request:
+    paths: ['nba/nba_market_window_capture.py','.github/workflows/nba_market_window_capture.yml']
+  push:
+    branches: [main]
+    paths: ['nba/nba_market_window_capture.py','.github/workflows/nba_market_window_capture.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '4,14,24,34,44,54 0-7,14-23 * * *'
+  workflow_run:
+    workflows: ['NBA V3 latest run (re-simulate with current injuries)']
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: nba-market-window-${{ github.event_name == 'pull_request' && github.ref || 'live' }}
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m unittest nba.test_nba_market_line_bridge -v
+          python - <<'PY'
+          import tempfile
+          from nba.nba_market_window_capture import *
+          tip="2027-01-02T18:00:00+00:00"
+          with tempfile.TemporaryDirectory() as d:
+              p=Path(d)/"r.json";q=Path(d)/"p.json"
+              exclusive(p,dict(schema=WINDOW_SCHEMA,tipoff_utc=tip))
+              assert not confirmed(p,q,tip)
+              exclusive(q,dict(receipt_sha256=sha(p.read_bytes()),persisted_before_tip=True,push_ack_at_utc="2027-01-02T17:37:00Z"))
+              assert confirmed(p,q,tip)
+              assert not confirmed(p,q,"2027-01-02T17:00:00+00:00")
+              assert key("1","early")!=key("1","late")
+          print("WINDOW_RECEIPT_CONTRACT_PASS")
+          PY
+  capture:
+    needs: test
+    if: >-
+      github.event_name != 'pull_request' &&
+      (github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.event != 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            nba
+            docs/nba_v5_latest
+      - uses: actions/checkout@v4
+        with:
+          ref: e7cab5cc58f3b7471000f3dbb42d085830c1ff04
+          path: frozen-model
+          persist-credentials: false
+          sparse-checkout: |
+            nba
+            docs/nba_v5_archive/first
+            docs/nba_v5_grades/first
+      - uses: actions/checkout@v4
+        with:
+          ref: shadow/nba-market-window-receipts-20270102
+          path: shadow-ledger
+          sparse-checkout: docs/nba_market_window
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy scikit-learn
+      - id: capture
+        run: |
+          set +e
+          python -m nba.nba_market_window_capture --source . --source-sha "$(git rev-parse HEAD)" --model frozen-model --ledger shadow-ledger/docs/nba_market_window --out /tmp/nba-market-window
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+      - name: Append independent unpriced pretip source receipts
+        run: |
+          python - <<'PY'
+          import datetime as dt,hashlib,json,subprocess
+          from pathlib import Path
+          from nba.nba_market_line_bridge import strict_window
+          root=Path('shadow-ledger');dest=root/'docs/nba_market_window';out=Path('/tmp/nba-market-window');f=out/'manifest.json'
+          m=json.loads(f.read_text());accepted=[]
+          def now():return dt.datetime.now(dt.timezone.utc)
+          def utc(x):return dt.datetime.fromisoformat(x.replace('Z','+00:00'))
+          def run(*args):return subprocess.check_output(['git','-C',str(root),*args],text=True).strip()
+          def write(p,raw):
+              p.parent.mkdir(parents=True,exist_ok=True)
+              with p.open('xb') as w:w.write(raw)
+          for fp in (out/'receipts').glob('*.json'):
+              raw=fp.read_bytes();r=json.loads(raw);tip=utc(r['tipoff_utc'])
+              if strict_window(now(),tip)!=r['window']:
+                  m['states'][fp.stem]='BLOCKED_LATE_PERSIST';continue
+              write(dest/'receipts'/fp.name,raw);accepted.append((fp,r,raw))
+          durable=[]
+          if accepted:
+              run('config','user.name','nba-market-window[bot]');run('config','user.email','nba-market-window[bot]@users.noreply.github.com')
+              run('add','docs/nba_market_window/receipts');run('commit','-m','NBA market source window: append unpriced receipts [skip ci]')
+              commit=run('rev-parse','HEAD');run('push','origin','HEAD:refs/heads/shadow/nba-market-window-receipts-20270102');ack=now()
+              for fp,r,raw in accepted:
+                  valid=ack<utc(r['tipoff_utc']) and strict_window(ack,utc(r['tipoff_utc']))==r['window']
+                  proof=dict(receipt_sha256=hashlib.sha256(raw).hexdigest(),receipt_git_commit=commit,push_ack_at_utc=ack.isoformat(),persisted_before_tip=valid,window=r['window'])
+                  write(dest/'confirmations'/fp.name,(json.dumps(proof,sort_keys=True)+'\n').encode())
+                  if valid:durable.append(fp.stem)
+                  else:m['states'][fp.stem]='BLOCKED_LATE_PERSIST'
+              run('add','docs/nba_market_window/confirmations');run('commit','-m','NBA market source window: append persistence acknowledgements [skip ci]')
+              run('push','origin','HEAD:refs/heads/shadow/nba-market-window-receipts-20270102')
+          m['durable_windows']=durable
+          if m['emitted'] and not durable:m['status']='BLOCKED_LATE_PERSIST'
+          f.write_text(json.dumps(m,sort_keys=True)+'\n');print('NBA_MARKET_WINDOW_DURABLE',json.dumps(m,sort_keys=True))
+          assert m['status'] in ('SOURCE_RECEIPT_EMITTED','ACTIVE_ALREADY_CAPTURED','OFF_SLATE','NO_WINDOW_DUE'),m
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nba-market-window-health
+          path: /tmp/nba-market-window/manifest.json
+          if-no-files-found: error
